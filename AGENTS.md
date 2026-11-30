@@ -124,7 +124,7 @@ Uses `@storybook/mcp` to expose three tools — `docs-list`, `docs-show`, `docs-
 
 ### Publishing
 
-- `publish.yml` auto-publishes to npm on push to `master` (patch/minor bumps driven by commits).
+- `publish.yml` auto-publishes to npm on push to `master`, and can also be run by hand on `master` from the Actions tab (the `npm` environment only deploys from `master`). It releases everything since the latest `v*` tag: a minor bump when that range adds a `src/*/index.ts`, a patch otherwise. A run that fails leaves no tag, so the next run picks up its commits too.
 - `publish-major.yml` is triggered manually; use the `/publish-major` slash command which dispatches the workflow and reports back the run URL.
 - Both publish through npm trusted publishing (OIDC), so there is no npm token. Each workflow file has its own trusted publisher in the package settings on npmjs.com, tied to the workflow filename and the `npm` environment and allowed to run `npm publish`. Renaming either stops publishing, and a new publish workflow cannot publish, until the publishers on npmjs.com match.
 
