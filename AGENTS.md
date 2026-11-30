@@ -48,6 +48,17 @@ Study `src/avatar/avatar.tsx` before adding new components — it's the canonica
 - **`cn(...)` from `lib`** — always merge incoming `props.className` last: `cn(styles.root(), props.className)`. Never concatenate with template strings.
 - **Radix primitives** for behavior; Tailwind for styling. Prefer `ComponentPropsWithRef<typeof Primitive>` over hand-rolled prop types.
 - **Native attributes are inherited, not listed.** A props type that extends `ComponentPropsWithRef<'input'>` redeclares a native attribute only when its type differs here (`size` as an enum, behind an `Omit`). What the design system does with an attribute goes in the component JSDoc, which also states once that every native attribute is forwarded; docgen does not read the JSDoc above a type alias. See `src/input/input.tsx`.
+- **Anchored surfaces share one elevation scale.** Every surface that opens from a trigger and is positioned against it draws `border border-border-default-base-primary` on `bg-bg-default-base-primary`, and takes its shadow and radius from what it is:
+
+  | Surface | Shadow | Radius |
+  | -- | -- | -- |
+  | Tooltip | `shadow-sm` | `rounded-sm` |
+  | Popover (`Popover.Content`) | `shadow-lg` | `rounded-md` |
+  | `HoverCard` | `shadow-xl` | `rounded-lg` |
+  | `DropdownMenu` content and sub-content | `shadow-xl` | `rounded-lg` |
+  | Options list (`Combobox`/`Autocomplete` list, `Select` list, `Command.Root`) | `shadow-xl` | `rounded-md` |
+
+  `Popover` and `DropdownMenu` hand their border, background, padding and shadow to a `Command` they wrap, so a `Command` inside either one shows only its own `Command.Root` row. A new anchored surface takes the row of the one it resembles instead of picking its own values. `src/elevation.test.ts` checks each row against its recipe: change the table and the test together. Toast and Modal are not on this scale: neither hangs from a trigger, and Modal sits on its own overlay without a border, so their recipes keep their own values.
 
 JSDoc and stories are load-bearing here — `react-docgen-typescript` feeds both the Storybook docs page and the MCP manifests consumers rely on. Use the `/document-component <path>` skill for JSDoc and `/story-component <path>` for `.stories.tsx`; those skills encode the MCP-facing conventions (`@summary` tags, required stories, arg controls). Don't hand-roll either.
 
@@ -127,6 +138,24 @@ Uses `@storybook/mcp` to expose three tools — `docs-list`, `docs-show`, `docs-
 - `publish.yml` auto-publishes to npm on push to `master`, and can also be run by hand on `master` from the Actions tab (the `npm` environment only deploys from `master`). It releases everything since the latest `v*` tag: a minor bump when that range adds a `src/*/index.ts`, a patch otherwise. A run that fails leaves no tag, so the next run picks up its commits too.
 - `publish-major.yml` is triggered manually; use the `/publish-major` slash command which dispatches the workflow and reports back the run URL.
 - Both publish through npm trusted publishing (OIDC), so there is no npm token. Each workflow file has its own trusted publisher in the package settings on npmjs.com, tied to the workflow filename and the `npm` environment and allowed to run `npm publish`. Renaming either stops publishing, and a new publish workflow cannot publish, until the publishers on npmjs.com match.
+
+## Commits and pull requests
+
+**Commits**: `<type>(<scope>): <description>`, as the PR title below, with a body only when a reviewer needs the why. No attribution: `.claude/settings.json` turns off the `Co-Authored-By: Claude` trailer.
+
+**Title**: the conventional commit subject, `<type>(<scope>): <description>`, imperative and starting lowercase (component names keep their PascalCase), with the Linear id at the end when there is a ticket: `feat(file-drop): add FileDrop (ENG-1787)`, or the ids comma-separated when the PR closes more than one: `feat(select): add Select (ENG-1782, ENG-1991)`. The scope is the component directory (`file-drop`), or the directories comma-separated with no space when the change touches more than one component (`fix(table,modal)`). A change to something other than a component takes the area's name: `theme`, `icons`, `build`, `storybook`, `agents`, `deps`. Leave the scope out for a repo-wide change.
+
+**Description**: free-form and short enough to read in a few seconds. No template and no headers (`## Summary`, `## Changes`, `## Rationale`, `Why?`/`How?`).
+
+- `Related to <Linear issue URL>` on the first line when there is a ticket, one line per issue when there are several, then a blank line.
+- What the change does, in a sentence or a short paragraph: a fact about the resulting code, not the story of how you got there and not the ticket restated.
+- Implementation details only when a reviewer cannot see them in the diff and needs them: a deliberate tradeoff, a behaviour change that is not visible, something left out on purpose. A change to the public API or the manifest a consumer would notice goes here.
+- For a stacked PR, its place ("2 of 2, on top of #123").
+- For a defect, the steps that reproduce it and confirm the fix, as a short checklist.
+- Code formatting for identifiers. A GitHub alert (`> [!WARNING]`) only for what a reviewer must not miss, such as a breaking change or a manual step after merge.
+- Never a "Testing" section listing the tests you wrote, and no attribution: `.claude/settings.json` turns off the `Generated with Claude Code` line, and no session link.
+
+Write it in plain language.
 
 ## Tooling notes
 
