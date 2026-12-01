@@ -91,7 +91,7 @@ export const Default: Story = {
 				methods={methods}
 				onSubmit={onSubmit}
 				aria-label="Subscription"
-				className="flex flex-col items-start gap-7">
+				className="flex max-w-112 flex-col items-start gap-7">
 				<FormSelect
 					rules={{ required: 'Pick a plan.' }}
 					triggerProps={{ placeholder: 'Select a plan' }}
@@ -137,12 +137,12 @@ type ProfileValues = {
 };
 
 /**
- * An optional select with helper text. The description is announced with the
- * trigger, and submitting without a pick sends the empty value.
+ * An optional select with helper text under it. Submitting without a pick
+ * sends the empty value.
  *
  * @summary Optional select with helper text
  */
-export const OptionalWithDescription: Story = {
+export const WithDescription: Story = {
 	render: () => {
 		const methods = useForm<ProfileValues>({ defaultValues: { timezone: '' } });
 
@@ -151,7 +151,7 @@ export const OptionalWithDescription: Story = {
 				methods={methods}
 				onSubmit={onSubmit}
 				aria-label="Profile"
-				className="flex flex-col items-start gap-7">
+				className="flex max-w-112 flex-col items-start gap-7">
 				<FormSelect<ProfileValues>
 					name="timezone"
 					label="Time zone"
@@ -195,7 +195,7 @@ export const WithDefaultValue: Story = {
 				methods={methods}
 				onSubmit={onSubmit}
 				aria-label="Subscription"
-				className="flex flex-col items-start gap-7">
+				className="flex max-w-112 flex-col items-start gap-7">
 				<FormSelect<PlanValues>
 					name="plan"
 					label="Plan"
@@ -227,6 +227,100 @@ export const WithDefaultValue: Story = {
 	}
 };
 
+type LineValues = {
+	line: string;
+};
+
+/**
+ * The children are any `Select` content: groups under a heading, a separator
+ * between them, and text at the end of a row.
+ *
+ * @summary Options in groups, with trailing text
+ */
+export const WithGroups: Story = {
+	render: () => {
+		const methods = useForm<LineValues>({ defaultValues: { line: '' } });
+
+		return (
+			<Form.Root
+				methods={methods}
+				onSubmit={onSubmit}
+				aria-label="Line of business"
+				className="flex max-w-112 flex-col items-start gap-7">
+				<FormSelect<LineValues>
+					name="line"
+					label="Line of business"
+					triggerProps={{ placeholder: 'Select a line', className: 'w-64' }}>
+					<Select.Group>
+						<Select.GroupLabel>Personal</Select.GroupLabel>
+						<Select.Item value="home" trailing="HO3">
+							Homeowners
+						</Select.Item>
+						<Select.Item value="auto" trailing="PPA">
+							Auto
+						</Select.Item>
+					</Select.Group>
+					<Select.Separator />
+					<Select.Group>
+						<Select.GroupLabel>Commercial</Select.GroupLabel>
+						<Select.Item value="bop" trailing="BOP">
+							Business owners
+						</Select.Item>
+					</Select.Group>
+				</FormSelect>
+			</Form.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('combobox', { name: 'Line of business' });
+
+		await pick(trigger, /^Business owners/);
+		await expect(trigger).toHaveTextContent('Business owners');
+	}
+};
+
+/**
+ * `disabled` disables the trigger and marks the field, and the value still
+ * reaches `onSubmit` — unlike react-hook-form's own `disabled` option, which
+ * drops it.
+ *
+ * @summary Disabled select whose value is still submitted
+ */
+export const Disabled: Story = {
+	render: () => {
+		const methods = useForm<PlanValues>({ defaultValues: { plan: 'yearly' } });
+
+		return (
+			<Form.Root
+				methods={methods}
+				onSubmit={onSubmit}
+				aria-label="Subscription"
+				className="flex max-w-112 flex-col items-start gap-7">
+				<FormSelect<PlanValues> name="plan" label="Plan" disabled>
+					{planOptions}
+				</FormSelect>
+				<Button type="submit">Save</Button>
+			</Form.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		onSubmit.mockClear();
+		const canvas = within(canvasElement);
+
+		const trigger = canvas.getByRole('combobox', { name: 'Plan' });
+
+		await expect(trigger).toBeDisabled();
+		await expect(trigger.closest('[data-slot=field]')).toHaveAttribute('data-disabled');
+
+		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+
+		await waitFor(() =>
+			expect(onSubmit).toHaveBeenCalledWith({ plan: 'yearly' }, expect.anything())
+		);
+	}
+};
+
 const onPlanChange = fn();
 
 /**
@@ -238,6 +332,7 @@ const onPlanChange = fn();
  * @summary Root, trigger and content props, with chained handlers
  */
 export const PropsChaining: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
 	render: () => {
 		const methods = useForm<PlanValues>({ defaultValues: { plan: '' } });
 
@@ -246,7 +341,7 @@ export const PropsChaining: Story = {
 				methods={methods}
 				onSubmit={onSubmit}
 				aria-label="Subscription"
-				className="flex flex-col items-start gap-7">
+				className="flex max-w-112 flex-col items-start gap-7">
 				<p id="plan-billing-note" className="text-sm">
 					Billed on the first of each month.
 				</p>
@@ -294,6 +389,7 @@ export const PropsChaining: Story = {
  * @summary Horizontal orientation through the root props
  */
 export const Horizontal: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
 	render: () => {
 		const methods = useForm<PlanValues>({ defaultValues: { plan: '' } });
 
@@ -327,47 +423,6 @@ export const Horizontal: Story = {
 	}
 };
 
-/**
- * `disabled` disables the trigger and marks the field, and the value still
- * reaches `onSubmit` — unlike react-hook-form's own `disabled` option, which
- * drops it.
- *
- * @summary Disabled select whose value is still submitted
- */
-export const Disabled: Story = {
-	render: () => {
-		const methods = useForm<PlanValues>({ defaultValues: { plan: 'yearly' } });
-
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Subscription"
-				className="flex flex-col items-start gap-7">
-				<FormSelect<PlanValues> name="plan" label="Plan" disabled>
-					{planOptions}
-				</FormSelect>
-				<Button type="submit">Save</Button>
-			</Form.Root>
-		);
-	},
-	play: async ({ canvasElement }) => {
-		onSubmit.mockClear();
-		const canvas = within(canvasElement);
-
-		const trigger = canvas.getByRole('combobox', { name: 'Plan' });
-
-		await expect(trigger).toBeDisabled();
-		await expect(trigger.closest('[data-slot=field]')).toHaveAttribute('data-disabled');
-
-		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
-
-		await waitFor(() =>
-			expect(onSubmit).toHaveBeenCalledWith({ plan: 'yearly' }, expect.anything())
-		);
-	}
-};
-
 type QuoteValues = {
 	carrier: string;
 	term: string;
@@ -380,6 +435,7 @@ type QuoteValues = {
  * @summary Focus on the first invalid field after submit
  */
 export const FocusOnError: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
 	render: () => {
 		const methods = useForm<QuoteValues>({ defaultValues: { carrier: 'acme', term: '' } });
 
@@ -388,7 +444,7 @@ export const FocusOnError: Story = {
 				methods={methods}
 				onSubmit={onSubmit}
 				aria-label="Quote"
-				className="flex flex-col items-start gap-7">
+				className="flex max-w-112 flex-col items-start gap-7">
 				<Field.Group>
 					<FormSelect<QuoteValues> name="carrier" label="Carrier">
 						<Select.Item value="acme">Acme Mutual</Select.Item>
@@ -416,58 +472,5 @@ export const FocusOnError: Story = {
 
 		await waitFor(() => expect(canvas.getByRole('combobox', { name: 'Term' })).toHaveFocus());
 		await expect(onSubmit).not.toHaveBeenCalled();
-	}
-};
-
-type LineValues = {
-	line: string;
-};
-
-/**
- * The children are any `Select` content: groups under a heading, a separator
- * between them, and text at the end of a row.
- *
- * @summary Options in groups, with trailing text
- */
-export const WithGroups: Story = {
-	render: () => {
-		const methods = useForm<LineValues>({ defaultValues: { line: '' } });
-
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Line of business"
-				className="flex flex-col items-start gap-7">
-				<FormSelect<LineValues>
-					name="line"
-					label="Line of business"
-					triggerProps={{ placeholder: 'Select a line', className: 'w-64' }}>
-					<Select.Group>
-						<Select.GroupLabel>Personal</Select.GroupLabel>
-						<Select.Item value="home" trailing="HO3">
-							Homeowners
-						</Select.Item>
-						<Select.Item value="auto" trailing="PPA">
-							Auto
-						</Select.Item>
-					</Select.Group>
-					<Select.Separator />
-					<Select.Group>
-						<Select.GroupLabel>Commercial</Select.GroupLabel>
-						<Select.Item value="bop" trailing="BOP">
-							Business owners
-						</Select.Item>
-					</Select.Group>
-				</FormSelect>
-			</Form.Root>
-		);
-	},
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const trigger = canvas.getByRole('combobox', { name: 'Line of business' });
-
-		await pick(trigger, /^Business owners/);
-		await expect(trigger).toHaveTextContent('Business owners');
 	}
 };
