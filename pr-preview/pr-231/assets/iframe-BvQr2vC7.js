@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BjvAcq-n.js";e();
