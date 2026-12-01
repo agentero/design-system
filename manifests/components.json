@@ -2724,7 +2724,7 @@
         "displayName": "Checkbox",
         "exportName": "Checkbox",
         "filePath": "/home/runner/work/design-system/design-system/src/checkbox/checkbox.tsx",
-        "description": "Base control for a boolean the user confirms later: one item of a\nmulti-select, a terms tick, a row picked for a bulk action. Supports the\nmixed state for a parent that summarises a partially selected group.\nDrawn to the Portal UI library's Base Checkbox: a 16px box with a 1.5px\nborder, filled slate when checked or mixed.\n\nHeadless like [Input](?path=/docs/components-input--docs): pair it with\n[Label](?path=/docs/components-label--docs) and `htmlFor`, or give it an\n`aria-label`. There is no `status` prop — set `aria-invalid`.\n\nUse [Switch](?path=/docs/components-switch--docs) when the change applies\nimmediately, and [CheckList](?path=/docs/components-check-list--docs) for a\nread-only list of ticked items.",
+        "description": "Base control for a boolean the user confirms later: one item of a\nmulti-select, a terms tick, a row picked for a bulk action. Supports the\nmixed state for a parent that summarises a partially selected group.\nDrawn to the Portal UI library's Base Checkbox: a 16px box with a 1.5px\nborder, filled slate when checked or mixed.\n\nHeadless like [Input](?path=/docs/components-input--docs): pair it with\n[Label](?path=/docs/components-label--docs) and `htmlFor`, or give it an\n`aria-label`. There is no `status` prop — set `aria-invalid`. Inside a\ncontainer that provides `CheckboxContext`, such as `FieldCheckbox`, it takes\nits wiring (`id`, `aria-describedby`, `aria-invalid`, `required`,\n`disabled`, `readOnly`) from it; its own props always win.\n\nUse [Switch](?path=/docs/components-switch--docs) when the change applies\nimmediately, and [CheckList](?path=/docs/components-check-list--docs) for a\nread-only list of ticked items.",
         "jsDocTags": {
           "summary": [
             "Base checkbox control, with mixed state, unaware of form libraries"
@@ -2936,6 +2936,25 @@
                 "fileName": "src/checkbox/checkbox.tsx"
               }
             ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the box focusable and announced but stops clicks and Space from toggling it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/checkbox/checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/checkbox/checkbox.tsx"
+              }
+            ]
           }
         }
       },
@@ -2974,6 +2993,13 @@
           "snippet": "const Disabled = () => (\n    <div className=\"flex items-center gap-6\">\n        <Checkbox disabled aria-label=\"Disabled unchecked\" />\n        <Checkbox disabled defaultChecked aria-label=\"Disabled checked\" />\n        <Checkbox disabled checked=\"indeterminate\" aria-label=\"Disabled mixed\" />\n    </div>\n);",
           "description": "",
           "summary": "Disabled in every state"
+        },
+        {
+          "id": "components-checkbox--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n    <div className=\"flex items-center gap-2\">\n        <Checkbox id=\"instant-appointments\" defaultChecked readOnly />\n        <Label htmlFor=\"instant-appointments\">Instant appointments</Label>\n    </div>\n);",
+          "description": "`readOnly` keeps the box focusable and announced as read-only, but a click\nor Space leaves it as it was, and it does not darken on hover.",
+          "summary": "Read-only: focusable, but it does not toggle"
         },
         {
           "id": "components-checkbox--invalid",
@@ -6429,6 +6455,184 @@
       ],
       "import": "import { Button, Command, DropdownMenu } from '@agentero/design-system';\nimport { ChevronDownIcon, CopyIcon, FolderInputIcon, ShareIcon, Trash2Icon, UsersIcon } from 'lucide-react';"
     },
+    "components-fieldcheckbox": {
+      "id": "components-fieldcheckbox",
+      "name": "FieldCheckbox",
+      "path": "./src/field-checkbox/field-checkbox.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Field for a checkbox, wiring the Checkbox inside it"
+        ],
+        "example": [
+          "<FieldCheckbox invalid={!!error} required>\n  <Checkbox checked={accepted} onCheckedChange={setAccepted} />\n  <Field.Content>\n    <Label>I accept the carrier terms</Label>\n    <Field.Description>We email you a copy.</Field.Description>\n    <Field.Error errors={[error]} />\n  </Field.Content>\n</FieldCheckbox>"
+        ]
+      },
+      "description": "FieldCheckbox is a `Field.Root` for a checkbox. It provides\n`CheckboxContext`, so the `Checkbox` inside associates itself with the label\nand the messages and takes `invalid`, `required`, `disabled` and `readOnly`\nfrom the field — no `id`, `htmlFor` or `aria-describedby` written by hand.\nThe box comes first and its label beside it, as in the design.\n\nIt knows nothing about form libraries, and its contexts compose: a provider\nnested inside it can extend `CheckboxContext` with `checked`,\n`onCheckedChange`, `onBlur` and `name`, and `FieldContext` with the errors.",
+      "summary": "Field for a checkbox, wiring the Checkbox inside it",
+      "reactComponentMeta": {
+        "displayName": "FieldCheckbox",
+        "exportName": "FieldCheckbox",
+        "filePath": "/home/runner/work/design-system/design-system/src/field-checkbox/index.ts",
+        "description": "A `Field.Root` for a checkbox: it provides `CheckboxContext`, so the\n`Checkbox` inside associates itself with the label and the messages and\ntakes `invalid`, `required`, `disabled` and `readOnly` from the field. Every\nother part (`Label`, `Field.Content`, `Field.Description`, `Field.Error`)\nworks as in any field.\n\nThe layout is the design's only one: the box first, then its label on the\nsame line. Write the `Checkbox` first and the `Label` after it; wrap the\nlabel with its description and its error in a `Field.Content`, so they\nstack together beside the box instead of joining the row. There is no\n`orientation`. `readOnly` keeps the box focusable and announced but stops a\nclick or Space from toggling it.\n\nForm-library agnostic, and its contexts compose: a provider nested inside it\ncan extend `CheckboxContext` with `name`, `checked`, `onCheckedChange`,\n`onBlur` and `ref` to control the `Checkbox`, and `FieldContext` with the\nerrors, on top of the wiring `FieldCheckbox` already set.",
+        "jsDocTags": {
+          "summary": [
+            "Field for a checkbox, wiring the Checkbox inside it"
+          ],
+          "example": [
+            "<FieldCheckbox invalid={!!error} required>\n  <Checkbox checked={accepted} onCheckedChange={setAccepted} />\n  <Field.Content>\n    <Label>I accept the carrier terms</Label>\n    <Field.Description>We email you a copy.</Field.Description>\n    <Field.Error errors={[error]} />\n  </Field.Content>\n</FieldCheckbox>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field as failing validation: sets `data-invalid` on the root and\n`aria-invalid` on the control through its context, which drives the\ncontrol's destructive border. The label keeps its color by design.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-fieldcheckbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FieldCheckbox invalid={false} disabled={false} readOnly={false} required={false}>\n    <Checkbox />\n    <Label>Send me the carrier newsletter</Label>\n</FieldCheckbox>;",
+          "description": "The composition consumers write: the design system's `Checkbox` and a\nlabel after it. The label names the box through context, and clicking it\ntoggles the box like clicking the box itself.",
+          "summary": "Checkbox and its label on one line, wired with no ids"
+        },
+        {
+          "id": "components-fieldcheckbox--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => <FieldCheckbox invalid={false} disabled={false} readOnly={false} required={false}>\n    <Checkbox />\n    <Field.Content>\n        <Label>Email notifications</Label>\n        <Field.Description>Get an email when a carrier returns a quote.</Field.Description>\n    </Field.Content>\n</FieldCheckbox>;",
+          "description": "A `Field.Content` keeps the label and its description together beside the\nbox, and the description is announced with it. The box stays on the\nlabel's first line however long the text below.",
+          "summary": "Label and description stacked beside the box"
+        },
+        {
+          "id": "components-fieldcheckbox--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "const WithTooltip = () => <FieldCheckbox invalid={false} disabled={false} readOnly={false} required={false}>\n    <Checkbox />\n    <Field.Content>\n        <Field.Label optional tooltip=\"Sent once a month, never shared.\">Carrier newsletter\n                            </Field.Label>\n        <Field.Description>News from the carriers you work with.</Field.Description>\n    </Field.Content>\n</FieldCheckbox>;",
+          "description": "`Field.Label` takes `optional` and a `tooltip` here as in any field. The\ninfo button sits beside the label, outside it, so it has its own name and\nopening the hint never toggles the box.",
+          "summary": "Label with the optional suffix and an info tooltip"
+        },
+        {
+          "id": "components-fieldcheckbox--required",
+          "name": "Required",
+          "snippet": "const Required = () => <FieldCheckbox invalid={false} disabled={false} readOnly={false} required>\n    <Checkbox />\n    <Label>I accept the carrier terms</Label>\n</FieldCheckbox>;",
+          "description": "`required` on the field reaches both the label's asterisk and the box's\n`required`.",
+          "summary": "Required field driven from the root alone"
+        },
+        {
+          "id": "components-fieldcheckbox--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <FieldCheckbox invalid disabled={false} readOnly={false} required>\n    <Checkbox />\n    <Field.Content>\n        <Label>I accept the carrier terms</Label>\n        <Field.Error errors={[{ message: 'Accept the terms to send the request.' }]} />\n    </Field.Content>\n</FieldCheckbox>;",
+          "description": "`invalid` paints the box in the destructive tone and `Field.Error` shows the\nmessage under the label; the box announces both.",
+          "summary": "Invalid field with its error under the label"
+        },
+        {
+          "id": "components-fieldcheckbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <FieldCheckbox invalid={false} disabled readOnly={false} required={false}>\n    <Checkbox defaultChecked />\n    <Label>Quote alerts by text</Label>\n</FieldCheckbox>;",
+          "description": "`disabled` on the field disables the box through context.",
+          "summary": "Disabled field driven from the root"
+        },
+        {
+          "id": "components-fieldcheckbox--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <FieldCheckbox invalid={false} disabled={false} readOnly required={false}>\n    <Checkbox defaultChecked />\n    <Label>Instant appointments</Label>\n</FieldCheckbox>;",
+          "description": "`readOnly` on the field keeps the box focusable and announced as read-only,\nbut neither a click on it or its label nor Space toggles it.",
+          "summary": "Read-only field: focusable, but it does not toggle"
+        }
+      ],
+      "import": "import { Checkbox, Field, FieldCheckbox, Label } from '@agentero/design-system';"
+    },
     "components-fieldfiledrop": {
       "id": "components-fieldfiledrop",
       "name": "FieldFileDrop",
@@ -7851,6 +8055,357 @@
         }
       ],
       "import": "import { Button, DropdownMenu, FileDrop, Label } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';"
+    },
+    "components-formcheckbox": {
+      "id": "components-formcheckbox",
+      "name": "FormCheckbox",
+      "path": "./src/form-checkbox/form-checkbox.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Checkbox, label, description and error bound to one boolean react-hook-form field"
+        ],
+        "example": [
+          "<FormCheckbox\n  name=\"acceptTerms\"\n  label=\"I accept the carrier terms\"\n  required\n  rules={{ required: 'Accept the terms to send the request.' }}\n/>"
+        ]
+      },
+      "description": "FormCheckbox is a complete checkbox field bound to one boolean\nreact-hook-form value: the box, its label, helper text and validation error,\nlaid out as in `FieldCheckbox` and wired through `useController`. It renders inside a\n`Form.Root` and needs only a `name`; `required`, `invalid` and the error\nreach the label, the box's `aria-*` attributes and the message with no\nids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldCheckbox`, `Checkbox`, `Label` and `Field.*` primitives directly.",
+      "summary": "Checkbox, label, description and error bound to one boolean react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormCheckbox",
+        "exportName": "FormCheckbox",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-checkbox/index.ts",
+        "description": "A complete checkbox field bound to one boolean react-hook-form value: the\nbox, its label, helper text and validation error, wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a boolean\n(`FormCheckboxPath`). The `required`, `invalid` and error states reach the\nlabel, the box's `aria-*` attributes and the message with no ids written by\nhand.\n\nThe layout is [FieldCheckbox](?path=/docs/components-fieldcheckbox--docs)'s:\nthe box first, and the label, its description and its error stacked beside\nit. Checking the box stores `true` and clearing it `false`. `rules.required`\nfails on `false`, so it is how a box the user must check (terms, consent) is\nvalidated.\n\nUse it for the common case: one labelled checkbox in a form. A list of\noptions stored in one array is a `CheckboxGroup`. For another layout,\ncompose the primitives yourself: `useController` with `FieldCheckbox`,\n`Checkbox`, `Field.Content`, `Label`, `Field.Description` and\n`Field.Error`. Over that composition `FormCheckbox` adds one thing: it reads\nan empty value as unchecked (`checked={field.value === true}`), where a\n`Checkbox` given the form's `undefined` starts uncontrolled.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Checkbox, label, description and error bound to one boolean react-hook-form field"
+          ],
+          "example": [
+            "<FormCheckbox\n  name=\"acceptTerms\"\n  label=\"I accept the carrier terms\"\n  required\n  rules={{ required: 'Accept the terms to send the request.' }}\n/>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"terms\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"terms\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "checkboxProps": {
+            "name": "checkboxProps",
+            "required": false,
+            "type": {
+              "name": "FormCheckboxCheckboxProps"
+            },
+            "description": "Everything else the `Checkbox` should receive: `className`, `aria-*`…\nHandlers such as `onCheckedChange` and `onBlur` run after\nreact-hook-form's, which are already wired, and `aria-describedby` ids\njoin the ones the field wires. The rest is owned elsewhere, so it is\nleft out: the field sets `id` (choose it with `controlId`) and names the\nbox with its `label`; react-hook-form sets `name` and `checked` (start\nit in `useForm`'s `defaultValues`); `disabled`, `required` and\n`readOnly` are props of `FormCheckbox`, so the label and the root follow\nthem too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormCheckboxProps",
+              "fileName": "src/form-checkbox/form-checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-checkbox/form-checkbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formcheckbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <TermsForm\n    name=\"terms\"\n    label=\"I accept the carrier terms\"\n    description=\"The carrier reviews every request against them.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false} />;",
+          "description": "The field consumers write: a `name`, a `label` and the validation rule.\n`rules.required` fails while the box is clear, so sending with it clear\nrenders the error and marks the box invalid; checking it clears both and\n`true` reaches `onSubmit`.",
+          "summary": "Box the user must check, validating on submit"
+        },
+        {
+          "id": "components-formcheckbox--nested-and-empty",
+          "name": "Nested And Empty",
+          "snippet": "const NestedAndEmpty = () => <NotificationsForm />;",
+          "description": "`name` accepts nested paths typed against the form's values through the\ngeneric. A value the form has not set yet (`undefined`, or `null`) reads as\nunchecked, and the first click stores a boolean. `tooltip` is an info button beside\nthe label, a sibling of the `<label>`, so the accessible name stays the\nlabel text; `optional` appends a muted suffix to it.",
+          "summary": "Nested paths, an empty value read as unchecked, and an info tooltip"
+        },
+        {
+          "id": "components-formcheckbox--disabled-and-read-only",
+          "name": "Disabled And Read Only",
+          "snippet": "const DisabledAndReadOnly = () => <AgencyForm />;",
+          "description": "`disabled` disables the box and marks the field, and the value still\nreaches `onSubmit` — unlike react-hook-form's own `disabled` option, which\ndrops it. `readOnly` keeps the box focusable and announced, but a click\ndoes not toggle it.",
+          "summary": "Disabled and read-only boxes whose values are still submitted"
+        },
+        {
+          "id": "components-formcheckbox--checkbox-props",
+          "name": "Checkbox Props",
+          "snippet": "const CheckboxProps = () => <MarketingForm />;",
+          "description": "`checkboxProps` carries the box's own props — `aria-*`, `className`… — and\nits handlers. An `aria-describedby` joins the ids the field wires, and a\nconsumer `onCheckedChange` runs after react-hook-form's: by the time it\nfires, `getValues` already returns the new value.",
+          "summary": "Checkbox props merged with the field's wiring"
+        }
+      ],
+      "import": "import { Button, Field, Form, FormCheckbox } from '@agentero/design-system';"
     },
     "components-formnumber": {
       "id": "components-formnumber",
@@ -15401,6 +15956,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5395
+    "durationMs": 4532
   }
 }
