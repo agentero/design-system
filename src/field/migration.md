@@ -274,6 +274,10 @@ cannot have `value=""`. The legacy field worked around it by showing that
 option's label as the placeholder. Give the placeholder that text instead,
 or use a real value for the option.
 
+**Validation on blur.** The legacy field marked itself touched as soon as its
+list opened, so a form validating on blur showed the error before the user
+picked. `FormSelect` waits until the focus leaves the select.
+
 **Inside a legacy modal.** `agentero/mono`'s legacy `Modal` is a react-aria
 dialog that hides and blocks anything portalled out of it. The legacy field
 marked its list with `data-react-aria-top-layer`; pass the same attribute in

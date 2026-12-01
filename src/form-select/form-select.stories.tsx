@@ -431,3 +431,53 @@ export const FocusOnError: Story = {
 		await expect(onSubmit).not.toHaveBeenCalled();
 	}
 };
+
+/**
+ * In a form that validates on blur, opening the list does not count as
+ * leaving the field: the focus only moves to its options. The error shows once
+ * the focus leaves the select with nothing picked, and a pick clears it.
+ *
+ * @summary Validation on blur waits until the focus leaves the select
+ */
+export const ValidatesOnLeave: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: () => {
+		const methods = useForm<PlanValues>({ mode: 'onTouched', defaultValues: { plan: '' } });
+
+		return (
+			<Form.Root
+				methods={methods}
+				onSubmit={onSubmit}
+				aria-label="Subscription"
+				className="flex max-w-112 flex-col items-start gap-7">
+				<FormSelect<PlanValues>
+					name="plan"
+					label="Plan"
+					rules={{ required: 'Pick a plan.' }}
+					triggerProps={{ placeholder: 'Select a plan' }}>
+					{planOptions}
+				</FormSelect>
+				<Button type="submit">Save</Button>
+			</Form.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('combobox', { name: 'Plan' });
+		// While the list is open, Radix hides the rest of the page from the accessibility tree.
+		const error = () => canvasElement.querySelector('[data-slot=field-error]');
+
+		await open(trigger);
+		await expect(error()).toBeNull();
+
+		await userEvent.keyboard('{Escape}');
+		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+		await expect(error()).toBeNull();
+
+		await userEvent.tab();
+		await expect(await canvas.findByRole('alert')).toHaveTextContent('Pick a plan.');
+
+		await pick(trigger, 'Monthly');
+		await waitFor(() => expect(error()).toBeNull());
+	}
+};

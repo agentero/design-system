@@ -91,6 +91,10 @@ export type FormSelectProps<
  * A value the form writes (`defaultValues`, `reset`, `setValue`) that no option
  * holds also shows the placeholder.
  *
+ * A form that validates on blur validates it when the focus leaves the select,
+ * not when the list opens. There is no `readOnly`: the Radix select has no
+ * read-only state, so a value the user must not change is `disabled`.
+ *
  * Use it for a pick from a short, known list in a form. For a long list or one
  * the user searches, use a combobox; for a handful of options that should all
  * stay visible, use a radio group. For another layout, compose the
@@ -135,7 +139,14 @@ export const FormSelect = <
 		onValueChange: field.onChange
 	};
 	const triggerControlProps: Partial<SelectTriggerProps> = {
-		onBlur: field.onBlur,
+		// Opening the list moves the focus from the trigger to the options, and
+		// closing it brings it back. Only a blur to somewhere else leaves the field,
+		// so a form validating on blur does not show the error as the list opens.
+		onBlur: event => {
+			const next = event.relatedTarget;
+			if (next instanceof Element && next.closest('[data-slot=select-content]')) return;
+			field.onBlur();
+		},
 		ref: field.ref
 	};
 
