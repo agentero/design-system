@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">55 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/55 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/486 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/486 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">55 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/55 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/483 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/483 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.4s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -10971,7 +10971,7 @@ drops it.</div>
       <div class="badges">
         <label for="c-26-components-formselect-props" class="badge ok as-toggle">17 prop types</label>
         
-        <label for="c-26-components-formselect-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-26-components-formselect-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -11162,7 +11162,7 @@ form receives the picked option&#39;s `value`, not its label.</div>
             methods={methods}
             onSubmit={onSubmit}
             aria-label=&quot;Subscription&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
+            className=&quot;flex max-w-112 flex-col items-start gap-7&quot;&gt;
             &lt;FormSelect
                 rules={{ required: &#39;Pick a plan.&#39; }}
                 triggerProps={{ placeholder: &#39;Select a plan&#39; }}
@@ -11182,13 +11182,13 @@ form receives the picked option&#39;s `value`, not its label.</div>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Optional With Description</span>
+                <span class="ex-name">With Description</span>
                 <span class="badge ok">story ok</span>
               </div>
               <div>Optional select with helper text</div>
-              <div class="hint">An optional select with helper text. The description is announced with the
-trigger, and submitting without a pick sends the empty value.</div>
-              <pre><code>const OptionalWithDescription = () =&gt; {
+              <div class="hint">An optional select with helper text under it. Submitting without a pick
+sends the empty value.</div>
+              <pre><code>const WithDescription = () =&gt; {
     const methods = useForm&lt;ProfileValues&gt;({ defaultValues: { timezone: &#39;&#39; } });
 
     return (
@@ -11196,7 +11196,7 @@ trigger, and submitting without a pick sends the empty value.</div>
             methods={methods}
             onSubmit={onSubmit}
             aria-label=&quot;Profile&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
+            className=&quot;flex max-w-112 flex-col items-start gap-7&quot;&gt;
             &lt;FormSelect&lt;ProfileValues&gt;
                 name=&quot;timezone&quot;
                 label=&quot;Time zone&quot;
@@ -11230,7 +11230,7 @@ option holds shows the placeholder.</div>
             methods={methods}
             onSubmit={onSubmit}
             aria-label=&quot;Subscription&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
+            className=&quot;flex max-w-112 flex-col items-start gap-7&quot;&gt;
             &lt;FormSelect&lt;PlanValues&gt;
                 name=&quot;plan&quot;
                 label=&quot;Plan&quot;
@@ -11252,72 +11252,41 @@ option holds shows the placeholder.</div>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Props Chaining</span>
+                <span class="ex-name">With Groups</span>
                 <span class="badge ok">story ok</span>
               </div>
-              <div>Root, trigger and content props, with chained handlers</div>
-              <div class="hint">`selectProps`, `triggerProps` and `contentProps` reach the three parts.
-`onValueChange` runs after react-hook-form&#39;s, so the form already holds the
-new value when it runs, and an `aria-describedby` on the trigger joins the
-field&#39;s description instead of replacing it.</div>
-              <pre><code>const PropsChaining = () =&gt; {
-    const methods = useForm&lt;PlanValues&gt;({ defaultValues: { plan: &#39;&#39; } });
+              <div>Options in groups, with trailing text</div>
+              <div class="hint">The children are any `Select` content: groups under a heading, a separator
+between them, and text at the end of a row.</div>
+              <pre><code>const WithGroups = () =&gt; {
+    const methods = useForm&lt;LineValues&gt;({ defaultValues: { line: &#39;&#39; } });
 
     return (
         &lt;Form.Root
             methods={methods}
             onSubmit={onSubmit}
-            aria-label=&quot;Subscription&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
-            &lt;p id=&quot;plan-billing-note&quot; className=&quot;text-sm&quot;&gt;
-                Billed on the first of each month.
-            &lt;/p&gt;
-            &lt;FormSelect&lt;PlanValues&gt;
-                name=&quot;plan&quot;
-                label=&quot;Plan&quot;
-                description=&quot;You can change it at any time.&quot;
-                selectProps={{
-                    onValueChange: value =&gt; onPlanChange(value, methods.getValues(&#39;plan&#39;))
-                }}
-                triggerProps={{
-                    placeholder: &#39;Select a plan&#39;,
-                    size: &#39;sm&#39;,
-                    &#39;aria-describedby&#39;: &#39;plan-billing-note&#39;
-                }}
-                contentProps={{ &#39;aria-label&#39;: &#39;Plans&#39; }}&gt;
-                {planOptions}
-            &lt;/FormSelect&gt;
-        &lt;/Form.Root&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Horizontal</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              <div>Horizontal orientation through the root props</div>
-              <div class="hint">Every root prop of `Field.Root` is accepted and forwarded, such as
-`orientation`, `className` or `controlId`. Horizontal puts the label on the
-left and the select with its messages on the right.</div>
-              <pre><code>const Horizontal = () =&gt; {
-    const methods = useForm&lt;PlanValues&gt;({ defaultValues: { plan: &#39;&#39; } });
-
-    return (
-        &lt;Form.Root
-            methods={methods}
-            onSubmit={onSubmit}
-            aria-label=&quot;Subscription&quot;
-            className=&quot;flex max-w-120 flex-col gap-7&quot;&gt;
-            &lt;FormSelect&lt;PlanValues&gt;
-                name=&quot;plan&quot;
-                label=&quot;Plan&quot;
-                orientation=&quot;horizontal&quot;
-                controlId=&quot;subscription-plan&quot;
-                description=&quot;Billed on the first of each month.&quot;
-                triggerProps={{ placeholder: &#39;Select a plan&#39;, className: &#39;w-48&#39; }}&gt;
-                {planOptions}
+            aria-label=&quot;Line of business&quot;
+            className=&quot;flex max-w-112 flex-col items-start gap-7&quot;&gt;
+            &lt;FormSelect&lt;LineValues&gt;
+                name=&quot;line&quot;
+                label=&quot;Line of business&quot;
+                triggerProps={{ placeholder: &#39;Select a line&#39;, className: &#39;w-64&#39; }}&gt;
+                &lt;Select.Group&gt;
+                    &lt;Select.GroupLabel&gt;Personal&lt;/Select.GroupLabel&gt;
+                    &lt;Select.Item value=&quot;home&quot; trailing=&quot;HO3&quot;&gt;
+                        Homeowners
+                    &lt;/Select.Item&gt;
+                    &lt;Select.Item value=&quot;auto&quot; trailing=&quot;PPA&quot;&gt;
+                        Auto
+                    &lt;/Select.Item&gt;
+                &lt;/Select.Group&gt;
+                &lt;Select.Separator /&gt;
+                &lt;Select.Group&gt;
+                    &lt;Select.GroupLabel&gt;Commercial&lt;/Select.GroupLabel&gt;
+                    &lt;Select.Item value=&quot;bop&quot; trailing=&quot;BOP&quot;&gt;
+                        Business owners
+                    &lt;/Select.Item&gt;
+                &lt;/Select.Group&gt;
             &lt;/FormSelect&gt;
         &lt;/Form.Root&gt;
     );
@@ -11341,92 +11310,11 @@ drops it.</div>
             methods={methods}
             onSubmit={onSubmit}
             aria-label=&quot;Subscription&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
+            className=&quot;flex max-w-112 flex-col items-start gap-7&quot;&gt;
             &lt;FormSelect&lt;PlanValues&gt; name=&quot;plan&quot; label=&quot;Plan&quot; disabled&gt;
                 {planOptions}
             &lt;/FormSelect&gt;
             &lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;
-        &lt;/Form.Root&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Focus On Error</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              <div>Focus on the first invalid field after submit</div>
-              <div class="hint">react-hook-form&#39;s `ref` reaches the trigger, so `setFocus` and the focus on
-the first invalid field after submit both work.</div>
-              <pre><code>const FocusOnError = () =&gt; {
-    const methods = useForm&lt;QuoteValues&gt;({ defaultValues: { carrier: &#39;acme&#39;, term: &#39;&#39; } });
-
-    return (
-        &lt;Form.Root
-            methods={methods}
-            onSubmit={onSubmit}
-            aria-label=&quot;Quote&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
-            &lt;Field.Group&gt;
-                &lt;FormSelect&lt;QuoteValues&gt; name=&quot;carrier&quot; label=&quot;Carrier&quot;&gt;
-                    &lt;Select.Item value=&quot;acme&quot;&gt;Acme Mutual&lt;/Select.Item&gt;
-                    &lt;Select.Item value=&quot;harbor&quot;&gt;Harbor Insurance&lt;/Select.Item&gt;
-                &lt;/FormSelect&gt;
-                &lt;FormSelect&lt;QuoteValues&gt;
-                    name=&quot;term&quot;
-                    label=&quot;Term&quot;
-                    required
-                    rules={{ required: &#39;Pick a term.&#39; }}
-                    triggerProps={{ placeholder: &#39;Select a term&#39; }}&gt;
-                    &lt;Select.Item value=&quot;6&quot;&gt;6 months&lt;/Select.Item&gt;
-                    &lt;Select.Item value=&quot;12&quot;&gt;12 months&lt;/Select.Item&gt;
-                &lt;/FormSelect&gt;
-            &lt;/Field.Group&gt;
-            &lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;
-        &lt;/Form.Root&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">With Groups</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              <div>Options in groups, with trailing text</div>
-              <div class="hint">The children are any `Select` content: groups under a heading, a separator
-between them, and text at the end of a row.</div>
-              <pre><code>const WithGroups = () =&gt; {
-    const methods = useForm&lt;LineValues&gt;({ defaultValues: { line: &#39;&#39; } });
-
-    return (
-        &lt;Form.Root
-            methods={methods}
-            onSubmit={onSubmit}
-            aria-label=&quot;Line of business&quot;
-            className=&quot;flex flex-col items-start gap-7&quot;&gt;
-            &lt;FormSelect&lt;LineValues&gt;
-                name=&quot;line&quot;
-                label=&quot;Line of business&quot;
-                triggerProps={{ placeholder: &#39;Select a line&#39;, className: &#39;w-64&#39; }}&gt;
-                &lt;Select.Group&gt;
-                    &lt;Select.GroupLabel&gt;Personal&lt;/Select.GroupLabel&gt;
-                    &lt;Select.Item value=&quot;home&quot; trailing=&quot;HO3&quot;&gt;
-                        Homeowners
-                    &lt;/Select.Item&gt;
-                    &lt;Select.Item value=&quot;auto&quot; trailing=&quot;PPA&quot;&gt;
-                        Auto
-                    &lt;/Select.Item&gt;
-                &lt;/Select.Group&gt;
-                &lt;Select.Separator /&gt;
-                &lt;Select.Group&gt;
-                    &lt;Select.GroupLabel&gt;Commercial&lt;/Select.GroupLabel&gt;
-                    &lt;Select.Item value=&quot;bop&quot; trailing=&quot;BOP&quot;&gt;
-                        Business owners
-                    &lt;/Select.Item&gt;
-                &lt;/Select.Group&gt;
-            &lt;/FormSelect&gt;
         &lt;/Form.Root&gt;
     );
 };</code></pre>
