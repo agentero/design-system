@@ -149,7 +149,9 @@ export const WithDescriptionAndTooltip: Story = {
 		const canvas = within(canvasElement);
 
 		const textArea = canvas.getByRole('textbox', { name: 'Notes for the underwriter (optional)' });
-		const trigger = canvas.getByRole('button', { name: 'More information' });
+		const trigger = canvas.getByRole('button', {
+			name: 'More information Notes for the underwriter (optional)'
+		});
 
 		await expect(textArea).not.toBeRequired();
 		await expect(textArea).toHaveAccessibleDescription(
