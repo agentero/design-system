@@ -154,7 +154,8 @@ export const StoredFile: Story = {
 
 /**
  * Saving with no file renders the error and marks the zone invalid; picking a
- * PDF clears both and `{ file }` reaches `onSubmit`.
+ * PDF clears both, offers only "Replace file" (the field is not `removable`)
+ * and `{ file }` reaches `onSubmit`.
  */
 export const ValidatesOnSubmit: Story = {
 	tags: testOnly,
@@ -182,6 +183,8 @@ export const ValidatesOnSubmit: Story = {
 
 		await expect(await canvas.findByTitle('File preview')).toBeVisible();
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
+		await expect(canvas.getByRole('button', { name: 'Replace file' })).toBeVisible();
+		await expect(canvas.queryByRole('button', { name: 'Remove' })).toBeNull();
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 
@@ -189,22 +192,32 @@ export const ValidatesOnSubmit: Story = {
 	}
 };
 
+const onFileChange = fn();
+const onFileReject = fn();
+
 /**
  * A file `accept` turns down shows `rejectMessage` and never reaches the
  * value; the next accepted file clears the message and is the one submitted.
+ * The `fileDropProps` handlers run after the field's.
  */
 export const RejectsThenAccepts: Story = {
 	tags: testOnly,
-	render: () => <ComplianceForm />,
+	render: () => (
+		<ComplianceForm fileDropProps={{ accept: 'application/pdf', onFileChange, onFileReject }} />
+	),
 	play: async ({ canvasElement }) => {
 		onSubmit.mockClear();
+		onFileChange.mockClear();
+		onFileReject.mockClear();
 		const canvas = within(canvasElement);
 
 		const input = canvas.getByLabelText(/^W-9/);
 
-		drop(canvasElement, new File(['agency,state\n'], 'agencies.csv', { type: 'text/csv' }));
+		const csv = new File(['agency,state\n'], 'agencies.csv', { type: 'text/csv' });
+		drop(canvasElement, csv);
 
 		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the W-9 as a PDF.');
+		await expect(onFileReject).toHaveBeenCalledWith(csv);
 		await expect(input).toHaveAttribute('aria-invalid', 'true');
 		await expect(canvas.queryByTitle('File preview')).toBeNull();
 
@@ -212,6 +225,7 @@ export const RejectsThenAccepts: Story = {
 		drop(canvasElement, file);
 
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
+		await expect(onFileChange).toHaveBeenCalledWith(file);
 		await expect(await canvas.findByTitle('File preview')).toBeVisible();
 		await expect(canvas.getByRole('button', { name: 'Replace file' })).not.toHaveAttribute(
 			'aria-invalid'
@@ -225,7 +239,7 @@ export const RejectsThenAccepts: Story = {
 
 /**
  * "Remove" stores `null`, brings the drop zone back with the focus on it, and
- * clears a rejection; without `removable` there is no such button.
+ * clears a rejection.
  */
 export const RemovesToNull: Story = {
 	tags: testOnly,
@@ -257,49 +271,5 @@ export const RemovesToNull: Story = {
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ w9: null }, expect.anything()));
-	}
-};
-
-/** Without `removable` a stored file can only be replaced. */
-export const ReplacesOnly: Story = {
-	tags: testOnly,
-	render: () => <ComplianceForm required={false} w9={{ url: storedW9Url, name: 'w9.pdf' }} />,
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-
-		await expect(await canvas.findByRole('button', { name: 'Replace file' })).toBeVisible();
-		await expect(canvas.queryByRole('button', { name: 'Remove' })).toBeNull();
-	}
-};
-
-const onFileChange = fn();
-const onFileReject = fn();
-
-/** `fileDropProps` handlers run after the field's, which still store the file. */
-export const ChainsFileDropHandlers: Story = {
-	tags: testOnly,
-	render: () => (
-		<ComplianceForm fileDropProps={{ accept: 'application/pdf', onFileChange, onFileReject }} />
-	),
-	play: async ({ canvasElement }) => {
-		onSubmit.mockClear();
-		onFileChange.mockClear();
-		onFileReject.mockClear();
-		const canvas = within(canvasElement);
-
-		const csv = new File(['agency,state\n'], 'agencies.csv', { type: 'text/csv' });
-		drop(canvasElement, csv);
-
-		await waitFor(() => expect(onFileReject).toHaveBeenCalledWith(csv));
-		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the W-9 as a PDF.');
-
-		const file = pdf('w9.pdf', 'Form W-9');
-		await userEvent.upload(canvas.getByLabelText(/^W-9/), file);
-
-		await waitFor(() => expect(onFileChange).toHaveBeenCalledWith(file));
-
-		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
-
-		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ w9: { file } }, expect.anything()));
 	}
 };
