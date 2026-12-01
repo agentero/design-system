@@ -72,7 +72,7 @@ type DataTableProps<TData extends RowData> = Omit<
 	'features'
 >;
 
-type DataTableRootProps<TData extends RowData> = DataTableProps<TData> & {
+export type DataTableRootProps<TData extends RowData> = DataTableProps<TData> & {
 	/** Dims the table while data is loading and suppresses the empty state. */
 	isLoading?: boolean;
 	/** Called with the row's data when a non-interactive part of the row is clicked. */
