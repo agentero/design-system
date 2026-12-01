@@ -24,10 +24,7 @@ const meta = {
 		// The form the story renders owns the path: changing it would unbind the field.
 		name: { control: false },
 		children: { control: false },
-		orientation: {
-			control: 'radio',
-			options: ['vertical', 'horizontal', 'responsive']
-		},
+		orientation: { control: false },
 		label: { control: 'text' },
 		description: { control: 'text' },
 		tooltip: { control: 'text' },
@@ -38,7 +35,6 @@ const meta = {
 	args: {
 		name: 'plan',
 		label: 'Plan',
-		orientation: 'vertical',
 		required: true,
 		optional: false,
 		disabled: false,
@@ -324,7 +320,8 @@ export const Disabled: Story = {
 const onPlanChange = fn();
 
 /**
- * `selectProps`, `triggerProps` and `contentProps` reach the three parts.
+ * Root props such as `controlId` reach the field, and `selectProps`,
+ * `triggerProps` and `contentProps` reach the three parts of the select.
  * `onValueChange` runs after react-hook-form's, so the form already holds the
  * new value when it runs, and an `aria-describedby` on the trigger joins the
  * field's description instead of replacing it.
@@ -348,6 +345,7 @@ export const PropsChaining: Story = {
 				<FormSelect<PlanValues>
 					name="plan"
 					label="Plan"
+					controlId="subscription-plan"
 					description="You can change it at any time."
 					selectProps={{
 						onValueChange: value => onPlanChange(value, methods.getValues('plan'))
@@ -368,6 +366,7 @@ export const PropsChaining: Story = {
 		const canvas = within(canvasElement);
 		const trigger = canvas.getByRole('combobox', { name: 'Plan' });
 
+		await expect(trigger).toHaveAttribute('id', 'subscription-plan');
 		await expect(trigger).toHaveAttribute('data-size', 'sm');
 		await expect(trigger).toHaveAccessibleDescription(
 			'You can change it at any time. Billed on the first of each month.'
@@ -378,48 +377,6 @@ export const PropsChaining: Story = {
 		await userEvent.click(within(list).getByRole('option', { name: 'Monthly' }));
 
 		await waitFor(() => expect(onPlanChange).toHaveBeenCalledWith('monthly', 'monthly'));
-	}
-};
-
-/**
- * Every root prop of `Field.Root` is accepted and forwarded, such as
- * `orientation`, `className` or `controlId`. Horizontal puts the label on the
- * left and the select with its messages on the right.
- *
- * @summary Horizontal orientation through the root props
- */
-export const Horizontal: Story = {
-	tags: ['!dev', '!autodocs', '!manifest'],
-	render: () => {
-		const methods = useForm<PlanValues>({ defaultValues: { plan: '' } });
-
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Subscription"
-				className="flex max-w-120 flex-col gap-7">
-				<FormSelect<PlanValues>
-					name="plan"
-					label="Plan"
-					orientation="horizontal"
-					controlId="subscription-plan"
-					description="Billed on the first of each month."
-					triggerProps={{ placeholder: 'Select a plan', className: 'w-48' }}>
-					{planOptions}
-				</FormSelect>
-			</Form.Root>
-		);
-	},
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const trigger = canvas.getByRole('combobox', { name: 'Plan' });
-
-		await expect(trigger).toHaveAttribute('id', 'subscription-plan');
-		await expect(trigger.closest('[data-slot=field]')).toHaveAttribute(
-			'data-orientation',
-			'horizontal'
-		);
 	}
 };
 
