@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BTDQos2-.js";e();
