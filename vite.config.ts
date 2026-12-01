@@ -190,7 +190,16 @@ export default defineConfig({
 			: [
 					dts({
 						entryRoot: '.',
-						exclude: ['**/*.stories.ts', '**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx']
+						exclude: ['**/*.stories.ts', '**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx'],
+						// A declaration it cannot emit is only logged, and the entry ships without
+						// its index.d.ts, so consumers get `any`. Fail the build instead.
+						afterDiagnostic: diagnostics => {
+							if (diagnostics.length) {
+								throw new Error(
+									`Declaration emit reported ${diagnostics.length} error(s); see the log above.`
+								);
+							}
+						}
 					}),
 					generatePackageJson(),
 					bundleMcpServer(),
