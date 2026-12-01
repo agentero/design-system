@@ -6,7 +6,7 @@ import * as SelectPrimitive from '@radix-ui/react-select';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
 
-import { cn } from '../../lib';
+import { cn, mergeProps } from '../../lib';
 import { useFieldContext } from '../field';
 import { inputRecipe, InputSize } from '../input';
 
@@ -147,7 +147,8 @@ export type SelectTriggerProps = Omit<
  * field keeps its focus ring.
  *
  * Inside a `Field.Root` it takes the field's `id`, description and `invalid`,
- * so the `Field.Label` names it, and its own props win. Outside one, give it an
+ * so the `Field.Label` names it, and its own props win, except
+ * `aria-describedby`, whose ids join the field's. Outside one, give it an
  * `aria-label` or point a `Label` at its `id`. Its `ref` reaches the button, so
  * a form library can focus the field on a failed submit.
  *
@@ -167,10 +168,14 @@ export const Trigger = ({
 
 	return (
 		<SelectPrimitive.Trigger
-			id={field?.controlId}
-			aria-describedby={field?.describedBy}
-			aria-invalid={field?.invalid || undefined}
-			{...props}
+			{...mergeProps(
+				{
+					id: field?.controlId,
+					'aria-describedby': field?.describedBy,
+					'aria-invalid': field?.invalid || undefined
+				},
+				props
+			)}
 			data-slot="select-trigger"
 			data-size={size}
 			className={cn(inputRecipe({ size }), 'group/select-trigger', slots.trigger(), className)}>

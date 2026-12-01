@@ -23,6 +23,7 @@ wiring `useController` yourself.
 | `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`           |
 | `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`     |
 | `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
+| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
 | Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
 
 ## Prop mapping for `FieldText` → `FormText`
@@ -240,3 +241,40 @@ one `FormPassword`. The sign-up form shows only the required error under the
 field and lists the strength rules in a separate checklist. The checklist can
 stay as it is, or the rules move into `rules.validate` with
 `criteriaMode: 'all'` and the field lists the ones that failed.
+
+## `FieldSelect` → `FormSelect`
+
+`FormSelect` binds a `Select` the way `FormText` binds an `Input`: same field
+props, same layout, the same `required`, `invalid` and error wiring. Its
+options are children instead of an array prop.
+
+| Legacy                  | Here                        | Note                                                                         |
+| ----------------------- | --------------------------- | ---------------------------------------------------------------------------- |
+| `values`                | children                    | one `Select.Item` per option: `{label, value}` becomes `<Select.Item value>` |
+| `placeholder`           | `triggerProps.placeholder`  |                                                                              |
+| `size`                  | `triggerProps.size`         | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`           |
+| `onChange`              | `selectProps.onValueChange` | runs after react-hook-form's, with the picked value                          |
+| `defaultValue`          | `useForm`'s `defaultValues` | see below                                                                    |
+| `help`, `description`   | `description`, `tooltip`    | as for `FieldText`                                                           |
+| `getReadonlyValue`      | —                           | the read-only view belongs to dynamic forms, as for `FieldText`              |
+| `children` (sub-fields) | —                           | as for `FieldText`                                                           |
+
+**Default value.** `agentero/mono`'s legacy field picked the first option
+when the form had no value and the field had no placeholder. `FormSelect`
+never picks for the user: an empty value shows the placeholder. A call site
+that relied on the first option must put that value in `defaultValues`.
+
+**Stored value.** The picked option's `value`, a string. The legacy field
+stringified the form's value before matching it to an option, so a form
+holding a number still showed its option; here the path must hold a string
+(`FormSelectPath`), and a number in `defaultValues` must become one.
+
+**An option for "none".** Radix keeps `''` for "nothing picked", so an option
+cannot have `value=""`. The legacy field worked around it by showing that
+option's label as the placeholder. Give the placeholder that text instead,
+or use a real value for the option.
+
+**Inside a legacy modal.** `agentero/mono`'s legacy `Modal` is a react-aria
+dialog that hides and blocks anything portalled out of it. The legacy field
+marked its list with `data-react-aria-top-layer`; pass the same attribute in
+`contentProps` while the field renders in one of those modals.
