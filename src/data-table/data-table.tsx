@@ -14,11 +14,10 @@ import {
 
 import {
 	flexRender,
-	getCoreRowModel,
-	RowData,
-	type Table as TableType,
+	type ReactTable,
+	type RowData,
 	type TableOptions,
-	useReactTable
+	useTable
 } from '@tanstack/react-table';
 import { ArrowUpDownIcon, ArrowUpIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
@@ -26,6 +25,7 @@ import { tv } from 'tailwind-variants';
 import { cn } from '../../lib';
 import { Pagination, type PaginationProps } from '../pagination';
 import { Table, type TableRootProps } from '../table';
+import { dataTableFeatures, type DataTableFeatures } from './features';
 
 /* ------------ Column meta ------------ */
 
@@ -41,7 +41,7 @@ export type DataTableColumnMeta = HTMLAttributes<HTMLTableCellElement> & {
 /* ------------ DataTable Context ------------ */
 
 type DataTableContextValue<TData extends RowData> = {
-	table: TableType<TData>;
+	table: ReactTable<DataTableFeatures, TData>;
 	isLoading: boolean;
 	scrollRef: RefObject<HTMLElement | null>;
 	onRowClick?: (row: TData) => void;
@@ -67,7 +67,10 @@ export const useDataTable = () => {
 
 /* ------------ DataTable Root ------------ */
 
-type DataTableProps<TData extends RowData> = Omit<TableOptions<TData>, 'getCoreRowModel'>;
+type DataTableProps<TData extends RowData> = Omit<
+	TableOptions<DataTableFeatures, TData>,
+	'features'
+>;
 
 type DataTableRootProps<TData extends RowData> = DataTableProps<TData> & {
 	/** Dims the table while data is loading and suppresses the empty state. */
@@ -85,7 +88,9 @@ type DataTableRootProps<TData extends RowData> = DataTableProps<TData> & {
  * Root of the DataTable, the data-driven table compound built on TanStack Table
  * and the `Table` primitive. It builds the TanStack table instance from
  * `data`/`columns` (plus any TanStack options) and shares it with the
- * subcomponents.
+ * subcomponents. It registers the sorting feature and sorts on the client;
+ * pass `manualSorting` when the server already sorted `data`. Build the
+ * columns with `createDataTableColumnHelper` so they type-check against it.
  *
  * Compose `Root` with `ToolBar`, `Table` (headers/rows, sorting, navigation,
  * empty state), and `Footer` + `Pagination`. For hand-rendered rows without
@@ -96,14 +101,13 @@ type DataTableRootProps<TData extends RowData> = DataTableProps<TData> & {
  *
  * @example
  * ```tsx
- * import { DataTable } from '@agentero/design-system/data-table';
- * import { createColumnHelper } from '@tanstack/react-table';
+ * import { createDataTableColumnHelper, DataTable } from '@agentero/design-system/data-table';
  *
- * const columnHelper = createColumnHelper<User>();
- * const columns = [
+ * const columnHelper = createDataTableColumnHelper<User>();
+ * const columns = columnHelper.columns([
  *   columnHelper.accessor('name', { header: 'Name', enableSorting: true }),
  *   columnHelper.accessor('email', { header: 'Email' })
- * ];
+ * ]);
  *
  * <DataTable.Root data={users} columns={columns}>
  *   <DataTable.ToolBar>
@@ -129,17 +133,16 @@ export const Root = <TData extends RowData>({
 	linkComponent = 'a',
 	...tableOptions
 }: PropsWithChildren<DataTableRootProps<TData>>) => {
-	// oxlint-disable-next-line react/incompatible-library -- TanStack Table 8 returns a mutable instance, so the compiler skips this component
-	const table = useReactTable<TData>({
+	const table = useTable<DataTableFeatures, TData>({
 		...tableOptions,
-		getCoreRowModel: getCoreRowModel()
+		features: dataTableFeatures
 	});
 	const scrollRef = useRef<HTMLElement>(null);
 
 	return (
 		<DataTableContext
 			value={{
-				table: table as TableType<RowData>,
+				table: table as ReactTable<DataTableFeatures, RowData>,
 				isLoading,
 				scrollRef,
 				onRowClick: onRowClick as ((row: RowData) => void) | undefined,
@@ -271,7 +274,7 @@ export const DataTableTable = ({
 					{table.getHeaderGroups().map(headerGroup => (
 						<Table.Row key={headerGroup.id}>
 							{headerGroup.headers.map(header => {
-								const meta = header.column.columnDef.meta as DataTableColumnMeta | undefined;
+								const meta = header.column.columnDef.meta;
 								const canSort = header.column.getCanSort();
 								const sorted = header.column.getIsSorted();
 								const align =
@@ -357,8 +360,8 @@ export const DataTableTable = ({
 													}
 												: undefined
 										}>
-										{row.getVisibleCells().map((cell, cellIndex) => {
-											const meta = cell.column.columnDef.meta as DataTableColumnMeta | undefined;
+										{row.getAllCells().map((cell, cellIndex) => {
+											const meta = cell.column.columnDef.meta;
 											return (
 												<Table.Cell key={cell.id} {...meta}>
 													{cellIndex === 0 && href && (
