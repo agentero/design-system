@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">55 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/55 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/483 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/483 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">55 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/55 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/486 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/486 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.1s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>6.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -910,7 +910,7 @@ import { ChevronDownIcon } from 'lucide-react';</code></pre>
       <div class="badges">
         <label for="c-1-components-alert-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-1-components-alert-stories" class="badge ok as-toggle">23 stories</label>
+        <label for="c-1-components-alert-stories" class="badge ok as-toggle">26 stories</label>
         
         
       </div>
@@ -920,9 +920,10 @@ import { ChevronDownIcon } from 'lucide-react';</code></pre>
     <div class="hint">Alert surfaces feedback about outcomes or state changes — success, danger,
 warning, or info. Compose it from `Alert.Content`, `Alert.Title`,
 `Alert.Paragraph`, `Alert.Actions`, and `Alert.Button` to build the layout
-your flow needs. Eight colors, two sizes, and a ghost mode cover most
-feedback scenarios.</div>
-    <div class="kv"><span class="chip">summary: Feedback banner with color variants, optional icon, and dismiss</span><span class="chip">example: &lt;Alert color=&quot;success&quot; size=&quot;sm&quot;&gt;
+your flow needs. Eight colors and a ghost mode cover most feedback
+scenarios. The icon lines up with the first line of text, and actions and
+the dismiss button center against the text.</div>
+    <div class="kv"><span class="chip">summary: Feedback banner with color variants, optional icon, and dismiss</span><span class="chip">example: &lt;Alert color=&quot;success&quot;&gt;
   &lt;Alert.Content&gt;
     &lt;Alert.Title&gt;Policy saved&lt;/Alert.Title&gt;
     &lt;Alert.Paragraph&gt;Your changes are live.&lt;/Alert.Paragraph&gt;
@@ -933,7 +934,7 @@ feedback scenarios.</div>
     &lt;Alert.Paragraph&gt;Renew to continue editing.&lt;/Alert.Paragraph&gt;
   &lt;/Alert.Content&gt;
   &lt;Alert.Actions&gt;
-    &lt;Alert.Button onClick={renew}&gt;Renew session&lt;/Alert.Button&gt;
+    &lt;Alert.Button variant=&quot;secondary&quot; onClick={renew}&gt;Renew session&lt;/Alert.Button&gt;
   &lt;/Alert.Actions&gt;
 &lt;/Alert&gt;</span><span class="chip">example: &lt;Alert color=&quot;danger&quot; ghost&gt;
   &lt;Alert.Paragraph&gt;This field is required.&lt;/Alert.Paragraph&gt;
@@ -994,11 +995,10 @@ icon?: ComponentType&lt;SVGProps&lt;SVGSVGElement&gt;&gt; | undefined
 onDismiss?: () =&gt; void
 
 /**
- * Size treatment. Defaults to `&#39;sm&#39;`.
- * - `sm` — compact inline alerts (1rem padding, 14/12px typography).
- * - `md` — prominent standalone alerts (2rem padding, 18/14px typography).
+ * Deprecated and ignored: Alert has a single size (1rem × 0.75rem padding,
+ * 14px title, 12px paragraph) whatever this is set to. Leave it out.
  */
-size?: &quot;sm&quot; | &quot;md&quot; = &#39;sm&#39;</code></pre>
+size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
           </div>
         </div>
     
@@ -1010,7 +1010,7 @@ size?: &quot;sm&quot; | &quot;md&quot; = &#39;sm&#39;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Alert } from '@agentero/design-system';
+                <pre><code>import { Alert, Button } from '@agentero/design-system';
 import { fn } from 'storybook/test';
 import { LightbulbIcon } from 'lucide-react';</code></pre>
               </div>
@@ -1022,11 +1022,10 @@ import { LightbulbIcon } from 'lucide-react';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               <div>Default args playground for Alert</div>
-              <div class="hint">Args-controlled playground. Toggle `color`, `size`, `ghost`, `hasIcon`, and
+              <div class="hint">Args-controlled playground. Toggle `color`, `ghost`, `hasIcon`, and
 `onDismiss` from the Controls panel to explore every visual combination.</div>
               <pre><code>const Default = () =&gt; &lt;Alert
     color=&quot;neutral&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1047,7 +1046,6 @@ import { LightbulbIcon } from 'lucide-react';</code></pre>
 for generic inline information.</div>
               <pre><code>const Neutral = () =&gt; &lt;Alert
     color=&quot;neutral&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1068,7 +1066,6 @@ for generic inline information.</div>
 healthy state.</div>
               <pre><code>const Success = () =&gt; &lt;Alert
     color=&quot;success&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1089,7 +1086,6 @@ healthy state.</div>
 attention.</div>
               <pre><code>const Danger = () =&gt; &lt;Alert
     color=&quot;danger&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1109,7 +1105,6 @@ attention.</div>
               <div class="hint">Warning color signals caution — the user should review before proceeding.</div>
               <pre><code>const Warning = () =&gt; &lt;Alert
     color=&quot;warning&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1129,7 +1124,6 @@ attention.</div>
               <div class="hint">Info color highlights tips, hints, or secondary informational content.</div>
               <pre><code>const Info = () =&gt; &lt;Alert
     color=&quot;info&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1150,7 +1144,6 @@ attention.</div>
 onboarding moments.</div>
               <pre><code>const Creative = () =&gt; &lt;Alert
     color=&quot;creative&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1171,7 +1164,6 @@ onboarding moments.</div>
 momentum-focused content.</div>
               <pre><code>const Dynamic = () =&gt; &lt;Alert
     color=&quot;dynamic&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1192,7 +1184,6 @@ momentum-focused content.</div>
 content.</div>
               <pre><code>const Playful = () =&gt; &lt;Alert
     color=&quot;playful&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1212,54 +1203,7 @@ content.</div>
               <div class="hint">Ghost mode removes the background and padding so the alert blends inline
 with surrounding text (e.g., form field errors). Colors switch to the ghost
 token ramp for lower visual weight.</div>
-              <pre><code>const Ghost = () =&gt; &lt;Alert
-    color=&quot;danger&quot;
-    size=&quot;sm&quot;
-    ghost
-    hasIcon
-    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
-    &lt;Alert.Content&gt;
-        &lt;Alert.Title&gt;Title&lt;/Alert.Title&gt;
-        &lt;Alert.Paragraph&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.&lt;/Alert.Paragraph&gt;
-    &lt;/Alert.Content&gt;
-&lt;/Alert&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Small Size</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              <div>Small size (default, compact)</div>
-              <div class="hint">Small size (default) uses compact padding and 14/12px typography — suitable
-for inline alerts inside forms, tables, or cards.</div>
-              <pre><code>const SmallSize = () =&gt; &lt;Alert
-    color=&quot;neutral&quot;
-    size=&quot;sm&quot;
-    ghost={false}
-    hasIcon
-    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
-    &lt;Alert.Content&gt;
-        &lt;Alert.Title&gt;Title&lt;/Alert.Title&gt;
-        &lt;Alert.Paragraph&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.&lt;/Alert.Paragraph&gt;
-    &lt;/Alert.Content&gt;
-&lt;/Alert&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Medium Size</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              <div>Medium size (prominent, standalone)</div>
-              <div class="hint">Medium size uses larger padding and 18/14px typography — suitable for
-standalone alerts in empty states, modals, or dedicated feedback regions.</div>
-              <pre><code>const MediumSize = () =&gt; &lt;Alert
-    color=&quot;neutral&quot;
-    size=&quot;md&quot;
-    ghost={false}
-    hasIcon
-    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
+              <pre><code>const Ghost = () =&gt; &lt;Alert color=&quot;danger&quot; ghost hasIcon onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
     &lt;Alert.Content&gt;
         &lt;Alert.Title&gt;Title&lt;/Alert.Title&gt;
         &lt;Alert.Paragraph&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.&lt;/Alert.Paragraph&gt;
@@ -1275,7 +1219,7 @@ standalone alerts in empty states, modals, or dedicated feedback regions.</div>
               <div>Alert with a dismiss button</div>
               <div class="hint">Dismissible alert. Providing `onDismiss` shows an icon-only close button
 with `aria-label=&quot;Dismiss&quot;` that inherits the alert&#39;s color.</div>
-              <pre><code>const WithDismiss = () =&gt; &lt;Alert color=&quot;warning&quot; size=&quot;sm&quot; ghost={false} hasIcon onDismiss={fn()}&gt;
+              <pre><code>const WithDismiss = () =&gt; &lt;Alert color=&quot;warning&quot; ghost={false} hasIcon onDismiss={fn()}&gt;
     &lt;Alert.Content&gt;
         &lt;Alert.Title&gt;Title&lt;/Alert.Title&gt;
         &lt;Alert.Paragraph&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.&lt;/Alert.Paragraph&gt;
@@ -1290,10 +1234,10 @@ with `aria-label=&quot;Dismiss&quot;` that inherits the alert&#39;s color.</div>
               </div>
               <div>Alert with a trailing action button</div>
               <div class="hint">Alert with a trailing action pinned to the right edge. Use `Alert.Actions`
-+ `Alert.Button` for the common &quot;message + action&quot; pattern.</div>
++ `Alert.Button` for the common &quot;message + action&quot; pattern. A `secondary`
+action takes the Alert&#39;s color for its text, border, hover and focus ring.</div>
               <pre><code>const WithActions = () =&gt; &lt;Alert
     color=&quot;info&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1302,7 +1246,8 @@ with `aria-label=&quot;Dismiss&quot;` that inherits the alert&#39;s color.</div>
         &lt;Alert.Paragraph&gt;Reload to apply the latest version.&lt;/Alert.Paragraph&gt;
     &lt;/Alert.Content&gt;
     &lt;Alert.Actions&gt;
-        &lt;Alert.Button onClick={() =&gt; {}}&gt;Reload&lt;/Alert.Button&gt;
+        &lt;Alert.Button variant=&quot;secondary&quot; onClick={() =&gt; {}}&gt;Reload
+                            &lt;/Alert.Button&gt;
     &lt;/Alert.Actions&gt;
 &lt;/Alert&gt;;</code></pre>
               
@@ -1317,7 +1262,6 @@ with `aria-label=&quot;Dismiss&quot;` that inherits the alert&#39;s color.</div>
 to the right edge after the actions.</div>
               <pre><code>const WithDismissAndAction = () =&gt; &lt;Alert
     color=&quot;warning&quot;
-    size=&quot;md&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1326,7 +1270,8 @@ to the right edge after the actions.</div>
         &lt;Alert.Paragraph&gt;Renew to continue editing.&lt;/Alert.Paragraph&gt;
     &lt;/Alert.Content&gt;
     &lt;Alert.Actions&gt;
-        &lt;Alert.Button onClick={() =&gt; {}}&gt;Renew session&lt;/Alert.Button&gt;
+        &lt;Alert.Button variant=&quot;secondary&quot; onClick={() =&gt; {}}&gt;Renew session
+                            &lt;/Alert.Button&gt;
     &lt;/Alert.Actions&gt;
 &lt;/Alert&gt;;</code></pre>
               
@@ -1341,7 +1286,6 @@ to the right edge after the actions.</div>
 the surrounding context already conveys the semantic intent.</div>
               <pre><code>const WithoutIcon = () =&gt; &lt;Alert
     color=&quot;info&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon={false}
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1363,7 +1307,6 @@ custom icon receives the slot-computed className so color tokens still
 apply.</div>
               <pre><code>const WithCustomIcon = () =&gt; &lt;Alert
     color=&quot;creative&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     icon={LightbulbIcon}
@@ -1386,7 +1329,6 @@ apply.</div>
 string before passing it in.</div>
               <pre><code>const WithParagraphHtml = () =&gt; &lt;Alert
     color=&quot;success&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1408,7 +1350,6 @@ string before passing it in.</div>
 `Alert.Pictograms` when the message benefits from a richer illustration.</div>
               <pre><code>const WithPictograms = () =&gt; &lt;Alert
     color=&quot;info&quot;
-    size=&quot;md&quot;
     ghost={false}
     hasIcon={false}
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1420,7 +1361,7 @@ string before passing it in.</div>
     &lt;/Alert.Pictograms&gt;
     &lt;Alert.Content&gt;
         &lt;Alert.Title&gt;Pictogram example&lt;/Alert.Title&gt;
-        &lt;Alert.Paragraph&gt;Pictograms scale to 64×64px regardless of the configured size.
+        &lt;Alert.Paragraph&gt;Pictograms render at 64×64px whatever the illustration&#39;s own size.
                             &lt;/Alert.Paragraph&gt;
     &lt;/Alert.Content&gt;
 &lt;/Alert&gt;;</code></pre>
@@ -1436,11 +1377,50 @@ string before passing it in.</div>
 `aria-labelledby` since there is no title to reference.</div>
               <pre><code>const OnlyParagraph = () =&gt; &lt;Alert
     color=&quot;neutral&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
     &lt;Alert.Paragraph&gt;This field is required.&lt;/Alert.Paragraph&gt;
+&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Only Paragraph With Dismiss</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Paragraph-only alert with a dismiss button</div>
+              <div class="hint">Single-paragraph alert with a dismiss button. The paragraph and its icon
+center on the button instead of sitting above it.</div>
+              <pre><code>const OnlyParagraphWithDismiss = () =&gt; &lt;Alert
+    color=&quot;warning&quot;
+    ghost={false}
+    hasIcon
+    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
+    &lt;Alert.Paragraph&gt;Your session expires in 5 minutes.&lt;/Alert.Paragraph&gt;
+&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Only Paragraph With Action</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Paragraph-only alert with a trailing action</div>
+              <div class="hint">Single-paragraph alert with a trailing action. The paragraph and its icon
+center on the action button.</div>
+              <pre><code>const OnlyParagraphWithAction = () =&gt; &lt;Alert
+    color=&quot;info&quot;
+    ghost={false}
+    hasIcon
+    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
+    &lt;Alert.Content&gt;
+        &lt;Alert.Paragraph&gt;A new version of the portal is available.&lt;/Alert.Paragraph&gt;
+    &lt;/Alert.Content&gt;
+    &lt;Alert.Actions&gt;
+        &lt;Alert.Button variant=&quot;secondary&quot; onClick={() =&gt; {}}&gt;Reload
+                            &lt;/Alert.Button&gt;
+    &lt;/Alert.Actions&gt;
 &lt;/Alert&gt;;</code></pre>
               
             </div>
@@ -1454,7 +1434,6 @@ string before passing it in.</div>
 `Alert.Content`, rather than pinned to the right via `Alert.Actions`.</div>
               <pre><code>const WithActionsBelow = () =&gt; &lt;Alert
     color=&quot;success&quot;
-    size=&quot;sm&quot;
     ghost={false}
     hasIcon
     onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
@@ -1462,9 +1441,61 @@ string before passing it in.</div>
         &lt;Alert.Title&gt;Upload complete&lt;/Alert.Title&gt;
         &lt;Alert.Paragraph&gt;12 documents were added to the policy.&lt;/Alert.Paragraph&gt;
         &lt;div&gt;
-            &lt;Alert.Button onClick={() =&gt; {}}&gt;View documents&lt;/Alert.Button&gt;
+            &lt;Alert.Button variant=&quot;secondary&quot; onClick={() =&gt; {}}&gt;View documents
+                                    &lt;/Alert.Button&gt;
         &lt;/div&gt;
     &lt;/Alert.Content&gt;
+&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Ghost Action</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Alert with a ghost action</div>
+              <div class="hint">Low-emphasis action. A `ghost` `Alert.Button` has no border and takes the
+Alert&#39;s color for its text and hover.</div>
+              <pre><code>const WithGhostAction = () =&gt; &lt;Alert
+    color=&quot;success&quot;
+    ghost={false}
+    hasIcon
+    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
+    &lt;Alert.Content&gt;
+        &lt;Alert.Title&gt;Policy renewed&lt;/Alert.Title&gt;
+        &lt;Alert.Paragraph&gt;The new term starts on January 1.&lt;/Alert.Paragraph&gt;
+    &lt;/Alert.Content&gt;
+    &lt;Alert.Actions&gt;
+        &lt;Alert.Button variant=&quot;ghost&quot; onClick={() =&gt; {}}&gt;View policy
+                            &lt;/Alert.Button&gt;
+    &lt;/Alert.Actions&gt;
+&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Link Action</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Alert action rendered as a link with `asChild`</div>
+              <div class="hint">Action that navigates. With `asChild` the `Alert.Button` renders the
+anchor itself: it keeps the button look in the Alert&#39;s color and is not
+underlined. Links inside the paragraphs stay underlined.</div>
+              <pre><code>const WithLinkAction = () =&gt; &lt;Alert
+    color=&quot;info&quot;
+    ghost={false}
+    hasIcon
+    onDismiss={onDismiss ? () =&gt; {} : undefined}&gt;
+    &lt;Alert.Content&gt;
+        &lt;Alert.Title&gt;This agency is retired&lt;/Alert.Title&gt;
+        &lt;Alert.Paragraph&gt;Its producers moved to a new agency. Read the &lt;a href=&quot;#retirement&quot;&gt;retirement policy&lt;/a&gt;{&#39; &#39;}to see what changed.
+                            &lt;/Alert.Paragraph&gt;
+    &lt;/Alert.Content&gt;
+    &lt;Alert.Actions&gt;
+        &lt;Alert.Button variant=&quot;secondary&quot; asChild&gt;
+            &lt;a href=&quot;#new-agency&quot;&gt;Go to Acme Insurance&lt;/a&gt;
+        &lt;/Alert.Button&gt;
+    &lt;/Alert.Actions&gt;
 &lt;/Alert&gt;;</code></pre>
               
             </div>
@@ -1510,6 +1541,45 @@ lower-weight token ramp and omit background + padding.</div>
                         This is a {color} ghost alert variant with the ghost icon color.
                     &lt;/Alert.Paragraph&gt;
                 &lt;/Alert.Content&gt;
+            &lt;/Alert&gt;
+        ))}
+    &lt;/Stack&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">All Colors With Actions</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Secondary and ghost actions on every Alert color</div>
+              <div class="hint">The two action variants, enabled and disabled, on all eight colors.
+Text, border and hover come from the Alert&#39;s text color, so every color
+gets matching buttons without tokens of its own.</div>
+              <pre><code>const AllColorsWithActions = () =&gt; (
+    &lt;Stack&gt;
+        {COLORS.map(color =&gt; (
+            &lt;Alert key={color} color={color}&gt;
+                &lt;Alert.Content&gt;
+                    &lt;Alert.Title&gt;{color}&lt;/Alert.Title&gt;
+                    &lt;Alert.Paragraph&gt;Secondary and ghost actions, enabled and disabled.&lt;/Alert.Paragraph&gt;
+                &lt;/Alert.Content&gt;
+                &lt;Alert.Actions&gt;
+                    &lt;div className=&quot;flex items-center gap-2&quot;&gt;
+                        &lt;Alert.Button variant=&quot;secondary&quot; onClick={() =&gt; {}}&gt;
+                            Secondary
+                        &lt;/Alert.Button&gt;
+                        &lt;Alert.Button variant=&quot;secondary&quot; disabled&gt;
+                            Disabled
+                        &lt;/Alert.Button&gt;
+                        &lt;Alert.Button variant=&quot;ghost&quot; onClick={() =&gt; {}}&gt;
+                            Ghost
+                        &lt;/Alert.Button&gt;
+                        &lt;Alert.Button variant=&quot;ghost&quot; disabled&gt;
+                            Disabled
+                        &lt;/Alert.Button&gt;
+                    &lt;/div&gt;
+                &lt;/Alert.Actions&gt;
             &lt;/Alert&gt;
         ))}
     &lt;/Stack&gt;
