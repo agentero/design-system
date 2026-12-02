@@ -54,15 +54,111 @@ export const alertRecipe = tv({
 		icon: ['shrink-0', legacyIconSelfFill]
 	},
 	variants: {
+		/*
+		 * Every color but neutral swaps the Button tokens for its own ramp, so a `Button` inside
+		 * the Alert (an `Alert.Button` variant, a plain `Button` in `Alert.Actions`, the dismiss
+		 * button) takes the Alert's color. Neutral keeps the Button's own slate tokens.
+		 */
 		color: {
 			neutral: {},
-			success: {},
-			danger: {},
-			warning: {},
-			info: {},
-			creative: {},
-			dynamic: {},
-			playful: {}
+			success: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-success-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-success-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-success-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-success-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-success-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-success-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-success-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-success-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-success-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-success-enable)]'
+				]
+			},
+			danger: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-danger-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-danger-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-danger-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-danger-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-danger-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-danger-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-danger-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-danger-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-danger-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-danger-enable)]'
+				]
+			},
+			warning: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-warning-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-warning-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-warning-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-warning-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-warning-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-warning-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-warning-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-warning-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-warning-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-warning-enable)]'
+				]
+			},
+			info: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-info-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-info-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-info-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-info-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-info-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-info-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-info-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-info-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-info-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-info-enable)]'
+				]
+			},
+			creative: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-creative-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-creative-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-creative-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-creative-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-creative-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-creative-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-creative-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-creative-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-creative-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-creative-enable)]'
+				]
+			},
+			dynamic: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-dynamic-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-dynamic-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-dynamic-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-dynamic-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-dynamic-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-dynamic-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-dynamic-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-dynamic-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-dynamic-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-dynamic-enable)]'
+				]
+			},
+			playful: {
+				root: [
+					'[--color-bg-button-primary-enable:var(--color-bg-alert-button-primary-playful-enable)]',
+					'[--color-bg-button-primary-hover:var(--color-bg-alert-button-primary-playful-hover)]',
+					'[--color-bg-button-secondary-hover:var(--color-bg-alert-button-secondary-playful-hover)]',
+					'[--color-bg-button-tertiary-enable:var(--color-bg-alert-button-tertiary-playful-enable)]',
+					'[--color-bg-button-tertiary-hover:var(--color-bg-alert-button-tertiary-playful-hover)]',
+					'[--color-bg-button-ghost-hover:var(--color-bg-alert-button-ghost-playful-hover)]',
+					'[--color-border-button-secondary-enable:var(--color-border-alert-button-secondary-playful-enable)]',
+					'[--color-text-button-secondary-enable:var(--color-text-alert-button-playful-enable)]',
+					'[--color-text-button-tertiary-enable:var(--color-text-alert-button-playful-enable)]',
+					'[--color-text-button-ghost-enable:var(--color-text-alert-button-playful-enable)]'
+				]
+			}
 		},
 		size: {
 			sm: {
@@ -424,11 +520,13 @@ const AlertPictograms = ({ className, children, ...props }: ComponentProps<'div'
 /**
  * Action button for an Alert. Takes every `Button` prop. With the default
  * `variant="link"` it renders as an underlined link in the Alert's text
- * color. Any other `variant` renders a regular `Button` with that variant's
- * own colors and no underline, also when it renders an anchor through
- * `asChild`.
+ * color. Any other `variant` renders a regular `Button`, with no underline
+ * also when it renders an anchor through `asChild`, painted from the
+ * Alert's color ramp: every Alert color but `neutral` swaps the Button
+ * tokens for the Buttons inside it. Disabled and `status="danger"` Buttons
+ * keep their own colors.
  *
- * @summary Alert action: a link in the Alert color, or a regular Button variant
+ * @summary Alert action: a link or a Button variant in the Alert's color
  *
  * @example
  * <Alert.Button onClick={undo}>Undo</Alert.Button>

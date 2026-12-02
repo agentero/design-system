@@ -508,9 +508,10 @@ export const AllGhostColors: Story = {
 const BUTTON_VARIANTS = ['link', 'primary', 'secondary', 'tertiary', 'ghost'] as const;
 
 /**
- * Every `Alert.Button` variant on all eight colors, in both sizes. `link`
- * follows the Alert's color; the other variants keep `Button`'s own colors,
- * which were not designed for the Alert backgrounds.
+ * Every `Alert.Button` variant on all eight colors, in both sizes. Each Alert
+ * color but `neutral` paints the Buttons inside it from its own ramp:
+ * `primary` takes the Alert's text color, `secondary`, `tertiary` and `ghost`
+ * take the Alert's text color on that ramp's tints.
  *
  * @summary Alert.Button variants on every Alert color and size
  */
