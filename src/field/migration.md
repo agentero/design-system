@@ -370,8 +370,9 @@ it at the edge, as it already had to: the legacy field turned every value into
 a string before storing it.
 
 **Empty.** `undefined` or `null` leaves every option unselected, and
-`rules.required` fails on it. `''` can be an option's value, for an option such
-as "None", but `rules.required` reads it as empty, as in any field.
+`rules.required` fails on it. `''` can be an option's value, for a choice such
+as "None", but `rules.required` reads it as empty too: a required group with
+that option validates through `rules.validate`.
 
 **The title.** The legacy field rendered a `<fieldset>`; the title here is a
 `<span>` the group points at with `aria-labelledby`, and the description sits

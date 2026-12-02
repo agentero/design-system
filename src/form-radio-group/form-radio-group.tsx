@@ -74,8 +74,10 @@ export type FormRadioGroupProps<
  *
  * The form stores the picked option's `value`. An empty value (`undefined`,
  * `null`) leaves every option unselected, and `rules.required` fails on it, so
- * it is how a pick the user must make is validated. `''` is a value like any
- * other: give it to an option such as "None". A form validating on blur
+ * it is how a pick the user must make is validated. `''` can be an option's
+ * value, for a choice such as "None", but `rules.required` reads it as empty
+ * too: a required group with that option validates through `rules.validate`.
+ * A form validating on blur
  * validates the group when the focus leaves it, not when the arrow keys move
  * it from one option to the next.
  *
