@@ -210,7 +210,8 @@ export const WithDismiss: Story = {
 
 /**
  * Alert with a trailing action pinned to the right edge. Use `Alert.Actions`
- * + `Alert.Button` for the common "message + action" pattern.
+ * + `Alert.Button` for the common "message + action" pattern. A `secondary`
+ * action takes the Alert's color for its text, border, hover and focus ring.
  *
  * @summary Alert with a trailing action button
  */
@@ -223,7 +224,9 @@ export const WithActions: Story = {
 				<Alert.Paragraph>Reload to apply the latest version.</Alert.Paragraph>
 			</Alert.Content>
 			<Alert.Actions>
-				<Alert.Button onClick={() => {}}>Reload</Alert.Button>
+				<Alert.Button variant="secondary" onClick={() => {}}>
+					Reload
+				</Alert.Button>
 			</Alert.Actions>
 		</Alert>
 	)
@@ -244,7 +247,9 @@ export const WithDismissAndAction: Story = {
 				<Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>
 			</Alert.Content>
 			<Alert.Actions>
-				<Alert.Button onClick={() => {}}>Renew session</Alert.Button>
+				<Alert.Button variant="secondary" onClick={() => {}}>
+					Renew session
+				</Alert.Button>
 			</Alert.Actions>
 		</Alert>
 	)
@@ -374,7 +379,9 @@ export const Alignment: Story = {
 					<Alert.Paragraph>Paragraph and action</Alert.Paragraph>
 				</Alert.Content>
 				<Alert.Actions>
-					<Alert.Button onClick={() => {}}>Reload</Alert.Button>
+					<Alert.Button variant="secondary" onClick={() => {}}>
+						Reload
+					</Alert.Button>
 				</Alert.Actions>
 			</Alert>
 			<Alert {...args} onDismiss={() => {}}>
@@ -385,7 +392,9 @@ export const Alignment: Story = {
 					</Alert.Paragraph>
 				</Alert.Content>
 				<Alert.Actions>
-					<Alert.Button onClick={() => {}}>Reload</Alert.Button>
+					<Alert.Button variant="secondary" onClick={() => {}}>
+						Reload
+					</Alert.Button>
 				</Alert.Actions>
 			</Alert>
 			<Alert {...args} ghost onDismiss={() => {}}>
@@ -520,7 +529,9 @@ export const OnlyParagraphWithAction: Story = {
 				<Alert.Paragraph>A new version of the portal is available.</Alert.Paragraph>
 			</Alert.Content>
 			<Alert.Actions>
-				<Alert.Button onClick={() => {}}>Reload</Alert.Button>
+				<Alert.Button variant="secondary" onClick={() => {}}>
+					Reload
+				</Alert.Button>
 			</Alert.Actions>
 		</Alert>
 	)
@@ -540,11 +551,72 @@ export const WithActionsBelow: Story = {
 				<Alert.Title>Upload complete</Alert.Title>
 				<Alert.Paragraph>12 documents were added to the policy.</Alert.Paragraph>
 				<div>
-					<Alert.Button onClick={() => {}}>View documents</Alert.Button>
+					<Alert.Button variant="secondary" onClick={() => {}}>
+						View documents
+					</Alert.Button>
 				</div>
 			</Alert.Content>
 		</Alert>
 	)
+};
+
+/**
+ * Low-emphasis action. A `ghost` `Alert.Button` has no border and takes the
+ * Alert's color for its text and hover.
+ *
+ * @summary Alert with a ghost action
+ */
+export const WithGhostAction: Story = {
+	args: { color: 'success' },
+	render: ({ onDismiss, ...args }) => (
+		<Alert {...args} onDismiss={onDismiss ? () => {} : undefined}>
+			<Alert.Content>
+				<Alert.Title>Policy renewed</Alert.Title>
+				<Alert.Paragraph>The new term starts on January 1.</Alert.Paragraph>
+			</Alert.Content>
+			<Alert.Actions>
+				<Alert.Button variant="ghost" onClick={() => {}}>
+					View policy
+				</Alert.Button>
+			</Alert.Actions>
+		</Alert>
+	)
+};
+
+/**
+ * Action that navigates. With `asChild` the `Alert.Button` renders the
+ * anchor itself: it keeps the button look in the Alert's color and is not
+ * underlined. Links inside the paragraphs stay underlined.
+ *
+ * @summary Alert action rendered as a link with `asChild`
+ */
+export const WithLinkAction: Story = {
+	args: { color: 'info' },
+	render: ({ onDismiss, ...args }) => (
+		<Alert {...args} onDismiss={onDismiss ? () => {} : undefined}>
+			<Alert.Content>
+				<Alert.Title>This agency is retired</Alert.Title>
+				<Alert.Paragraph>
+					Its producers moved to a new agency. Read the <a href="#retirement">retirement policy</a>{' '}
+					to see what changed.
+				</Alert.Paragraph>
+			</Alert.Content>
+			<Alert.Actions>
+				<Alert.Button variant="secondary" asChild>
+					<a href="#new-agency">Go to Acme Insurance</a>
+				</Alert.Button>
+			</Alert.Actions>
+		</Alert>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const root = canvasElement.querySelector('[data-slot=alert-root]') as Element;
+		const action = canvas.getByRole('link', { name: 'Go to Acme Insurance' });
+		const paragraphLink = canvas.getByRole('link', { name: 'retirement policy' });
+		await expect(getComputedStyle(action).textDecorationLine).toBe('none');
+		await expect(getComputedStyle(action).color).toBe(getComputedStyle(root).color);
+		await expect(getComputedStyle(paragraphLink).textDecorationLine).toBe('underline');
+	}
 };
 
 /* --------------- Showcases --------------- */
@@ -589,6 +661,44 @@ export const AllGhostColors: Story = {
 							This is a {color} ghost alert variant with the ghost icon color.
 						</Alert.Paragraph>
 					</Alert.Content>
+				</Alert>
+			))}
+		</Stack>
+	)
+};
+
+/**
+ * The two action variants, enabled and disabled, on all eight colors.
+ * Text, border and hover come from the Alert's text color, so every color
+ * gets matching buttons without tokens of its own.
+ *
+ * @summary Secondary and ghost actions on every Alert color
+ */
+export const AllColorsWithActions: Story = {
+	render: () => (
+		<Stack>
+			{COLORS.map(color => (
+				<Alert key={color} color={color}>
+					<Alert.Content>
+						<Alert.Title>{color}</Alert.Title>
+						<Alert.Paragraph>Secondary and ghost actions, enabled and disabled.</Alert.Paragraph>
+					</Alert.Content>
+					<Alert.Actions>
+						<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+							<Alert.Button variant="secondary" onClick={() => {}}>
+								Secondary
+							</Alert.Button>
+							<Alert.Button variant="secondary" disabled>
+								Disabled
+							</Alert.Button>
+							<Alert.Button variant="ghost" onClick={() => {}}>
+								Ghost
+							</Alert.Button>
+							<Alert.Button variant="ghost" disabled>
+								Disabled
+							</Alert.Button>
+						</div>
+					</Alert.Actions>
 				</Alert>
 			))}
 		</Stack>
