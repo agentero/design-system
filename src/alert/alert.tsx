@@ -32,6 +32,8 @@ import { legacyIconSelfFill } from '../icons/legacy-fill';
  * redefined from `currentColor`, which on the Button is the Alert's text color it inherits. A
  * custom property keeps `currentColor` unresolved until the Button reads it, so one set of rules
  * covers every Alert color. Disabled states fade that color; `status="danger"` keeps its own red.
+ * The disabled border mixes the disabled text, which is already at 40%, so it lands at 16% of
+ * the Alert's color: lighter than the enabled 25%, as on a Button outside an Alert.
  */
 const alertButtonColors = [
 	'[--color-text-button-link-enable:currentColor]',
@@ -42,9 +44,15 @@ const alertButtonColors = [
 	'[--color-bg-button-ghost-hover:color-mix(in_srgb,currentColor_10%,var(--color-neutrals-000))]',
 	'[--color-text-button-secondary-disable:color-mix(in_srgb,currentColor_40%,transparent)]',
 	'[--color-text-button-ghost-disable:color-mix(in_srgb,currentColor_40%,transparent)]',
-	'[--color-border-button-secondary-disable:color-mix(in_srgb,currentColor_40%,transparent)]',
-	'[--color-focus-ring-button-primary:currentColor]'
+	'[--color-border-button-secondary-disable:color-mix(in_srgb,currentColor_40%,transparent)]'
 ];
+
+/*
+ * The focus ring of the Alert's own Buttons (`Alert.Button` and dismiss) follows the Alert's
+ * color. It is set on them rather than on the root: Tabs, Checkbox, Switch and `primary` Buttons
+ * read the same token, and from the root a `primary` Button's white text would draw a white ring.
+ */
+const alertButtonFocusRing = '[--color-focus-ring-button-primary:currentColor]';
 
 /**
  * Style recipe for Alert using tailwind-variants. Exposes six slots
@@ -395,7 +403,8 @@ const AlertContent = ({ className, children, ...props }: ComponentProps<'div'>) 
 /**
  * Container for action buttons pinned to the right edge of the Alert,
  * vertically centered. Use alongside `Alert.Content` to place actions
- * opposite the main message.
+ * opposite the main message. The actions keep their width: when the Alert
+ * is narrow, the text wraps instead of the button labels.
  *
  * @summary Right-aligned actions container
  *
@@ -408,7 +417,7 @@ const AlertActions = ({ className, children, ...props }: ComponentProps<'div'>) 
 	<div
 		data-slot="alert-actions"
 		{...props}
-		className={cn('ml-auto flex flex-col items-center justify-center gap-2', className)}>
+		className={cn('ml-auto flex shrink-0 flex-col items-center justify-center gap-2', className)}>
 		{children}
 	</div>
 );
@@ -467,7 +476,7 @@ type AlertButtonProps = Omit<ComponentProps<typeof Button>, 'variant'> & {
 const AlertButton = ({ variant = 'link', className, ...rest }: AlertButtonProps) => (
 	<Button
 		variant={variant}
-		className={cn(variant === 'link' && 'text-current', className)}
+		className={cn(alertButtonFocusRing, variant === 'link' && 'text-current', className)}
 		{...rest}
 	/>
 );
@@ -605,7 +614,7 @@ export const Alert = ({
 							iconOnly
 							aria-label="Dismiss"
 							// `text-current` replaces the ghost text token, so the X follows the alert's color.
-							className="text-current"
+							className={cn('text-current', alertButtonFocusRing)}
 							onClick={onDismiss}>
 							<XIcon />
 						</Button>

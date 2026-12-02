@@ -622,10 +622,43 @@ export const WithLinkAction: Story = {
 
 /**
  * Test only, hidden from the sidebar, the docs and the agents' manifest
+ * (`!dev`, `!autodocs`, `!manifest`). When the Alert is narrow the text
+ * wraps and the action keeps its label on one line.
+ *
+ * @summary Actions keep one line in a narrow Alert
+ */
+export const NarrowActions: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	args: { color: 'info' },
+	render: ({ onDismiss: _onDismiss, ...args }) => (
+		<div className="w-120">
+			<Alert {...args}>
+				<Alert.Content>
+					<Alert.Title>This agency is retired</Alert.Title>
+					<Alert.Paragraph>
+						Its producers moved to a new agency. Read the retirement policy to see what changed.
+					</Alert.Paragraph>
+				</Alert.Content>
+				<Alert.Actions>
+					<Alert.Button variant="secondary">Go to Acme Insurance</Alert.Button>
+				</Alert.Actions>
+			</Alert>
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const action = within(canvasElement).getByRole('button', { name: 'Go to Acme Insurance' });
+		await expect(action.scrollHeight).toBeLessThanOrEqual(action.clientHeight);
+	}
+};
+
+/**
+ * Test only, hidden from the sidebar, the docs and the agents' manifest
  * (`!dev`, `!autodocs`, `!manifest`). Every `secondary`, `ghost` and `link`
  * Button inside the Alert, `Alert.Button` or plain, as a `<button>` or as an
- * anchor through `asChild`, is painted in the Alert's text color, and only
- * the paragraph link is underlined among the anchors that are not links.
+ * anchor through `asChild`, is painted in the Alert's text color. Among the
+ * anchors, only the paragraph link and the `link` Button are underlined.
+ * The focus ring takes the Alert's color on `Alert.Button` only, so a
+ * `primary` Button keeps the theme's.
  *
  * @summary Buttons inside an Alert take its color
  */
@@ -652,6 +685,7 @@ export const ButtonColors: Story = {
 				<Button variant="link" asChild>
 					<a href="#link">Anchor link</a>
 				</Button>
+				<Button variant="primary">Plain primary</Button>
 			</Alert.Actions>
 		</Alert>
 	),
@@ -660,26 +694,33 @@ export const ButtonColors: Story = {
 		const alertColor = getComputedStyle(
 			canvasElement.querySelector('[data-slot=alert-root]') as Element
 		).color;
-		for (const name of [
+		const buttons = [
 			'Alert secondary',
 			'Alert ghost',
 			'Alert link',
 			'Plain secondary',
 			'Plain ghost',
-			'Plain link',
-			'Anchor secondary',
-			'Anchor link'
-		]) {
-			const element = canvas.getByText(name);
-			await expect(getComputedStyle(element).color, name).toBe(alertColor);
+			'Plain link'
+		].map(name => canvas.getByRole('button', { name }));
+		const anchorSecondary = canvas.getByRole('link', { name: 'Anchor secondary' });
+		const anchorLink = canvas.getByRole('link', { name: 'Anchor link' });
+		for (const element of [...buttons, anchorSecondary, anchorLink]) {
+			await expect(getComputedStyle(element).color, element.textContent).toBe(alertColor);
 		}
-		await expect(getComputedStyle(canvas.getByText('Anchor secondary')).textDecorationLine).toBe(
-			'none'
+		await expect(getComputedStyle(anchorSecondary).textDecorationLine).toBe('none');
+		await expect(getComputedStyle(anchorLink).textDecorationLine).toBe('underline');
+		const terms = canvas.getByRole('link', { name: 'terms' });
+		await expect(getComputedStyle(terms).textDecorationLine).toBe('underline');
+
+		// The Alert's own Buttons draw their focus ring in its color; any other one keeps the theme's.
+		const focusRing = (element: Element) =>
+			getComputedStyle(element).getPropertyValue('--color-focus-ring-button-primary').toLowerCase();
+		await expect(focusRing(canvas.getByRole('button', { name: 'Alert secondary' }))).toBe(
+			'currentcolor'
 		);
-		await expect(getComputedStyle(canvas.getByText('Anchor link')).textDecorationLine).toBe(
-			'underline'
+		await expect(focusRing(canvas.getByRole('button', { name: 'Plain primary' }))).not.toBe(
+			'currentcolor'
 		);
-		await expect(getComputedStyle(canvas.getByText('terms')).textDecorationLine).toBe('underline');
 	}
 };
 
@@ -748,7 +789,7 @@ export const AllColorsWithActions: Story = {
 						<Alert.Paragraph>Secondary and ghost actions, enabled and disabled.</Alert.Paragraph>
 					</Alert.Content>
 					<Alert.Actions>
-						<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+						<div className="flex items-center gap-2">
 							<Alert.Button variant="secondary" onClick={() => {}}>
 								Secondary
 							</Alert.Button>
