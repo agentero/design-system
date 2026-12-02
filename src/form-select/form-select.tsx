@@ -43,9 +43,13 @@ export type FormSelectTriggerProps = Omit<
 /**
  * Props `FormSelect` forwards to its `Select.Content`: `position`, `side`,
  * `className`, data attributes for a surrounding layer… The options are the
- * children of `FormSelect`, not of this object.
+ * children of `FormSelect`, not of this object. `data-*` keys are typed here
+ * because an object literal, unlike a JSX attribute, takes only the keys its
+ * type declares.
  */
-export type FormSelectContentProps = Omit<SelectContentProps, 'children'>;
+export type FormSelectContentProps = Omit<SelectContentProps, 'children'> & {
+	[attribute: `data-${string}`]: string | boolean | undefined;
+};
 
 /**
  * The paths of a form's values a `FormSelect` can bind to: those holding a
@@ -89,7 +93,8 @@ export type FormSelectProps<
  * fails on it, so it is how a pick the user must make is validated. An
  * option's `value` cannot be `''`: Radix keeps that for "nothing picked".
  * A value the form writes (`defaultValues`, `reset`, `setValue`) that no option
- * holds also shows the placeholder.
+ * holds leaves the trigger blank and still passes `rules.required`, so keep
+ * those values among the options.
  *
  * A form that validates on blur validates it when the focus leaves the select,
  * not when the list opens. There is no `readOnly`: the Radix select has no

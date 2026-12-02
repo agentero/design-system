@@ -255,7 +255,8 @@ options are children instead of an array prop.
 | `size`                  | `triggerProps.size`         | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`           |
 | `onChange`              | `selectProps.onValueChange` | runs after react-hook-form's, with the picked value                          |
 | `defaultValue`          | `useForm`'s `defaultValues` | see below                                                                    |
-| `help`, `description`   | `description`, `tooltip`    | as for `FieldText`                                                           |
+| `help`                  | `description`               | the helper text under the control                                            |
+| `description`           | `tooltip`                   | legacy passed it to the label as `info`, an info tooltip                     |
 | `getReadonlyValue`      | —                           | the read-only view belongs to dynamic forms, as for `FieldText`              |
 | `children` (sub-fields) | —                           | as for `FieldText`                                                           |
 
@@ -281,4 +282,10 @@ picked. `FormSelect` waits until the focus leaves the select.
 **Inside a legacy modal.** `agentero/mono`'s legacy `Modal` is a react-aria
 dialog that hides and blocks anything portalled out of it. The legacy field
 marked its list with `data-react-aria-top-layer`; pass the same attribute in
-`contentProps` while the field renders in one of those modals.
+`contentProps` while the field renders in one of those modals:
+
+```tsx
+<FormSelect name="state" label="State" contentProps={{ 'data-react-aria-top-layer': true }}>
+	{stateOptions}
+</FormSelect>
+```

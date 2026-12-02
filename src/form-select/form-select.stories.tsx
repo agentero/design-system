@@ -177,8 +177,8 @@ export const WithDescription: Story = {
 
 /**
  * The form owns the initial value: the select shows the option `defaultValues`
- * points at, and `reset` moves it, as any value the form writes. A value no
- * option holds shows the placeholder.
+ * points at, and `reset` moves it, as any value the form writes. An empty
+ * value shows the placeholder.
  *
  * @summary Default value and reset written by the form
  */
