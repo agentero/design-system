@@ -11,7 +11,10 @@ import {
 	useController
 } from 'react-hook-form';
 
-import { Field, type FieldLabelProps } from '../field';
+import { Field, type FieldLabelProps, fieldRecipe, useFieldContext } from '../field';
+import { LabelTooltip } from '../field/field';
+import { labelRecipe } from '../label';
+import { LabelText } from '../label/label';
 
 // The shell every `Form<X>` field shares. Internal: `/form` does not export it,
 // and it imports no control, so an entry built on it bundles only its own.
@@ -177,10 +180,8 @@ export type FormFieldShellProps = FormFieldPartsProps & {
  *
  * It fits a field with a single control and its label above it. A field whose
  * control sits beside its text (a switch, a checkbox) renders
- * `FormFieldContent` next to the control instead. A group of controls (radio
- * group, checkbox group) is named by a title through `aria-labelledby`, not by
- * a `<label for>`: those entries lay out their own parts and use only
- * `useFormField`.
+ * `FormFieldContent` next to the control instead, and a group of controls (a
+ * radio group, a checkbox group) renders `FormFieldGroupShell`.
  */
 export const FormFieldShell = ({ wrapContent, children, ...parts }: FormFieldShellProps) => {
 	const body = (
@@ -210,4 +211,50 @@ export const FormFieldContent = (parts: FormFieldContentProps) => (
 		<FormFieldLabel {...parts} />
 		<FormFieldMessages {...parts} />
 	</Field.Content>
+);
+
+// The title of a group field: what `Field.Label` shows, in a `<span>` rather
+// than a `<label>`. A `<label for>` names one control and a group holds
+// several, so the group points at this title with `aria-labelledby` instead
+// (the controls read the field's `labelId` for it) and the browser reports no
+// label without a control.
+const FormFieldGroupTitle = ({ label, tooltip, tooltipSide, optional }: FormFieldPartsProps) => {
+	const field = useFieldContext();
+
+	return (
+		<div data-slot="field-label" className={fieldRecipe().label()}>
+			<span id={field?.labelId} data-slot="label" className={labelRecipe().root()}>
+				<LabelText optional={optional} required={field?.required}>
+					{label}
+				</LabelText>
+			</span>
+
+			{tooltip && (
+				<LabelTooltip tooltip={tooltip} tooltipSide={tooltipSide} labelId={field?.labelId} />
+			)}
+		</div>
+	);
+};
+
+export type FormFieldGroupShellProps = FormFieldPartsProps & {
+	/** The group of controls. */
+	children: ReactNode;
+};
+
+/**
+ * The parts of a `Form<X>` field whose control is a group of options: the
+ * title with its description above the options, and the error under them, as
+ * Figma lays out a radio group. Render it inside the field root, which
+ * provides the ids: the title takes the field's `labelId`, and the group reads
+ * it, with the messages' ids, from the field's context.
+ */
+export const FormFieldGroupShell = ({ children, ...parts }: FormFieldGroupShellProps) => (
+	<>
+		<Field.Content>
+			<FormFieldGroupTitle {...parts} />
+			{parts.description && <Field.Description>{parts.description}</Field.Description>}
+		</Field.Content>
+		{children}
+		<Field.Error errors={parts.error ? [parts.error] : undefined} />
+	</>
 );

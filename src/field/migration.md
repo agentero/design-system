@@ -16,16 +16,17 @@ new `Field<X>` is the presentational layer underneath, with no form library in
 it — reach for it only when the layout is not the standard one and you are
 wiring `useController` yourself.
 
-| Legacy                             | Here                                                        |
-| ---------------------------------- | ----------------------------------------------------------- |
-| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`             |
-| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`         |
-| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`           |
-| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`     |
-| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`   |
-| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
-| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
-| Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
+| Legacy                             | Here                                                             |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`                  |
+| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`              |
+| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`                |
+| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`          |
+| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`        |
+| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password`      |
+| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`          |
+| `FieldRadio`                       | `FormRadioGroup` from `@agentero/design-system/form-radio-group` |
+| Other `Field<X>`                   | their `Form<X>`, as each control lands                           |
 
 ## Prop mapping for `FieldText` → `FormText`
 
@@ -342,3 +343,36 @@ marked its list with `data-react-aria-top-layer`; pass the same attribute in
 	{stateOptions}
 </FormSelect>
 ```
+
+## `FieldRadio` → `FormRadioGroup`
+
+`FormRadioGroup` takes the field props `FormText` takes, so the `FieldText`
+mapping above holds for every prop the two share: `help` becomes
+`description`, `description` becomes `tooltip`, and `nested` and
+`displayErrorMessage` go. The options are children. What is specific to the
+radio field:
+
+| Legacy                                   | Here                            | Note                                                                              |
+| ---------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| `values` (`{ label, value }[]`)          | `RadioGroup.Item` children      | `<RadioGroup.Item value={value}>{label}</RadioGroup.Item>` for each one           |
+| `defaultValue`                           | `useForm`'s `defaultValues`     | as a string; see below                                                            |
+| `onGroupChange`, `onChange` (per option) | `radioGroupProps.onValueChange` | runs after react-hook-form's with the picked string; one handler for every option |
+| `registerOptions`                        | `rules`                         |                                                                                   |
+| layout of the options                    | `radioGroupProps.orientation`   | `vertical` (default) or `horizontal`                                              |
+| `aria-labelledby`                        | `label`                         | not in v1: every group is titled, so the question moves into `label`              |
+| `children` (nested sub-fields)           | —                               | the dependent sub-fields container is ENG-2170                                    |
+
+**Stored value.** The picked option's `value`, always a string, as the legacy
+field already stored it. An option whose legacy `value` was a boolean or a
+number now declares it as a string (`value="true"`), and the form's
+`defaultValues` holds the same string. A schema reading `true`/`false` parses
+it at the edge, as it already had to: the legacy field turned every value into
+a string before storing it.
+
+**Empty.** `undefined` or `null` leaves every option unselected, and
+`rules.required` fails on it. `''` can be an option's value, for an option such
+as "None", but `rules.required` reads it as empty, as in any field.
+
+**The title.** The legacy field rendered a `<fieldset>`; the title here is a
+`<span>` the group points at with `aria-labelledby`, and the description sits
+under it, above the options, as Figma lays it out.
