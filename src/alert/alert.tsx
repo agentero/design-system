@@ -44,7 +44,9 @@ export const alertRecipe = tv({
 		root: [
 			'flex items-start rounded-md',
 			'[&_[data-slot=alert-title]]:-mt-px',
-			'[&_a]:text-current [&_a]:fill-current [&_a]:underline [&_a:hover]:no-underline'
+			// A `Button` rendered as an anchor (`asChild`) keeps its own text color and decoration.
+			'[&_a:not([data-slot=button])]:text-current [&_a:not([data-slot=button])]:fill-current',
+			'[&_a:not([data-slot=button])]:underline [&_a:hover]:no-underline'
 		],
 		title: 'font-semibold',
 		paragraph: '',
@@ -420,18 +422,28 @@ const AlertPictograms = ({ className, children, ...props }: ComponentProps<'div'
 );
 
 /**
- * Link-styled button that inherits the Alert's text color. Equivalent to
- * `<Button variant="link" className="text-current" />` — consumer props
- * are spread last so every prop (including `variant` and `className`
- * beyond the default `text-current`) is overridable.
+ * Action button for an Alert. Takes every `Button` prop. With the default
+ * `variant="link"` it renders as an underlined link in the Alert's text
+ * color. Any other `variant` renders a regular `Button` with that variant's
+ * own colors and no underline, also when it renders an anchor through
+ * `asChild`.
  *
- * @summary Link-style button that inherits the Alert color
+ * @summary Alert action: a link in the Alert color, or a regular Button variant
  *
  * @example
  * <Alert.Button onClick={undo}>Undo</Alert.Button>
+ *
+ * @example
+ * <Alert.Button variant="secondary" size="xs" asChild>
+ *   <Link href={agencyUrl}>Go to agency</Link>
+ * </Alert.Button>
  */
-const AlertButton = ({ className, ...rest }: ComponentProps<typeof Button>) => (
-	<Button variant="link" className={cn('text-current', className)} {...rest} />
+const AlertButton = ({ variant = 'link', className, ...rest }: ComponentProps<typeof Button>) => (
+	<Button
+		variant={variant}
+		className={cn(variant === 'link' && 'text-current', className)}
+		{...rest}
+	/>
 );
 
 /* --------------- Children traversal --------------- */

@@ -423,6 +423,40 @@ export const WithActionsBelow: Story = {
 	)
 };
 
+/**
+ * Action rendered as a regular button instead of a link. Any `Alert.Button`
+ * `variant` other than `link` keeps that variant's own colors and has no
+ * underline, also when it renders an anchor through `asChild`. Links inside
+ * the paragraphs stay underlined in the Alert's color.
+ *
+ * @summary Alert with a regular button action rendered as a link
+ */
+export const WithButtonAction: Story = {
+	render: ({ onDismiss, ...args }) => (
+		<Alert {...args} onDismiss={onDismiss ? () => {} : undefined}>
+			<Alert.Content>
+				<Alert.Title>This agency is retired</Alert.Title>
+				<Alert.Paragraph>
+					Its producers moved to a new agency. Read the <a href="#retirement">retirement policy</a>{' '}
+					to see what changed.
+				</Alert.Paragraph>
+			</Alert.Content>
+			<Alert.Actions>
+				<Alert.Button variant="secondary" size="xs" asChild>
+					<a href="#new-agency">Go to Acme Insurance</a>
+				</Alert.Button>
+			</Alert.Actions>
+		</Alert>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const action = canvas.getByRole('link', { name: 'Go to Acme Insurance' });
+		const paragraphLink = canvas.getByRole('link', { name: 'retirement policy' });
+		await expect(getComputedStyle(action).textDecorationLine).toBe('none');
+		await expect(getComputedStyle(paragraphLink).textDecorationLine).toBe('underline');
+	}
+};
+
 /* --------------- Showcases --------------- */
 
 /**
@@ -467,6 +501,47 @@ export const AllGhostColors: Story = {
 					</Alert.Content>
 				</Alert>
 			))}
+		</Stack>
+	)
+};
+
+const BUTTON_VARIANTS = ['link', 'primary', 'secondary', 'tertiary', 'ghost'] as const;
+
+/**
+ * Every `Alert.Button` variant on all eight colors, in both sizes. `link`
+ * follows the Alert's color; the other variants keep `Button`'s own colors,
+ * which were not designed for the Alert backgrounds.
+ *
+ * @summary Alert.Button variants on every Alert color and size
+ */
+export const AllColorsWithButtonActions: Story = {
+	render: () => (
+		<Stack>
+			{SIZES.map(size =>
+				COLORS.map(color => (
+					<Alert key={`${size}-${color}`} color={color} size={size}>
+						<Alert.Content>
+							<Alert.Title>
+								{color} ({size})
+							</Alert.Title>
+							<Alert.Paragraph>Each action uses a different Button variant.</Alert.Paragraph>
+						</Alert.Content>
+						<Alert.Actions>
+							<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+								{BUTTON_VARIANTS.map(variant => (
+									<Alert.Button
+										key={variant}
+										variant={variant}
+										size={size === 'sm' ? 'xs' : 'sm'}
+										onClick={() => {}}>
+										{variant}
+									</Alert.Button>
+								))}
+							</div>
+						</Alert.Actions>
+					</Alert>
+				))
+			)}
 		</Stack>
 	)
 };
