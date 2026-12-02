@@ -121,13 +121,13 @@ type PayerValues = {
 };
 
 /**
- * An optional group with helper text under its title and a tooltip beside
- * it, its few short options side by side. Submitting without a pick sends the
- * empty value.
+ * A few short options side by side, through `radioGroupProps.orientation`,
+ * under a title with helper text and a tooltip. The group is optional:
+ * submitting without a pick sends the empty value.
  *
- * @summary Optional group with helper text and options in a row
+ * @summary Options in a row, with helper text and a tooltip
  */
-export const WithDescription: Story = {
+export const Horizontal: Story = {
 	render: () => {
 		const methods = useForm<PayerValues>();
 

@@ -60,9 +60,10 @@ export type FormFieldProps<
 	/** The caption, rendered as the field's label. Text in almost every case. */
 	label: ReactNode;
 	/**
-	 * Helper text shown under the control, above the error when there is one,
-	 * and announced through its `aria-describedby`. Use it for guidance the
-	 * user needs before typing; put details worth a click in `tooltip` instead.
+	 * Helper text announced through the control's `aria-describedby`: under the
+	 * control and above the error in most fields, under the title in a group
+	 * field. Use it for guidance the user needs before filling the field; put
+	 * details worth a click in `tooltip` instead.
 	 */
 	description?: ReactNode;
 	/**
