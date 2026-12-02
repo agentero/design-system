@@ -467,7 +467,13 @@ export const WithPictograms: Story = {
 				</Alert.Paragraph>
 			</Alert.Content>
 		</Alert>
-	)
+	),
+	play: async ({ canvasElement }) => {
+		const pictogram = canvasElement.querySelector('[data-slot=alert-pictograms]') as Element;
+		const content = canvasElement.querySelector('[data-slot=alert-content]') as Element;
+		const gap = content.getBoundingClientRect().left - pictogram.getBoundingClientRect().right;
+		await expect(gap).toBe(16);
+	}
 };
 
 /**

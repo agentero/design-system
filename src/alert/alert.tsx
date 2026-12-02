@@ -54,7 +54,10 @@ export const alertRecipe = tv({
 		title: 'text-sm font-semibold',
 		paragraph: 'text-xs',
 		content: 'flex flex-col gap-1',
-		iconWrapper: 'flex shrink-0 items-center text-xs',
+		// The zero-width space gives the wrapper a line box, and with it the baseline the root
+		// aligns to the first line of text. Generated content keeps it out of `textContent`.
+		// `String.raw` keeps one backslash in both the source Tailwind scans and the class at runtime.
+		iconWrapper: ['flex shrink-0 items-center text-xs', String.raw`before:content-['\200B']`],
 		icon: ['size-4 shrink-0', legacyIconSelfFill]
 	},
 	variants: {
@@ -387,7 +390,8 @@ const AlertActions = ({ className, children, ...props }: ComponentProps<'div'>) 
 
 /**
  * Container for a 64×64 pictogram/illustration rendered inside an Alert.
- * Forces any `<svg>` descendant to render at 64px square.
+ * Forces any `<svg>` descendant to render at 64px square. The pictogram takes
+ * the place of the status icon, so pass `hasIcon={false}` to the Alert.
  *
  * @summary Fixed-size pictogram container for Alert
  *
@@ -395,7 +399,11 @@ const AlertActions = ({ className, children, ...props }: ComponentProps<'div'>) 
  * <Alert.Pictograms><MyIllustration /></Alert.Pictograms>
  */
 const AlertPictograms = ({ className, children, ...props }: ComponentProps<'div'>) => (
-	<div {...props} className={cn('[&_svg]:h-16! [&_svg]:w-16!', className)}>
+	<div
+		data-slot="alert-pictograms"
+		{...props}
+		// 16px to the text: the `-mr-6` takes back part of the 40px gap that also keeps the actions apart.
+		className={cn('-mr-6 [&_svg]:h-16! [&_svg]:w-16!', className)}>
 		{children}
 	</div>
 );
@@ -554,10 +562,7 @@ export const Alert = ({
 					</div>
 				)}
 				{shouldRenderIcon && (
-					// The zero-width space gives the wrapper a line box, and with it the baseline
-					// the root aligns to the first line of text.
-					<span data-slot="alert-icon-wrapper" className={slotsStyles.iconWrapper()}>
-						{'\u200B'}
+					<span data-slot="alert-icon-wrapper" aria-hidden className={slotsStyles.iconWrapper()}>
 						<Icon className={slotsStyles.icon()} data-slot="alert-icon" />
 					</span>
 				)}
