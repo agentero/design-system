@@ -9220,6 +9220,433 @@
       ],
       "import": "import { Button, Field, Form, FormPassword, FormText } from '@agentero/design-system';"
     },
+    "components-formselect": {
+      "id": "components-formselect",
+      "name": "FormSelect",
+      "path": "./src/form-select/form-select.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Label, Select, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormSelect\n  name=\"plan\"\n  label=\"Plan\"\n  required\n  rules={{ required: 'Pick a plan.' }}\n  triggerProps={{ placeholder: 'Select a plan' }}>\n  <Select.Item value=\"monthly\">Monthly</Select.Item>\n  <Select.Item value=\"yearly\">Yearly</Select.Item>\n</FormSelect>"
+        ]
+      },
+      "description": "FormSelect is a complete select field bound to one react-hook-form value:\nlabel, `Select`, helper text and validation error in the standard order,\nwired through `useController`. It renders inside a `Form.Root`, needs only a\n`name`, and takes the options as children (`Select.Item`, `Select.Group`).\nThe form stores the picked option's `value`; an empty value shows the\nplaceholder.",
+      "summary": "Label, Select, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormSelect",
+        "exportName": "FormSelect",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-select/index.ts",
+        "description": "A complete select field bound to one react-hook-form value: label, a\n`Select` with the options passed as children, helper text and validation\nerror, laid out in the standard order and wired through `useController`.\nIt renders inside a `Form.Root`, which provides the form, and needs only a\n`name`, which on a typed form must point at a string (`FormSelectPath`).\nThe `required`, `invalid` and error states reach the label, the trigger's\n`aria-*` attributes and the message with no ids written by hand.\n\nThe form stores the picked option's `value`. An empty value (`''`,\n`undefined`, `null`) shows `triggerProps.placeholder`; `rules.required`\nfails on it, so it is how a pick the user must make is validated. An\noption's `value` cannot be `''`: Radix keeps that for \"nothing picked\".\nA value the form writes (`defaultValues`, `reset`, `setValue`) that no option\nholds leaves the trigger blank and still passes `rules.required`, so keep\nthose values among the options.\n\nA form that validates on blur validates it when the focus leaves the select,\nnot when the list opens. There is no `readOnly`: the Radix select has no\nread-only state, so a value the user must not change is `disabled`.\n\nUse it for a pick from a short, known list in a form. For a long list or one\nthe user searches, use a combobox; for a handful of options that should all\nstay visible, use a radio group. For another layout, compose the\nprimitives yourself: `useController` with `Field.Root`, `Field.Label`,\n`Select`, `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Label, Select, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormSelect\n  name=\"plan\"\n  label=\"Plan\"\n  required\n  rules={{ required: 'Pick a plan.' }}\n  triggerProps={{ placeholder: 'Select a plan' }}>\n  <Select.Item value=\"monthly\">Monthly</Select.Item>\n  <Select.Item value=\"yearly\">Yearly</Select.Item>\n</FormSelect>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"responsive\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"responsive\""
+                }
+              ]
+            },
+            "description": "Layout of the field. `vertical` (default) stacks label, control and\nmessages. `horizontal` is one row at every width: the first child fills it\nand the rest keep their natural width, aligned to the right, so the\ncontrols of stacked fields line up. `responsive` stacks below `28rem` and\nbehaves like `horizontal` from there, measured on the field itself, so it\nneeds no particular wrapper. In both, `Field.Content` groups a control with\nits messages, or a label with its description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"plan\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options: `Select.Item`s, optionally in `Select.Group`s with a `Select.Separator` between them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "selectProps": {
+            "name": "selectProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectRootProps"
+            },
+            "description": "Everything else the `Select.Root` should receive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "triggerProps": {
+            "name": "triggerProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectTriggerProps"
+            },
+            "description": "Everything else the `Select.Trigger` should receive, `placeholder` included.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "contentProps": {
+            "name": "contentProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectContentProps"
+            },
+            "description": "Everything else the `Select.Content` should receive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect\n                rules={{ required: 'Pick a plan.' }}\n                triggerProps={{ placeholder: 'Select a plan' }}\n                label=\"Plan\"\n                required\n                optional={false}\n                disabled={false}\n                name=\"plan\">\n                {planOptions}\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "A required select. Submitting with nothing picked shows the error, and the\nform receives the picked option's `value`, not its label.",
+          "summary": "Required select submitting the picked value"
+        },
+        {
+          "id": "components-formselect--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => {\n    const methods = useForm<ProfileValues>({ defaultValues: { timezone: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Profile\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<ProfileValues>\n                name=\"timezone\"\n                label=\"Time zone\"\n                optional\n                description=\"Used for the times in your quote emails.\"\n                triggerProps={{ placeholder: 'Select a time zone' }}>\n                <Select.Item value=\"America/New_York\">Eastern</Select.Item>\n                <Select.Item value=\"America/Chicago\">Central</Select.Item>\n                <Select.Item value=\"America/Los_Angeles\">Pacific</Select.Item>\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "An optional select with helper text under it. Submitting without a pick\nsends the empty value.",
+          "summary": "Optional select with helper text"
+        },
+        {
+          "id": "components-formselect--with-default-value",
+          "name": "With Default Value",
+          "snippet": "const WithDefaultValue = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'monthly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<PlanValues>\n                name=\"plan\"\n                label=\"Plan\"\n                triggerProps={{ placeholder: 'Select a plan' }}>\n                {planOptions}\n            </FormSelect>\n            <div className=\"flex gap-2\">\n                <Button type=\"button\" onClick={() => methods.reset({ plan: 'two-years' })}>\n                    Load saved plan\n                </Button>\n                <Button type=\"button\" variant=\"secondary\" onClick={() => methods.reset({ plan: '' })}>\n                    Clear\n                </Button>\n            </div>\n        </Form.Root>\n    );\n};",
+          "description": "The form owns the initial value: the select shows the option `defaultValues`\npoints at, and `reset` moves it, as any value the form writes. An empty\nvalue shows the placeholder.",
+          "summary": "Default value and reset written by the form"
+        },
+        {
+          "id": "components-formselect--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => {\n    const methods = useForm<LineValues>({ defaultValues: { line: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Line of business\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<LineValues>\n                name=\"line\"\n                label=\"Line of business\"\n                triggerProps={{ placeholder: 'Select a line', className: 'w-64' }}>\n                <Select.Group>\n                    <Select.GroupLabel>Personal</Select.GroupLabel>\n                    <Select.Item value=\"home\" trailing=\"HO3\">\n                        Homeowners\n                    </Select.Item>\n                    <Select.Item value=\"auto\" trailing=\"PPA\">\n                        Auto\n                    </Select.Item>\n                </Select.Group>\n                <Select.Separator />\n                <Select.Group>\n                    <Select.GroupLabel>Commercial</Select.GroupLabel>\n                    <Select.Item value=\"bop\" trailing=\"BOP\">\n                        Business owners\n                    </Select.Item>\n                </Select.Group>\n            </FormSelect>\n        </Form.Root>\n    );\n};",
+          "description": "The children are any `Select` content: groups under a heading, a separator\nbetween them, and text at the end of a row.",
+          "summary": "Options in groups, with trailing text"
+        },
+        {
+          "id": "components-formselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'yearly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<PlanValues> name=\"plan\" label=\"Plan\" disabled>\n                {planOptions}\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "`disabled` disables the trigger and marks the field, and the value still\nreaches `onSubmit` — unlike react-hook-form's own `disabled` option, which\ndrops it.",
+          "summary": "Disabled select whose value is still submitted"
+        }
+      ],
+      "import": "import { Button, Field, Form, FormSelect, Select } from '@agentero/design-system';"
+    },
     "components-formswitch": {
       "id": "components-formswitch",
       "name": "FormSwitch",
@@ -15956,6 +16383,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 4647
+    "durationMs": 4095
   }
 }
