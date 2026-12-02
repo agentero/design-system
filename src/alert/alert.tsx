@@ -28,12 +28,13 @@ import { Button } from '../button';
 import { legacyIconSelfFill } from '../icons/legacy-fill';
 
 /*
- * The Buttons inside an Alert take its color: the `secondary` and `ghost` tokens are redefined
- * from `currentColor`, which on the Button is the Alert's text color it inherits. A custom
- * property keeps `currentColor` unresolved until the Button reads it, so one set of rules covers
- * every Alert color. Disabled states fade that color; `status="danger"` keeps its own red.
+ * The Buttons inside an Alert take its color: the `secondary`, `ghost` and `link` tokens are
+ * redefined from `currentColor`, which on the Button is the Alert's text color it inherits. A
+ * custom property keeps `currentColor` unresolved until the Button reads it, so one set of rules
+ * covers every Alert color. Disabled states fade that color; `status="danger"` keeps its own red.
  */
 const alertButtonColors = [
+	'[--color-text-button-link-enable:currentColor]',
 	'[--color-text-button-secondary-enable:currentColor]',
 	'[--color-text-button-ghost-enable:currentColor]',
 	'[--color-border-button-secondary-enable:color-mix(in_srgb,currentColor_25%,transparent)]',
@@ -57,8 +58,8 @@ const alertButtonColors = [
  * paragraph's otherwise) and shares its baseline, and the icon is centered
  * in it.
  *
- * `root` also redefines the `secondary` and `ghost` Button tokens from
- * `currentColor`, so the Buttons inside the Alert take its text color.
+ * `root` also redefines the `secondary`, `ghost` and `link` Button tokens
+ * from `currentColor`, so the Buttons inside the Alert take its text color.
  *
  * Exported for advanced composition (e.g., styling a custom element to
  * match an Alert slot). Prefer rendering the `Alert` component directly.

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { Button } from '../button';
 import { Alert } from './alert';
 
 const LegacyBarePathIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -616,6 +617,69 @@ export const WithLinkAction: Story = {
 		await expect(getComputedStyle(action).textDecorationLine).toBe('none');
 		await expect(getComputedStyle(action).color).toBe(getComputedStyle(root).color);
 		await expect(getComputedStyle(paragraphLink).textDecorationLine).toBe('underline');
+	}
+};
+
+/**
+ * Test only, hidden from the sidebar, the docs and the agents' manifest
+ * (`!dev`, `!autodocs`, `!manifest`). Every `secondary`, `ghost` and `link`
+ * Button inside the Alert, `Alert.Button` or plain, as a `<button>` or as an
+ * anchor through `asChild`, is painted in the Alert's text color, and only
+ * the paragraph link is underlined among the anchors that are not links.
+ *
+ * @summary Buttons inside an Alert take its color
+ */
+export const ButtonColors: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	args: { color: 'success' },
+	render: ({ onDismiss: _onDismiss, ...args }) => (
+		<Alert {...args}>
+			<Alert.Content>
+				<Alert.Paragraph>
+					Read the <a href="#terms">terms</a>.
+				</Alert.Paragraph>
+			</Alert.Content>
+			<Alert.Actions>
+				<Alert.Button variant="secondary">Alert secondary</Alert.Button>
+				<Alert.Button variant="ghost">Alert ghost</Alert.Button>
+				<Alert.Button>Alert link</Alert.Button>
+				<Button variant="secondary">Plain secondary</Button>
+				<Button variant="ghost">Plain ghost</Button>
+				<Button variant="link">Plain link</Button>
+				<Button variant="secondary" asChild>
+					<a href="#secondary">Anchor secondary</a>
+				</Button>
+				<Button variant="link" asChild>
+					<a href="#link">Anchor link</a>
+				</Button>
+			</Alert.Actions>
+		</Alert>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const alertColor = getComputedStyle(
+			canvasElement.querySelector('[data-slot=alert-root]') as Element
+		).color;
+		for (const name of [
+			'Alert secondary',
+			'Alert ghost',
+			'Alert link',
+			'Plain secondary',
+			'Plain ghost',
+			'Plain link',
+			'Anchor secondary',
+			'Anchor link'
+		]) {
+			const element = canvas.getByText(name);
+			await expect(getComputedStyle(element).color, name).toBe(alertColor);
+		}
+		await expect(getComputedStyle(canvas.getByText('Anchor secondary')).textDecorationLine).toBe(
+			'none'
+		);
+		await expect(getComputedStyle(canvas.getByText('Anchor link')).textDecorationLine).toBe(
+			'underline'
+		);
+		await expect(getComputedStyle(canvas.getByText('terms')).textDecorationLine).toBe('underline');
 	}
 };
 
