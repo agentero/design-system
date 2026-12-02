@@ -27,6 +27,33 @@ import { cn } from '../../lib';
 import { Button } from '../button';
 import { legacyIconSelfFill } from '../icons/legacy-fill';
 
+/*
+ * The Buttons inside an Alert take its color: the `secondary`, `ghost` and `link` tokens are
+ * redefined from `currentColor`, which on the Button is the Alert's text color it inherits. A
+ * custom property keeps `currentColor` unresolved until the Button reads it, so one set of rules
+ * covers every Alert color. Disabled states fade that color; `status="danger"` keeps its own red.
+ * The disabled border mixes the disabled text, which is already at 40%, so it lands at 16% of
+ * the Alert's color: lighter than the enabled 25%, as on a Button outside an Alert.
+ */
+const alertButtonColors = [
+	'[--color-text-button-link-enable:currentColor]',
+	'[--color-text-button-secondary-enable:currentColor]',
+	'[--color-text-button-ghost-enable:currentColor]',
+	'[--color-border-button-secondary-enable:color-mix(in_srgb,currentColor_25%,transparent)]',
+	'[--color-bg-button-secondary-hover:color-mix(in_srgb,currentColor_8%,var(--color-neutrals-000))]',
+	'[--color-bg-button-ghost-hover:color-mix(in_srgb,currentColor_10%,var(--color-neutrals-000))]',
+	'[--color-text-button-secondary-disable:color-mix(in_srgb,currentColor_40%,transparent)]',
+	'[--color-text-button-ghost-disable:color-mix(in_srgb,currentColor_40%,transparent)]',
+	'[--color-border-button-secondary-disable:color-mix(in_srgb,currentColor_40%,transparent)]'
+];
+
+/*
+ * The focus ring of the Alert's own Buttons (`Alert.Button` and dismiss) follows the Alert's
+ * color. It is set on them rather than on the root: Tabs, Checkbox, Switch and `primary` Buttons
+ * read the same token, and from the root a `primary` Button's white text would draw a white ring.
+ */
+const alertButtonFocusRing = '[--color-focus-ring-button-primary:currentColor]';
+
 /**
  * Style recipe for Alert using tailwind-variants. Exposes six slots
  * (`root`, `title`, `paragraph`, `content`, `iconWrapper`, `icon`) and two
@@ -39,6 +66,9 @@ import { legacyIconSelfFill } from '../icons/legacy-fill';
  * paragraph's otherwise) and shares its baseline, and the icon is centered
  * in it.
  *
+ * `root` also redefines the `secondary`, `ghost` and `link` Button tokens
+ * from `currentColor`, so the Buttons inside the Alert take its text color.
+ *
  * Exported for advanced composition (e.g., styling a custom element to
  * match an Alert slot). Prefer rendering the `Alert` component directly.
  *
@@ -49,7 +79,10 @@ export const alertRecipe = tv({
 		root: [
 			'flex items-baseline gap-2 rounded-md px-4 py-3',
 			'[&:has([data-slot=alert-title])>[data-slot=alert-icon-wrapper]]:text-sm',
-			'[&_a]:text-current [&_a]:fill-current [&_a]:underline [&_a:hover]:no-underline'
+			// A `Button` rendered as an anchor (`asChild`) keeps its own color and decoration.
+			'[&_a:not([data-slot=button])]:text-current [&_a:not([data-slot=button])]:fill-current',
+			'[&_a:not([data-slot=button])]:underline [&_a:hover]:no-underline',
+			alertButtonColors
 		],
 		title: 'text-sm font-semibold',
 		paragraph: 'text-xs',
@@ -370,20 +403,21 @@ const AlertContent = ({ className, children, ...props }: ComponentProps<'div'>) 
 /**
  * Container for action buttons pinned to the right edge of the Alert,
  * vertically centered. Use alongside `Alert.Content` to place actions
- * opposite the main message.
+ * opposite the main message. The actions keep their width: when the Alert
+ * is narrow, the text wraps instead of the button labels.
  *
  * @summary Right-aligned actions container
  *
  * @example
  * <Alert.Actions>
- *   <Alert.Button onClick={renew}>Renew</Alert.Button>
+ *   <Alert.Button variant="secondary" onClick={renew}>Renew</Alert.Button>
  * </Alert.Actions>
  */
 const AlertActions = ({ className, children, ...props }: ComponentProps<'div'>) => (
 	<div
 		data-slot="alert-actions"
 		{...props}
-		className={cn('ml-auto flex flex-col items-center justify-center gap-2', className)}>
+		className={cn('ml-auto flex shrink-0 flex-col items-center justify-center gap-2', className)}>
 		{children}
 	</div>
 );
@@ -408,19 +442,43 @@ const AlertPictograms = ({ className, children, ...props }: ComponentProps<'div'
 	</div>
 );
 
+type AlertButtonProps = Omit<ComponentProps<typeof Button>, 'variant'> & {
+	/**
+	 * `secondary` or `ghost`, painted in the Alert's color. `link`, the
+	 * default, is deprecated: an underlined link in the Alert's text color.
+	 * Pass `secondary` or `ghost` instead.
+	 */
+	variant?: 'secondary' | 'ghost' | 'link';
+};
+
 /**
- * Link-styled button that inherits the Alert's text color. Equivalent to
- * `<Button variant="link" className="text-current" />` — consumer props
- * are spread last so every prop (including `variant` and `className`
- * beyond the default `text-current`) is overridable.
+ * Action button for an Alert. `secondary` and `ghost` render a `Button`
+ * whose text, border, hover and focus ring take the Alert's color, and
+ * that is never underlined, also when it renders an anchor through
+ * `asChild`. A plain `secondary` or `ghost` `Button` inside the Alert takes
+ * the same colors. `variant="link"`, the default, is deprecated. Takes
+ * every other `Button` prop (`size`, `disabled`, `asChild`, `onClick`…).
  *
- * @summary Link-style button that inherits the Alert color
+ * For a link inside the message, put a plain `<a>` in `Alert.Paragraph`: it
+ * is underlined in the Alert's text color. Use `Alert.Button` only for the
+ * Alert's action.
+ *
+ * @summary Alert action button (`secondary` or `ghost`) in the Alert's color
  *
  * @example
- * <Alert.Button onClick={undo}>Undo</Alert.Button>
+ * <Alert.Button variant="secondary" onClick={renew}>Renew</Alert.Button>
+ *
+ * @example
+ * <Alert.Button variant="secondary" asChild>
+ *   <Link href={agencyUrl}>Go to agency</Link>
+ * </Alert.Button>
  */
-const AlertButton = ({ className, ...rest }: ComponentProps<typeof Button>) => (
-	<Button variant="link" className={cn('text-current', className)} {...rest} />
+const AlertButton = ({ variant = 'link', className, ...rest }: AlertButtonProps) => (
+	<Button
+		variant={variant}
+		className={cn(alertButtonFocusRing, variant === 'link' && 'text-current', className)}
+		{...rest}
+	/>
 );
 
 /* --------------- Children traversal --------------- */
@@ -475,7 +533,8 @@ type AlertProps = {
  * warning, or informational. Compose it from the exposed sub-components to
  * build the layout you need: `Alert.Content` groups a `Alert.Title` and any
  * number of `Alert.Paragraph` / `Alert.ParagraphHtml`; `Alert.Actions` adds
- * trailing buttons; `Alert.Pictograms` renders a 64px illustration. Pass
+ * trailing buttons, and every `secondary` or `ghost` Button inside the Alert
+ * takes its color; `Alert.Pictograms` renders a 64px illustration. Pass
  * `onDismiss` to show a close button; `hasIcon={false}` to hide the default
  * icon; `icon` to substitute a custom icon component.
  *
@@ -504,7 +563,7 @@ type AlertProps = {
  *     <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>
  *   </Alert.Content>
  *   <Alert.Actions>
- *     <Alert.Button onClick={renew}>Renew session</Alert.Button>
+ *     <Alert.Button variant="secondary" onClick={renew}>Renew session</Alert.Button>
  *   </Alert.Actions>
  * </Alert>
  *
@@ -555,7 +614,7 @@ export const Alert = ({
 							iconOnly
 							aria-label="Dismiss"
 							// `text-current` replaces the ghost text token, so the X follows the alert's color.
-							className="text-current"
+							className={cn('text-current', alertButtonFocusRing)}
 							onClick={onDismiss}>
 							<XIcon />
 						</Button>
