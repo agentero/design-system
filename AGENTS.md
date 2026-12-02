@@ -78,7 +78,7 @@ There is no wrapper component and no size scale. A lucide icon is a plain SVG th
 | Button icon-only | `lg` 28 · `md` 20 · `sm` 16 · `xs` 12 |
 | Tag (lead/trail) | `md`/`sm` 14 · `xs` 12 — icon-only `md` 16 · `sm` 14 · `xs` 12 |
 | Avatar fallback | `lg` 28 · `md` 20 · `sm` 16 · `xs` 14 (larger sizes keep `1.5em`) |
-| Alert | `md` 20 · `sm` 16; dismiss = icon-only Button of the same size |
+| Alert | 16; dismiss = icon-only Button `sm` (16) |
 | Toast | 20; dismiss = icon-only Button `sm` (16) |
 | DropdownMenu item | leading 20 · submenu chevron 20 |
 | Field label tooltip, Combobox, Command | 20 |

@@ -28,11 +28,16 @@ import { Button } from '../button';
 import { legacyIconSelfFill } from '../icons/legacy-fill';
 
 /**
- * Style recipe for Alert using tailwind-variants. Exposes five slots
- * (`root`, `title`, `paragraph`, `content`, `icon`) and three variants
- * (`color`, `size`, `ghost`). Compound variants collapse the 8 colors ×
+ * Style recipe for Alert using tailwind-variants. Exposes six slots
+ * (`root`, `title`, `paragraph`, `content`, `iconWrapper`, `icon`) and two
+ * variants (`color`, `ghost`). Compound variants collapse the 8 colors ×
  * ghost boolean matrix into a single row per combination, so each slot's
  * color token is defined exactly once.
+ *
+ * The icon sits on the first line of text: `iconWrapper` is one line box
+ * tall at the font size of that line (the title's when there is one, the
+ * paragraph's otherwise) and shares its baseline, and the icon is centered
+ * in it.
  *
  * Exported for advanced composition (e.g., styling a custom element to
  * match an Alert slot). Prefer rendering the `Alert` component directly.
@@ -42,14 +47,18 @@ import { legacyIconSelfFill } from '../icons/legacy-fill';
 export const alertRecipe = tv({
 	slots: {
 		root: [
-			'flex items-start rounded-md',
-			'[&_[data-slot=alert-title]]:-mt-px',
+			'flex items-baseline gap-2 rounded-md px-4 py-3',
+			'[&:has([data-slot=alert-title])>[data-slot=alert-icon-wrapper]]:text-sm',
 			'[&_a]:text-current [&_a]:fill-current [&_a]:underline [&_a:hover]:no-underline'
 		],
-		title: 'font-semibold',
-		paragraph: '',
-		content: 'flex flex-col h-full self-start',
-		icon: ['shrink-0', legacyIconSelfFill]
+		title: 'text-sm font-semibold',
+		paragraph: 'text-xs',
+		content: 'flex flex-col gap-1',
+		// The zero-width space gives the wrapper a line box, and with it the baseline the root
+		// aligns to the first line of text. Generated content keeps it out of `textContent`.
+		// `String.raw` keeps one backslash in both the source Tailwind scans and the class at runtime.
+		iconWrapper: ['flex shrink-0 items-center text-xs', String.raw`before:content-['\200B']`],
+		icon: ['size-4 shrink-0', legacyIconSelfFill]
 	},
 	variants: {
 		color: {
@@ -61,22 +70,6 @@ export const alertRecipe = tv({
 			creative: {},
 			dynamic: {},
 			playful: {}
-		},
-		size: {
-			sm: {
-				root: 'px-4 py-3 gap-2',
-				title: 'text-sm',
-				paragraph: 'text-xs',
-				content: 'gap-1',
-				icon: 'size-4 mt-px'
-			},
-			md: {
-				root: 'px-8 py-6 gap-4',
-				title: 'text-lg',
-				paragraph: 'text-sm',
-				content: 'gap-2',
-				icon: 'size-5 mt-1'
-			}
 		},
 		ghost: {
 			true: { root: 'bg-transparent p-0' },
@@ -211,23 +204,10 @@ export const alertRecipe = tv({
 				root: 'text-text-alert-ghost-playful',
 				icon: 'text-icon-alert-ghost-playful'
 			}
-		},
-		{
-			size: 'sm',
-			class: {
-				root: '[&:not(:has([data-slot=alert-title]))_[data-slot=alert-paragraph]:first-of-type]:mt-0.5'
-			}
-		},
-		{
-			size: 'md',
-			class: {
-				root: '[&:not(:has([data-slot=alert-title]))_[data-slot=alert-paragraph]:first-of-type]:mt-px'
-			}
 		}
 	],
 	defaultVariants: {
 		color: 'neutral',
-		size: 'sm',
 		ghost: false
 	}
 });
@@ -243,14 +223,16 @@ type AlertSlotsStyles = ReturnType<typeof alertRecipe>;
 export type AlertColorType = NonNullable<AlertVariants['color']>;
 
 /**
- * Supported alert sizes. `sm` is the default and compact treatment; `md` is
- * the more prominent variant with larger padding and typography.
+ * Values the deprecated `size` prop still accepts. Alert has a single size,
+ * so neither value changes how it renders.
  *
- * @summary Alert size union (`sm`, `md`)
+ * @deprecated Alert has a single size; stop passing `size`.
+ * @summary Deprecated Alert size union (`sm`, `md`), ignored by Alert
  */
-export type AlertSizeType = NonNullable<AlertVariants['size']>;
+export type AlertSizeType = 'sm' | 'md';
 
 type AlertContextValue = {
+	/** @deprecated Alert has a single size; this is always `'sm'`. */
 	size: AlertSizeType;
 	slotsStyles: AlertSlotsStyles;
 	titleId: string;
@@ -260,11 +242,11 @@ type AlertContextValue = {
 const AlertContext = createContext<AlertContextValue | null>(null);
 
 /**
- * Returns the current Alert context including size, computed slot styles,
- * and the ids used for `aria-labelledby` (title) and `aria-describedby`
- * (paragraph wrapper). Must be called within an `Alert` component tree.
+ * Returns the current Alert context: the computed slot styles and the ids
+ * used for `aria-labelledby` (title) and `aria-describedby` (paragraph
+ * wrapper). Must be called within an `Alert` component tree.
  *
- * @summary Access alert context for size, slot styles, and a11y ids
+ * @summary Access alert context for slot styles and a11y ids
  */
 export const useAlert = () => {
 	const context = use(AlertContext);
@@ -290,9 +272,9 @@ const iconMapping: {
 /* --------------- Sub-components --------------- */
 
 /**
- * Renders a styled heading inside an Alert. The element inherits size from
- * the parent Alert and its id is wired to the root's `aria-labelledby`
- * so assistive tech announces the title as the accessible name.
+ * Renders a styled heading inside an Alert. Its id is wired to the root's
+ * `aria-labelledby` so assistive tech announces the title as the accessible
+ * name, and the Alert icon lines up with its first line.
  *
  * @summary Alert heading; supplies the accessible name via `aria-labelledby`
  *
@@ -317,8 +299,9 @@ const AlertTitle = ({ className, children, ...props }: ComponentProps<'h3'>) => 
 };
 
 /**
- * Renders a body paragraph inside an Alert. Inherits size from the parent
- * Alert context and contributes to the accessible description.
+ * Renders a body paragraph inside an Alert and contributes to the
+ * accessible description. Without an `Alert.Title`, the Alert icon lines up
+ * with the first line of the first paragraph.
  *
  * @summary Alert body paragraph
  *
@@ -362,9 +345,10 @@ const AlertParagraphHtml = ({
 };
 
 /**
- * Groups title and paragraph content inside an Alert. Applies the context
- * size's gap and flex column layout to keep title + paragraphs stacked
- * with consistent spacing.
+ * Groups title and paragraph content inside an Alert, stacked in a flex
+ * column with consistent spacing. When `Alert.Actions` or the dismiss
+ * button are taller than the text, the group is centered against them and
+ * the icon follows its first line.
  *
  * @summary Vertical wrapper for Alert title and paragraphs
  *
@@ -406,7 +390,8 @@ const AlertActions = ({ className, children, ...props }: ComponentProps<'div'>) 
 
 /**
  * Container for a 64×64 pictogram/illustration rendered inside an Alert.
- * Forces any `<svg>` descendant to render at 64px square.
+ * Forces any `<svg>` descendant to render at 64px square. The pictogram takes
+ * the place of the status icon, so pass `hasIcon={false}` to the Alert.
  *
  * @summary Fixed-size pictogram container for Alert
  *
@@ -414,7 +399,11 @@ const AlertActions = ({ className, children, ...props }: ComponentProps<'div'>) 
  * <Alert.Pictograms><MyIllustration /></Alert.Pictograms>
  */
 const AlertPictograms = ({ className, children, ...props }: ComponentProps<'div'>) => (
-	<div {...props} className={cn('[&_svg]:h-16! [&_svg]:w-16!', className)}>
+	<div
+		data-slot="alert-pictograms"
+		{...props}
+		// 16px to the text: the `-mr-6` takes back part of the 40px gap that also keeps the actions apart.
+		className={cn('-mr-6 [&_svg]:h-16! [&_svg]:w-16!', className)}>
 		{children}
 	</div>
 );
@@ -467,9 +456,10 @@ type AlertProps = {
 	 */
 	color?: AlertColorType;
 	/**
-	 * Size treatment. Defaults to `'sm'`.
-	 * - `sm` — compact inline alerts (1rem padding, 14/12px typography).
-	 * - `md` — prominent standalone alerts (2rem padding, 18/14px typography).
+	 * Deprecated and ignored: Alert has a single size (1rem × 0.75rem padding,
+	 * 14px title, 12px paragraph) whatever this is set to. Leave it out.
+	 *
+	 * @deprecated Alert has a single size; stop passing `size`.
 	 */
 	size?: AlertSizeType;
 	/**
@@ -500,7 +490,7 @@ type AlertProps = {
  * @summary Feedback banner with color variants, optional icon, and dismiss
  *
  * @example
- * <Alert color="success" size="sm">
+ * <Alert color="success">
  *   <Alert.Content>
  *     <Alert.Title>Policy saved</Alert.Title>
  *     <Alert.Paragraph>Your changes are live.</Alert.Paragraph>
@@ -529,12 +519,13 @@ export const Alert = ({
 	hasIcon = true,
 	icon,
 	color = 'neutral',
-	size = 'sm',
+	// Deprecated and ignored; taken out so it is not forwarded to the `<div>`.
+	size: _size,
 	ghost = false,
 	className,
 	...props
 }: PropsWithChildren<AlertProps>) => {
-	const slotsStyles = alertRecipe({ color, size, ghost });
+	const slotsStyles = alertRecipe({ color, ghost });
 	const rootId = useId();
 	const titleId = `${rootId}-title`;
 	const descId = `${rootId}-desc`;
@@ -548,7 +539,7 @@ export const Alert = ({
 	const shouldRenderIcon = icon ? true : hasIcon;
 
 	return (
-		<AlertContext value={{ size, slotsStyles, titleId, descId }}>
+		<AlertContext value={{ size: 'sm', slotsStyles, titleId, descId }}>
 			<div
 				role="alert"
 				aria-labelledby={hasTitle ? titleId : undefined}
@@ -557,14 +548,10 @@ export const Alert = ({
 				{...props}
 				className={cn(slotsStyles.root(), className)}>
 				{onDismiss && (
-					<div
-						className={cn('order-last ml-auto self-center', {
-							'pl-2.5': size === 'sm',
-							'pl-0.5': size === 'md'
-						})}>
+					<div className="order-last ml-auto self-center pl-2.5">
 						<Button
 							variant="ghost"
-							size={size}
+							size="sm"
 							iconOnly
 							aria-label="Dismiss"
 							// `text-current` replaces the ghost text token, so the X follows the alert's color.
@@ -574,8 +561,13 @@ export const Alert = ({
 						</Button>
 					</div>
 				)}
-				{shouldRenderIcon && <Icon className={slotsStyles.icon()} data-slot="alert-icon" />}
-				<div id={descId} className="flex w-full items-center gap-10">
+				{shouldRenderIcon && (
+					<span data-slot="alert-icon-wrapper" aria-hidden className={slotsStyles.iconWrapper()}>
+						<Icon className={slotsStyles.icon()} data-slot="alert-icon" />
+					</span>
+				)}
+				{/* As tall as the dismiss button at least, so a single line of text centers on it. */}
+				<div id={descId} className={cn('flex w-full items-center gap-10', onDismiss && 'min-h-8')}>
 					{children}
 				</div>
 			</div>
