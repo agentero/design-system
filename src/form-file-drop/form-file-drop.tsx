@@ -33,18 +33,22 @@ type FileValuePath<TFieldValues extends FieldValues> = FieldPathByValue<
 	FileDropValue | null | undefined
 >;
 
+// The keys an object holds beyond `FileDropValue`'s, member by member of a union.
+type ExtraKeys<TValue> = TValue extends object ? Exclude<keyof TValue, keyof FileDropValue> : never;
+
 /**
  * The paths of a form's values a `FormFileDrop` can bind to: those holding a
- * `FileDropValue` (`{ file?, url?, name? }`, or any object with those keys),
- * `null` and `undefined` included, since an empty upload starts from either. A
- * path to a string, a number or a bare `File` (which has a `name` too, so it
- * would otherwise fit) is rejected at compile time. Untyped forms
+ * `FileDropValue` (an object with no keys but `file`, `url` and `name`, all
+ * optional), `null` and `undefined` included, since an empty upload starts
+ * from either. A path to a string, a number, a bare `File` or an object with
+ * other keys (`{ name, npn }`, `{ url, isChanged }`) is rejected at compile
+ * time: a pick stores `{ file }` and would drop them. Untyped forms
  * (`FieldValues`) accept any path.
  */
 export type FormFileDropPath<TFieldValues extends FieldValues> = {
 	[TPath in FileValuePath<TFieldValues>]: 0 extends 1 & PathValue<TFieldValues, TPath>
 		? TPath
-		: Extract<PathValue<TFieldValues, TPath>, Blob> extends never
+		: [ExtraKeys<PathValue<TFieldValues, TPath>>] extends [never]
 			? TPath
 			: never;
 }[FileValuePath<TFieldValues>];
@@ -82,6 +86,8 @@ export type FormFileDropProps<
 		fileDropProps?: FormFileDropFileDropProps;
 	};
 
+const isError = (error: FieldError | undefined) => !!error;
+
 /**
  * A complete one-file upload field bound to one react-hook-form value: the
  * label, the drop zone or the file's preview, helper text and validation
@@ -98,9 +104,14 @@ export type FormFileDropProps<
  * value, so it is how an upload the user must provide is validated.
  *
  * A file `accept` turns down never reaches the value: the field shows
- * `rejectMessage` and marks the zone invalid until the next file is accepted
- * or removed. The form's errors do not hold it, so it does not stop a submit,
- * which sends the file the field still shows.
+ * `rejectMessage`, after the form's own error if there is one, and marks the
+ * zone invalid until the value changes (a pick, "Remove", `setValue`) or the
+ * form resets the field. The form's errors do not hold it, so it does not stop
+ * a submit, which sends the file the field still shows.
+ *
+ * The field is touched, and validates in the `onBlur` and `onTouched` modes,
+ * when the focus leaves it, not when it moves to "Replace file", or when a
+ * file arrives with the focus elsewhere, as a drop or a mouse pick does.
  *
  * Use it for the common case: one labelled upload in a form. For another
  * layout, compose the primitives yourself: `useController` with
@@ -131,8 +142,26 @@ export const FormFileDrop = <
 	fileDropProps,
 	...props
 }: FormFileDropProps<TFieldValues, TName, TTransformedValues>) => {
-	const { field, rootProps, shellProps } = useFormField(props);
-	const [rejection, setRejection] = useState<FieldError>();
+	const { field, fieldState, rootProps, shellProps } = useFormField(props);
+	const [focused, setFocused] = useState(false);
+
+	// A rejection touches the field and holds while the value it was about does:
+	// a new value, from the user or the form, or a reset, which untouches the
+	// field even when the value stays empty, clears it.
+	const [rejected, setRejected] = useState<{ value: unknown; error: FieldError }>();
+	const rejection =
+		fieldState.isTouched && rejected?.value === field.value ? rejected.error : undefined;
+
+	// Opening the picker or moving to "Replace file" keeps the focus inside, so
+	// only a blur out of the whole field leaves it.
+	const rootControlProps: Partial<FieldFileDropProps> = {
+		onFocus: () => setFocused(true),
+		onBlur: event => {
+			if (event.currentTarget.contains(event.relatedTarget)) return;
+			setFocused(false);
+			field.onBlur();
+		}
+	};
 
 	// `FormFileDropPath` guarantees a `FileDropValue` once the form holds one; the
 	// cast only collapses the unresolved generic.
@@ -140,23 +169,25 @@ export const FormFileDrop = <
 		name: field.name,
 		value: (field.value ?? null) as FileDropValue | null,
 		onFileChange: file => {
-			setRejection(undefined);
 			field.onChange({ file });
+			// A drop or a mouse pick never focuses the field, so nothing blurs it.
+			if (!focused) field.onBlur();
 		},
-		onFileReject: () => setRejection({ type: 'accept', message: rejectMessage }),
-		onFileRemove: removable
-			? () => {
-					setRejection(undefined);
-					field.onChange(null);
-				}
-			: undefined,
-		onBlur: field.onBlur,
+		onFileReject: () => {
+			setRejected({ value: field.value, error: { type: 'accept', message: rejectMessage } });
+			field.onBlur();
+		},
+		onFileRemove: removable ? () => field.onChange(null) : undefined,
 		ref: field.ref
 	};
 
 	return (
-		<FieldFileDrop {...rootProps} invalid={rootProps.invalid || !!rejection}>
-			<FormFieldShell {...shellProps} error={rejection ?? shellProps.error}>
+		<FieldFileDrop
+			{...mergeProps(rootControlProps, rootProps)}
+			invalid={rootProps.invalid || !!rejection}>
+			<FormFieldShell
+				{...shellProps}
+				error={rejection ? [shellProps.error, rejection].filter(isError) : shellProps.error}>
 				<FileDrop {...mergeProps(controlProps, fileDropProps ?? {})} />
 			</FormFieldShell>
 		</FieldFileDrop>

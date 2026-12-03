@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useForm } from 'react-hook-form';
+import { type UseFormProps, useForm } from 'react-hook-form';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { FormFileDrop } from '.';
@@ -103,9 +103,15 @@ type ComplianceValues = {
 
 const ComplianceForm = ({
 	w9 = null,
+	mode,
+	cancellable,
 	...args
-}: Partial<Story['args']> & { w9?: FileDropValue | null }) => {
-	const methods = useForm<ComplianceValues>({ defaultValues: { w9 } });
+}: Partial<Story['args']> & {
+	w9?: FileDropValue | null;
+	mode?: UseFormProps['mode'];
+	cancellable?: boolean;
+}) => {
+	const methods = useForm<ComplianceValues>({ defaultValues: { w9 }, mode });
 
 	return (
 		<Form.Root
@@ -122,7 +128,14 @@ const ComplianceForm = ({
 				{...args}
 				name="w9"
 			/>
-			<Button type="submit">Save</Button>
+			<div className="flex gap-2">
+				<Button type="submit">Save</Button>
+				{cancellable && (
+					<Button type="button" variant="secondary" onClick={() => methods.reset()}>
+						Cancel
+					</Button>
+				)}
+			</div>
 		</Form.Root>
 	);
 };
@@ -149,7 +162,7 @@ export const Default: Story = {
  */
 export const StoredFile: Story = {
 	args: { removable: true, required: false },
-	render: args => <ComplianceForm {...args} w9={{ url: storedW9Url, name: 'w9.pdf' }} />
+	render: args => <ComplianceForm {...args} rules={{}} w9={{ url: storedW9Url, name: 'w9.pdf' }} />
 };
 
 /**
@@ -196,9 +209,9 @@ const onFileChange = fn();
 const onFileReject = fn();
 
 /**
- * A file `accept` turns down shows `rejectMessage` and never reaches the
- * value; the next accepted file clears the message and is the one submitted.
- * The `fileDropProps` handlers run after the field's.
+ * A file `accept` turns down shows `rejectMessage` after the form's own error
+ * and never reaches the value; the next accepted file clears both and is the
+ * one submitted. The `fileDropProps` handlers run after the field's.
  */
 export const RejectsThenAccepts: Story = {
 	tags: testOnly,
@@ -213,10 +226,17 @@ export const RejectsThenAccepts: Story = {
 
 		const input = canvas.getByLabelText(/^W-9/);
 
+		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the signed W-9.');
+
 		const csv = new File(['agency,state\n'], 'agencies.csv', { type: 'text/csv' });
 		drop(canvasElement, csv);
 
-		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the W-9 as a PDF.');
+		await waitFor(() =>
+			expect(canvas.getByRole('alert')).toHaveTextContent(
+				'Upload the signed W-9.Upload the W-9 as a PDF.'
+			)
+		);
 		await expect(onFileReject).toHaveBeenCalledWith(csv);
 		await expect(input).toHaveAttribute('aria-invalid', 'true');
 		await expect(canvas.queryByTitle('File preview')).toBeNull();
@@ -271,5 +291,47 @@ export const RemovesToNull: Story = {
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ w9: null }, expect.anything()));
+	}
+};
+
+/**
+ * A reset brings the form back without the rejection, even when the value it
+ * restores is the empty one the rejection was about.
+ */
+export const ResetClearsRejection: Story = {
+	tags: testOnly,
+	render: () => <ComplianceForm cancellable />,
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		drop(canvasElement, new File(['agency,state\n'], 'agencies.csv', { type: 'text/csv' }));
+		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the W-9 as a PDF.');
+
+		await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
+
+		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
+		await expect(canvas.getByLabelText(/^W-9/)).not.toHaveAttribute('aria-invalid', 'true');
+	}
+};
+
+/**
+ * In the `onBlur` mode the field validates when the focus leaves it, and when
+ * a file is dropped, which never focuses it.
+ */
+export const ValidatesOnBlur: Story = {
+	tags: testOnly,
+	render: () => <ComplianceForm mode="onBlur" />,
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await userEvent.tab();
+		await expect(canvas.getByLabelText(/^W-9/)).toHaveFocus();
+		await userEvent.tab();
+
+		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the signed W-9.');
+
+		drop(canvasElement, pdf('w9.pdf', 'Form W-9'));
+
+		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
 	}
 };

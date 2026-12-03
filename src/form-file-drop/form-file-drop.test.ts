@@ -3,7 +3,7 @@ import { expectTypeOf, it } from 'vitest';
 
 import { type FormFileDropPath } from './index';
 
-type StoredFile = { url?: string; name?: string; file?: File; isChanged?: boolean };
+type StoredFile = { url?: string; name?: string; file?: File };
 
 type AgencyValues = {
 	w9: { file?: File; url?: string; name?: string } | null;
@@ -11,6 +11,8 @@ type AgencyValues = {
 	name: string;
 	logo: File;
 	carriers: number;
+	owner: { name: string; npn: string };
+	bond: { url?: string; name?: string; isChanged: boolean } | null;
 };
 
 it('should take only the paths holding a file value on a typed form', () => {
