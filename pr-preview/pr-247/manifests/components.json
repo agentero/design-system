@@ -4289,7 +4289,7 @@
           "{@link https://tanstack.com/table/latest TanStack Table}"
         ],
         "example": [
-          "```tsx\nimport { DataTable } from '@agentero/design-system/data-table';\nimport { createColumnHelper } from '@tanstack/react-table';\n\nconst columnHelper = createColumnHelper<User>();\nconst columns = [\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n];\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
+          "```tsx\nimport { createDataTableColumnHelper, DataTable } from '@agentero/design-system/data-table';\n\nconst columnHelper = createDataTableColumnHelper<User>();\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n]);\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
         ]
       },
       "description": "DataTable is the data-driven table compound built on TanStack Table. This\nstory shows a representative leads table: an `Applicant` column with a name +\naddress, contact info, insurance type with an icon, a sortable `Created`\ncolumn, a status badge, and hover-revealed row actions (open + a kebab menu).\nThe toolbar (search + filters) and the footer pagination are **separate\ncomponents** composed inside `ToolBar` / `Footer`.",
@@ -4298,7 +4298,7 @@
         "displayName": "DataTable.Root",
         "exportName": "DataTable",
         "filePath": "/home/runner/work/design-system/design-system/src/data-table/index.ts",
-        "description": "Root of the DataTable, the data-driven table compound built on TanStack Table\nand the `Table` primitive. It builds the TanStack table instance from\n`data`/`columns` (plus any TanStack options) and shares it with the\nsubcomponents.\n\nCompose `Root` with `ToolBar`, `Table` (headers/rows, sorting, navigation,\nempty state), and `Footer` + `Pagination`. For hand-rendered rows without\nTanStack, drop to the `Table` primitive.",
+        "description": "Root of the DataTable, the data-driven table compound built on TanStack Table\nand the `Table` primitive. It builds the TanStack table instance from\n`data`/`columns` (plus any TanStack options) and shares it with the\nsubcomponents. It registers the sorting feature and sorts on the client;\npass `manualSorting` when the server already sorted `data`. Build the\ncolumns with `createDataTableColumnHelper` so they type-check against it.\n\nCompose `Root` with `ToolBar`, `Table` (headers/rows, sorting, navigation,\nempty state), and `Footer` + `Pagination`. For hand-rendered rows without\nTanStack, drop to the `Table` primitive.",
         "jsDocTags": {
           "summary": [
             "DataTable root that builds the table instance and shares context"
@@ -4307,7 +4307,7 @@
             "{@link https://tanstack.com/table/latest TanStack Table}"
           ],
           "example": [
-            "```tsx\nimport { DataTable } from '@agentero/design-system/data-table';\nimport { createColumnHelper } from '@tanstack/react-table';\n\nconst columnHelper = createColumnHelper<User>();\nconst columns = [\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n];\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
+            "```tsx\nimport { createDataTableColumnHelper, DataTable } from '@agentero/design-system/data-table';\n\nconst columnHelper = createDataTableColumnHelper<User>();\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n]);\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
           ]
         },
         "props": {
@@ -4315,18 +4315,18 @@
             "name": "data",
             "required": true,
             "type": {
-              "name": "Lead[]"
+              "name": "readonly Lead[]"
             },
-            "description": "The data for the table to display. This array should match the type you provided to `table.setRowType<...>`. Columns can access this data via string/index or a functional accessor. When the `data` option changes reference, the table will reprocess the data.",
+            "description": "The data for the table to display. When the `data` option changes reference, the table will reprocess the data.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4334,94 +4334,128 @@
             "name": "meta",
             "required": false,
             "type": {
-              "name": "TableMeta<Lead>"
+              "name": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
             },
-            "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.",
+            "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.\n\nDeclare its type per-table via the `tableMeta` type-only slot on the\n`features` option, or globally via declaration merging on `TableMeta`.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
-          "state": {
-            "name": "state",
+          "key": {
+            "name": "key",
             "required": false,
             "type": {
-              "name": "Partial<TableState>"
+              "name": "string"
             },
-            "description": "The `state` option can be used to optionally _control_ part or all of the table state. The state you pass here will merge with and overwrite the internal automatically-managed state to produce the final state for the table. You can also listen to state changes via the `onStateChange` option.\n> Note: Any state passed in here will override both the internal state and any other `initialState` you provide.",
+            "description": "Optional key used to identify this table instance.\n\nThis is used by TanStack Table Devtools to register and select tables. It is\nnot required unless the table is passed to devtools.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
-          "onStateChange": {
-            "name": "onStateChange",
+          "debugCoreReactivityFeature": {
+            "name": "debugCoreReactivityFeature",
             "required": false,
             "type": {
-              "name": "(updater: Updater<TableState>) => void"
+              "name": "boolean"
             },
-            "description": "The `onStateChange` option can be used to optionally listen to state changes within the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
+            "description": "",
+            "defaultValue": null
           },
-          "renderFallbackValue": {
-            "name": "renderFallbackValue",
+          "debugCoreCellsFeature": {
+            "name": "debugCoreCellsFeature",
             "required": false,
             "type": {
-              "name": "any"
+              "name": "boolean"
             },
-            "description": "Value used when the desired value is not found in the data.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
+            "description": "",
+            "defaultValue": null
           },
-          "_features": {
-            "name": "_features",
+          "debugCoreColumnsFeature": {
+            "name": "debugCoreColumnsFeature",
             "required": false,
             "type": {
-              "name": "TableFeature<any>[]"
+              "name": "boolean"
             },
-            "description": "An array of extra features that you can add to the table instance.",
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreHeadersFeature": {
+            "name": "debugCoreHeadersFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreRowModelsFeature": {
+            "name": "debugCoreRowModelsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreRowsFeature": {
+            "name": "debugCoreRowsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreTablesFeature": {
+            "name": "debugCoreTablesFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugRowSortingFeature": {
+            "name": "debugRowSortingFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "atoms": {
+            "name": "atoms",
+            "required": false,
+            "type": {
+              "name": "Partial<{ sorting: Atom<SortingState>; }>"
+            },
+            "description": "Optionally, provide your own external writable atoms for individual state slices.\nWhen an atom is provided for a given slice, it takes precedence over `options.state[key]`\nand the internal base atom for that slice. Feature state update APIs write through\nthe corresponding atom updater, so external atoms are the preferred v9 ownership\nmodel for app-managed table state slices.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4434,203 +4468,13 @@
             "description": "Set this option to override any of the `autoReset...` feature options.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "columns": {
-            "name": "columns",
-            "required": true,
-            "type": {
-              "name": "ColumnDef<Lead, any>[]"
-            },
-            "description": "The array of column defs to use for the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugAll": {
-            "name": "debugAll",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output all debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugCells": {
-            "name": "debugCells",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output cell debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugColumns": {
-            "name": "debugColumns",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output column debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugHeaders": {
-            "name": "debugHeaders",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output header debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugRows": {
-            "name": "debugRows",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output row debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugTable": {
-            "name": "debugTable",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output table debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "defaultColumn": {
-            "name": "defaultColumn",
-            "required": false,
-            "type": {
-              "name": "Partial<ColumnDef<Lead, unknown>> | undefined"
-            },
-            "description": "Default column options to use for all column defs supplied to the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "getRowId": {
-            "name": "getRowId",
-            "required": false,
-            "type": {
-              "name": "(originalRow: Lead, index: number, parent?: Row<Lead> | undefined) => string"
-            },
-            "description": "This optional function is used to derive a unique ID for any given row. If not provided the rows index is used (nested rows join together with `.` using their grandparents' index eg. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity eg. a userId, taskId, database ID field, etc.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "getSubRows": {
-            "name": "getSubRows",
-            "required": false,
-            "type": {
-              "name": "(originalRow: Lead, index: number) => Lead[] | undefined"
-            },
-            "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4638,18 +4482,18 @@
             "name": "initialState",
             "required": false,
             "type": {
-              "name": "InitialTableState"
+              "name": "Partial<TableState_RowSorting>"
             },
-            "description": "Use this option to optionally pass initial state to the table. This state will be used when resetting various table states either automatically by the table (eg. `options.autoResetPageIndex`) or via functions like `table.resetRowSelection()`. Most reset function allow you optionally pass a flag to reset to a blank/default state instead of the initial state.\n\nTable state will not be reset when this object changes, which also means that the initial state object does not need to be stable.",
+            "description": "Optionally provide starting values for registered table state slices.\nFeature reset APIs use this value by default, and many reset APIs accept\n`true` to reset to that feature's blank/default state instead. Changing this\nobject later does not reset table state, so it does not need to be stable.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4657,474 +4501,151 @@
             "name": "mergeOptions",
             "required": false,
             "type": {
-              "name": "(defaultOptions: TableOptions<Lead>, options: Partial<TableOptions<Lead>>) => TableOptions<Lead>"
+              "name": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
             },
             "description": "This option is used to optionally implement the merging of table options.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
-          "enableHiding": {
-            "name": "enableHiding",
+          "state": {
+            "name": "state",
+            "required": false,
+            "type": {
+              "name": "Partial<TableState_RowSorting>"
+            },
+            "description": "Optionally provide externally managed values for individual state slices.\n\nPair each slice with its matching `on[State]Change` callback so table state\nupdates can be persisted outside the table. External atoms take precedence\nover this option when both are provided for the same slice.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "renderFallbackValue": {
+            "name": "renderFallbackValue",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "Value used when the desired value is not found in the data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Cell",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Cell",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.types.d.ts"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]"
+            },
+            "description": "The array of column defs to use for the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Columns",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Columns",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+              }
+            ]
+          },
+          "defaultColumn": {
+            "name": "defaultColumn",
+            "required": false,
+            "type": {
+              "name": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+            },
+            "description": "Default column options to use for all column defs supplied to the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Columns",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Columns",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+              }
+            ]
+          },
+          "getRowId": {
+            "name": "getRowId",
+            "required": false,
+            "type": {
+              "name": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+            },
+            "description": "This optional function is used to derive a unique ID for any given row. If not provided the row's index is used (nested rows join together with `.` using their grandparents' index e.g. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity e.g. a userId, taskId, database ID field, etc.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Rows",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Rows",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+              }
+            ]
+          },
+          "getSubRows": {
+            "name": "getSubRows",
+            "required": false,
+            "type": {
+              "name": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+            },
+            "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Rows",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Rows",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+              }
+            ]
+          },
+          "autoResetSorting": {
+            "name": "autoResetSorting",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Whether to enable column hiding. Defaults to `true`.",
+            "description": "Resets sorting to its initial state when the `data` option changes.\n\nThis is disabled by default. `autoResetAll` overrides this option when it\nis explicitly set.",
             "defaultValue": null,
             "parent": {
-              "name": "VisibilityOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "VisibilityOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
-              }
-            ]
-          },
-          "onColumnVisibilityChange": {
-            "name": "onColumnVisibilityChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<VisibilityState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnVisibility` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "VisibilityOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "VisibilityOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
-              }
-            ]
-          },
-          "onColumnOrderChange": {
-            "name": "onColumnOrderChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnOrderState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnOrder` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnOrderOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnOrdering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnOrderOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnOrdering.d.ts"
-              }
-            ]
-          },
-          "enableColumnPinning": {
-            "name": "enableColumnPinning",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables column pinning for the table. Defaults to `true`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-              }
-            ]
-          },
-          "enablePinning": {
-            "name": "enablePinning",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-              }
-            ]
-          },
-          "onColumnPinningChange": {
-            "name": "onColumnPinningChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnPinningState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnPinning` changes. This overrides the default internal state management, so you will also need to supply `state.columnPinning` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-              }
-            ]
-          },
-          "enableRowPinning": {
-            "name": "enableRowPinning",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "Enables/disables row pinning for the table. Defaults to `true`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-              }
-            ]
-          },
-          "keepPinnedRows": {
-            "name": "keepPinnedRows",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "When `false`, pinned rows will not be visible if they are filtered or paginated out of the table. When `true`, pinned rows will always be visible regardless of filtering or pagination. Defaults to `true`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-              }
-            ]
-          },
-          "onRowPinningChange": {
-            "name": "onRowPinningChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<RowPinningState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.rowPinning` changes. This overrides the default internal state management, so you will also need to supply `state.rowPinning` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-              }
-            ]
-          },
-          "getFacetedMinMaxValues": {
-            "name": "getFacetedMinMaxValues",
-            "required": false,
-            "type": {
-              "name": "(table: Table<Lead>, columnId: string) => () => [number, number] | undefined"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "FacetedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FacetedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-              }
-            ]
-          },
-          "getFacetedRowModel": {
-            "name": "getFacetedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<Lead>, columnId: string) => () => RowModel<Lead>"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "FacetedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FacetedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-              }
-            ]
-          },
-          "getFacetedUniqueValues": {
-            "name": "getFacetedUniqueValues",
-            "required": false,
-            "type": {
-              "name": "(table: Table<Lead>, columnId: string) => () => Map<any, number>"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "FacetedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FacetedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-              }
-            ]
-          },
-          "enableColumnFilters": {
-            "name": "enableColumnFilters",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables **column** filtering for all columns.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "enableFilters": {
-            "name": "enableFilters",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables all filtering for the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "filterFromLeafRows": {
-            "name": "filterFromLeafRows",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "By default, filtering is done from parent rows down (so if a parent row is filtered out, all of its children will be filtered out as well). Setting this option to `true` will cause filtering to be done from leaf rows up (which means parent rows will be included so long as one of their child or grand-child rows is also included).",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "getFilteredRowModel": {
-            "name": "getFilteredRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "If provided, this function is called **once** per table and should return a **new function** which will calculate and return the row model for the table when it's filtered.\n- For server-side filtering, this function is unnecessary and can be ignored since the server should already return the filtered row model.\n- For client-side filtering, this function is required. A default implementation is provided via any table adapter's `{ getFilteredRowModel }` export.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "manualFiltering": {
-            "name": "manualFiltering",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Disables the `getFilteredRowModel` from being used to filter data. This may be useful if your table needs to dynamically support both client-side and server-side filtering.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "maxLeafRowFilterDepth": {
-            "name": "maxLeafRowFilterDepth",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "By default, filtering is done for all rows (max depth of 100), no matter if they are root level parent rows or the child leaf rows of a parent row. Setting this option to `0` will cause filtering to only be applied to the root level parent rows, with all sub-rows remaining unfiltered. Similarly, setting this option to `1` will cause filtering to only be applied to child leaf rows 1 level deep, and so on.\n\nThis is useful for situations where you want a row's entire child hierarchy to be visible regardless of the applied filter.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "onColumnFiltersChange": {
-            "name": "onColumnFiltersChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnFiltersState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnFilters` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "filterFns": {
-            "name": "filterFns",
-            "required": false,
-            "type": {
-              "name": "Record<string, FilterFn<any>>"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "ResolvedFilterFns",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "enableGlobalFilter": {
-            "name": "enableGlobalFilter",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables **global** filtering for all columns.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-              }
-            ]
-          },
-          "getColumnCanGlobalFilter": {
-            "name": "getColumnCanGlobalFilter",
-            "required": false,
-            "type": {
-              "name": "(column: Column<Lead, unknown>) => boolean"
-            },
-            "description": "If provided, this function will be called with the column and should return `true` or `false` to indicate whether this column should be used for global filtering.\n\nThis is useful if the column can contain data that is not `string` or `number` (i.e. `undefined`).",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-              }
-            ]
-          },
-          "globalFilterFn": {
-            "name": "globalFilterFn",
-            "required": false,
-            "type": {
-              "name": "FilterFnOption<Lead> | undefined"
-            },
-            "description": "The filter function to use for global filtering.\n- A `string` referencing a built-in filter function\n- A `string` that references a custom filter functions provided via the `tableOptions.filterFns` option\n- A custom filter function",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-              }
-            ]
-          },
-          "onGlobalFilterChange": {
-            "name": "onGlobalFilterChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<any>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.globalFilter` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5134,16 +4655,16 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Enables/disables the ability to remove multi-sorts",
+            "description": "Allows multi-sort toggles to remove a column from sorting state.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5156,13 +4677,13 @@
             "description": "Enables/Disables multi-sorting for the table.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5175,13 +4696,13 @@
             "description": "Enables/Disables sorting for the table.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5191,35 +4712,16 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Enables/Disables the ability to remove sorting for the table.\n- If `true` then changing sort order will circle like: 'none' -> 'desc' -> 'asc' -> 'none' -> ...\n- If `false` then changing sort order will circle like: 'none' -> 'desc' -> 'asc' -> 'desc' -> 'asc' -> ...",
+            "description": "Enables/Disables the ability to remove sorting for the table.\n- If `true` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'none' -> ...\n- If `false` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'desc' -> 'asc' -> ...",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
-              }
-            ]
-          },
-          "getSortedRowModel": {
-            "name": "getSortedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "This function is used to retrieve the sorted row model. If using server-side sorting, this function is not required. To use client-side sorting, pass the exported `getSortedRowModel()` from your adapter to your table or implement your own.",
-            "defaultValue": null,
-            "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5232,13 +4734,13 @@
             "description": "Pass a custom function that will be used to determine if a multi-sort event should be triggered. It is passed the event from the sort toggle handler and should return `true` if the event should trigger a multi-sort.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5251,13 +4753,13 @@
             "description": "Enables manual sorting for the table. If this is `true`, you will be expected to sort your data before it is passed to the table. This is useful if you are doing server-side sorting.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5270,13 +4772,13 @@
             "description": "Set a maximum number of columns that can be multi-sorted.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5286,16 +4788,16 @@
             "type": {
               "name": "OnChangeFn<SortingState>"
             },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.sorting` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
+            "description": "Called with an updater when sorting state changes. Pair this with\n`state.sorting` when using external state; external atoms can own the slice\nwithout this callback.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5308,601 +4810,146 @@
             "description": "If `true`, all sorts will default to descending as their first toggle state.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
-          "sortingFns": {
-            "name": "sortingFns",
+          "debugAll": {
+            "name": "debugAll",
             "required": false,
             "type": {
-              "name": "Record<string, SortingFn<any>>"
+              "name": "boolean"
             },
             "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ResolvedSortingFns",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "enableGrouping": {
-            "name": "enableGrouping",
+          "debugCache": {
+            "name": "debugCache",
             "required": false,
             "type": {
               "name": "boolean"
-            },
-            "description": "Enables/disables grouping for the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "getGroupedRowModel": {
-            "name": "getGroupedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "Returns the row model after grouping has taken place, but no further.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "groupedColumnMode": {
-            "name": "groupedColumnMode",
-            "required": false,
-            "type": {
-              "name": "false | \"reorder\" | \"remove\" | undefined"
-            },
-            "description": "Grouping columns are automatically reordered by default to the start of the columns list. If you would rather remove them or leave them as-is, set the appropriate mode here.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "manualGrouping": {
-            "name": "manualGrouping",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables manual grouping. If this option is set to `true`, the table will not automatically group rows using `getGroupedRowModel()` and instead will expect you to manually group the rows before passing them to the table. This is useful if you are doing server-side grouping and aggregation.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "onGroupingChange": {
-            "name": "onGroupingChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<GroupingState>"
-            },
-            "description": "If this function is provided, it will be called when the grouping state changes and you will be expected to manage the state yourself. You can pass the managed state back to the table via the `tableOptions.state.grouping` option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "aggregationFns": {
-            "name": "aggregationFns",
-            "required": false,
-            "type": {
-              "name": "Record<string, AggregationFn<any>>"
             },
             "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ResolvedAggregationFns",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "autoResetExpanded": {
-            "name": "autoResetExpanded",
+          "debugCells": {
+            "name": "debugCells",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enable this setting to automatically reset the expanded state of the table when expanding state changes.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "enableExpanding": {
-            "name": "enableExpanding",
+          "debugColumns": {
+            "name": "debugColumns",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enable/disable expanding for all rows.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "getExpandedRowModel": {
-            "name": "getExpandedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "This function is responsible for returning the expanded row model. If this function is not provided, the table will not expand rows. You can use the default exported `getExpandedRowModel` function to get the expanded row model or implement your own.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "getIsRowExpanded": {
-            "name": "getIsRowExpanded",
-            "required": false,
-            "type": {
-              "name": "(row: Row<Lead>) => boolean"
-            },
-            "description": "If provided, allows you to override the default behavior of determining whether a row is currently expanded.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "getRowCanExpand": {
-            "name": "getRowCanExpand",
-            "required": false,
-            "type": {
-              "name": "(row: Row<Lead>) => boolean"
-            },
-            "description": "If provided, allows you to override the default behavior of determining whether a row can be expanded.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "manualExpanding": {
-            "name": "manualExpanding",
+          "debugHeaders": {
+            "name": "debugHeaders",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enables manual row expansion. If this is set to `true`, `getExpandedRowModel` will not be used to expand rows and you would be expected to perform the expansion in your own data model. This is useful if you are doing server-side expansion.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "onExpandedChange": {
-            "name": "onExpandedChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ExpandedState>"
-            },
-            "description": "This function is called when the `expanded` table state changes. If a function is provided, you will be responsible for managing this state on your own. To pass the managed state back to the table, use the `tableOptions.state.expanded` option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "paginateExpandedRows": {
-            "name": "paginateExpandedRows",
+          "debugRows": {
+            "name": "debugRows",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "If `true` expanded rows will be paginated along with the rest of the table (which means expanded rows may span multiple pages). If `false` expanded rows will not be considered for pagination (which means expanded rows will always render on their parents page. This also means more rows will be rendered than the set page size)",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "columnResizeMode": {
-            "name": "columnResizeMode",
-            "required": false,
-            "type": {
-              "name": "enum",
-              "raw": "\"onChange\" | \"onEnd\"",
-              "value": [
-                {
-                  "value": "\"onChange\""
-                },
-                {
-                  "value": "\"onEnd\""
-                }
-              ]
-            },
-            "description": "Determines when the columnSizing state is updated. `onChange` updates the state when the user is dragging the resize handle. `onEnd` updates the state when the user releases the resize handle.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "enableColumnResizing": {
-            "name": "enableColumnResizing",
+          "debugTable": {
+            "name": "debugTable",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enables or disables column resizing for the column.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "columnResizeDirection": {
-            "name": "columnResizeDirection",
-            "required": false,
-            "type": {
-              "name": "enum",
-              "raw": "\"ltr\" | \"rtl\"",
-              "value": [
-                {
-                  "value": "\"ltr\""
-                },
-                {
-                  "value": "\"rtl\""
-                }
-              ]
-            },
-            "description": "Enables or disables right-to-left support for resizing the column. defaults to 'ltr'.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "onColumnSizingChange": {
-            "name": "onColumnSizingChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnSizingState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnSizing` changes. This overrides the default internal state management, so you will also need to supply `state.columnSizing` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "onColumnSizingInfoChange": {
-            "name": "onColumnSizingInfoChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnSizingInfoState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnSizingInfo` changes. This overrides the default internal state management, so you will also need to supply `state.columnSizingInfo` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "autoResetPageIndex": {
-            "name": "autoResetPageIndex",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "If set to `true`, pagination will be reset to the first page when page-altering state changes eg. `data` is updated, filters change, grouping changes, etc.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "getPaginationRowModel": {
-            "name": "getPaginationRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "Returns the row model after pagination has taken place, but no further.\n\nPagination columns are automatically reordered by default to the start of the columns list. If you would rather remove them or leave them as-is, set the appropriate mode here.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "manualPagination": {
-            "name": "manualPagination",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables manual pagination. If this option is set to `true`, the table will not automatically paginate rows using `getPaginationRowModel()` and instead will expect you to manually paginate the rows before passing them to the table. This is useful if you are doing server-side pagination and aggregation.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "onPaginationChange": {
-            "name": "onPaginationChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<PaginationState>"
-            },
-            "description": "If this function is provided, it will be called when the pagination state changes and you will be expected to manage the state yourself. You can pass the managed state back to the table via the `tableOptions.state.pagination` option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "pageCount": {
-            "name": "pageCount",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "When manually controlling pagination, you can supply a total `pageCount` value to the table if you know it (Or supply a `rowCount` and `pageCount` will be calculated). If you do not know how many pages there are, you can set this to `-1`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "rowCount": {
-            "name": "rowCount",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "When manually controlling pagination, you can supply a total `rowCount` value to the table if you know it. The `pageCount` can be calculated from this value and the `pageSize`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "enableMultiRowSelection": {
-            "name": "enableMultiRowSelection",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "- Enables/disables multiple row selection for all rows in the table OR\n- A function that given a row, returns whether to enable/disable multiple row selection for that row's children/grandchildren",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-              }
-            ]
-          },
-          "enableRowSelection": {
-            "name": "enableRowSelection",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "- Enables/disables row selection for all rows in the table OR\n- A function that given a row, returns whether to enable/disable row selection for that row",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-              }
-            ]
-          },
-          "enableSubRowSelection": {
-            "name": "enableSubRowSelection",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "Enables/disables automatic sub-row selection when a parent row is selected, or a function that enables/disables automatic sub-row selection for each row.\n(Use in combination with expanding or grouping features)",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-              }
-            ]
-          },
-          "onRowSelectionChange": {
-            "name": "onRowSelectionChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<RowSelectionState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.rowSelection` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
@@ -6018,7 +5065,7 @@
         {
           "id": "components-datatable--leads",
           "name": "Leads",
-          "snippet": "const Leads = () => {\n    const [sorting, setSorting] = useState<SortingState>([]);\n    const [page, setPage] = useState(1);\n    const [search, setSearch] = useState('');\n\n    const data = useMemo(\n        () => LEADS.filter(l => l.contact.toLowerCase().includes(search.toLowerCase())),\n        [search]\n    );\n\n    return (\n        <DataTable.Root\n            data={data}\n            columns={columns}\n            state={{ sorting }}\n            onSortingChange={setSorting}\n            getSortedRowModel={getSortedRowModel()}\n            enableSortingRemoval={false}\n            rowHref={lead => `/leads/${lead.leadId}`}>\n            <DataTable.ToolBar>\n                <input\n                    value={search}\n                    onChange={e => setSearch(e.target.value)}\n                    placeholder=\"Search...\"\n                    aria-label=\"Search leads\"\n                    className=\"h-8 w-60 rounded-md border border-border-default-base-primary px-3 text-sm outline-none\"\n                />\n                <Button variant=\"secondary\" size=\"sm\">\n                    Filters\n                </Button>\n            </DataTable.ToolBar>\n\n            <DataTable.Table aria-label=\"Leads\" />\n\n            <DataTable.Footer>\n                <Pagination\n                    totalCount={LEADS.length}\n                    currentPage={page}\n                    pageSize={10}\n                    onPageChange={setPage}\n                />\n            </DataTable.Footer>\n        </DataTable.Root>\n    );\n};",
+          "snippet": "const Leads = () => {\n    const [sorting, setSorting] = useState<SortingState>([]);\n    const [page, setPage] = useState(1);\n    const [search, setSearch] = useState('');\n\n    const data = useMemo(\n        () => LEADS.filter(l => l.contact.toLowerCase().includes(search.toLowerCase())),\n        [search]\n    );\n\n    return (\n        <DataTable.Root\n            data={data}\n            columns={columns}\n            state={{ sorting }}\n            onSortingChange={setSorting}\n            enableSortingRemoval={false}\n            rowHref={lead => `/leads/${lead.leadId}`}>\n            <DataTable.ToolBar>\n                <input\n                    value={search}\n                    onChange={e => setSearch(e.target.value)}\n                    placeholder=\"Search...\"\n                    aria-label=\"Search leads\"\n                    className=\"h-8 w-60 rounded-md border border-border-default-base-primary px-3 text-sm outline-none\"\n                />\n                <Button variant=\"secondary\" size=\"sm\">\n                    Filters\n                </Button>\n            </DataTable.ToolBar>\n\n            <DataTable.Table aria-label=\"Leads\" />\n\n            <DataTable.Footer>\n                <Pagination\n                    totalCount={LEADS.length}\n                    currentPage={page}\n                    pageSize={10}\n                    onPageChange={setPage}\n                />\n            </DataTable.Footer>\n        </DataTable.Root>\n    );\n};",
           "description": "A leads-table composition: sortable `Created` column, a status badge, row\nnavigation via `rowHref`, hover-revealed actions, a search input + filters in\nthe toolbar, and pagination in the footer.",
           "summary": "Representative leads table composition"
         },
@@ -16779,6 +15826,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 4235
+    "durationMs": 5465
   }
 }
