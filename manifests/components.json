@@ -8426,6 +8426,383 @@
       ],
       "import": "import { Button, Field, Form, FormCheckbox } from '@agentero/design-system';"
     },
+    "components-formfiledrop": {
+      "id": "components-formfiledrop",
+      "name": "FormFileDrop",
+      "path": "./src/form-file-drop/form-file-drop.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Upload zone, label, description and error bound to one react-hook-form file value"
+        ],
+        "example": [
+          "<FormFileDrop\n  name=\"w9\"\n  label=\"W-9\"\n  required\n  rules={{ required: 'Upload the signed W-9.' }}\n  rejectMessage=\"Upload the W-9 as a PDF.\"\n  fileDropProps={{ accept: 'application/pdf' }}\n/>"
+        ]
+      },
+      "description": "FormFileDrop is a complete one-file upload field bound to one\nreact-hook-form value: the label, the drop zone or the file's preview,\nhelper text and validation error, laid out as in `FieldFileDrop` and wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`; `required`, `invalid` and the error reach the label, the zone and\nthe message with no ids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.",
+      "summary": "Upload zone, label, description and error bound to one react-hook-form file value",
+      "reactComponentMeta": {
+        "displayName": "FormFileDrop",
+        "exportName": "FormFileDrop",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-file-drop/index.ts",
+        "description": "A complete one-file upload field bound to one react-hook-form value: the\nlabel, the drop zone or the file's preview, helper text and validation\nerror, wired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a `FileDropValue` (`FormFileDropPath`). The `required`, `invalid` and\nerror states reach the label, the zone and the message with no ids written\nby hand.\n\nThe layout is [FieldFileDrop](?path=/docs/components-fieldfiledrop--docs)'s:\nthe label over the box. The form's value is the file shown: start it from a\nstored file's `{ url, name }`, and a pick or a drop stores `{ file }`;\n\"Remove\" (`removable`) stores `null`. `rules.required` fails on an empty\nvalue, so it is how an upload the user must provide is validated.\n\nA file `accept` turns down never reaches the value: the field shows\n`rejectMessage`, after the form's own error if there is one, and marks the\nzone invalid until the value changes (a pick, \"Remove\", `setValue`) or the\nform resets the field. The form's errors do not hold it, so it does not stop\na submit, which sends the file the field still shows.\n\nThe field is touched, and validates in the `onBlur` and `onTouched` modes,\nwhen the focus leaves it, not when it moves to \"Replace file\", or when a\nfile arrives with the focus elsewhere, as a drop or a mouse pick does.\n\nUse it for the common case: one labelled upload in a form. For another\nlayout, compose the primitives yourself: `useController` with\n`FieldFileDrop`, `FileDrop`, `Label`, `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Upload zone, label, description and error bound to one react-hook-form file value"
+          ],
+          "example": [
+            "<FormFileDrop\n  name=\"w9\"\n  label=\"W-9\"\n  required\n  rules={{ required: 'Upload the signed W-9.' }}\n  rejectMessage=\"Upload the W-9 as a PDF.\"\n  fileDropProps={{ accept: 'application/pdf' }}\n/>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"w9\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"w9\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rejectMessage": {
+            "name": "rejectMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The message shown when `accept` turns a file down. Defaults to \"This\nfile type isn't accepted.\"; name the formats the field takes when the\nlist under the prompt is hidden.",
+            "defaultValue": {
+              "value": "\"This file type isn't accepted.\""
+            },
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          },
+          "removable": {
+            "name": "removable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds a \"Remove\" button next to \"Replace file\", which sets the value to\n`null` and brings the drop zone back. Without it a file can only be\nreplaced.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          },
+          "fileDropProps": {
+            "name": "fileDropProps",
+            "required": false,
+            "type": {
+              "name": "FormFileDropFileDropProps"
+            },
+            "description": "Everything else the `FileDrop` should receive: `accept`, `className`,\n`previewLoading`, an alternative source as `children`… Handlers such as\n`onFileChange` and `onFileReject` run after the field's, which are\nalready wired, and `aria-describedby` ids join the ones the field wires.\nThe rest is owned elsewhere, so it is left out: the field sets `id`\n(choose it with `controlId`) and names the zone with its `label`;\nreact-hook-form sets `name` and `value` (start it in `useForm`'s\n`defaultValues`); `removable` adds the \"Remove\" button; `disabled`,\n`required` and `readOnly` are props of `FormFileDrop`, so the label and\nthe root follow them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formfiledrop--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ComplianceForm\n    name=\"w9\"\n    label=\"W-9\"\n    description=\"Signed in the last 12 months.\"\n    rejectMessage=\"Upload the W-9 as a PDF.\"\n    removable={false}\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false} />;",
+          "description": "The field consumers write: a `name`, a `label`, the formats in\n`fileDropProps.accept`, the message for a file they turn down and the\nvalidation rule. `rules.required` fails while the zone is empty, so saving\nwith no file renders the error and marks the zone invalid.",
+          "summary": "Upload the user must provide, validating on submit"
+        },
+        {
+          "id": "components-formfiledrop--stored-file",
+          "name": "Stored File",
+          "snippet": "const StoredFile = () => <ComplianceForm\n    name=\"w9\"\n    label=\"W-9\"\n    description=\"Signed in the last 12 months.\"\n    rejectMessage=\"Upload the W-9 as a PDF.\"\n    removable\n    required={false}\n    optional={false}\n    disabled={false}\n    readOnly={false}\n    rules={{}}\n    w9={{ url: storedW9Url, name: 'w9.pdf' }} />;",
+          "description": "A form editing a stored record starts the value from the file's `url` and\n`name`, and the field previews it. With `removable` a \"Remove\" button sits\nnext to \"Replace file\": it stores `null` and brings the drop zone back.",
+          "summary": "Stored file previewed, with Replace and Remove"
+        }
+      ],
+      "import": "import { Button, Form, FormFileDrop } from '@agentero/design-system';"
+    },
     "components-formnumber": {
       "id": "components-formnumber",
       "name": "FormNumber",
@@ -16402,6 +16779,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 6112
+    "durationMs": 5646
   }
 }
