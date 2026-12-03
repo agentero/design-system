@@ -226,12 +226,9 @@ in `agentero/mono` render `isHidden ? FieldPassword : FieldText`. The same
 switch works here, `isHidden ? FormPassword : FormText`: both take the same
 field props, and an `inputProps` with `autoComplete` and without `type` fits
 both. That holds for `CarrierCredentialsFormFields`, whose values are a flat
-`Record<string, string>`. `AgenteroCredentialsStateFields` does not compile
-yet: its values are nested, `Record<string, Record<string, string>>`, and the
-path type every `Form<X>` entry shares rejects any path into a nested record
-with string keys (``name={`${state}.${name}`}`` resolves to `never`), with
-`FormText` as well. Keep that call site on the legacy fields until the path
-type accepts it.
+`Record<string, string>`, and for `AgenteroCredentialsStateFields`, whose
+values are nested, `Record<string, Record<string, string>>`: a typed form
+accepts ``name={`${state}.${name}`}`` there too.
 
 **Password inputs wired by hand.** Besides `FieldPassword`, both monos spread
 `register` into a bare `InputPassword` next to their own `Label` and error

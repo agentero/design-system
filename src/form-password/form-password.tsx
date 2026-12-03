@@ -1,10 +1,16 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	type FormControlProps,
+	FormFieldShell,
+	type FormFieldProps,
+	type FormStringPath,
+	useFormField
+} from '../form/form-field';
 import { InputPassword, type InputPasswordProps } from '../input-password';
 
 /**
@@ -17,19 +23,7 @@ import { InputPassword, type InputPasswordProps } from '../input-password';
  * state. `aria-describedby` stays open: its ids join the ones the field wires
  * rather than replacing them.
  */
-export type FormPasswordInputProps = Omit<
-	InputPasswordProps,
-	| 'id'
-	| 'name'
-	| 'value'
-	| 'defaultValue'
-	| 'ref'
-	| 'disabled'
-	| 'required'
-	| 'readOnly'
-	| 'aria-invalid'
-	| 'autoComplete'
-> & {
+export type FormPasswordInputProps = Omit<FormControlProps<InputPasswordProps>, 'autoComplete'> & {
 	/**
 	 * Required: no value is safe for every password field. `current-password`
 	 * on sign-in and for the current password in a change form, `new-password`
@@ -46,10 +40,7 @@ export type FormPasswordInputProps = Omit<
  * object is rejected at compile time. Untyped forms (`FieldValues`) accept any
  * path.
  */
-export type FormPasswordPath<TFieldValues extends FieldValues> = FieldPathByValue<
-	TFieldValues,
-	string | null | undefined
->;
+export type FormPasswordPath<TFieldValues extends FieldValues> = FormStringPath<TFieldValues>;
 
 export type FormPasswordProps<
 	TFieldValues extends FieldValues = FieldValues,

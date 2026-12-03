@@ -1,10 +1,16 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	type FormControlProps,
+	FormFieldShell,
+	type FormFieldProps,
+	type FormStringPath,
+	useFormField
+} from '../form/form-field';
 import { Input, type InputProps } from '../input';
 
 /**
@@ -19,18 +25,7 @@ import { Input, type InputProps } from '../input';
  * following. `aria-describedby` stays open: its ids join the ones the field
  * wires rather than replacing them.
  */
-export type FormTextInputProps = Omit<
-	InputProps,
-	| 'id'
-	| 'name'
-	| 'value'
-	| 'defaultValue'
-	| 'ref'
-	| 'disabled'
-	| 'required'
-	| 'readOnly'
-	| 'aria-invalid'
->;
+export type FormTextInputProps = FormControlProps<InputProps>;
 
 /**
  * The paths of a form's values a `FormText` can bind to: those holding a
@@ -39,10 +34,7 @@ export type FormTextInputProps = Omit<
  * object is rejected at compile time; it belongs to the `Form<X>` of that
  * value type. Untyped forms (`FieldValues`) accept any path.
  */
-export type FormTextPath<TFieldValues extends FieldValues> = FieldPathByValue<
-	TFieldValues,
-	string | null | undefined
->;
+export type FormTextPath<TFieldValues extends FieldValues> = FormStringPath<TFieldValues>;
 
 export type FormTextProps<
 	TFieldValues extends FieldValues = FieldValues,
