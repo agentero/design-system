@@ -137,8 +137,11 @@ type FormFieldPartsProps = Pick<
 	FormFieldProps,
 	'label' | 'description' | 'tooltip' | 'tooltipSide' | 'optional'
 > & {
-	/** The field's error, from `useController`'s `fieldState`. */
-	error?: FieldError;
+	/**
+	 * The field's error, from `useController`'s `fieldState`. A list renders
+	 * every message, for an entry with an error of its own besides the form's.
+	 */
+	error?: FieldError | FieldError[];
 };
 
 // The label and the messages every `Form<X>` field renders, in one place so a
@@ -152,7 +155,7 @@ const FormFieldLabel = ({ label, tooltip, tooltipSide, optional }: FormFieldPart
 const FormFieldMessages = ({ description, error }: FormFieldPartsProps) => (
 	<>
 		{description && <Field.Description>{description}</Field.Description>}
-		<Field.Error errors={error ? [error] : undefined} />
+		<Field.Error errors={error ? [error].flat() : undefined} />
 	</>
 );
 
