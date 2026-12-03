@@ -28,9 +28,13 @@ import { Field, type FieldLabelProps } from '../field';
 // nothing absorbs them. Same depth limit (10) and same leaves as
 // react-hook-form; the `Extract` keeps the result inside `FieldPath<T>`, which
 // also stops a recursive type where react-hook-form does.
-type PrevDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+//
+// The three helpers are exported so the declaration emit can name them: left
+// local, it inlines their expansion into each entry's `.d.ts` and runs out of
+// memory (TS7056).
+export type PrevDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8];
 
-type PathsByValueStep<K extends string, TValue, V, D extends number> =
+export type PathsByValueStep<K extends string, TValue, V, D extends number> =
 	IsAny<TValue> extends true
 		? `${K}` | `${K}.${string}`
 		: [TValue] extends [V]
@@ -39,7 +43,7 @@ type PathsByValueStep<K extends string, TValue, V, D extends number> =
 				? never
 				: `${K}.${PathsByValue<TValue, V, PrevDepth[D]>}`;
 
-type PathsByValue<T, V, D extends number = 9> = [D] extends [never]
+export type PathsByValue<T, V, D extends number = 9> = [D] extends [never]
 	? never
 	: T extends ReadonlyArray<infer TItem>
 		? number extends T['length']
