@@ -22,6 +22,7 @@ wiring `useController` yourself.
 | `FieldText`                        | `FormText` from `@agentero/design-system/form-text`         |
 | `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`           |
 | `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`     |
+| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`   |
 | `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
 | `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
 | Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
@@ -194,6 +195,41 @@ amount: z.string()
   `inputProps.maxNumber` or with a `validate` rule that strips the commas:
   `validate: value => Number(value.replaceAll(',', '')) >= 100 || 'Enter at least 100.'`.
   A plain `Number(value)` is `NaN` on `"1,000"` too.
+
+## `FieldInteger` → `FormInteger`
+
+`FormInteger` is `FormText` with an `InputInteger` in place of the `Input`.
+Unlike the other text fields it stores a **number**: `1234`, or `null` once
+the field is emptied.
+
+| Legacy                                 | Here                        | Note                                                                               |
+| -------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| `registerOptions` with `valueAsNumber` | —                           | drop it: the field already stores a number                                         |
+| `registerOptions` with `setValueAs`    | —                           | drop it: an empty field stores `null`; map it in the schema if the form needs more |
+| other `registerOptions`                | `rules`                     | `min` and `max` compare the number                                                 |
+| `maxValue`                             | `inputProps.maxNumber`      | blocks the keystroke, as the legacy key filter did                                 |
+| `minValue`                             | `rules.min`                 | drop it when it is `0`: the field takes no minus sign                              |
+| `defaultValue`                         | `useForm`'s `defaultValues` | a number or `null`                                                                 |
+| `placeholder`, `autoFocus`             | `inputProps`                |                                                                                    |
+| `size`                                 | `inputProps.size`           | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`                 |
+| `type`                                 | —                           | drop it: the input is a text field with a digits-only keypad                       |
+| `displayErrorMessage={false}`          | —                           | not in v1, as for `FormText`                                                       |
+
+**Stored value.** The path must hold a number (`FormIntegerPath`): type it
+`number | null`, or `number` when the form always starts it. A legacy call
+site that stored the text (no `valueAsNumber`) changes its type and its
+schema: `z.string()` becomes `z.number()`, and the submit stops parsing.
+`rules.required` fails on `null` and passes on `0`.
+
+**What changes.**
+
+- The input is a text field, not `type="number"`: a mouse wheel no longer
+  changes the value, and the browser's spinner is gone.
+- A minus sign, a decimal point, an exponent and a comma are ignored, as the
+  legacy key filter did, also when pasted.
+- Zeros typed in front are dropped once the field loses focus (`007` → `7`).
+- `inputProps.thousandSeparator` groups the digits on screen; the form still
+  stores the number.
 
 ## `FieldPassword` → `FormPassword`
 
