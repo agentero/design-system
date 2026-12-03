@@ -299,25 +299,25 @@
           "Feedback banner with color variants, optional icon, and dismiss"
         ],
         "example": [
-          "<Alert color=\"success\" size=\"sm\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
-          "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
+          "<Alert color=\"success\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
+          "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button variant=\"secondary\" onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
           "<Alert color=\"danger\" ghost>\n  <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>"
         ]
       },
-      "description": "Alert surfaces feedback about outcomes or state changes — success, danger,\nwarning, or info. Compose it from `Alert.Content`, `Alert.Title`,\n`Alert.Paragraph`, `Alert.Actions`, and `Alert.Button` to build the layout\nyour flow needs. Eight colors, two sizes, and a ghost mode cover most\nfeedback scenarios.",
+      "description": "Alert surfaces feedback about outcomes or state changes — success, danger,\nwarning, or info. Compose it from `Alert.Content`, `Alert.Title`,\n`Alert.Paragraph`, `Alert.Actions`, and `Alert.Button` to build the layout\nyour flow needs. Eight colors and a ghost mode cover most feedback\nscenarios. The icon lines up with the first line of text, and actions and\nthe dismiss button center against the text.",
       "summary": "Feedback banner with color variants, optional icon, and dismiss",
       "reactComponentMeta": {
         "displayName": "Alert",
         "exportName": "Alert",
         "filePath": "/home/runner/work/design-system/design-system/src/alert/alert.tsx",
-        "description": "Alert surfaces feedback about an outcome or state change — success, error,\nwarning, or informational. Compose it from the exposed sub-components to\nbuild the layout you need: `Alert.Content` groups a `Alert.Title` and any\nnumber of `Alert.Paragraph` / `Alert.ParagraphHtml`; `Alert.Actions` adds\ntrailing buttons; `Alert.Pictograms` renders a 64px illustration. Pass\n`onDismiss` to show a close button; `hasIcon={false}` to hide the default\nicon; `icon` to substitute a custom icon component.\n\nAccessibility: the root carries `role=\"alert\"`; `aria-labelledby` points at\nthe rendered `Alert.Title` (when present) and `aria-describedby` at the\nparagraph wrapper. Multiple Alerts on the same page receive unique ids via\n`useId()`. The dismiss control has an accessible name of `Dismiss`.\n\nDo **not** use Alert for transient toast notifications (use a Toast\ncomponent) or for large error pages (use a dedicated empty-state).",
+        "description": "Alert surfaces feedback about an outcome or state change — success, error,\nwarning, or informational. Compose it from the exposed sub-components to\nbuild the layout you need: `Alert.Content` groups a `Alert.Title` and any\nnumber of `Alert.Paragraph` / `Alert.ParagraphHtml`; `Alert.Actions` adds\ntrailing buttons, and every `secondary` or `ghost` Button inside the Alert\ntakes its color; `Alert.Pictograms` renders a 64px illustration. Pass\n`onDismiss` to show a close button; `hasIcon={false}` to hide the default\nicon; `icon` to substitute a custom icon component.\n\nAccessibility: the root carries `role=\"alert\"`; `aria-labelledby` points at\nthe rendered `Alert.Title` (when present) and `aria-describedby` at the\nparagraph wrapper. Multiple Alerts on the same page receive unique ids via\n`useId()`. The dismiss control has an accessible name of `Dismiss`.\n\nDo **not** use Alert for transient toast notifications (use a Toast\ncomponent) or for large error pages (use a dedicated empty-state).",
         "jsDocTags": {
           "summary": [
             "Feedback banner with color variants, optional icon, and dismiss"
           ],
           "example": [
-            "<Alert color=\"success\" size=\"sm\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
-            "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
+            "<Alert color=\"success\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
+            "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button variant=\"secondary\" onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
             "<Alert color=\"danger\" ghost>\n  <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>"
           ]
         },
@@ -448,10 +448,8 @@
                 }
               ]
             },
-            "description": "Size treatment. Defaults to `'sm'`.\n- `sm` — compact inline alerts (1rem padding, 14/12px typography).\n- `md` — prominent standalone alerts (2rem padding, 18/14px typography).",
-            "defaultValue": {
-              "value": "'sm'"
-            },
+            "description": "Deprecated and ignored: Alert has a single size (1rem × 0.75rem padding,\n14px title, 12px paragraph) whatever this is set to. Leave it out.",
+            "defaultValue": null,
             "parent": {
               "name": "AlertProps",
               "fileName": "src/alert/alert.tsx"
@@ -490,149 +488,163 @@
         {
           "id": "components-alert--default",
           "name": "Default",
-          "snippet": "const Default = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
-          "description": "Args-controlled playground. Toggle `color`, `size`, `ghost`, `hasIcon`, and\n`onDismiss` from the Controls panel to explore every visual combination.",
+          "snippet": "const Default = () => <Alert\n    color=\"neutral\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "description": "Args-controlled playground. Toggle `color`, `ghost`, `hasIcon`, and\n`onDismiss` from the Controls panel to explore every visual combination.",
           "summary": "Default args playground for Alert"
         },
         {
           "id": "components-alert--neutral",
           "name": "Neutral",
-          "snippet": "const Neutral = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Neutral = () => <Alert\n    color=\"neutral\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Neutral color is the default and carries no strong semantic signal — use it\nfor generic inline information.",
           "summary": "Neutral color (default)"
         },
         {
           "id": "components-alert--success",
           "name": "Success",
-          "snippet": "const Success = () => <Alert\n    color=\"success\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Success = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Success color confirms a positive outcome — saved record, completed task,\nhealthy state.",
           "summary": "Success color for positive outcomes"
         },
         {
           "id": "components-alert--danger",
           "name": "Danger",
-          "snippet": "const Danger = () => <Alert\n    color=\"danger\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Danger = () => <Alert\n    color=\"danger\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Danger color flags errors and destructive outcomes that require the user's\nattention.",
           "summary": "Danger color for errors and destructive outcomes"
         },
         {
           "id": "components-alert--warning",
           "name": "Warning",
-          "snippet": "const Warning = () => <Alert\n    color=\"warning\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Warning = () => <Alert\n    color=\"warning\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Warning color signals caution — the user should review before proceeding.",
           "summary": "Warning color for cautionary feedback"
         },
         {
           "id": "components-alert--info",
           "name": "Info",
-          "snippet": "const Info = () => <Alert\n    color=\"info\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Info = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Info color highlights tips, hints, or secondary informational content.",
           "summary": "Info color for informational highlights"
         },
         {
           "id": "components-alert--creative",
           "name": "Creative",
-          "snippet": "const Creative = () => <Alert\n    color=\"creative\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Creative = () => <Alert\n    color=\"creative\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Creative color uses a brand-aligned purple accent for marketing or\nonboarding moments.",
           "summary": "Creative brand accent color"
         },
         {
           "id": "components-alert--dynamic",
           "name": "Dynamic",
-          "snippet": "const Dynamic = () => <Alert\n    color=\"dynamic\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Dynamic = () => <Alert\n    color=\"dynamic\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Dynamic color uses a brand-aligned orange accent for activity or\nmomentum-focused content.",
           "summary": "Dynamic brand accent color"
         },
         {
           "id": "components-alert--playful",
           "name": "Playful",
-          "snippet": "const Playful = () => <Alert\n    color=\"playful\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Playful = () => <Alert\n    color=\"playful\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Playful color uses a brand-aligned pink accent for lighter or celebratory\ncontent.",
           "summary": "Playful brand accent color"
         },
         {
           "id": "components-alert--ghost",
           "name": "Ghost",
-          "snippet": "const Ghost = () => <Alert\n    color=\"danger\"\n    size=\"sm\"\n    ghost\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Ghost = () => <Alert color=\"danger\" ghost hasIcon onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Ghost mode removes the background and padding so the alert blends inline\nwith surrounding text (e.g., form field errors). Colors switch to the ghost\ntoken ramp for lower visual weight.",
           "summary": "Ghost mode for inline, low-emphasis alerts"
         },
         {
-          "id": "components-alert--small-size",
-          "name": "Small Size",
-          "snippet": "const SmallSize = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
-          "description": "Small size (default) uses compact padding and 14/12px typography — suitable\nfor inline alerts inside forms, tables, or cards.",
-          "summary": "Small size (default, compact)"
-        },
-        {
-          "id": "components-alert--medium-size",
-          "name": "Medium Size",
-          "snippet": "const MediumSize = () => <Alert\n    color=\"neutral\"\n    size=\"md\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
-          "description": "Medium size uses larger padding and 18/14px typography — suitable for\nstandalone alerts in empty states, modals, or dedicated feedback regions.",
-          "summary": "Medium size (prominent, standalone)"
-        },
-        {
           "id": "components-alert--with-dismiss",
           "name": "With Dismiss",
-          "snippet": "const WithDismiss = () => <Alert color=\"warning\" size=\"sm\" ghost={false} hasIcon onDismiss={fn()}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithDismiss = () => <Alert color=\"warning\" ghost={false} hasIcon onDismiss={fn()}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Dismissible alert. Providing `onDismiss` shows an icon-only close button\nwith `aria-label=\"Dismiss\"` that inherits the alert's color.",
           "summary": "Alert with a dismiss button"
         },
         {
           "id": "components-alert--with-actions",
           "name": "With Actions",
-          "snippet": "const WithActions = () => <Alert\n    color=\"info\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Update available</Alert.Title>\n        <Alert.Paragraph>Reload to apply the latest version.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button onClick={() => {}}>Reload</Alert.Button>\n    </Alert.Actions>\n</Alert>;",
-          "description": "Alert with a trailing action pinned to the right edge. Use `Alert.Actions`\n+ `Alert.Button` for the common \"message + action\" pattern.",
+          "snippet": "const WithActions = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Update available</Alert.Title>\n        <Alert.Paragraph>Reload to apply the latest version.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" onClick={() => {}}>Reload\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Alert with a trailing action pinned to the right edge. Use `Alert.Actions`\n+ `Alert.Button` for the common \"message + action\" pattern. A `secondary`\naction takes the Alert's color for its text, border, hover and focus ring.",
           "summary": "Alert with a trailing action button"
         },
         {
           "id": "components-alert--with-dismiss-and-action",
           "name": "With Dismiss And Action",
-          "snippet": "const WithDismissAndAction = () => <Alert\n    color=\"warning\"\n    size=\"md\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button onClick={() => {}}>Renew session</Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "snippet": "const WithDismissAndAction = () => <Alert\n    color=\"warning\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" onClick={() => {}}>Renew session\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
           "description": "Alert combining a dismiss button with a trailing action. Dismiss is pinned\nto the right edge after the actions.",
           "summary": "Alert with both dismiss and action"
         },
         {
           "id": "components-alert--without-icon",
           "name": "Without Icon",
-          "snippet": "const WithoutIcon = () => <Alert\n    color=\"info\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithoutIcon = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Alert rendered without the built-in color icon. Use `hasIcon={false}` when\nthe surrounding context already conveys the semantic intent.",
           "summary": "Alert without the default icon"
         },
         {
           "id": "components-alert--with-custom-icon",
           "name": "With Custom Icon",
-          "snippet": "const WithCustomIcon = () => <Alert\n    color=\"creative\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    icon={LightbulbIcon}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithCustomIcon = () => <Alert\n    color=\"creative\"\n    ghost={false}\n    hasIcon\n    icon={LightbulbIcon}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Alert with a caller-supplied icon that replaces the default color icon. The\ncustom icon receives the slot-computed className so color tokens still\napply.",
           "summary": "Alert with a custom icon override"
         },
         {
           "id": "components-alert--with-paragraph-html",
           "name": "With Paragraph Html",
-          "snippet": "const WithParagraphHtml = () => <Alert\n    color=\"success\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Formatted content</Alert.Title>\n        <Alert.ParagraphHtml\n            html=\"Review the <strong>terms</strong> or <a href='https://example.com'>read the docs</a>.\" />\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithParagraphHtml = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Formatted content</Alert.Title>\n        <Alert.ParagraphHtml\n            html=\"Review the <strong>terms</strong> or <a href='https://example.com'>read the docs</a>.\" />\n    </Alert.Content>\n</Alert>;",
           "description": "Alert rendering a paragraph from pre-sanitized HTML via\n`Alert.ParagraphHtml`. The caller is responsible for sanitizing the HTML\nstring before passing it in.",
           "summary": "Alert paragraph rendered from HTML"
         },
         {
           "id": "components-alert--with-pictograms",
           "name": "With Pictograms",
-          "snippet": "const WithPictograms = () => <Alert\n    color=\"info\"\n    size=\"md\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Pictograms>\n        <svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden>\n            <circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"currentColor\" opacity=\"0.15\" />\n            <circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"currentColor\" />\n        </svg>\n    </Alert.Pictograms>\n    <Alert.Content>\n        <Alert.Title>Pictogram example</Alert.Title>\n        <Alert.Paragraph>Pictograms scale to 64×64px regardless of the configured size.\n                            </Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithPictograms = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Pictograms>\n        <svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden>\n            <circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"currentColor\" opacity=\"0.15\" />\n            <circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"currentColor\" />\n        </svg>\n    </Alert.Pictograms>\n    <Alert.Content>\n        <Alert.Title>Pictogram example</Alert.Title>\n        <Alert.Paragraph>Pictograms render at 64×64px whatever the illustration's own size.\n                            </Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Alert with a 64×64 pictogram in place of the inline icon. Use\n`Alert.Pictograms` when the message benefits from a richer illustration.",
           "summary": "Alert with a pictogram illustration"
         },
         {
           "id": "components-alert--only-paragraph",
           "name": "Only Paragraph",
-          "snippet": "const OnlyParagraph = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>;",
+          "snippet": "const OnlyParagraph = () => <Alert\n    color=\"neutral\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>;",
           "description": "Alert rendered with only a paragraph — no title. The root omits\n`aria-labelledby` since there is no title to reference.",
           "summary": "Alert with only a paragraph body"
         },
         {
+          "id": "components-alert--only-paragraph-with-dismiss",
+          "name": "Only Paragraph With Dismiss",
+          "snippet": "const OnlyParagraphWithDismiss = () => <Alert\n    color=\"warning\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Paragraph>Your session expires in 5 minutes.</Alert.Paragraph>\n</Alert>;",
+          "description": "Single-paragraph alert with a dismiss button. The paragraph and its icon\ncenter on the button instead of sitting above it.",
+          "summary": "Paragraph-only alert with a dismiss button"
+        },
+        {
+          "id": "components-alert--only-paragraph-with-action",
+          "name": "Only Paragraph With Action",
+          "snippet": "const OnlyParagraphWithAction = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Paragraph>A new version of the portal is available.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" onClick={() => {}}>Reload\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Single-paragraph alert with a trailing action. The paragraph and its icon\ncenter on the action button.",
+          "summary": "Paragraph-only alert with a trailing action"
+        },
+        {
           "id": "components-alert--with-actions-below",
           "name": "With Actions Below",
-          "snippet": "const WithActionsBelow = () => <Alert\n    color=\"success\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Upload complete</Alert.Title>\n        <Alert.Paragraph>12 documents were added to the policy.</Alert.Paragraph>\n        <div>\n            <Alert.Button onClick={() => {}}>View documents</Alert.Button>\n        </div>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithActionsBelow = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Upload complete</Alert.Title>\n        <Alert.Paragraph>12 documents were added to the policy.</Alert.Paragraph>\n        <div>\n            <Alert.Button variant=\"secondary\" onClick={() => {}}>View documents\n                                    </Alert.Button>\n        </div>\n    </Alert.Content>\n</Alert>;",
           "description": "Action button rendered inline below the paragraphs, inside\n`Alert.Content`, rather than pinned to the right via `Alert.Actions`.",
           "summary": "Alert with actions placed below the content"
+        },
+        {
+          "id": "components-alert--with-ghost-action",
+          "name": "With Ghost Action",
+          "snippet": "const WithGhostAction = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Policy renewed</Alert.Title>\n        <Alert.Paragraph>The new term starts on January 1.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"ghost\" onClick={() => {}}>View policy\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Low-emphasis action. A `ghost` `Alert.Button` has no border and takes the\nAlert's color for its text and hover.",
+          "summary": "Alert with a ghost action"
+        },
+        {
+          "id": "components-alert--with-link-action",
+          "name": "With Link Action",
+          "snippet": "const WithLinkAction = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>This agency is retired</Alert.Title>\n        <Alert.Paragraph>Its producers moved to a new agency. Read the <a href=\"#retirement\">retirement policy</a>{' '}to see what changed.\n                            </Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" asChild>\n            <a href=\"#new-agency\">Go to Acme Insurance</a>\n        </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Action that navigates. With `asChild` the `Alert.Button` renders the\nanchor itself: it keeps the button look in the Alert's color and is not\nunderlined. Links inside the paragraphs stay underlined.",
+          "summary": "Alert action rendered as a link with `asChild`"
         },
         {
           "id": "components-alert--all-colors",
@@ -647,9 +659,16 @@
           "snippet": "const AllGhostColors = () => (\n    <Stack>\n        {COLORS.map(color => (\n            <Alert key={color} color={color} ghost>\n                <Alert.Content>\n                    <Alert.Title>{color} (ghost)</Alert.Title>\n                    <Alert.Paragraph>\n                        This is a {color} ghost alert variant with the ghost icon color.\n                    </Alert.Paragraph>\n                </Alert.Content>\n            </Alert>\n        ))}\n    </Stack>\n);",
           "description": "All eight colors in ghost mode, stacked for comparison. Ghost alerts use a\nlower-weight token ramp and omit background + padding.",
           "summary": "Visual comparison of all Alert colors in ghost mode"
+        },
+        {
+          "id": "components-alert--all-colors-with-actions",
+          "name": "All Colors With Actions",
+          "snippet": "const AllColorsWithActions = () => (\n    <Stack>\n        {COLORS.map(color => (\n            <Alert key={color} color={color}>\n                <Alert.Content>\n                    <Alert.Title>{color}</Alert.Title>\n                    <Alert.Paragraph>Secondary and ghost actions, enabled and disabled.</Alert.Paragraph>\n                </Alert.Content>\n                <Alert.Actions>\n                    <div className=\"flex items-center gap-2\">\n                        <Alert.Button variant=\"secondary\" onClick={() => {}}>\n                            Secondary\n                        </Alert.Button>\n                        <Alert.Button variant=\"secondary\" disabled>\n                            Disabled\n                        </Alert.Button>\n                        <Alert.Button variant=\"ghost\" onClick={() => {}}>\n                            Ghost\n                        </Alert.Button>\n                        <Alert.Button variant=\"ghost\" disabled>\n                            Disabled\n                        </Alert.Button>\n                    </div>\n                </Alert.Actions>\n            </Alert>\n        ))}\n    </Stack>\n);",
+          "description": "The two action variants, enabled and disabled, on all eight colors.\nText, border and hover come from the Alert's text color, so every color\ngets matching buttons without tokens of its own.",
+          "summary": "Secondary and ghost actions on every Alert color"
         }
       ],
-      "import": "import { Alert } from '@agentero/design-system';\nimport { fn } from 'storybook/test';\nimport { LightbulbIcon } from 'lucide-react';"
+      "import": "import { Alert, Button } from '@agentero/design-system';\nimport { fn } from 'storybook/test';\nimport { LightbulbIcon } from 'lucide-react';"
     },
     "components-autocomplete": {
       "id": "components-autocomplete",
@@ -7454,6 +7473,383 @@
       ],
       "import": "import { Button, Field, Form, FormCheckbox } from '@agentero/design-system';"
     },
+    "components-formfiledrop": {
+      "id": "components-formfiledrop",
+      "name": "FormFileDrop",
+      "path": "./src/form-file-drop/form-file-drop.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Upload zone, label, description and error bound to one react-hook-form file value"
+        ],
+        "example": [
+          "<FormFileDrop\n  name=\"w9\"\n  label=\"W-9\"\n  required\n  rules={{ required: 'Upload the signed W-9.' }}\n  rejectMessage=\"Upload the W-9 as a PDF.\"\n  fileDropProps={{ accept: 'application/pdf' }}\n/>"
+        ]
+      },
+      "description": "FormFileDrop is a complete one-file upload field bound to one\nreact-hook-form value: the label, the drop zone or the file's preview,\nhelper text and validation error, laid out as in `FieldFileDrop` and wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`; `required`, `invalid` and the error reach the label, the zone and\nthe message with no ids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.",
+      "summary": "Upload zone, label, description and error bound to one react-hook-form file value",
+      "reactComponentMeta": {
+        "displayName": "FormFileDrop",
+        "exportName": "FormFileDrop",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-file-drop/index.ts",
+        "description": "A complete one-file upload field bound to one react-hook-form value: the\nlabel, the drop zone or the file's preview, helper text and validation\nerror, wired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a `FileDropValue` (`FormFileDropPath`). The `required`, `invalid` and\nerror states reach the label, the zone and the message with no ids written\nby hand.\n\nThe layout is [FieldFileDrop](?path=/docs/components-fieldfiledrop--docs)'s:\nthe label over the box. The form's value is the file shown: start it from a\nstored file's `{ url, name }`, and a pick or a drop stores `{ file }`;\n\"Remove\" (`removable`) stores `null`. `rules.required` fails on an empty\nvalue, so it is how an upload the user must provide is validated.\n\nA file `accept` turns down never reaches the value: the field shows\n`rejectMessage`, after the form's own error if there is one, and marks the\nzone invalid until the value changes (a pick, \"Remove\", `setValue`) or the\nform resets the field. The form's errors do not hold it, so it does not stop\na submit, which sends the file the field still shows.\n\nThe field is touched, and validates in the `onBlur` and `onTouched` modes,\nwhen the focus leaves it, not when it moves to \"Replace file\", or when a\nfile arrives with the focus elsewhere, as a drop or a mouse pick does.\n\nUse it for the common case: one labelled upload in a form. For another\nlayout, compose the primitives yourself: `useController` with\n`FieldFileDrop`, `FileDrop`, `Label`, `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Upload zone, label, description and error bound to one react-hook-form file value"
+          ],
+          "example": [
+            "<FormFileDrop\n  name=\"w9\"\n  label=\"W-9\"\n  required\n  rules={{ required: 'Upload the signed W-9.' }}\n  rejectMessage=\"Upload the W-9 as a PDF.\"\n  fileDropProps={{ accept: 'application/pdf' }}\n/>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"w9\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"w9\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rejectMessage": {
+            "name": "rejectMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The message shown when `accept` turns a file down. Defaults to \"This\nfile type isn't accepted.\"; name the formats the field takes when the\nlist under the prompt is hidden.",
+            "defaultValue": {
+              "value": "\"This file type isn't accepted.\""
+            },
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          },
+          "removable": {
+            "name": "removable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds a \"Remove\" button next to \"Replace file\", which sets the value to\n`null` and brings the drop zone back. Without it a file can only be\nreplaced.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          },
+          "fileDropProps": {
+            "name": "fileDropProps",
+            "required": false,
+            "type": {
+              "name": "FormFileDropFileDropProps"
+            },
+            "description": "Everything else the `FileDrop` should receive: `accept`, `className`,\n`previewLoading`, an alternative source as `children`… Handlers such as\n`onFileChange` and `onFileReject` run after the field's, which are\nalready wired, and `aria-describedby` ids join the ones the field wires.\nThe rest is owned elsewhere, so it is left out: the field sets `id`\n(choose it with `controlId`) and names the zone with its `label`;\nreact-hook-form sets `name` and `value` (start it in `useForm`'s\n`defaultValues`); `removable` adds the \"Remove\" button; `disabled`,\n`required` and `readOnly` are props of `FormFileDrop`, so the label and\nthe root follow them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formfiledrop--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ComplianceForm\n    name=\"w9\"\n    label=\"W-9\"\n    description=\"Signed in the last 12 months.\"\n    rejectMessage=\"Upload the W-9 as a PDF.\"\n    removable={false}\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false} />;",
+          "description": "The field consumers write: a `name`, a `label`, the formats in\n`fileDropProps.accept`, the message for a file they turn down and the\nvalidation rule. `rules.required` fails while the zone is empty, so saving\nwith no file renders the error and marks the zone invalid.",
+          "summary": "Upload the user must provide, validating on submit"
+        },
+        {
+          "id": "components-formfiledrop--stored-file",
+          "name": "Stored File",
+          "snippet": "const StoredFile = () => <ComplianceForm\n    name=\"w9\"\n    label=\"W-9\"\n    description=\"Signed in the last 12 months.\"\n    rejectMessage=\"Upload the W-9 as a PDF.\"\n    removable\n    required={false}\n    optional={false}\n    disabled={false}\n    readOnly={false}\n    rules={{}}\n    w9={{ url: storedW9Url, name: 'w9.pdf' }} />;",
+          "description": "A form editing a stored record starts the value from the file's `url` and\n`name`, and the field previews it. With `removable` a \"Remove\" button sits\nnext to \"Replace file\": it stores `null` and brings the drop zone back.",
+          "summary": "Stored file previewed, with Replace and Remove"
+        }
+      ],
+      "import": "import { Button, Form, FormFileDrop } from '@agentero/design-system';"
+    },
     "components-formnumber": {
       "id": "components-formnumber",
       "name": "FormNumber",
@@ -8266,6 +8662,433 @@
         }
       ],
       "import": "import { Button, Field, Form, FormPassword, FormText } from '@agentero/design-system';"
+    },
+    "components-formselect": {
+      "id": "components-formselect",
+      "name": "FormSelect",
+      "path": "./src/form-select/form-select.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Label, Select, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormSelect\n  name=\"plan\"\n  label=\"Plan\"\n  required\n  rules={{ required: 'Pick a plan.' }}\n  triggerProps={{ placeholder: 'Select a plan' }}>\n  <Select.Item value=\"monthly\">Monthly</Select.Item>\n  <Select.Item value=\"yearly\">Yearly</Select.Item>\n</FormSelect>"
+        ]
+      },
+      "description": "FormSelect is a complete select field bound to one react-hook-form value:\nlabel, `Select`, helper text and validation error in the standard order,\nwired through `useController`. It renders inside a `Form.Root`, needs only a\n`name`, and takes the options as children (`Select.Item`, `Select.Group`).\nThe form stores the picked option's `value`; an empty value shows the\nplaceholder.",
+      "summary": "Label, Select, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormSelect",
+        "exportName": "FormSelect",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-select/index.ts",
+        "description": "A complete select field bound to one react-hook-form value: label, a\n`Select` with the options passed as children, helper text and validation\nerror, laid out in the standard order and wired through `useController`.\nIt renders inside a `Form.Root`, which provides the form, and needs only a\n`name`, which on a typed form must point at a string (`FormSelectPath`).\nThe `required`, `invalid` and error states reach the label, the trigger's\n`aria-*` attributes and the message with no ids written by hand.\n\nThe form stores the picked option's `value`. An empty value (`''`,\n`undefined`, `null`) shows `triggerProps.placeholder`; `rules.required`\nfails on it, so it is how a pick the user must make is validated. An\noption's `value` cannot be `''`: Radix keeps that for \"nothing picked\".\nA value the form writes (`defaultValues`, `reset`, `setValue`) that no option\nholds leaves the trigger blank and still passes `rules.required`, so keep\nthose values among the options.\n\nA form that validates on blur validates it when the focus leaves the select,\nnot when the list opens. There is no `readOnly`: the Radix select has no\nread-only state, so a value the user must not change is `disabled`.\n\nUse it for a pick from a short, known list in a form. For a long list or one\nthe user searches, use a combobox; for a handful of options that should all\nstay visible, use a radio group. For another layout, compose the\nprimitives yourself: `useController` with `Field.Root`, `Field.Label`,\n`Select`, `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Label, Select, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormSelect\n  name=\"plan\"\n  label=\"Plan\"\n  required\n  rules={{ required: 'Pick a plan.' }}\n  triggerProps={{ placeholder: 'Select a plan' }}>\n  <Select.Item value=\"monthly\">Monthly</Select.Item>\n  <Select.Item value=\"yearly\">Yearly</Select.Item>\n</FormSelect>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"responsive\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"responsive\""
+                }
+              ]
+            },
+            "description": "Layout of the field. `vertical` (default) stacks label, control and\nmessages. `horizontal` is one row at every width: the first child fills it\nand the rest keep their natural width, aligned to the right, so the\ncontrols of stacked fields line up. `responsive` stacks below `28rem` and\nbehaves like `horizontal` from there, measured on the field itself, so it\nneeds no particular wrapper. In both, `Field.Content` groups a control with\nits messages, or a label with its description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"plan\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options: `Select.Item`s, optionally in `Select.Group`s with a `Select.Separator` between them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "selectProps": {
+            "name": "selectProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectRootProps"
+            },
+            "description": "Everything else the `Select.Root` should receive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "triggerProps": {
+            "name": "triggerProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectTriggerProps"
+            },
+            "description": "Everything else the `Select.Trigger` should receive, `placeholder` included.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "contentProps": {
+            "name": "contentProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectContentProps"
+            },
+            "description": "Everything else the `Select.Content` should receive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect\n                rules={{ required: 'Pick a plan.' }}\n                triggerProps={{ placeholder: 'Select a plan' }}\n                label=\"Plan\"\n                required\n                optional={false}\n                disabled={false}\n                name=\"plan\">\n                {planOptions}\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "A required select. Submitting with nothing picked shows the error, and the\nform receives the picked option's `value`, not its label.",
+          "summary": "Required select submitting the picked value"
+        },
+        {
+          "id": "components-formselect--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => {\n    const methods = useForm<ProfileValues>({ defaultValues: { timezone: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Profile\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<ProfileValues>\n                name=\"timezone\"\n                label=\"Time zone\"\n                optional\n                description=\"Used for the times in your quote emails.\"\n                triggerProps={{ placeholder: 'Select a time zone' }}>\n                <Select.Item value=\"America/New_York\">Eastern</Select.Item>\n                <Select.Item value=\"America/Chicago\">Central</Select.Item>\n                <Select.Item value=\"America/Los_Angeles\">Pacific</Select.Item>\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "An optional select with helper text under it. Submitting without a pick\nsends the empty value.",
+          "summary": "Optional select with helper text"
+        },
+        {
+          "id": "components-formselect--with-default-value",
+          "name": "With Default Value",
+          "snippet": "const WithDefaultValue = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'monthly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<PlanValues>\n                name=\"plan\"\n                label=\"Plan\"\n                triggerProps={{ placeholder: 'Select a plan' }}>\n                {planOptions}\n            </FormSelect>\n            <div className=\"flex gap-2\">\n                <Button type=\"button\" onClick={() => methods.reset({ plan: 'two-years' })}>\n                    Load saved plan\n                </Button>\n                <Button type=\"button\" variant=\"secondary\" onClick={() => methods.reset({ plan: '' })}>\n                    Clear\n                </Button>\n            </div>\n        </Form.Root>\n    );\n};",
+          "description": "The form owns the initial value: the select shows the option `defaultValues`\npoints at, and `reset` moves it, as any value the form writes. An empty\nvalue shows the placeholder.",
+          "summary": "Default value and reset written by the form"
+        },
+        {
+          "id": "components-formselect--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => {\n    const methods = useForm<LineValues>({ defaultValues: { line: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Line of business\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<LineValues>\n                name=\"line\"\n                label=\"Line of business\"\n                triggerProps={{ placeholder: 'Select a line', className: 'w-64' }}>\n                <Select.Group>\n                    <Select.GroupLabel>Personal</Select.GroupLabel>\n                    <Select.Item value=\"home\" trailing=\"HO3\">\n                        Homeowners\n                    </Select.Item>\n                    <Select.Item value=\"auto\" trailing=\"PPA\">\n                        Auto\n                    </Select.Item>\n                </Select.Group>\n                <Select.Separator />\n                <Select.Group>\n                    <Select.GroupLabel>Commercial</Select.GroupLabel>\n                    <Select.Item value=\"bop\" trailing=\"BOP\">\n                        Business owners\n                    </Select.Item>\n                </Select.Group>\n            </FormSelect>\n        </Form.Root>\n    );\n};",
+          "description": "The children are any `Select` content: groups under a heading, a separator\nbetween them, and text at the end of a row.",
+          "summary": "Options in groups, with trailing text"
+        },
+        {
+          "id": "components-formselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'yearly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<PlanValues> name=\"plan\" label=\"Plan\" disabled>\n                {planOptions}\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "`disabled` disables the trigger and marks the field, and the value still\nreaches `onSubmit` — unlike react-hook-form's own `disabled` option, which\ndrops it.",
+          "summary": "Disabled select whose value is still submitted"
+        }
+      ],
+      "import": "import { Button, Field, Form, FormSelect, Select } from '@agentero/design-system';"
     },
     "components-formswitch": {
       "id": "components-formswitch",
@@ -15003,6 +15826,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 6578
+    "durationMs": 6810
   }
 }
