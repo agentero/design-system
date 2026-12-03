@@ -4,7 +4,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { Input, type InputProps } from '../input';
 
 /**
@@ -48,7 +53,7 @@ export type FormTextProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormTextPath<TFieldValues> = FormTextPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `Input` should receive: `type`, `placeholder`,

@@ -4,7 +4,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldTextArea, type FieldTextAreaProps } from '../field-textarea';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { TextArea, type TextAreaProps } from '../textarea';
 
 /**
@@ -48,7 +53,7 @@ export type FormTextAreaProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormTextAreaPath<TFieldValues> = FormTextAreaPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextAreaProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextAreaProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `TextArea` should receive: `placeholder`, `rows`,

@@ -92,6 +92,17 @@ export type FormFieldProps<
 };
 
 /**
+ * A field root's props as a `Form<X>` takes them: without `invalid`, which the
+ * field's state sets, and `children`, which the entry renders. `disabled` and
+ * `required` come from `FormFieldProps` instead, whose docs describe them in a
+ * form, so the Docs page shows one description for each.
+ */
+export type FormFieldRootProps<TRootProps> = Omit<
+	TRootProps,
+	'invalid' | 'children' | 'disabled' | 'required'
+>;
+
+/**
  * Binds a `Form<X>` field to its form. It takes the entry's props once the
  * entry has taken its own `<control>Props` out, and splits them three ways:
  *
