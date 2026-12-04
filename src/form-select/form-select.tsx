@@ -2,11 +2,16 @@
 
 import { type ReactNode } from 'react';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { Field, type FieldRootProps } from '../field';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormStringPath,
+	useFormField
+} from '../form/form-field';
 import {
 	Content,
 	Root,
@@ -55,13 +60,11 @@ export type FormSelectContentProps = Omit<SelectContentProps, 'children'> & {
  * The paths of a form's values a `FormSelect` can bind to: those holding a
  * string, `null` and `undefined` included. A select stores the picked
  * option's `value`, which is always a string, and an empty value shows the
- * placeholder. A path to a number or a boolean is rejected at compile time.
+ * placeholder. A path into a nested record with string keys is one of them; a
+ * path to a number or a boolean is rejected at compile time.
  * Untyped forms (`FieldValues`) accept any path.
  */
-export type FormSelectPath<TFieldValues extends FieldValues> = FieldPathByValue<
-	TFieldValues,
-	string | null | undefined
->;
+export type FormSelectPath<TFieldValues extends FieldValues> = FormStringPath<TFieldValues>;
 
 export type FormSelectProps<
 	TFieldValues extends FieldValues = FieldValues,

@@ -3,6 +3,7 @@ import { describe, expectTypeOf, it } from 'vitest';
 
 import { type FormNumberPath } from '../form-number';
 import { type FormPasswordPath } from '../form-password';
+import { type FormSelectPath } from '../form-select';
 import { type FormTelPath } from '../form-tel';
 import { type FormTextPath } from '../form-text';
 import { type FormTextAreaPath } from '../form-textarea';
@@ -77,5 +78,6 @@ describe('FormStringPath', () => {
 		expectTypeOf<FormTelPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
 		expectTypeOf<FormNumberPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
 		expectTypeOf<FormPasswordPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
+		expectTypeOf<FormSelectPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
 	});
 });
