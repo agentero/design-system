@@ -6,7 +6,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { Field, type FieldRootProps } from '../field';
-import { FormFieldGroupShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldGroupShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { Root, type RadioGroupRootProps } from '../radio-group/radio-group';
 
 /**
@@ -51,7 +56,7 @@ export type FormRadioGroupProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormRadioGroupPath<TFieldValues> = FormRadioGroupPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldRootProps, 'invalid' | 'children' | 'orientation' | 'controlId'> &
+> = Omit<FormFieldRootProps<FieldRootProps>, 'orientation' | 'controlId'> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/** The options: one `RadioGroup.Item` each. */
 		children: ReactNode;
