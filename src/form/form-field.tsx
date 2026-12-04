@@ -19,7 +19,7 @@ import { Field, type FieldLabelProps } from '../field';
 /**
  * Props every `Form<X>` field takes besides its control's: the binding to the
  * form and the parts of the field around the control. An entry intersects it
- * with its field root's props (minus `invalid` and `children`) and its own
+ * with its field root's props (`FormFieldRootProps`) and its own
  * `<control>Props`, and narrows `TName` to the paths holding its value type.
  */
 export type FormFieldProps<
@@ -93,6 +93,17 @@ export type FormFieldProps<
 	 */
 	disabled?: boolean;
 };
+
+/**
+ * A field root's props as a `Form<X>` takes them: without `invalid`, which the
+ * field's state sets, and `children`, which the entry renders. `disabled` and
+ * `required` come from `FormFieldProps` instead, whose docs describe them in a
+ * form, so the Docs page shows one description for each.
+ */
+export type FormFieldRootProps<TRootProps> = Omit<
+	TRootProps,
+	'invalid' | 'children' | 'disabled' | 'required'
+>;
 
 /**
  * Binds a `Form<X>` field to its form. It takes the entry's props once the

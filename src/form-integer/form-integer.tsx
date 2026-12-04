@@ -4,7 +4,12 @@ import { type FieldPathByValue, type FieldValues, type PathValue } from 'react-h
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { InputInteger, type InputIntegerProps } from '../input-integer';
 
 /**
@@ -55,7 +60,7 @@ export type FormIntegerProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormIntegerPath<TFieldValues> = FormIntegerPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `InputInteger` should receive: `maxNumber`,
