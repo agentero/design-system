@@ -245,7 +245,7 @@ export const SubmitsDisabledAndReadOnly: Story = {
  * The title is not a `<label>`: a `<label for>` names one control and a group
  * holds several. The group points at the title with `aria-labelledby`, the
  * only labels on the page are the options' own, and the tooltip's button sits
- * outside the title.
+ * outside the title and is named after it.
  */
 export const TitleIsNotALabel: Story = {
 	tags: testOnly,
@@ -264,9 +264,9 @@ export const TitleIsNotALabel: Story = {
 				label.closest('[data-slot=radio-group-item]')
 			)
 		).toBe(true);
-		await expect(title?.contains(canvas.getByRole('button', { name: /^More information/ }))).toBe(
-			false
-		);
+		await expect(
+			title?.contains(canvas.getByRole('button', { name: 'More information Payment plan' }))
+		).toBe(false);
 	}
 };
 
