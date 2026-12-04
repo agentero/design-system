@@ -299,25 +299,25 @@
           "Feedback banner with color variants, optional icon, and dismiss"
         ],
         "example": [
-          "<Alert color=\"success\" size=\"sm\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
-          "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
+          "<Alert color=\"success\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
+          "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button variant=\"secondary\" onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
           "<Alert color=\"danger\" ghost>\n  <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>"
         ]
       },
-      "description": "Alert surfaces feedback about outcomes or state changes — success, danger,\nwarning, or info. Compose it from `Alert.Content`, `Alert.Title`,\n`Alert.Paragraph`, `Alert.Actions`, and `Alert.Button` to build the layout\nyour flow needs. Eight colors, two sizes, and a ghost mode cover most\nfeedback scenarios.",
+      "description": "Alert surfaces feedback about outcomes or state changes — success, danger,\nwarning, or info. Compose it from `Alert.Content`, `Alert.Title`,\n`Alert.Paragraph`, `Alert.Actions`, and `Alert.Button` to build the layout\nyour flow needs. Eight colors and a ghost mode cover most feedback\nscenarios. The icon lines up with the first line of text, and actions and\nthe dismiss button center against the text.",
       "summary": "Feedback banner with color variants, optional icon, and dismiss",
       "reactComponentMeta": {
         "displayName": "Alert",
         "exportName": "Alert",
         "filePath": "/home/runner/work/design-system/design-system/src/alert/alert.tsx",
-        "description": "Alert surfaces feedback about an outcome or state change — success, error,\nwarning, or informational. Compose it from the exposed sub-components to\nbuild the layout you need: `Alert.Content` groups a `Alert.Title` and any\nnumber of `Alert.Paragraph` / `Alert.ParagraphHtml`; `Alert.Actions` adds\ntrailing buttons; `Alert.Pictograms` renders a 64px illustration. Pass\n`onDismiss` to show a close button; `hasIcon={false}` to hide the default\nicon; `icon` to substitute a custom icon component.\n\nAccessibility: the root carries `role=\"alert\"`; `aria-labelledby` points at\nthe rendered `Alert.Title` (when present) and `aria-describedby` at the\nparagraph wrapper. Multiple Alerts on the same page receive unique ids via\n`useId()`. The dismiss control has an accessible name of `Dismiss`.\n\nDo **not** use Alert for transient toast notifications (use a Toast\ncomponent) or for large error pages (use a dedicated empty-state).",
+        "description": "Alert surfaces feedback about an outcome or state change — success, error,\nwarning, or informational. Compose it from the exposed sub-components to\nbuild the layout you need: `Alert.Content` groups a `Alert.Title` and any\nnumber of `Alert.Paragraph` / `Alert.ParagraphHtml`; `Alert.Actions` adds\ntrailing buttons, and every `secondary` or `ghost` Button inside the Alert\ntakes its color; `Alert.Pictograms` renders a 64px illustration. Pass\n`onDismiss` to show a close button; `hasIcon={false}` to hide the default\nicon; `icon` to substitute a custom icon component.\n\nAccessibility: the root carries `role=\"alert\"`; `aria-labelledby` points at\nthe rendered `Alert.Title` (when present) and `aria-describedby` at the\nparagraph wrapper. Multiple Alerts on the same page receive unique ids via\n`useId()`. The dismiss control has an accessible name of `Dismiss`.\n\nDo **not** use Alert for transient toast notifications (use a Toast\ncomponent) or for large error pages (use a dedicated empty-state).",
         "jsDocTags": {
           "summary": [
             "Feedback banner with color variants, optional icon, and dismiss"
           ],
           "example": [
-            "<Alert color=\"success\" size=\"sm\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
-            "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
+            "<Alert color=\"success\">\n  <Alert.Content>\n    <Alert.Title>Policy saved</Alert.Title>\n    <Alert.Paragraph>Your changes are live.</Alert.Paragraph>\n  </Alert.Content>\n</Alert>",
+            "<Alert color=\"warning\" onDismiss={() => setOpen(false)}>\n  <Alert.Content>\n    <Alert.Title>Session expiring</Alert.Title>\n    <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n  </Alert.Content>\n  <Alert.Actions>\n    <Alert.Button variant=\"secondary\" onClick={renew}>Renew session</Alert.Button>\n  </Alert.Actions>\n</Alert>",
             "<Alert color=\"danger\" ghost>\n  <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>"
           ]
         },
@@ -448,10 +448,8 @@
                 }
               ]
             },
-            "description": "Size treatment. Defaults to `'sm'`.\n- `sm` — compact inline alerts (1rem padding, 14/12px typography).\n- `md` — prominent standalone alerts (2rem padding, 18/14px typography).",
-            "defaultValue": {
-              "value": "'sm'"
-            },
+            "description": "Deprecated and ignored: Alert has a single size (1rem × 0.75rem padding,\n14px title, 12px paragraph) whatever this is set to. Leave it out.",
+            "defaultValue": null,
             "parent": {
               "name": "AlertProps",
               "fileName": "src/alert/alert.tsx"
@@ -490,149 +488,163 @@
         {
           "id": "components-alert--default",
           "name": "Default",
-          "snippet": "const Default = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
-          "description": "Args-controlled playground. Toggle `color`, `size`, `ghost`, `hasIcon`, and\n`onDismiss` from the Controls panel to explore every visual combination.",
+          "snippet": "const Default = () => <Alert\n    color=\"neutral\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "description": "Args-controlled playground. Toggle `color`, `ghost`, `hasIcon`, and\n`onDismiss` from the Controls panel to explore every visual combination.",
           "summary": "Default args playground for Alert"
         },
         {
           "id": "components-alert--neutral",
           "name": "Neutral",
-          "snippet": "const Neutral = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Neutral = () => <Alert\n    color=\"neutral\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Neutral color is the default and carries no strong semantic signal — use it\nfor generic inline information.",
           "summary": "Neutral color (default)"
         },
         {
           "id": "components-alert--success",
           "name": "Success",
-          "snippet": "const Success = () => <Alert\n    color=\"success\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Success = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Success color confirms a positive outcome — saved record, completed task,\nhealthy state.",
           "summary": "Success color for positive outcomes"
         },
         {
           "id": "components-alert--danger",
           "name": "Danger",
-          "snippet": "const Danger = () => <Alert\n    color=\"danger\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Danger = () => <Alert\n    color=\"danger\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Danger color flags errors and destructive outcomes that require the user's\nattention.",
           "summary": "Danger color for errors and destructive outcomes"
         },
         {
           "id": "components-alert--warning",
           "name": "Warning",
-          "snippet": "const Warning = () => <Alert\n    color=\"warning\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Warning = () => <Alert\n    color=\"warning\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Warning color signals caution — the user should review before proceeding.",
           "summary": "Warning color for cautionary feedback"
         },
         {
           "id": "components-alert--info",
           "name": "Info",
-          "snippet": "const Info = () => <Alert\n    color=\"info\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Info = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Info color highlights tips, hints, or secondary informational content.",
           "summary": "Info color for informational highlights"
         },
         {
           "id": "components-alert--creative",
           "name": "Creative",
-          "snippet": "const Creative = () => <Alert\n    color=\"creative\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Creative = () => <Alert\n    color=\"creative\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Creative color uses a brand-aligned purple accent for marketing or\nonboarding moments.",
           "summary": "Creative brand accent color"
         },
         {
           "id": "components-alert--dynamic",
           "name": "Dynamic",
-          "snippet": "const Dynamic = () => <Alert\n    color=\"dynamic\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Dynamic = () => <Alert\n    color=\"dynamic\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Dynamic color uses a brand-aligned orange accent for activity or\nmomentum-focused content.",
           "summary": "Dynamic brand accent color"
         },
         {
           "id": "components-alert--playful",
           "name": "Playful",
-          "snippet": "const Playful = () => <Alert\n    color=\"playful\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Playful = () => <Alert\n    color=\"playful\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Playful color uses a brand-aligned pink accent for lighter or celebratory\ncontent.",
           "summary": "Playful brand accent color"
         },
         {
           "id": "components-alert--ghost",
           "name": "Ghost",
-          "snippet": "const Ghost = () => <Alert\n    color=\"danger\"\n    size=\"sm\"\n    ghost\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const Ghost = () => <Alert color=\"danger\" ghost hasIcon onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Ghost mode removes the background and padding so the alert blends inline\nwith surrounding text (e.g., form field errors). Colors switch to the ghost\ntoken ramp for lower visual weight.",
           "summary": "Ghost mode for inline, low-emphasis alerts"
         },
         {
-          "id": "components-alert--small-size",
-          "name": "Small Size",
-          "snippet": "const SmallSize = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
-          "description": "Small size (default) uses compact padding and 14/12px typography — suitable\nfor inline alerts inside forms, tables, or cards.",
-          "summary": "Small size (default, compact)"
-        },
-        {
-          "id": "components-alert--medium-size",
-          "name": "Medium Size",
-          "snippet": "const MediumSize = () => <Alert\n    color=\"neutral\"\n    size=\"md\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
-          "description": "Medium size uses larger padding and 18/14px typography — suitable for\nstandalone alerts in empty states, modals, or dedicated feedback regions.",
-          "summary": "Medium size (prominent, standalone)"
-        },
-        {
           "id": "components-alert--with-dismiss",
           "name": "With Dismiss",
-          "snippet": "const WithDismiss = () => <Alert color=\"warning\" size=\"sm\" ghost={false} hasIcon onDismiss={fn()}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithDismiss = () => <Alert color=\"warning\" ghost={false} hasIcon onDismiss={fn()}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Dismissible alert. Providing `onDismiss` shows an icon-only close button\nwith `aria-label=\"Dismiss\"` that inherits the alert's color.",
           "summary": "Alert with a dismiss button"
         },
         {
           "id": "components-alert--with-actions",
           "name": "With Actions",
-          "snippet": "const WithActions = () => <Alert\n    color=\"info\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Update available</Alert.Title>\n        <Alert.Paragraph>Reload to apply the latest version.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button onClick={() => {}}>Reload</Alert.Button>\n    </Alert.Actions>\n</Alert>;",
-          "description": "Alert with a trailing action pinned to the right edge. Use `Alert.Actions`\n+ `Alert.Button` for the common \"message + action\" pattern.",
+          "snippet": "const WithActions = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Update available</Alert.Title>\n        <Alert.Paragraph>Reload to apply the latest version.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" onClick={() => {}}>Reload\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Alert with a trailing action pinned to the right edge. Use `Alert.Actions`\n+ `Alert.Button` for the common \"message + action\" pattern. A `secondary`\naction takes the Alert's color for its text, border, hover and focus ring.",
           "summary": "Alert with a trailing action button"
         },
         {
           "id": "components-alert--with-dismiss-and-action",
           "name": "With Dismiss And Action",
-          "snippet": "const WithDismissAndAction = () => <Alert\n    color=\"warning\"\n    size=\"md\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button onClick={() => {}}>Renew session</Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "snippet": "const WithDismissAndAction = () => <Alert\n    color=\"warning\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Paragraph>Renew to continue editing.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" onClick={() => {}}>Renew session\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
           "description": "Alert combining a dismiss button with a trailing action. Dismiss is pinned\nto the right edge after the actions.",
           "summary": "Alert with both dismiss and action"
         },
         {
           "id": "components-alert--without-icon",
           "name": "Without Icon",
-          "snippet": "const WithoutIcon = () => <Alert\n    color=\"info\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithoutIcon = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Alert rendered without the built-in color icon. Use `hasIcon={false}` when\nthe surrounding context already conveys the semantic intent.",
           "summary": "Alert without the default icon"
         },
         {
           "id": "components-alert--with-custom-icon",
           "name": "With Custom Icon",
-          "snippet": "const WithCustomIcon = () => <Alert\n    color=\"creative\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    icon={LightbulbIcon}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithCustomIcon = () => <Alert\n    color=\"creative\"\n    ghost={false}\n    hasIcon\n    icon={LightbulbIcon}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Title</Alert.Title>\n        <Alert.Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Alert with a caller-supplied icon that replaces the default color icon. The\ncustom icon receives the slot-computed className so color tokens still\napply.",
           "summary": "Alert with a custom icon override"
         },
         {
           "id": "components-alert--with-paragraph-html",
           "name": "With Paragraph Html",
-          "snippet": "const WithParagraphHtml = () => <Alert\n    color=\"success\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Formatted content</Alert.Title>\n        <Alert.ParagraphHtml\n            html=\"Review the <strong>terms</strong> or <a href='https://example.com'>read the docs</a>.\" />\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithParagraphHtml = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Formatted content</Alert.Title>\n        <Alert.ParagraphHtml\n            html=\"Review the <strong>terms</strong> or <a href='https://example.com'>read the docs</a>.\" />\n    </Alert.Content>\n</Alert>;",
           "description": "Alert rendering a paragraph from pre-sanitized HTML via\n`Alert.ParagraphHtml`. The caller is responsible for sanitizing the HTML\nstring before passing it in.",
           "summary": "Alert paragraph rendered from HTML"
         },
         {
           "id": "components-alert--with-pictograms",
           "name": "With Pictograms",
-          "snippet": "const WithPictograms = () => <Alert\n    color=\"info\"\n    size=\"md\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Pictograms>\n        <svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden>\n            <circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"currentColor\" opacity=\"0.15\" />\n            <circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"currentColor\" />\n        </svg>\n    </Alert.Pictograms>\n    <Alert.Content>\n        <Alert.Title>Pictogram example</Alert.Title>\n        <Alert.Paragraph>Pictograms scale to 64×64px regardless of the configured size.\n                            </Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithPictograms = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon={false}\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Pictograms>\n        <svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden>\n            <circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"currentColor\" opacity=\"0.15\" />\n            <circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"currentColor\" />\n        </svg>\n    </Alert.Pictograms>\n    <Alert.Content>\n        <Alert.Title>Pictogram example</Alert.Title>\n        <Alert.Paragraph>Pictograms render at 64×64px whatever the illustration's own size.\n                            </Alert.Paragraph>\n    </Alert.Content>\n</Alert>;",
           "description": "Alert with a 64×64 pictogram in place of the inline icon. Use\n`Alert.Pictograms` when the message benefits from a richer illustration.",
           "summary": "Alert with a pictogram illustration"
         },
         {
           "id": "components-alert--only-paragraph",
           "name": "Only Paragraph",
-          "snippet": "const OnlyParagraph = () => <Alert\n    color=\"neutral\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>;",
+          "snippet": "const OnlyParagraph = () => <Alert\n    color=\"neutral\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Paragraph>This field is required.</Alert.Paragraph>\n</Alert>;",
           "description": "Alert rendered with only a paragraph — no title. The root omits\n`aria-labelledby` since there is no title to reference.",
           "summary": "Alert with only a paragraph body"
         },
         {
+          "id": "components-alert--only-paragraph-with-dismiss",
+          "name": "Only Paragraph With Dismiss",
+          "snippet": "const OnlyParagraphWithDismiss = () => <Alert\n    color=\"warning\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Paragraph>Your session expires in 5 minutes.</Alert.Paragraph>\n</Alert>;",
+          "description": "Single-paragraph alert with a dismiss button. The paragraph and its icon\ncenter on the button instead of sitting above it.",
+          "summary": "Paragraph-only alert with a dismiss button"
+        },
+        {
+          "id": "components-alert--only-paragraph-with-action",
+          "name": "Only Paragraph With Action",
+          "snippet": "const OnlyParagraphWithAction = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Paragraph>A new version of the portal is available.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" onClick={() => {}}>Reload\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Single-paragraph alert with a trailing action. The paragraph and its icon\ncenter on the action button.",
+          "summary": "Paragraph-only alert with a trailing action"
+        },
+        {
           "id": "components-alert--with-actions-below",
           "name": "With Actions Below",
-          "snippet": "const WithActionsBelow = () => <Alert\n    color=\"success\"\n    size=\"sm\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Upload complete</Alert.Title>\n        <Alert.Paragraph>12 documents were added to the policy.</Alert.Paragraph>\n        <div>\n            <Alert.Button onClick={() => {}}>View documents</Alert.Button>\n        </div>\n    </Alert.Content>\n</Alert>;",
+          "snippet": "const WithActionsBelow = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Upload complete</Alert.Title>\n        <Alert.Paragraph>12 documents were added to the policy.</Alert.Paragraph>\n        <div>\n            <Alert.Button variant=\"secondary\" onClick={() => {}}>View documents\n                                    </Alert.Button>\n        </div>\n    </Alert.Content>\n</Alert>;",
           "description": "Action button rendered inline below the paragraphs, inside\n`Alert.Content`, rather than pinned to the right via `Alert.Actions`.",
           "summary": "Alert with actions placed below the content"
+        },
+        {
+          "id": "components-alert--with-ghost-action",
+          "name": "With Ghost Action",
+          "snippet": "const WithGhostAction = () => <Alert\n    color=\"success\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>Policy renewed</Alert.Title>\n        <Alert.Paragraph>The new term starts on January 1.</Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"ghost\" onClick={() => {}}>View policy\n                            </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Low-emphasis action. A `ghost` `Alert.Button` has no border and takes the\nAlert's color for its text and hover.",
+          "summary": "Alert with a ghost action"
+        },
+        {
+          "id": "components-alert--with-link-action",
+          "name": "With Link Action",
+          "snippet": "const WithLinkAction = () => <Alert\n    color=\"info\"\n    ghost={false}\n    hasIcon\n    onDismiss={onDismiss ? () => {} : undefined}>\n    <Alert.Content>\n        <Alert.Title>This agency is retired</Alert.Title>\n        <Alert.Paragraph>Its producers moved to a new agency. Read the <a href=\"#retirement\">retirement policy</a>{' '}to see what changed.\n                            </Alert.Paragraph>\n    </Alert.Content>\n    <Alert.Actions>\n        <Alert.Button variant=\"secondary\" asChild>\n            <a href=\"#new-agency\">Go to Acme Insurance</a>\n        </Alert.Button>\n    </Alert.Actions>\n</Alert>;",
+          "description": "Action that navigates. With `asChild` the `Alert.Button` renders the\nanchor itself: it keeps the button look in the Alert's color and is not\nunderlined. Links inside the paragraphs stay underlined.",
+          "summary": "Alert action rendered as a link with `asChild`"
         },
         {
           "id": "components-alert--all-colors",
@@ -647,9 +659,16 @@
           "snippet": "const AllGhostColors = () => (\n    <Stack>\n        {COLORS.map(color => (\n            <Alert key={color} color={color} ghost>\n                <Alert.Content>\n                    <Alert.Title>{color} (ghost)</Alert.Title>\n                    <Alert.Paragraph>\n                        This is a {color} ghost alert variant with the ghost icon color.\n                    </Alert.Paragraph>\n                </Alert.Content>\n            </Alert>\n        ))}\n    </Stack>\n);",
           "description": "All eight colors in ghost mode, stacked for comparison. Ghost alerts use a\nlower-weight token ramp and omit background + padding.",
           "summary": "Visual comparison of all Alert colors in ghost mode"
+        },
+        {
+          "id": "components-alert--all-colors-with-actions",
+          "name": "All Colors With Actions",
+          "snippet": "const AllColorsWithActions = () => (\n    <Stack>\n        {COLORS.map(color => (\n            <Alert key={color} color={color}>\n                <Alert.Content>\n                    <Alert.Title>{color}</Alert.Title>\n                    <Alert.Paragraph>Secondary and ghost actions, enabled and disabled.</Alert.Paragraph>\n                </Alert.Content>\n                <Alert.Actions>\n                    <div className=\"flex items-center gap-2\">\n                        <Alert.Button variant=\"secondary\" onClick={() => {}}>\n                            Secondary\n                        </Alert.Button>\n                        <Alert.Button variant=\"secondary\" disabled>\n                            Disabled\n                        </Alert.Button>\n                        <Alert.Button variant=\"ghost\" onClick={() => {}}>\n                            Ghost\n                        </Alert.Button>\n                        <Alert.Button variant=\"ghost\" disabled>\n                            Disabled\n                        </Alert.Button>\n                    </div>\n                </Alert.Actions>\n            </Alert>\n        ))}\n    </Stack>\n);",
+          "description": "The two action variants, enabled and disabled, on all eight colors.\nText, border and hover come from the Alert's text color, so every color\ngets matching buttons without tokens of its own.",
+          "summary": "Secondary and ghost actions on every Alert color"
         }
       ],
-      "import": "import { Alert } from '@agentero/design-system';\nimport { fn } from 'storybook/test';\nimport { LightbulbIcon } from 'lucide-react';"
+      "import": "import { Alert, Button } from '@agentero/design-system';\nimport { fn } from 'storybook/test';\nimport { LightbulbIcon } from 'lucide-react';"
     },
     "components-autocomplete": {
       "id": "components-autocomplete",
@@ -4270,7 +4289,7 @@
           "{@link https://tanstack.com/table/latest TanStack Table}"
         ],
         "example": [
-          "```tsx\nimport { DataTable } from '@agentero/design-system/data-table';\nimport { createColumnHelper } from '@tanstack/react-table';\n\nconst columnHelper = createColumnHelper<User>();\nconst columns = [\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n];\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
+          "```tsx\nimport { createDataTableColumnHelper, DataTable } from '@agentero/design-system/data-table';\n\nconst columnHelper = createDataTableColumnHelper<User>();\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n]);\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
         ]
       },
       "description": "DataTable is the data-driven table compound built on TanStack Table. This\nstory shows a representative leads table: an `Applicant` column with a name +\naddress, contact info, insurance type with an icon, a sortable `Created`\ncolumn, a status badge, and hover-revealed row actions (open + a kebab menu).\nThe toolbar (search + filters) and the footer pagination are **separate\ncomponents** composed inside `ToolBar` / `Footer`.",
@@ -4279,7 +4298,7 @@
         "displayName": "DataTable.Root",
         "exportName": "DataTable",
         "filePath": "/home/runner/work/design-system/design-system/src/data-table/index.ts",
-        "description": "Root of the DataTable, the data-driven table compound built on TanStack Table\nand the `Table` primitive. It builds the TanStack table instance from\n`data`/`columns` (plus any TanStack options) and shares it with the\nsubcomponents.\n\nCompose `Root` with `ToolBar`, `Table` (headers/rows, sorting, navigation,\nempty state), and `Footer` + `Pagination`. For hand-rendered rows without\nTanStack, drop to the `Table` primitive.",
+        "description": "Root of the DataTable, the data-driven table compound built on TanStack Table\nand the `Table` primitive. It builds the TanStack table instance from\n`data`/`columns` (plus any TanStack options) and shares it with the\nsubcomponents. It registers the sorting feature and sorts on the client;\npass `manualSorting` when the server already sorted `data`. Build the\ncolumns with `createDataTableColumnHelper` so they type-check against it.\n\nCompose `Root` with `ToolBar`, `Table` (headers/rows, sorting, navigation,\nempty state), and `Footer` + `Pagination`. For hand-rendered rows without\nTanStack, drop to the `Table` primitive.",
         "jsDocTags": {
           "summary": [
             "DataTable root that builds the table instance and shares context"
@@ -4288,7 +4307,7 @@
             "{@link https://tanstack.com/table/latest TanStack Table}"
           ],
           "example": [
-            "```tsx\nimport { DataTable } from '@agentero/design-system/data-table';\nimport { createColumnHelper } from '@tanstack/react-table';\n\nconst columnHelper = createColumnHelper<User>();\nconst columns = [\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n];\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
+            "```tsx\nimport { createDataTableColumnHelper, DataTable } from '@agentero/design-system/data-table';\n\nconst columnHelper = createDataTableColumnHelper<User>();\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n]);\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
           ]
         },
         "props": {
@@ -4296,18 +4315,18 @@
             "name": "data",
             "required": true,
             "type": {
-              "name": "Lead[]"
+              "name": "readonly Lead[]"
             },
-            "description": "The data for the table to display. This array should match the type you provided to `table.setRowType<...>`. Columns can access this data via string/index or a functional accessor. When the `data` option changes reference, the table will reprocess the data.",
+            "description": "The data for the table to display. When the `data` option changes reference, the table will reprocess the data.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4315,94 +4334,128 @@
             "name": "meta",
             "required": false,
             "type": {
-              "name": "TableMeta<Lead>"
+              "name": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
             },
-            "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.",
+            "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.\n\nDeclare its type per-table via the `tableMeta` type-only slot on the\n`features` option, or globally via declaration merging on `TableMeta`.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
-          "state": {
-            "name": "state",
+          "key": {
+            "name": "key",
             "required": false,
             "type": {
-              "name": "Partial<TableState>"
+              "name": "string"
             },
-            "description": "The `state` option can be used to optionally _control_ part or all of the table state. The state you pass here will merge with and overwrite the internal automatically-managed state to produce the final state for the table. You can also listen to state changes via the `onStateChange` option.\n> Note: Any state passed in here will override both the internal state and any other `initialState` you provide.",
+            "description": "Optional key used to identify this table instance.\n\nThis is used by TanStack Table Devtools to register and select tables. It is\nnot required unless the table is passed to devtools.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
-          "onStateChange": {
-            "name": "onStateChange",
+          "debugCoreReactivityFeature": {
+            "name": "debugCoreReactivityFeature",
             "required": false,
             "type": {
-              "name": "(updater: Updater<TableState>) => void"
+              "name": "boolean"
             },
-            "description": "The `onStateChange` option can be used to optionally listen to state changes within the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
+            "description": "",
+            "defaultValue": null
           },
-          "renderFallbackValue": {
-            "name": "renderFallbackValue",
+          "debugCoreCellsFeature": {
+            "name": "debugCoreCellsFeature",
             "required": false,
             "type": {
-              "name": "any"
+              "name": "boolean"
             },
-            "description": "Value used when the desired value is not found in the data.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
+            "description": "",
+            "defaultValue": null
           },
-          "_features": {
-            "name": "_features",
+          "debugCoreColumnsFeature": {
+            "name": "debugCoreColumnsFeature",
             "required": false,
             "type": {
-              "name": "TableFeature<any>[]"
+              "name": "boolean"
             },
-            "description": "An array of extra features that you can add to the table instance.",
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreHeadersFeature": {
+            "name": "debugCoreHeadersFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreRowModelsFeature": {
+            "name": "debugCoreRowModelsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreRowsFeature": {
+            "name": "debugCoreRowsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreTablesFeature": {
+            "name": "debugCoreTablesFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugRowSortingFeature": {
+            "name": "debugRowSortingFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "atoms": {
+            "name": "atoms",
+            "required": false,
+            "type": {
+              "name": "Partial<{ sorting: Atom<SortingState>; }>"
+            },
+            "description": "Optionally, provide your own external writable atoms for individual state slices.\nWhen an atom is provided for a given slice, it takes precedence over `options.state[key]`\nand the internal base atom for that slice. Feature state update APIs write through\nthe corresponding atom updater, so external atoms are the preferred v9 ownership\nmodel for app-managed table state slices.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4415,203 +4468,13 @@
             "description": "Set this option to override any of the `autoReset...` feature options.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "columns": {
-            "name": "columns",
-            "required": true,
-            "type": {
-              "name": "ColumnDef<Lead, any>[]"
-            },
-            "description": "The array of column defs to use for the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugAll": {
-            "name": "debugAll",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output all debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugCells": {
-            "name": "debugCells",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output cell debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugColumns": {
-            "name": "debugColumns",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output column debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugHeaders": {
-            "name": "debugHeaders",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output header debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugRows": {
-            "name": "debugRows",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output row debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "debugTable": {
-            "name": "debugTable",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Set this option to `true` to output table debugging information to the console.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "defaultColumn": {
-            "name": "defaultColumn",
-            "required": false,
-            "type": {
-              "name": "Partial<ColumnDef<Lead, unknown>> | undefined"
-            },
-            "description": "Default column options to use for all column defs supplied to the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "getRowId": {
-            "name": "getRowId",
-            "required": false,
-            "type": {
-              "name": "(originalRow: Lead, index: number, parent?: Row<Lead> | undefined) => string"
-            },
-            "description": "This optional function is used to derive a unique ID for any given row. If not provided the rows index is used (nested rows join together with `.` using their grandparents' index eg. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity eg. a userId, taskId, database ID field, etc.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-              }
-            ]
-          },
-          "getSubRows": {
-            "name": "getSubRows",
-            "required": false,
-            "type": {
-              "name": "(originalRow: Lead, index: number) => Lead[] | undefined"
-            },
-            "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4619,18 +4482,18 @@
             "name": "initialState",
             "required": false,
             "type": {
-              "name": "InitialTableState"
+              "name": "Partial<TableState_RowSorting>"
             },
-            "description": "Use this option to optionally pass initial state to the table. This state will be used when resetting various table states either automatically by the table (eg. `options.autoResetPageIndex`) or via functions like `table.resetRowSelection()`. Most reset function allow you optionally pass a flag to reset to a blank/default state instead of the initial state.\n\nTable state will not be reset when this object changes, which also means that the initial state object does not need to be stable.",
+            "description": "Optionally provide starting values for registered table state slices.\nFeature reset APIs use this value by default, and many reset APIs accept\n`true` to reset to that feature's blank/default state instead. Changing this\nobject later does not reset table state, so it does not need to be stable.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
@@ -4638,474 +4501,151 @@
             "name": "mergeOptions",
             "required": false,
             "type": {
-              "name": "(defaultOptions: TableOptions<Lead>, options: Partial<TableOptions<Lead>>) => TableOptions<Lead>"
+              "name": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
             },
             "description": "This option is used to optionally implement the merging of table options.",
             "defaultValue": null,
             "parent": {
-              "name": "CoreOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "CoreOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/core/table.d.ts"
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
               }
             ]
           },
-          "enableHiding": {
-            "name": "enableHiding",
+          "state": {
+            "name": "state",
+            "required": false,
+            "type": {
+              "name": "Partial<TableState_RowSorting>"
+            },
+            "description": "Optionally provide externally managed values for individual state slices.\n\nPair each slice with its matching `on[State]Change` callback so table state\nupdates can be persisted outside the table. External atoms take precedence\nover this option when both are provided for the same slice.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "renderFallbackValue": {
+            "name": "renderFallbackValue",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "Value used when the desired value is not found in the data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Cell",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Cell",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.types.d.ts"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]"
+            },
+            "description": "The array of column defs to use for the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Columns",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Columns",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+              }
+            ]
+          },
+          "defaultColumn": {
+            "name": "defaultColumn",
+            "required": false,
+            "type": {
+              "name": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+            },
+            "description": "Default column options to use for all column defs supplied to the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Columns",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Columns",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+              }
+            ]
+          },
+          "getRowId": {
+            "name": "getRowId",
+            "required": false,
+            "type": {
+              "name": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+            },
+            "description": "This optional function is used to derive a unique ID for any given row. If not provided the row's index is used (nested rows join together with `.` using their grandparents' index e.g. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity e.g. a userId, taskId, database ID field, etc.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Rows",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Rows",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+              }
+            ]
+          },
+          "getSubRows": {
+            "name": "getSubRows",
+            "required": false,
+            "type": {
+              "name": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+            },
+            "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Rows",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Rows",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+              }
+            ]
+          },
+          "autoResetSorting": {
+            "name": "autoResetSorting",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Whether to enable column hiding. Defaults to `true`.",
+            "description": "Resets sorting to its initial state when the `data` option changes.\n\nThis is disabled by default. `autoResetAll` overrides this option when it\nis explicitly set.",
             "defaultValue": null,
             "parent": {
-              "name": "VisibilityOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "VisibilityOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
-              }
-            ]
-          },
-          "onColumnVisibilityChange": {
-            "name": "onColumnVisibilityChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<VisibilityState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnVisibility` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "VisibilityOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "VisibilityOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnVisibility.d.ts"
-              }
-            ]
-          },
-          "onColumnOrderChange": {
-            "name": "onColumnOrderChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnOrderState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnOrder` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnOrderOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnOrdering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnOrderOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnOrdering.d.ts"
-              }
-            ]
-          },
-          "enableColumnPinning": {
-            "name": "enableColumnPinning",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables column pinning for the table. Defaults to `true`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-              }
-            ]
-          },
-          "enablePinning": {
-            "name": "enablePinning",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-              }
-            ]
-          },
-          "onColumnPinningChange": {
-            "name": "onColumnPinningChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnPinningState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnPinning` changes. This overrides the default internal state management, so you will also need to supply `state.columnPinning` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnPinning.d.ts"
-              }
-            ]
-          },
-          "enableRowPinning": {
-            "name": "enableRowPinning",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "Enables/disables row pinning for the table. Defaults to `true`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-              }
-            ]
-          },
-          "keepPinnedRows": {
-            "name": "keepPinnedRows",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "When `false`, pinned rows will not be visible if they are filtered or paginated out of the table. When `true`, pinned rows will always be visible regardless of filtering or pagination. Defaults to `true`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-              }
-            ]
-          },
-          "onRowPinningChange": {
-            "name": "onRowPinningChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<RowPinningState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.rowPinning` changes. This overrides the default internal state management, so you will also need to supply `state.rowPinning` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowPinningOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowPinningOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPinning.d.ts"
-              }
-            ]
-          },
-          "getFacetedMinMaxValues": {
-            "name": "getFacetedMinMaxValues",
-            "required": false,
-            "type": {
-              "name": "(table: Table<Lead>, columnId: string) => () => [number, number] | undefined"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "FacetedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FacetedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-              }
-            ]
-          },
-          "getFacetedRowModel": {
-            "name": "getFacetedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<Lead>, columnId: string) => () => RowModel<Lead>"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "FacetedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FacetedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-              }
-            ]
-          },
-          "getFacetedUniqueValues": {
-            "name": "getFacetedUniqueValues",
-            "required": false,
-            "type": {
-              "name": "(table: Table<Lead>, columnId: string) => () => Map<any, number>"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "FacetedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FacetedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFaceting.d.ts"
-              }
-            ]
-          },
-          "enableColumnFilters": {
-            "name": "enableColumnFilters",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables **column** filtering for all columns.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "enableFilters": {
-            "name": "enableFilters",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables all filtering for the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "filterFromLeafRows": {
-            "name": "filterFromLeafRows",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "By default, filtering is done from parent rows down (so if a parent row is filtered out, all of its children will be filtered out as well). Setting this option to `true` will cause filtering to be done from leaf rows up (which means parent rows will be included so long as one of their child or grand-child rows is also included).",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "getFilteredRowModel": {
-            "name": "getFilteredRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "If provided, this function is called **once** per table and should return a **new function** which will calculate and return the row model for the table when it's filtered.\n- For server-side filtering, this function is unnecessary and can be ignored since the server should already return the filtered row model.\n- For client-side filtering, this function is required. A default implementation is provided via any table adapter's `{ getFilteredRowModel }` export.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "manualFiltering": {
-            "name": "manualFiltering",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Disables the `getFilteredRowModel` from being used to filter data. This may be useful if your table needs to dynamically support both client-side and server-side filtering.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "maxLeafRowFilterDepth": {
-            "name": "maxLeafRowFilterDepth",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "By default, filtering is done for all rows (max depth of 100), no matter if they are root level parent rows or the child leaf rows of a parent row. Setting this option to `0` will cause filtering to only be applied to the root level parent rows, with all sub-rows remaining unfiltered. Similarly, setting this option to `1` will cause filtering to only be applied to child leaf rows 1 level deep, and so on.\n\nThis is useful for situations where you want a row's entire child hierarchy to be visible regardless of the applied filter.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "onColumnFiltersChange": {
-            "name": "onColumnFiltersChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnFiltersState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnFilters` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnFiltersOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnFiltersOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "filterFns": {
-            "name": "filterFns",
-            "required": false,
-            "type": {
-              "name": "Record<string, FilterFn<any>>"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "ResolvedFilterFns",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnFiltering.d.ts"
-              }
-            ]
-          },
-          "enableGlobalFilter": {
-            "name": "enableGlobalFilter",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables/disables **global** filtering for all columns.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-              }
-            ]
-          },
-          "getColumnCanGlobalFilter": {
-            "name": "getColumnCanGlobalFilter",
-            "required": false,
-            "type": {
-              "name": "(column: Column<Lead, unknown>) => boolean"
-            },
-            "description": "If provided, this function will be called with the column and should return `true` or `false` to indicate whether this column should be used for global filtering.\n\nThis is useful if the column can contain data that is not `string` or `number` (i.e. `undefined`).",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-              }
-            ]
-          },
-          "globalFilterFn": {
-            "name": "globalFilterFn",
-            "required": false,
-            "type": {
-              "name": "FilterFnOption<Lead> | undefined"
-            },
-            "description": "The filter function to use for global filtering.\n- A `string` referencing a built-in filter function\n- A `string` that references a custom filter functions provided via the `tableOptions.filterFns` option\n- A custom filter function",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-              }
-            ]
-          },
-          "onGlobalFilterChange": {
-            "name": "onGlobalFilterChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<any>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.globalFilter` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GlobalFilterOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GlobalFilterOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/GlobalFiltering.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5115,16 +4655,16 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Enables/disables the ability to remove multi-sorts",
+            "description": "Allows multi-sort toggles to remove a column from sorting state.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5137,13 +4677,13 @@
             "description": "Enables/Disables multi-sorting for the table.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5156,13 +4696,13 @@
             "description": "Enables/Disables sorting for the table.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5172,35 +4712,16 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Enables/Disables the ability to remove sorting for the table.\n- If `true` then changing sort order will circle like: 'none' -> 'desc' -> 'asc' -> 'none' -> ...\n- If `false` then changing sort order will circle like: 'none' -> 'desc' -> 'asc' -> 'desc' -> 'asc' -> ...",
+            "description": "Enables/Disables the ability to remove sorting for the table.\n- If `true` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'none' -> ...\n- If `false` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'desc' -> 'asc' -> ...",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
-              }
-            ]
-          },
-          "getSortedRowModel": {
-            "name": "getSortedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "This function is used to retrieve the sorted row model. If using server-side sorting, this function is not required. To use client-side sorting, pass the exported `getSortedRowModel()` from your adapter to your table or implement your own.",
-            "defaultValue": null,
-            "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5213,13 +4734,13 @@
             "description": "Pass a custom function that will be used to determine if a multi-sort event should be triggered. It is passed the event from the sort toggle handler and should return `true` if the event should trigger a multi-sort.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5232,13 +4753,13 @@
             "description": "Enables manual sorting for the table. If this is `true`, you will be expected to sort your data before it is passed to the table. This is useful if you are doing server-side sorting.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5251,13 +4772,13 @@
             "description": "Set a maximum number of columns that can be multi-sorted.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5267,16 +4788,16 @@
             "type": {
               "name": "OnChangeFn<SortingState>"
             },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.sorting` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
+            "description": "Called with an updater when sorting state changes. Pair this with\n`state.sorting` when using external state; external atoms can own the slice\nwithout this callback.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
@@ -5289,601 +4810,146 @@
             "description": "If `true`, all sorts will default to descending as their first toggle state.",
             "defaultValue": null,
             "parent": {
-              "name": "SortingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
             },
             "declarations": [
               {
-                "name": "SortingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
               }
             ]
           },
-          "sortingFns": {
-            "name": "sortingFns",
+          "debugAll": {
+            "name": "debugAll",
             "required": false,
             "type": {
-              "name": "Record<string, SortingFn<any>>"
+              "name": "boolean"
             },
             "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ResolvedSortingFns",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSorting.d.ts"
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "enableGrouping": {
-            "name": "enableGrouping",
+          "debugCache": {
+            "name": "debugCache",
             "required": false,
             "type": {
               "name": "boolean"
-            },
-            "description": "Enables/disables grouping for the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "getGroupedRowModel": {
-            "name": "getGroupedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "Returns the row model after grouping has taken place, but no further.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "groupedColumnMode": {
-            "name": "groupedColumnMode",
-            "required": false,
-            "type": {
-              "name": "false | \"reorder\" | \"remove\" | undefined"
-            },
-            "description": "Grouping columns are automatically reordered by default to the start of the columns list. If you would rather remove them or leave them as-is, set the appropriate mode here.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "manualGrouping": {
-            "name": "manualGrouping",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables manual grouping. If this option is set to `true`, the table will not automatically group rows using `getGroupedRowModel()` and instead will expect you to manually group the rows before passing them to the table. This is useful if you are doing server-side grouping and aggregation.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "onGroupingChange": {
-            "name": "onGroupingChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<GroupingState>"
-            },
-            "description": "If this function is provided, it will be called when the grouping state changes and you will be expected to manage the state yourself. You can pass the managed state back to the table via the `tableOptions.state.grouping` option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "GroupingOptionsBase",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "GroupingOptionsBase",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
-              }
-            ]
-          },
-          "aggregationFns": {
-            "name": "aggregationFns",
-            "required": false,
-            "type": {
-              "name": "Record<string, AggregationFn<any>>"
             },
             "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ResolvedAggregationFns",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnGrouping.d.ts"
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "autoResetExpanded": {
-            "name": "autoResetExpanded",
+          "debugCells": {
+            "name": "debugCells",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enable this setting to automatically reset the expanded state of the table when expanding state changes.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "enableExpanding": {
-            "name": "enableExpanding",
+          "debugColumns": {
+            "name": "debugColumns",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enable/disable expanding for all rows.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "getExpandedRowModel": {
-            "name": "getExpandedRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "This function is responsible for returning the expanded row model. If this function is not provided, the table will not expand rows. You can use the default exported `getExpandedRowModel` function to get the expanded row model or implement your own.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "getIsRowExpanded": {
-            "name": "getIsRowExpanded",
-            "required": false,
-            "type": {
-              "name": "(row: Row<Lead>) => boolean"
-            },
-            "description": "If provided, allows you to override the default behavior of determining whether a row is currently expanded.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "getRowCanExpand": {
-            "name": "getRowCanExpand",
-            "required": false,
-            "type": {
-              "name": "(row: Row<Lead>) => boolean"
-            },
-            "description": "If provided, allows you to override the default behavior of determining whether a row can be expanded.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "manualExpanding": {
-            "name": "manualExpanding",
+          "debugHeaders": {
+            "name": "debugHeaders",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enables manual row expansion. If this is set to `true`, `getExpandedRowModel` will not be used to expand rows and you would be expected to perform the expansion in your own data model. This is useful if you are doing server-side expansion.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "onExpandedChange": {
-            "name": "onExpandedChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ExpandedState>"
-            },
-            "description": "This function is called when the `expanded` table state changes. If a function is provided, you will be responsible for managing this state on your own. To pass the managed state back to the table, use the `tableOptions.state.expanded` option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
-              }
-            ]
-          },
-          "paginateExpandedRows": {
-            "name": "paginateExpandedRows",
+          "debugRows": {
+            "name": "debugRows",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "If `true` expanded rows will be paginated along with the rest of the table (which means expanded rows may span multiple pages). If `false` expanded rows will not be considered for pagination (which means expanded rows will always render on their parents page. This also means more rows will be rendered than the set page size)",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ExpandedOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ExpandedOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowExpanding.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
-          "columnResizeMode": {
-            "name": "columnResizeMode",
-            "required": false,
-            "type": {
-              "name": "enum",
-              "raw": "\"onChange\" | \"onEnd\"",
-              "value": [
-                {
-                  "value": "\"onChange\""
-                },
-                {
-                  "value": "\"onEnd\""
-                }
-              ]
-            },
-            "description": "Determines when the columnSizing state is updated. `onChange` updates the state when the user is dragging the resize handle. `onEnd` updates the state when the user releases the resize handle.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "enableColumnResizing": {
-            "name": "enableColumnResizing",
+          "debugTable": {
+            "name": "debugTable",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "Enables or disables column resizing for the column.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
             },
             "declarations": [
               {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "columnResizeDirection": {
-            "name": "columnResizeDirection",
-            "required": false,
-            "type": {
-              "name": "enum",
-              "raw": "\"ltr\" | \"rtl\"",
-              "value": [
-                {
-                  "value": "\"ltr\""
-                },
-                {
-                  "value": "\"rtl\""
-                }
-              ]
-            },
-            "description": "Enables or disables right-to-left support for resizing the column. defaults to 'ltr'.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "onColumnSizingChange": {
-            "name": "onColumnSizingChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnSizingState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnSizing` changes. This overrides the default internal state management, so you will also need to supply `state.columnSizing` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "onColumnSizingInfoChange": {
-            "name": "onColumnSizingInfoChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<ColumnSizingInfoState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.columnSizingInfo` changes. This overrides the default internal state management, so you will also need to supply `state.columnSizingInfo` from your own managed state.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ColumnSizingOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ColumnSizingOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/ColumnSizing.d.ts"
-              }
-            ]
-          },
-          "autoResetPageIndex": {
-            "name": "autoResetPageIndex",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "If set to `true`, pagination will be reset to the first page when page-altering state changes eg. `data` is updated, filters change, grouping changes, etc.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "getPaginationRowModel": {
-            "name": "getPaginationRowModel",
-            "required": false,
-            "type": {
-              "name": "(table: Table<any>) => () => RowModel<any>"
-            },
-            "description": "Returns the row model after pagination has taken place, but no further.\n\nPagination columns are automatically reordered by default to the start of the columns list. If you would rather remove them or leave them as-is, set the appropriate mode here.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "manualPagination": {
-            "name": "manualPagination",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Enables manual pagination. If this option is set to `true`, the table will not automatically paginate rows using `getPaginationRowModel()` and instead will expect you to manually paginate the rows before passing them to the table. This is useful if you are doing server-side pagination and aggregation.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "onPaginationChange": {
-            "name": "onPaginationChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<PaginationState>"
-            },
-            "description": "If this function is provided, it will be called when the pagination state changes and you will be expected to manage the state yourself. You can pass the managed state back to the table via the `tableOptions.state.pagination` option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "pageCount": {
-            "name": "pageCount",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "When manually controlling pagination, you can supply a total `pageCount` value to the table if you know it (Or supply a `rowCount` and `pageCount` will be calculated). If you do not know how many pages there are, you can set this to `-1`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "rowCount": {
-            "name": "rowCount",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "When manually controlling pagination, you can supply a total `rowCount` value to the table if you know it. The `pageCount` can be calculated from this value and the `pageSize`.",
-            "defaultValue": null,
-            "parent": {
-              "name": "PaginationOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "PaginationOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowPagination.d.ts"
-              }
-            ]
-          },
-          "enableMultiRowSelection": {
-            "name": "enableMultiRowSelection",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "- Enables/disables multiple row selection for all rows in the table OR\n- A function that given a row, returns whether to enable/disable multiple row selection for that row's children/grandchildren",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-              }
-            ]
-          },
-          "enableRowSelection": {
-            "name": "enableRowSelection",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "- Enables/disables row selection for all rows in the table OR\n- A function that given a row, returns whether to enable/disable row selection for that row",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-              }
-            ]
-          },
-          "enableSubRowSelection": {
-            "name": "enableSubRowSelection",
-            "required": false,
-            "type": {
-              "name": "boolean | ((row: Row<Lead>) => boolean) | undefined"
-            },
-            "description": "Enables/disables automatic sub-row selection when a parent row is selected, or a function that enables/disables automatic sub-row selection for each row.\n(Use in combination with expanding or grouping features)",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-              }
-            ]
-          },
-          "onRowSelectionChange": {
-            "name": "onRowSelectionChange",
-            "required": false,
-            "type": {
-              "name": "OnChangeFn<RowSelectionState>"
-            },
-            "description": "If provided, this function will be called with an `updaterFn` when `state.rowSelection` changes. This overrides the default internal state management, so you will need to persist the state change either fully or partially outside of the table.",
-            "defaultValue": null,
-            "parent": {
-              "name": "RowSelectionOptions",
-              "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "RowSelectionOptions",
-                "fileName": "node_modules/.pnpm/@tanstack+table-core@8.21.3/node_modules/@tanstack/table-core/build/lib/features/RowSelection.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
               }
             ]
           },
@@ -5999,7 +5065,7 @@
         {
           "id": "components-datatable--leads",
           "name": "Leads",
-          "snippet": "const Leads = () => {\n    const [sorting, setSorting] = useState<SortingState>([]);\n    const [page, setPage] = useState(1);\n    const [search, setSearch] = useState('');\n\n    const data = useMemo(\n        () => LEADS.filter(l => l.contact.toLowerCase().includes(search.toLowerCase())),\n        [search]\n    );\n\n    return (\n        <DataTable.Root\n            data={data}\n            columns={columns}\n            state={{ sorting }}\n            onSortingChange={setSorting}\n            getSortedRowModel={getSortedRowModel()}\n            enableSortingRemoval={false}\n            rowHref={lead => `/leads/${lead.leadId}`}>\n            <DataTable.ToolBar>\n                <input\n                    value={search}\n                    onChange={e => setSearch(e.target.value)}\n                    placeholder=\"Search...\"\n                    aria-label=\"Search leads\"\n                    className=\"h-8 w-60 rounded-md border border-border-default-base-primary px-3 text-sm outline-none\"\n                />\n                <Button variant=\"secondary\" size=\"sm\">\n                    Filters\n                </Button>\n            </DataTable.ToolBar>\n\n            <DataTable.Table aria-label=\"Leads\" />\n\n            <DataTable.Footer>\n                <Pagination\n                    totalCount={LEADS.length}\n                    currentPage={page}\n                    pageSize={10}\n                    onPageChange={setPage}\n                />\n            </DataTable.Footer>\n        </DataTable.Root>\n    );\n};",
+          "snippet": "const Leads = () => {\n    const [sorting, setSorting] = useState<SortingState>([]);\n    const [page, setPage] = useState(1);\n    const [search, setSearch] = useState('');\n\n    const data = useMemo(\n        () => LEADS.filter(l => l.contact.toLowerCase().includes(search.toLowerCase())),\n        [search]\n    );\n\n    return (\n        <DataTable.Root\n            data={data}\n            columns={columns}\n            state={{ sorting }}\n            onSortingChange={setSorting}\n            enableSortingRemoval={false}\n            rowHref={lead => `/leads/${lead.leadId}`}>\n            <DataTable.ToolBar>\n                <input\n                    value={search}\n                    onChange={e => setSearch(e.target.value)}\n                    placeholder=\"Search...\"\n                    aria-label=\"Search leads\"\n                    className=\"h-8 w-60 rounded-md border border-border-default-base-primary px-3 text-sm outline-none\"\n                />\n                <Button variant=\"secondary\" size=\"sm\">\n                    Filters\n                </Button>\n            </DataTable.ToolBar>\n\n            <DataTable.Table aria-label=\"Leads\" />\n\n            <DataTable.Footer>\n                <Pagination\n                    totalCount={LEADS.length}\n                    currentPage={page}\n                    pageSize={10}\n                    onPageChange={setPage}\n                />\n            </DataTable.Footer>\n        </DataTable.Root>\n    );\n};",
           "description": "A leads-table composition: sortable `Created` column, a status badge, row\nnavigation via `rowHref`, hover-revealed actions, a search input + filters in\nthe toolbar, and pagination in the footer.",
           "summary": "Representative leads table composition"
         },
@@ -8407,6 +7473,383 @@
       ],
       "import": "import { Button, Field, Form, FormCheckbox } from '@agentero/design-system';"
     },
+    "components-formfiledrop": {
+      "id": "components-formfiledrop",
+      "name": "FormFileDrop",
+      "path": "./src/form-file-drop/form-file-drop.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Upload zone, label, description and error bound to one react-hook-form file value"
+        ],
+        "example": [
+          "<FormFileDrop\n  name=\"w9\"\n  label=\"W-9\"\n  required\n  rules={{ required: 'Upload the signed W-9.' }}\n  rejectMessage=\"Upload the W-9 as a PDF.\"\n  fileDropProps={{ accept: 'application/pdf' }}\n/>"
+        ]
+      },
+      "description": "FormFileDrop is a complete one-file upload field bound to one\nreact-hook-form value: the label, the drop zone or the file's preview,\nhelper text and validation error, laid out as in `FieldFileDrop` and wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`; `required`, `invalid` and the error reach the label, the zone and\nthe message with no ids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.",
+      "summary": "Upload zone, label, description and error bound to one react-hook-form file value",
+      "reactComponentMeta": {
+        "displayName": "FormFileDrop",
+        "exportName": "FormFileDrop",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-file-drop/index.ts",
+        "description": "A complete one-file upload field bound to one react-hook-form value: the\nlabel, the drop zone or the file's preview, helper text and validation\nerror, wired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a `FileDropValue` (`FormFileDropPath`). The `required`, `invalid` and\nerror states reach the label, the zone and the message with no ids written\nby hand.\n\nThe layout is [FieldFileDrop](?path=/docs/components-fieldfiledrop--docs)'s:\nthe label over the box. The form's value is the file shown: start it from a\nstored file's `{ url, name }`, and a pick or a drop stores `{ file }`;\n\"Remove\" (`removable`) stores `null`. `rules.required` fails on an empty\nvalue, so it is how an upload the user must provide is validated.\n\nA file `accept` turns down never reaches the value: the field shows\n`rejectMessage`, after the form's own error if there is one, and marks the\nzone invalid until the value changes (a pick, \"Remove\", `setValue`) or the\nform resets the field. The form's errors do not hold it, so it does not stop\na submit, which sends the file the field still shows.\n\nThe field is touched, and validates in the `onBlur` and `onTouched` modes,\nwhen the focus leaves it, not when it moves to \"Replace file\", or when a\nfile arrives with the focus elsewhere, as a drop or a mouse pick does.\n\nUse it for the common case: one labelled upload in a form. For another\nlayout, compose the primitives yourself: `useController` with\n`FieldFileDrop`, `FileDrop`, `Label`, `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Upload zone, label, description and error bound to one react-hook-form file value"
+          ],
+          "example": [
+            "<FormFileDrop\n  name=\"w9\"\n  label=\"W-9\"\n  required\n  rules={{ required: 'Upload the signed W-9.' }}\n  rejectMessage=\"Upload the W-9 as a PDF.\"\n  fileDropProps={{ accept: 'application/pdf' }}\n/>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"w9\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"w9\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rejectMessage": {
+            "name": "rejectMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The message shown when `accept` turns a file down. Defaults to \"This\nfile type isn't accepted.\"; name the formats the field takes when the\nlist under the prompt is hidden.",
+            "defaultValue": {
+              "value": "\"This file type isn't accepted.\""
+            },
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          },
+          "removable": {
+            "name": "removable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds a \"Remove\" button next to \"Replace file\", which sets the value to\n`null` and brings the drop zone back. Without it a file can only be\nreplaced.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          },
+          "fileDropProps": {
+            "name": "fileDropProps",
+            "required": false,
+            "type": {
+              "name": "FormFileDropFileDropProps"
+            },
+            "description": "Everything else the `FileDrop` should receive: `accept`, `className`,\n`previewLoading`, an alternative source as `children`… Handlers such as\n`onFileChange` and `onFileReject` run after the field's, which are\nalready wired, and `aria-describedby` ids join the ones the field wires.\nThe rest is owned elsewhere, so it is left out: the field sets `id`\n(choose it with `controlId`) and names the zone with its `label`;\nreact-hook-form sets `name` and `value` (start it in `useForm`'s\n`defaultValues`); `removable` adds the \"Remove\" button; `disabled`,\n`required` and `readOnly` are props of `FormFileDrop`, so the label and\nthe root follow them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFileDropProps",
+              "fileName": "src/form-file-drop/form-file-drop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-file-drop/form-file-drop.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formfiledrop--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ComplianceForm\n    name=\"w9\"\n    label=\"W-9\"\n    description=\"Signed in the last 12 months.\"\n    rejectMessage=\"Upload the W-9 as a PDF.\"\n    removable={false}\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false} />;",
+          "description": "The field consumers write: a `name`, a `label`, the formats in\n`fileDropProps.accept`, the message for a file they turn down and the\nvalidation rule. `rules.required` fails while the zone is empty, so saving\nwith no file renders the error and marks the zone invalid.",
+          "summary": "Upload the user must provide, validating on submit"
+        },
+        {
+          "id": "components-formfiledrop--stored-file",
+          "name": "Stored File",
+          "snippet": "const StoredFile = () => <ComplianceForm\n    name=\"w9\"\n    label=\"W-9\"\n    description=\"Signed in the last 12 months.\"\n    rejectMessage=\"Upload the W-9 as a PDF.\"\n    removable\n    required={false}\n    optional={false}\n    disabled={false}\n    readOnly={false}\n    rules={{}}\n    w9={{ url: storedW9Url, name: 'w9.pdf' }} />;",
+          "description": "A form editing a stored record starts the value from the file's `url` and\n`name`, and the field previews it. With `removable` a \"Remove\" button sits\nnext to \"Replace file\": it stores `null` and brings the drop zone back.",
+          "summary": "Stored file previewed, with Replace and Remove"
+        }
+      ],
+      "import": "import { Button, Form, FormFileDrop } from '@agentero/design-system';"
+    },
     "components-formnumber": {
       "id": "components-formnumber",
       "name": "FormNumber",
@@ -9238,7 +8681,7 @@
         "displayName": "FormRadioGroup",
         "exportName": "FormRadioGroup",
         "filePath": "/home/runner/work/design-system/design-system/src/form-radio-group/index.ts",
-        "description": "A complete radio group field bound to one react-hook-form value: a title,\nits helper text, the options passed as children and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a string (`FormRadioGroupPath`). The `required`, `invalid` and error\nstates reach the title, the group's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe title names the group through `aria-labelledby`: it is not a `<label>`,\nwhich names a single control. Its description sits under it and the error\nunder the options. The options stack by default; pass\n`radioGroupProps={{ orientation: 'horizontal' }}` for a few short ones side\nby side.\n\nThe form stores the picked option's `value`. An empty value (`undefined`,\n`null`) leaves every option unselected, and `rules.required` fails on it, so\nit is how a pick the user must make is validated. `''` can be an option's\nvalue, for a choice such as \"None\", but `rules.required` reads it as empty\ntoo: a required group with that option validates through `rules.validate`.\nA form validating on blur\nvalidates the group when the focus leaves it, not when the arrow keys move\nit from one option to the next.\n\nUse it for a pick from a handful of options that should all stay visible.\nFor a long list, use a select or a combobox; for several values, a checkbox\ngroup. For another layout, compose the primitives yourself: `useController`\nwith `Field.Root`, a title the group points at, `RadioGroup` (`field.ref` as\nits `controlRef`), `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "description": "A complete radio group field bound to one react-hook-form value: a title,\nits helper text, the options passed as children and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a string (`FormRadioGroupPath`). The `required`, `invalid` and error\nstates reach the title, the group's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe title names the group through `aria-labelledby`: it is not a `<label>`,\nwhich names a single control. Its description sits under it and the error\nunder the options. The options stack by default; pass\n`radioGroupProps={{ orientation: 'horizontal' }}` for a few short ones side\nby side.\n\nThe form stores the picked option's `value`. An empty value (`undefined`,\n`null`) leaves every option unselected, and `rules.required` fails on it, so\nit is how a pick the user must make is validated. `''` can be an option's\nvalue, for a choice such as \"None\", but `rules.required` reads it as empty\ntoo: a required group with that option validates through `rules.validate`.\nA form validating on blur validates the group when the focus leaves it, not\nwhen the arrow keys or a click move it from one option to the next.\n\nUse it for a pick from a handful of options that should all stay visible.\nFor a long list, use a select or a combobox; for several values, a checkbox\ngroup. For another layout, compose the primitives yourself: `useController`\nwith `Field.Root`, a title the group points at, `RadioGroup` (`field.ref` as\nits `controlRef`), `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
         "jsDocTags": {
           "summary": [
             "Title, RadioGroup, description and error bound to one react-hook-form field"
@@ -9543,33 +8986,446 @@
         {
           "id": "components-formradiogroup--default",
           "name": "Default",
-          "snippet": "const Default = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: null } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Policy\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormRadioGroup\n                rules={{ required: 'Choose a payment plan.' }}\n                label=\"Payment plan\"\n                required\n                optional={false}\n                disabled={false}\n                readOnly={false}\n                name=\"plan\">\n                {planOptions}\n            </FormRadioGroup>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
-          "description": "A required group. Submitting with nothing picked shows the error under the\noptions, and the form receives the picked option's `value`, not its label.",
+          "snippet": "const Default = () => <PlanForm\n    name=\"plan\"\n    label=\"Payment plan\"\n    description=\"Charged on the policy start date.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false}>{null}</PlanForm>;",
+          "description": "The field consumers write: a `name`, a title, the options as children and\nthe validation rule. Saving with nothing picked shows the error under the\noptions; the form receives the picked option's `value`, not its label.",
           "summary": "Required group submitting the picked value"
         },
         {
           "id": "components-formradiogroup--horizontal",
           "name": "Horizontal",
-          "snippet": "const Horizontal = () => {\n    const methods = useForm<PayerValues>();\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Billing\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormRadioGroup<PayerValues>\n                name=\"payer\"\n                label=\"Who pays the premium\"\n                optional\n                description=\"Leave it empty when the mortgage company pays.\"\n                tooltip=\"The payer receives the renewal notices.\"\n                radioGroupProps={{ orientation: 'horizontal' }}>\n                <RadioGroup.Item value=\"insured\">Insured</RadioGroup.Item>\n                <RadioGroup.Item value=\"agency\">Agency</RadioGroup.Item>\n            </FormRadioGroup>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
-          "description": "A few short options side by side, through `radioGroupProps.orientation`,\nunder a title with helper text and a tooltip. The group is optional:\nsubmitting without a pick sends the empty value.",
-          "summary": "Options in a row, with helper text and a tooltip"
-        },
-        {
-          "id": "components-formradiogroup--with-default-value",
-          "name": "With Default Value",
-          "snippet": "const WithDefaultValue = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'monthly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Policy\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormRadioGroup<PlanValues> name=\"plan\" label=\"Payment plan\">\n                {planOptions}\n            </FormRadioGroup>\n            <div className=\"flex gap-2\">\n                <Button type=\"button\" onClick={() => methods.reset({ plan: 'annual' })}>\n                    Load saved plan\n                </Button>\n                <Button type=\"button\" variant=\"secondary\" onClick={() => methods.reset({ plan: null })}>\n                    Clear\n                </Button>\n            </div>\n        </Form.Root>\n    );\n};",
-          "description": "The form owns the initial value: the group selects the option\n`defaultValues` points at, and `reset` moves or clears it, as any value the\nform writes.",
-          "summary": "Default value and reset written by the form"
-        },
-        {
-          "id": "components-formradiogroup--disabled-and-read-only",
-          "name": "Disabled And Read Only",
-          "snippet": "const DisabledAndReadOnly = () => {\n    const methods = useForm<{ plan: string; term: string }>({\n        defaultValues: { plan: 'annual', term: '12' }\n    });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Policy\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <Field.Group>\n                <FormRadioGroup name=\"plan\" label=\"Payment plan\" disabled>\n                    {planOptions}\n                </FormRadioGroup>\n                <FormRadioGroup\n                    name=\"term\"\n                    label=\"Term\"\n                    readOnly\n                    radioGroupProps={{ orientation: 'horizontal' }}>\n                    <RadioGroup.Item value=\"6\">6 months</RadioGroup.Item>\n                    <RadioGroup.Item value=\"12\">12 months</RadioGroup.Item>\n                </FormRadioGroup>\n            </Field.Group>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
-          "description": "`disabled` disables every option and marks the field; `readOnly` keeps the\noptions focusable but stops the pick from changing. Both values still reach\n`onSubmit` — unlike react-hook-form's own `disabled` option, which drops it.",
-          "summary": "Disabled and read-only groups whose values are still submitted"
+          "snippet": "const Horizontal = () => <PlanForm\n    name=\"plan\"\n    label=\"Payment plan\"\n    description=\"Charged on the policy start date.\"\n    required={false}\n    optional\n    disabled={false}\n    readOnly={false}\n    tooltip=\"You can change it at renewal.\"\n    radioGroupProps={{ orientation: 'horizontal' }}\n    rules={{}}>{null}</PlanForm>;",
+          "description": "A few short options side by side, through `radioGroupProps.orientation`.",
+          "summary": "Options in a row"
         }
       ],
       "import": "import { Button, Field, Form, FormRadioGroup, RadioGroup } from '@agentero/design-system';"
+    },
+    "components-formselect": {
+      "id": "components-formselect",
+      "name": "FormSelect",
+      "path": "./src/form-select/form-select.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Label, Select, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormSelect\n  name=\"plan\"\n  label=\"Plan\"\n  required\n  rules={{ required: 'Pick a plan.' }}\n  triggerProps={{ placeholder: 'Select a plan' }}>\n  <Select.Item value=\"monthly\">Monthly</Select.Item>\n  <Select.Item value=\"yearly\">Yearly</Select.Item>\n</FormSelect>"
+        ]
+      },
+      "description": "FormSelect is a complete select field bound to one react-hook-form value:\nlabel, `Select`, helper text and validation error in the standard order,\nwired through `useController`. It renders inside a `Form.Root`, needs only a\n`name`, and takes the options as children (`Select.Item`, `Select.Group`).\nThe form stores the picked option's `value`; an empty value shows the\nplaceholder.",
+      "summary": "Label, Select, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormSelect",
+        "exportName": "FormSelect",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-select/index.ts",
+        "description": "A complete select field bound to one react-hook-form value: label, a\n`Select` with the options passed as children, helper text and validation\nerror, laid out in the standard order and wired through `useController`.\nIt renders inside a `Form.Root`, which provides the form, and needs only a\n`name`, which on a typed form must point at a string (`FormSelectPath`).\nThe `required`, `invalid` and error states reach the label, the trigger's\n`aria-*` attributes and the message with no ids written by hand.\n\nThe form stores the picked option's `value`. An empty value (`''`,\n`undefined`, `null`) shows `triggerProps.placeholder`; `rules.required`\nfails on it, so it is how a pick the user must make is validated. An\noption's `value` cannot be `''`: Radix keeps that for \"nothing picked\".\nA value the form writes (`defaultValues`, `reset`, `setValue`) that no option\nholds leaves the trigger blank and still passes `rules.required`, so keep\nthose values among the options.\n\nA form that validates on blur validates it when the focus leaves the select,\nnot when the list opens. There is no `readOnly`: the Radix select has no\nread-only state, so a value the user must not change is `disabled`.\n\nUse it for a pick from a short, known list in a form. For a long list or one\nthe user searches, use a combobox; for a handful of options that should all\nstay visible, use a radio group. For another layout, compose the\nprimitives yourself: `useController` with `Field.Root`, `Field.Label`,\n`Select`, `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Label, Select, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormSelect\n  name=\"plan\"\n  label=\"Plan\"\n  required\n  rules={{ required: 'Pick a plan.' }}\n  triggerProps={{ placeholder: 'Select a plan' }}>\n  <Select.Item value=\"monthly\">Monthly</Select.Item>\n  <Select.Item value=\"yearly\">Yearly</Select.Item>\n</FormSelect>"
+          ]
+        },
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control through its context and sets `data-disabled` on the root.\nDisables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"responsive\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"responsive\""
+                }
+              ]
+            },
+            "description": "Layout of the field. `vertical` (default) stacks label, control and\nmessages. `horizontal` is one row at every width: the first child fills it\nand the rest keep their natural width, aligned to the right, so the\ncontrols of stacked fields line up. `responsive` stacks below `28rem` and\nbehaves like `horizontal` from there, measured on the field itself, so it\nneeds no particular wrapper. In both, `Field.Content` groups a control with\nits messages, or a label with its description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Single source of truth for a required field: the `Label` shows its\nasterisk and the control receives `required`, both through context.\nMarks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"plan\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options: `Select.Item`s, optionally in `Select.Group`s with a `Select.Separator` between them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "selectProps": {
+            "name": "selectProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectRootProps"
+            },
+            "description": "Everything else the `Select.Root` should receive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "triggerProps": {
+            "name": "triggerProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectTriggerProps"
+            },
+            "description": "Everything else the `Select.Trigger` should receive, `placeholder` included.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          },
+          "contentProps": {
+            "name": "contentProps",
+            "required": false,
+            "type": {
+              "name": "FormSelectContentProps"
+            },
+            "description": "Everything else the `Select.Content` should receive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormSelectProps",
+              "fileName": "src/form-select/form-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-select/form-select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect\n                rules={{ required: 'Pick a plan.' }}\n                triggerProps={{ placeholder: 'Select a plan' }}\n                label=\"Plan\"\n                required\n                optional={false}\n                disabled={false}\n                name=\"plan\">\n                {planOptions}\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "A required select. Submitting with nothing picked shows the error, and the\nform receives the picked option's `value`, not its label.",
+          "summary": "Required select submitting the picked value"
+        },
+        {
+          "id": "components-formselect--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => {\n    const methods = useForm<ProfileValues>({ defaultValues: { timezone: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Profile\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<ProfileValues>\n                name=\"timezone\"\n                label=\"Time zone\"\n                optional\n                description=\"Used for the times in your quote emails.\"\n                triggerProps={{ placeholder: 'Select a time zone' }}>\n                <Select.Item value=\"America/New_York\">Eastern</Select.Item>\n                <Select.Item value=\"America/Chicago\">Central</Select.Item>\n                <Select.Item value=\"America/Los_Angeles\">Pacific</Select.Item>\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "An optional select with helper text under it. Submitting without a pick\nsends the empty value.",
+          "summary": "Optional select with helper text"
+        },
+        {
+          "id": "components-formselect--with-default-value",
+          "name": "With Default Value",
+          "snippet": "const WithDefaultValue = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'monthly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<PlanValues>\n                name=\"plan\"\n                label=\"Plan\"\n                triggerProps={{ placeholder: 'Select a plan' }}>\n                {planOptions}\n            </FormSelect>\n            <div className=\"flex gap-2\">\n                <Button type=\"button\" onClick={() => methods.reset({ plan: 'two-years' })}>\n                    Load saved plan\n                </Button>\n                <Button type=\"button\" variant=\"secondary\" onClick={() => methods.reset({ plan: '' })}>\n                    Clear\n                </Button>\n            </div>\n        </Form.Root>\n    );\n};",
+          "description": "The form owns the initial value: the select shows the option `defaultValues`\npoints at, and `reset` moves it, as any value the form writes. An empty\nvalue shows the placeholder.",
+          "summary": "Default value and reset written by the form"
+        },
+        {
+          "id": "components-formselect--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => {\n    const methods = useForm<LineValues>({ defaultValues: { line: '' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Line of business\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<LineValues>\n                name=\"line\"\n                label=\"Line of business\"\n                triggerProps={{ placeholder: 'Select a line', className: 'w-64' }}>\n                <Select.Group>\n                    <Select.GroupLabel>Personal</Select.GroupLabel>\n                    <Select.Item value=\"home\" trailing=\"HO3\">\n                        Homeowners\n                    </Select.Item>\n                    <Select.Item value=\"auto\" trailing=\"PPA\">\n                        Auto\n                    </Select.Item>\n                </Select.Group>\n                <Select.Separator />\n                <Select.Group>\n                    <Select.GroupLabel>Commercial</Select.GroupLabel>\n                    <Select.Item value=\"bop\" trailing=\"BOP\">\n                        Business owners\n                    </Select.Item>\n                </Select.Group>\n            </FormSelect>\n        </Form.Root>\n    );\n};",
+          "description": "The children are any `Select` content: groups under a heading, a separator\nbetween them, and text at the end of a row.",
+          "summary": "Options in groups, with trailing text"
+        },
+        {
+          "id": "components-formselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n    const methods = useForm<PlanValues>({ defaultValues: { plan: 'yearly' } });\n\n    return (\n        <Form.Root\n            methods={methods}\n            onSubmit={onSubmit}\n            aria-label=\"Subscription\"\n            className=\"flex max-w-112 flex-col items-start gap-7\">\n            <FormSelect<PlanValues> name=\"plan\" label=\"Plan\" disabled>\n                {planOptions}\n            </FormSelect>\n            <Button type=\"submit\">Save</Button>\n        </Form.Root>\n    );\n};",
+          "description": "`disabled` disables the trigger and marks the field, and the value still\nreaches `onSubmit` — unlike react-hook-form's own `disabled` option, which\ndrops it.",
+          "summary": "Disabled select whose value is still submitted"
+        }
+      ],
+      "import": "import { Button, Field, Form, FormSelect, Select } from '@agentero/design-system';"
     },
     "components-formswitch": {
       "id": "components-formswitch",
@@ -16303,6 +16159,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 4847
+    "durationMs": 5537
   }
 }
