@@ -17,8 +17,8 @@ const hideSummaryInDocs = (): Plugin => ({
 			// Only inside the description string: in a comment the tag follows a
 			// real line break, never an escaped `\n` or the opening quote.
 			const stripped = code
-				.replace(/(?:\\n)+@summary [^"\\\n]*/g, '')
-				.replace(/(story:\s*)(["'`])@summary [^"'`\\\n]*\2/g, '$1$2$2');
+				.replace(/(?:\\n)+@summary (?:\\(?!n)[^\n]|[^"\\\n])*/g, '')
+				.replace(/(story:\s*)(["'`])@summary (?:\\[^\n]|(?!\2)[^\\\n])*\2/g, '$1$2$2');
 			return { code: stripped, map: null };
 		}
 	}
