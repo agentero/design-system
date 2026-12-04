@@ -117,8 +117,6 @@ export const InputNumber = (props: InputNumberProps) => {
 	return (
 		<NumericFormat
 			{...rest}
-			// react-number-format reads `null` as "no value given" and keeps what
-			// it shows; `''` is the value that empties it.
 			value={value === null ? '' : value}
 			inputMode={rest.inputMode ?? 'decimal'}
 			customInput={BareInput}
