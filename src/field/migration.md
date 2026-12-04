@@ -88,7 +88,8 @@ Known blocked call sites, all the same field and all in `producerflow/mono`
 - `producerflow-ui/modules/agencies/ui/shared/FirmFormFields.tsx`
 
 `agentero/mono` has no coercing `FieldText`; its `valueAsNumber` and
-`setValueAs` sit on `FieldInteger`, which migrates with its own `Form<X>`.
+`setValueAs` sit on `FieldInteger`, which migrates to
+[`FormInteger`](#fieldinteger--forminteger) and stores a number.
 
 ## Validation library
 
@@ -198,9 +199,10 @@ amount: z.string()
 
 ## `FieldInteger` → `FormInteger`
 
-`FormInteger` is `FormText` with an `InputInteger` in place of the `Input`.
-Unlike the other text fields it stores a **number**: `1234`, or `null` once
-the field is emptied.
+`FormInteger` is `FormText` with an `InputInteger` in place of the `Input`, so
+the `FieldText` mapping above holds for every prop the two share. Unlike the
+other text fields it stores a **number**: `1234`, or `null` once the field is
+emptied.
 
 | Legacy                                 | Here                        | Note                                                                               |
 | -------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
@@ -216,18 +218,20 @@ the field is emptied.
 | `displayErrorMessage={false}`          | —                           | not in v1, as for `FormText`                                                       |
 
 **Stored value.** The path must hold a number (`FormIntegerPath`): type it
-`number | null`, or `number` when the form always starts it. A legacy call
+`number | null`, since emptying the field stores `null` even when the form
+starts it with a number. A legacy call
 site that stored the text (no `valueAsNumber`) changes its type and its
 schema: `z.string()` becomes `z.number()`, and the submit stops parsing.
 `rules.required` fails on `null` and passes on `0`.
 
 **What changes.**
 
-- The input is a text field, not `type="number"`: a mouse wheel no longer
-  changes the value, and the browser's spinner is gone.
-- A minus sign, a decimal point, an exponent and a comma are ignored, as the
-  legacy key filter did, also when pasted.
-- Zeros typed in front are dropped once the field loses focus (`007` → `7`).
+- The input is a text field, not `type="number"`: the mouse wheel and the
+  arrow keys no longer change the value, and the browser's spinner is gone.
+- A minus sign, a decimal point, an exponent and a comma typed are ignored, as
+  the legacy key filter did. A pasted number keeps its whole part: `1,234`
+  stays `1234`, `1.5` becomes `1`.
+- Zeros typed in front go as soon as another digit follows (`007` → `7`).
 - `inputProps.thousandSeparator` groups the digits on screen; the form still
   stores the number.
 

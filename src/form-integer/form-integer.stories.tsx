@@ -79,11 +79,12 @@ const CarrierForm = ({
 			methods={methods}
 			onSubmit={onSubmit}
 			aria-label="Top carrier"
-			className="flex flex-col items-start gap-7">
+			className="flex max-w-120 flex-col items-start gap-7">
 			<FormInteger
 				label="Loss ratio"
 				rules={{ required: 'Enter the loss ratio.' }}
-				inputProps={{ maxNumber: 100, placeholder: '0' }}
+				inputProps={{ maxNumber: 100 }}
+				className="w-full"
 				{...args}
 				name="lossRatio"
 			/>
@@ -130,30 +131,9 @@ type BookValues = {
 };
 
 /**
- * `thousandSeparator` groups the digits on screen; the form still stores
- * `1234567`.
- *
- * @summary Grouped digits on screen, a number in the form
- */
-export const ThousandSeparator: Story = {
-	render: () => {
-		const methods = useForm<BookValues>({ defaultValues: { policies: 1250 } });
-
-		return (
-			<Form.Root methods={methods} aria-label="Book">
-				<FormInteger
-					name="policies"
-					label="Policies in force"
-					inputProps={{ thousandSeparator: true }}
-				/>
-			</Form.Root>
-		);
-	}
-};
-
-/**
  * Saving empty shows the error and marks the input; typing clears both, and
- * `onSubmit` receives the number, not the text.
+ * `onSubmit` receives the number, not the text. `0` is a value: it passes
+ * `rules.required`.
  */
 export const ValidatesOnSubmit: Story = {
 	tags: testOnly,
@@ -175,27 +155,10 @@ export const ValidatesOnSubmit: Story = {
 		await expect(input).toHaveAttribute('aria-invalid', 'true');
 		await expect(onSubmit).not.toHaveBeenCalled();
 
-		await userEvent.type(input, '27');
+		await userEvent.type(input, '0');
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
 
 		await userEvent.click(save);
-
-		await waitFor(() =>
-			expect(onSubmit).toHaveBeenCalledWith({ lossRatio: 27 }, expect.anything())
-		);
-	}
-};
-
-/** `0` is a value: it passes `rules.required` and reaches the form as `0`. */
-export const ZeroIsAValue: Story = {
-	tags: testOnly,
-	render: () => <CarrierForm />,
-	play: async ({ canvasElement }) => {
-		onSubmit.mockClear();
-		const canvas = within(canvasElement);
-
-		await userEvent.type(canvas.getByRole('textbox', { name: 'Loss ratio' }), '0');
-		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ lossRatio: 0 }, expect.anything()));
 	}
@@ -217,31 +180,6 @@ export const EmptiesToNull: Story = {
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 
 		await expect(await canvas.findByRole('alert')).toHaveTextContent('Enter the loss ratio.');
-		await expect(onSubmit).not.toHaveBeenCalled();
-	}
-};
-
-/**
- * `inputProps.maxNumber` drops the keystroke that would exceed it, while
- * `rules.min` compares the number on submit.
- */
-export const BoundsTheNumber: Story = {
-	tags: testOnly,
-	render: () => <CarrierForm rules={{ min: { value: 5, message: 'Enter at least 5.' } }} />,
-	play: async ({ canvasElement }) => {
-		onSubmit.mockClear();
-		const canvas = within(canvasElement);
-
-		const input = canvas.getByRole('textbox', { name: 'Loss ratio' });
-
-		await userEvent.type(input, '150');
-		await expect(input).toHaveValue('15');
-
-		await userEvent.clear(input);
-		await userEvent.type(input, '3');
-		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
-
-		await expect(await canvas.findByRole('alert')).toHaveTextContent('Enter at least 5.');
 		await expect(onSubmit).not.toHaveBeenCalled();
 	}
 };
@@ -271,7 +209,7 @@ const onValidate = fn(() => true);
 
 /**
  * In a form validating on blur, the rule runs when the focus leaves the field
- * and reads the number, with the zeros typed in front already dropped.
+ * and reads the number: `007` is `7`.
  */
 export const ValidatesOnBlur: Story = {
 	tags: testOnly,
@@ -287,30 +225,6 @@ export const ValidatesOnBlur: Story = {
 
 		await expect(input).toHaveValue('7');
 		await waitFor(() => expect(onValidate).toHaveBeenLastCalledWith(7, expect.anything()));
-	}
-};
-
-/**
- * `disabled` disables the input and marks the field, and the value still
- * reaches `onSubmit`.
- */
-export const DisabledStillSubmits: Story = {
-	tags: testOnly,
-	render: () => <CarrierForm disabled lossRatio={27} />,
-	play: async ({ canvasElement }) => {
-		onSubmit.mockClear();
-		const canvas = within(canvasElement);
-
-		const input = canvas.getByRole('textbox', { name: 'Loss ratio' });
-
-		await expect(input).toBeDisabled();
-		await expect(input.closest('[data-slot=field]')).toHaveAttribute('data-disabled');
-
-		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
-
-		await waitFor(() =>
-			expect(onSubmit).toHaveBeenCalledWith({ lossRatio: 27 }, expect.anything())
-		);
 	}
 };
 

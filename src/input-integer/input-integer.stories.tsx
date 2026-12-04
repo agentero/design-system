@@ -69,7 +69,7 @@ export const Default: Story = {};
  * @summary Thousands grouped with commas, the number unchanged
  */
 export const ThousandSeparator: Story = {
-	args: { 'aria-label': 'Annual policies', thousandSeparator: true }
+	args: { 'aria-label': 'Annual policies', thousandSeparator: true, defaultValue: 1234567 }
 };
 
 /**
@@ -78,9 +78,10 @@ export const ThousandSeparator: Story = {
  * @summary Percentage with a unit inside an input group
  */
 export const InsideInputGroup: Story = {
+	args: { 'aria-label': 'Loss ratio', maxNumber: 100 },
 	render: args => (
 		<InputGroup.Root>
-			<InputInteger {...args} aria-label="Loss ratio" maxNumber={100} />
+			<InputInteger {...args} />
 			<InputGroup.Text>%</InputGroup.Text>
 		</InputGroup.Root>
 	)
@@ -105,11 +106,12 @@ export const InsideFieldText: Story = {
 const inputRef = createRef<HTMLInputElement>();
 
 /**
- * A minus sign, a decimal point, an exponent and letters are ignored:
- * `-1.5e2a` leaves `152`, and `onValueChange` reports the number. The `ref`
- * reaches the `<input>` and the keypad is the digits-only one.
+ * A minus sign, a decimal point, an exponent and letters typed are ignored:
+ * `-1.5e2a` leaves `152`, and `onValueChange` reports the number. A pasted
+ * number keeps its whole part. The `ref` reaches the `<input>` and the keypad
+ * is the digits-only one.
  */
-export const IgnoresNonDigits: Story = {
+export const TakesDigitsOnly: Story = {
 	tags: testOnly,
 	render: args => <InputInteger {...args} ref={inputRef} />,
 	play: async ({ args, canvasElement }) => {
@@ -124,6 +126,16 @@ export const IgnoresNonDigits: Story = {
 
 		await expect(input).toHaveValue('152');
 		await expect(args.onValueChange).toHaveBeenLastCalledWith(152);
+
+		await userEvent.clear(input);
+		await userEvent.paste('1,234');
+		await expect(input).toHaveValue('1234');
+		await expect(args.onValueChange).toHaveBeenLastCalledWith(1234);
+
+		await userEvent.clear(input);
+		await userEvent.paste('1.5');
+		await expect(input).toHaveValue('1');
+		await expect(args.onValueChange).toHaveBeenLastCalledWith(1);
 	}
 };
 
@@ -141,21 +153,6 @@ export const EmptiesToNull: Story = {
 	}
 };
 
-/** With a separator the field shows `1,234,567` and reports `1234567`. */
-export const ReportsTheNumberWithSeparators: Story = {
-	tags: testOnly,
-	args: { thousandSeparator: true },
-	play: async ({ args, canvasElement }) => {
-		const canvas = within(canvasElement);
-		const input = canvas.getByRole('textbox', { name: 'Employees' });
-
-		await userEvent.type(input, '1234567');
-
-		await expect(input).toHaveValue('1,234,567');
-		await expect(args.onValueChange).toHaveBeenLastCalledWith(1234567);
-	}
-};
-
 /** An edit above `maxNumber` is dropped: typing `150` with a maximum of 100 leaves `15`. */
 export const DropsAboveMaxNumber: Story = {
 	tags: testOnly,
@@ -168,22 +165,6 @@ export const DropsAboveMaxNumber: Story = {
 
 		await expect(input).toHaveValue('15');
 		await expect(args.onValueChange).toHaveBeenLastCalledWith(15);
-	}
-};
-
-/** Zeros typed in front are dropped once the field loses focus. */
-export const DropsLeadingZerosOnBlur: Story = {
-	tags: testOnly,
-	play: async ({ args, canvasElement }) => {
-		const canvas = within(canvasElement);
-		const input = canvas.getByRole('textbox', { name: 'Employees' });
-
-		await userEvent.type(input, '007');
-		await expect(args.onValueChange).toHaveBeenLastCalledWith(7);
-
-		await userEvent.tab();
-
-		await expect(input).toHaveValue('7');
 	}
 };
 

@@ -17,8 +17,9 @@ const BareInput = (props: InputProps) => (
 export type InputIntegerProps = Omit<InputProps, 'type' | 'value' | 'defaultValue'> & {
 	/**
 	 * Highest value the field accepts. A keystroke or paste that would take
-	 * the number above it is dropped before it reaches the field. No limit by
-	 * default.
+	 * the number above it is dropped before it reaches the field. Defaults to
+	 * `Number.MAX_SAFE_INTEGER`, the largest whole number a JavaScript number
+	 * holds exactly.
 	 */
 	maxNumber?: number;
 	/**
@@ -36,8 +37,9 @@ export type InputIntegerProps = Omit<InputProps, 'type' | 'value' | 'defaultValu
 	defaultValue?: number | string | null;
 	/**
 	 * Called with the number the user typed, or `null` once the field is
-	 * empty. A value set through `value` does not call it. `onChange` still
-	 * fires with the event, whose `target.value` is the text shown.
+	 * empty. A value set through `value` does not call it. `onChange` fires
+	 * too, on each keystroke, with the event whose `target.value` is the text
+	 * shown.
 	 */
 	onValueChange?: (value: number | null) => void;
 };
@@ -45,10 +47,11 @@ export type InputIntegerProps = Omit<InputProps, 'type' | 'value' | 'defaultValu
 /**
  * InputInteger is a text field for a whole number that is zero or more. It
  * takes digits only: a minus sign, a decimal point, an exponent and letters
- * are ignored as they are typed or pasted, and `maxNumber` drops any edit
- * that would exceed it. `onValueChange` reports the number (`1234`), or
- * `null` when the field is empty, so a form stores a number rather than text.
- * Zeros typed in front are dropped once the field loses focus.
+ * are ignored as they are typed, and a pasted number keeps its whole part
+ * (`1,234` → `1234`, `1.5` → `1`). `maxNumber` drops any edit that would
+ * exceed it. `onValueChange` reports the number (`1234`), or `null` when the
+ * field is empty, so a form stores a number rather than text. Zeros typed in
+ * front go as soon as another digit follows, or on blur.
  *
  * On mobile devices it brings up a digits-only keypad
  * (`inputMode="numeric"`).
@@ -108,8 +111,10 @@ export const InputInteger = (props: InputIntegerProps) => {
 				if (source !== 'event') return;
 				onValueChange?.(floatValue ?? null);
 			}}
+			// Past `MAX_SAFE_INTEGER` a number rounds, and the field would rewrite
+			// the digits the user typed.
 			isAllowed={({ floatValue }) =>
-				maxNumber === undefined || floatValue === undefined || floatValue <= maxNumber
+				floatValue === undefined || floatValue <= (maxNumber ?? Number.MAX_SAFE_INTEGER)
 			}
 		/>
 	);
