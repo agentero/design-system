@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">58 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/58 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/495 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/495 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">58 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/58 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/494 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/494 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.9s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -10154,7 +10154,7 @@ next to &quot;Replace file&quot;: it stores `null` and brings the drop zone back
       <div class="badges">
         <label for="c-25-components-forminteger-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-25-components-forminteger-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-25-components-forminteger-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -10363,29 +10363,6 @@ saving with the field empty fails `rules.required`.</div>
     rules={{}}
     lossRatio={27}
     resettable /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Thousand Separator</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              <div>Grouped digits on screen, a number in the form</div>
-              <div class="hint">`thousandSeparator` groups the digits on screen; the form still stores
-`1234567`.</div>
-              <pre><code>const ThousandSeparator = () =&gt; {
-    const methods = useForm&lt;BookValues&gt;({ defaultValues: { policies: 1250 } });
-
-    return (
-        &lt;Form.Root methods={methods} aria-label=&quot;Book&quot;&gt;
-            &lt;FormInteger
-                name=&quot;policies&quot;
-                label=&quot;Policies in force&quot;
-                inputProps={{ thousandSeparator: true }}
-            /&gt;
-        &lt;/Form.Root&gt;
-    );
-};</code></pre>
               
             </div>
         </div>
@@ -14199,15 +14176,17 @@ defaultValue?: string | number | null | undefined
 
 /**
  * Highest value the field accepts. A keystroke or paste that would take
- * the number above it is dropped before it reaches the field. No limit by
- * default.
+ * the number above it is dropped before it reaches the field. Defaults to
+ * `Number.MAX_SAFE_INTEGER`, the largest whole number a JavaScript number
+ * holds exactly.
  */
 maxNumber?: number
 
 /**
  * Called with the number the user typed, or `null` once the field is
- * empty. A value set through `value` does not call it. `onChange` still
- * fires with the event, whose `target.value` is the text shown.
+ * empty. A value set through `value` does not call it. `onChange` fires
+ * too, on each keystroke, with the event whose `target.value` is the text
+ * shown.
  */
 onValueChange?: (value: number | null) =&gt; void
 
@@ -14266,7 +14245,11 @@ import { fn } from 'storybook/test';</code></pre>
               <div>Thousands grouped with commas, the number unchanged</div>
               <div class="hint">`thousandSeparator` groups the digits as they are typed. Only the display
 changes: `onValueChange` still reports `1234567`.</div>
-              <pre><code>const ThousandSeparator = () =&gt; &lt;InputInteger aria-label=&quot;Annual policies&quot; onValueChange={fn()} thousandSeparator /&gt;;</code></pre>
+              <pre><code>const ThousandSeparator = () =&gt; &lt;InputInteger
+    aria-label=&quot;Annual policies&quot;
+    onValueChange={fn()}
+    thousandSeparator
+    defaultValue={1234567} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -14277,7 +14260,7 @@ changes: `onValueChange` still reports `1234567`.</div>
               <div>Percentage with a unit inside an input group</div>
               <div class="hint">Inside an `InputGroup`, an addon names the unit.</div>
               <pre><code>const InsideInputGroup = () =&gt; &lt;InputGroup.Root&gt;
-    &lt;InputInteger onValueChange={fn()} aria-label=&quot;Loss ratio&quot; maxNumber={100} /&gt;
+    &lt;InputInteger aria-label=&quot;Loss ratio&quot; onValueChange={fn()} maxNumber={100} /&gt;
     &lt;InputGroup.Text&gt;%&lt;/InputGroup.Text&gt;
 &lt;/InputGroup.Root&gt;;</code></pre>
               

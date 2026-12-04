@@ -8214,13 +8214,6 @@
           "snippet": "const WithDefaultValue = () => <CarrierForm\n    name=\"lossRatio\"\n    label=\"Loss ratio\"\n    description=\"Losses divided by premium, as a percentage.\"\n    orientation=\"vertical\"\n    required={false}\n    optional={false}\n    disabled={false}\n    readOnly={false}\n    rules={{}}\n    lossRatio={27}\n    resettable />;",
           "description": "A form editing a stored record starts the value from the number it holds.\n\"Load last year\" resets the form to another number, which the field shows.",
           "summary": "Number written by the form, through defaultValues and reset"
-        },
-        {
-          "id": "components-forminteger--thousand-separator",
-          "name": "Thousand Separator",
-          "snippet": "const ThousandSeparator = () => {\n    const methods = useForm<BookValues>({ defaultValues: { policies: 1250 } });\n\n    return (\n        <Form.Root methods={methods} aria-label=\"Book\">\n            <FormInteger\n                name=\"policies\"\n                label=\"Policies in force\"\n                inputProps={{ thousandSeparator: true }}\n            />\n        </Form.Root>\n    );\n};",
-          "description": "`thousandSeparator` groups the digits on screen; the form still stores\n`1234567`.",
-          "summary": "Grouped digits on screen, a number in the form"
         }
       ],
       "import": "import { Button, Field, Form, FormInteger } from '@agentero/design-system';"
@@ -11540,7 +11533,7 @@
         "displayName": "InputInteger",
         "exportName": "InputInteger",
         "filePath": "/home/runner/work/design-system/design-system/src/input-integer/input-integer.tsx",
-        "description": "InputInteger is a text field for a whole number that is zero or more. It\ntakes digits only: a minus sign, a decimal point, an exponent and letters\nare ignored as they are typed or pasted, and `maxNumber` drops any edit\nthat would exceed it. `onValueChange` reports the number (`1234`), or\n`null` when the field is empty, so a form stores a number rather than text.\nZeros typed in front are dropped once the field loses focus.\n\nOn mobile devices it brings up a digits-only keypad\n(`inputMode=\"numeric\"`).\n\nIt is an [Input](?path=/docs/components-input--docs) driven by\n`react-number-format`, so it keeps the caret in place while it reformats\nand takes its wiring from a surrounding `FieldText` as a plain `Input`\ndoes. Every standard `<input>` attribute is accepted and forwarded, such as\n`placeholder`, `required` or `aria-invalid`. Place it inside an\n[InputGroup](?path=/docs/components-inputgroup--docs) to show a unit.\n\nUse it for a count, a percentage or a year. For an amount with decimals or\nan identifier that keeps its leading zeros (an NPN, a ZIP code), use\n[InputNumber](?path=/docs/components-inputnumber--docs), which reports the\ntext. It is not a `type=\"number\"` input on purpose: that one accepts `e`\nand `-`, and changes the value on a mouse wheel.\n\nIt renders from `value`, not from the DOM, so bind it to a form through a\ncontrolled value (react-hook-form's `Controller` or `useController`), not\nthrough `register`.",
+        "description": "InputInteger is a text field for a whole number that is zero or more. It\ntakes digits only: a minus sign, a decimal point, an exponent and letters\nare ignored as they are typed, and a pasted number keeps its whole part\n(`1,234` → `1234`, `1.5` → `1`). `maxNumber` drops any edit that would\nexceed it. `onValueChange` reports the number (`1234`), or `null` when the\nfield is empty, so a form stores a number rather than text. Zeros typed in\nfront go as soon as another digit follows, or on blur.\n\nOn mobile devices it brings up a digits-only keypad\n(`inputMode=\"numeric\"`).\n\nIt is an [Input](?path=/docs/components-input--docs) driven by\n`react-number-format`, so it keeps the caret in place while it reformats\nand takes its wiring from a surrounding `FieldText` as a plain `Input`\ndoes. Every standard `<input>` attribute is accepted and forwarded, such as\n`placeholder`, `required` or `aria-invalid`. Place it inside an\n[InputGroup](?path=/docs/components-inputgroup--docs) to show a unit.\n\nUse it for a count, a percentage or a year. For an amount with decimals or\nan identifier that keeps its leading zeros (an NPN, a ZIP code), use\n[InputNumber](?path=/docs/components-inputnumber--docs), which reports the\ntext. It is not a `type=\"number\"` input on purpose: that one accepts `e`\nand `-`, and changes the value on a mouse wheel.\n\nIt renders from `value`, not from the DOM, so bind it to a form through a\ncontrolled value (react-hook-form's `Controller` or `useController`), not\nthrough `register`.",
         "jsDocTags": {
           "summary": [
             "Whole-number input reporting a number, built on react-number-format"
@@ -11590,7 +11583,7 @@
             "type": {
               "name": "number"
             },
-            "description": "Highest value the field accepts. A keystroke or paste that would take\nthe number above it is dropped before it reaches the field. No limit by\ndefault.",
+            "description": "Highest value the field accepts. A keystroke or paste that would take\nthe number above it is dropped before it reaches the field. Defaults to\n`Number.MAX_SAFE_INTEGER`, the largest whole number a JavaScript number\nholds exactly.",
             "defaultValue": null,
             "parent": {
               "name": "InputIntegerProps",
@@ -11668,7 +11661,7 @@
             "type": {
               "name": "(value: number | null) => void"
             },
-            "description": "Called with the number the user typed, or `null` once the field is\nempty. A value set through `value` does not call it. `onChange` still\nfires with the event, whose `target.value` is the text shown.",
+            "description": "Called with the number the user typed, or `null` once the field is\nempty. A value set through `value` does not call it. `onChange` fires\ntoo, on each keystroke, with the event whose `target.value` is the text\nshown.",
             "defaultValue": null,
             "parent": {
               "name": "InputIntegerProps",
@@ -11694,14 +11687,14 @@
         {
           "id": "components-inputinteger--thousand-separator",
           "name": "Thousand Separator",
-          "snippet": "const ThousandSeparator = () => <InputInteger aria-label=\"Annual policies\" onValueChange={fn()} thousandSeparator />;",
+          "snippet": "const ThousandSeparator = () => <InputInteger\n    aria-label=\"Annual policies\"\n    onValueChange={fn()}\n    thousandSeparator\n    defaultValue={1234567} />;",
           "description": "`thousandSeparator` groups the digits as they are typed. Only the display\nchanges: `onValueChange` still reports `1234567`.",
           "summary": "Thousands grouped with commas, the number unchanged"
         },
         {
           "id": "components-inputinteger--inside-input-group",
           "name": "Inside Input Group",
-          "snippet": "const InsideInputGroup = () => <InputGroup.Root>\n    <InputInteger onValueChange={fn()} aria-label=\"Loss ratio\" maxNumber={100} />\n    <InputGroup.Text>%</InputGroup.Text>\n</InputGroup.Root>;",
+          "snippet": "const InsideInputGroup = () => <InputGroup.Root>\n    <InputInteger aria-label=\"Loss ratio\" onValueChange={fn()} maxNumber={100} />\n    <InputGroup.Text>%</InputGroup.Text>\n</InputGroup.Root>;",
           "description": "Inside an `InputGroup`, an addon names the unit.",
           "summary": "Percentage with a unit inside an input group"
         },
@@ -16397,6 +16390,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5936
+    "durationMs": 5738
   }
 }
