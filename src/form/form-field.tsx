@@ -22,7 +22,7 @@ import { LabelText } from '../label/label';
 /**
  * Props every `Form<X>` field takes besides its control's: the binding to the
  * form and the parts of the field around the control. An entry intersects it
- * with its field root's props (minus `invalid` and `children`) and its own
+ * with its field root's props (`FormFieldRootProps`) and its own
  * `<control>Props`, and narrows `TName` to the paths holding its value type.
  */
 export type FormFieldProps<
@@ -49,6 +49,9 @@ export type FormFieldProps<
 	 * react-hook-form validation rules for this field (`required`, `pattern`,
 	 * `validate`…), same as `register`'s. They only validate: `rules.required`
 	 * does not mark the field `required` — that is a separate, visible decision.
+	 * They are skipped while the field is `disabled` or `readOnly`: the user
+	 * cannot change the value, so a failing rule would block the submit with
+	 * nothing to fix. A resolver's schema is not skipped; it decides on its own.
 	 */
 	rules?: UseControllerProps<TFieldValues, TName>['rules'];
 	/**
@@ -96,6 +99,17 @@ export type FormFieldProps<
 };
 
 /**
+ * A field root's props as a `Form<X>` takes them: without `invalid`, which the
+ * field's state sets, and `children`, which the entry renders. `disabled` and
+ * `required` come from `FormFieldProps` instead, whose docs describe them in a
+ * form, so the Docs page shows one description for each.
+ */
+export type FormFieldRootProps<TRootProps> = Omit<
+	TRootProps,
+	'invalid' | 'children' | 'disabled' | 'required'
+>;
+
+/**
  * Binds a `Form<X>` field to its form. It takes the entry's props once the
  * entry has taken its own `<control>Props` out, and splits them three ways:
  *
@@ -123,17 +137,30 @@ export const useFormField = <
 	tooltip,
 	tooltipSide,
 	optional,
+	readOnly,
 	...root
-}: FormFieldProps<TFieldValues, TName, TTransformedValues> & TRest) => {
+}: FormFieldProps<TFieldValues, TName, TTransformedValues> & TRest & { readOnly?: boolean }) => {
 	// `disabled` stays out of `useController` on purpose: react-hook-form drops
 	// a disabled field's value from the submitted data, and a disabled control
-	// here keeps submitting its value.
-	const { field, fieldState } = useController({ name, control, rules, shouldUnregister });
+	// here keeps submitting its value. A locked field skips its rules instead,
+	// re-registered without them on every render, so toggling the lock takes
+	// effect on the next validation.
+	const { field, fieldState } = useController({
+		name,
+		control,
+		rules: disabled || readOnly ? undefined : rules,
+		shouldUnregister
+	});
 
 	return {
 		field,
 		fieldState,
-		rootProps: { ...root, invalid: fieldState.invalid, disabled: disabled || field.disabled },
+		rootProps: {
+			...root,
+			readOnly,
+			invalid: fieldState.invalid,
+			disabled: disabled || field.disabled
+		},
 		shellProps: { label, description, tooltip, tooltipSide, optional, error: fieldState.error }
 	};
 };
