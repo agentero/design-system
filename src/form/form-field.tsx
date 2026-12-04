@@ -19,7 +19,7 @@ import { Field, type FieldLabelProps } from '../field';
 /**
  * Props every `Form<X>` field takes besides its control's: the binding to the
  * form and the parts of the field around the control. An entry intersects it
- * with its field root's props (minus `invalid` and `children`) and its own
+ * with its field root's props (`FormFieldRootProps`) and its own
  * `<control>Props`, and narrows `TName` to the paths holding its value type.
  */
 export type FormFieldProps<
