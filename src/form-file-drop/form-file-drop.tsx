@@ -155,7 +155,7 @@ export const FormFileDrop = <
 	// field even when the value stays empty, clears it.
 	const [rejected, setRejected] = useState<{ value: unknown; error: FieldError }>();
 	const rejection =
-		fieldState.isTouched && rejected?.value === field.value ? rejected.error : undefined;
+		fieldState.isTouched && rejected && rejected.value === field.value ? rejected.error : undefined;
 
 	// Opening the picker or moving to "Replace file" keeps the focus inside, so
 	// only a blur out of the whole field leaves it.
