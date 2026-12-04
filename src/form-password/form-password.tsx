@@ -4,7 +4,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { InputPassword, type InputPasswordProps } from '../input-password';
 
 /**
@@ -55,7 +60,7 @@ export type FormPasswordProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormPasswordPath<TFieldValues> = FormPasswordPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `InputPassword` should receive: `autoComplete`,
