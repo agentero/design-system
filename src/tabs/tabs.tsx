@@ -11,9 +11,20 @@ import { legacyIconFill } from '../icons/legacy-fill';
 export const tabsRecipe = tv({
 	slots: {
 		root: 'flex flex-col',
-		list: 'z-1 flex shrink-0 overflow-x-auto overflow-y-hidden',
+		list: 'group/tabs-list relative z-1 flex shrink-0 overflow-x-auto overflow-y-hidden',
+		// One mark per list, tethered to the active trigger with CSS anchor positioning: when the anchor moves, the
+		// insets transition and the mark slides. No JS measures anything. Browsers without anchor positioning keep
+		// the trigger's own static mark instead.
+		indicator: [
+			'pointer-events-none absolute -z-1 hidden [position-anchor:--tabs-active]',
+			'left-[anchor(left)] right-[anchor(right)]',
+			'transition-[left,right] duration-200 ease-out-quint motion-reduce:transition-none',
+			// Arrowing through tabs is repeated input: the mark jumps instead of sliding.
+			'group-has-[[role=tab]:focus-visible]/tabs-list:transition-none'
+		],
 		trigger: [
 			'relative cursor-pointer text-sm font-semibold text-text-default-base-secondary no-underline',
+			'data-[state=active]:[anchor-name:--tabs-active]',
 			'hover:text-text-default-base-primary',
 			'focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-button-primary',
 			'data-disabled:cursor-not-allowed data-disabled:opacity-50',
@@ -28,13 +39,18 @@ export const tabsRecipe = tv({
 				trigger: [
 					'grid h-10 content-center text-text-default-base-tertiary',
 					"before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 before:bg-text-button-secondary-enable before:opacity-0 before:content-['']",
-					'data-[state=active]:before:opacity-100'
-				]
+					'data-[state=active]:before:opacity-100 supports-[anchor-name:--a]:before:hidden'
+				],
+				indicator: 'bottom-0 h-0.5 bg-text-button-secondary-enable supports-[anchor-name:--a]:block'
 			},
 			enclosed: {
 				list: 'inline-grid max-w-full auto-cols-fr grid-flow-col rounded-md bg-bg-default-base-tertiary p-1',
-				trigger:
-					'flex items-center justify-center rounded-sm px-3 py-1 text-center data-[state=active]:bg-bg-default-base-primary'
+				trigger: [
+					'flex items-center justify-center rounded-sm px-3 py-1 text-center data-[state=active]:bg-bg-default-base-primary',
+					'supports-[anchor-name:--a]:data-[state=active]:bg-transparent'
+				],
+				indicator:
+					'top-[anchor(top)] bottom-[anchor(bottom)] rounded-sm bg-bg-default-base-primary supports-[anchor-name:--a]:block'
 			},
 			button: {
 				list: 'gap-2',
@@ -121,11 +137,25 @@ Root.displayName = 'Tabs.Root';
 
 export type TabsListProps = ComponentProps<typeof TabsPrimitive.List>;
 
-export const List = ({ className, ...props }: TabsListProps) => {
+/**
+ * The row of `Trigger`s. For `line` and `enclosed` it draws one active mark — the underline or the pill — tethered
+ * to the active trigger with CSS anchor positioning, so switching tabs slides the mark (200ms, strong ease-out). It
+ * lands without motion on first render, jumps when tabs are changed from the keyboard and under
+ * `prefers-reduced-motion`, and follows a trigger that resizes. Browsers without anchor positioning draw a static
+ * mark on the active trigger. `button` tabs keep their own fill. Every native attribute is forwarded.
+ *
+ * @summary Row of tab triggers with a sliding active mark
+ * @dataAttribute {string} data-slot - "tabs-list" on the list, "tabs-indicator" on the mark
+ */
+export const List = ({ className, children, ...props }: TabsListProps) => {
 	const styles = useTabs();
 
 	return (
-		<TabsPrimitive.List data-slot="tabs-list" className={cn(styles.list(), className)} {...props} />
+		<TabsPrimitive.List data-slot="tabs-list" className={cn(styles.list(), className)} {...props}>
+			{children}
+			{/* After the triggers: an anchor has to precede the element positioned against it. */}
+			<span data-slot="tabs-indicator" aria-hidden className={styles.indicator()} />
+		</TabsPrimitive.List>
 	);
 };
 List.displayName = 'Tabs.List';

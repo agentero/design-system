@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Tabs } from '.';
 
@@ -170,6 +170,54 @@ export const SwitchTabs: Story = {
 		await expect(documents).toHaveAttribute('data-state', 'active');
 		await expect(overview).toHaveAttribute('data-state', 'inactive');
 		await expect(await canvas.findByText(/declarations, endorsements/i)).toBeVisible();
+	}
+};
+
+const settledOn = async (indicator: HTMLElement, trigger: HTMLElement) =>
+	waitFor(() => {
+		const mark = indicator.getBoundingClientRect();
+		const target = trigger.getBoundingClientRect();
+		expect(mark.left).toBeCloseTo(target.left, 0);
+		expect(mark.right).toBeCloseTo(target.right, 0);
+	});
+
+/**
+ * `line` and `enclosed` draw one mark per list, tethered to the active trigger with CSS anchor positioning, so a tab
+ * change slides it (200ms, strong ease-out). It lands without motion on first render, jumps on keyboard changes and
+ * under `prefers-reduced-motion`. `button` tabs keep their own fill.
+ */
+export const SlidingIndicator: Story = {
+	args: {
+		defaultValue: 'overview'
+	},
+	render: args => (
+		<div className="flex flex-col gap-8">
+			{(['line', 'enclosed'] as const).map(variant => (
+				<Tabs.Root key={variant} {...args} variant={variant}>
+					<Tabs.List aria-label={`${variant} tabs`}>
+						<TabItems />
+					</Tabs.List>
+					<TabPanels />
+				</Tabs.Root>
+			))}
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		for (const name of [/line tabs/i, /enclosed tabs/i]) {
+			const list = canvas.getByRole('tablist', { name });
+			const indicator = list.querySelector<HTMLElement>('[data-slot="tabs-indicator"]');
+			if (!indicator) throw new Error('No tabs indicator rendered');
+			const overview = within(list).getByRole('tab', { name: /overview/i });
+			const activity = within(list).getByRole('tab', { name: /activity/i });
+
+			await expect(indicator).toBeVisible();
+			await settledOn(indicator, overview);
+
+			await userEvent.click(activity);
+			await settledOn(indicator, activity);
+		}
 	}
 };
 
