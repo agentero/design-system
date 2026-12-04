@@ -190,7 +190,7 @@ export const WithTooltip: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 
-		const trigger = canvas.getByRole('button', { name: 'More information' });
+		const trigger = canvas.getByRole('button', { name: 'More information Tax ID' });
 
 		await expect(trigger.closest('label')).toBeNull();
 		await expect(canvas.getByRole('textbox', { name: 'Tax ID' })).toBeInTheDocument();

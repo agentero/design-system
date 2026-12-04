@@ -147,7 +147,7 @@ export const WithDescriptionAndTooltip: Story = {
 		const canvas = within(canvasElement);
 
 		const input = canvas.getByRole('textbox', { name: 'Tax ID' });
-		const trigger = canvas.getByRole('button', { name: 'More information' });
+		const trigger = canvas.getByRole('button', { name: 'More information Tax ID' });
 
 		await expect(input).toHaveAccessibleDescription('Nine digits, with or without the dash.');
 		await expect(trigger.closest('label')).toBeNull();
