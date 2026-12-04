@@ -1,10 +1,16 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	type FormControlProps,
+	FormFieldShell,
+	type FormFieldProps,
+	type FormStringPath,
+	useFormField
+} from '../form/form-field';
 import { InputTel, type InputTelProps } from '../input-tel';
 
 /**
@@ -17,18 +23,7 @@ import { InputTel, type InputTelProps } from '../input-tel';
  * `aria-describedby` stays open: its ids join the ones the field wires rather
  * than replacing them.
  */
-export type FormTelInputProps = Omit<
-	InputTelProps,
-	| 'id'
-	| 'name'
-	| 'value'
-	| 'defaultValue'
-	| 'ref'
-	| 'disabled'
-	| 'required'
-	| 'readOnly'
-	| 'aria-invalid'
->;
+export type FormTelInputProps = FormControlProps<InputTelProps>;
 
 /**
  * The paths of a form's values a `FormTel` can bind to: those holding a
@@ -36,10 +31,7 @@ export type FormTelInputProps = Omit<
  * as text, so a path to a number is rejected at compile time. Untyped forms
  * (`FieldValues`) accept any path.
  */
-export type FormTelPath<TFieldValues extends FieldValues> = FieldPathByValue<
-	TFieldValues,
-	string | null | undefined
->;
+export type FormTelPath<TFieldValues extends FieldValues> = FormStringPath<TFieldValues>;
 
 export type FormTelProps<
 	TFieldValues extends FieldValues = FieldValues,
