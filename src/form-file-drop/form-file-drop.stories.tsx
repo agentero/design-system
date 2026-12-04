@@ -335,3 +335,32 @@ export const ValidatesOnBlur: Story = {
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
 	}
 };
+
+const NoDefaultForm = () => {
+	const methods = useForm<Partial<ComplianceValues>>();
+
+	return (
+		<Form.Root methods={methods} onSubmit={onSubmit} aria-label="Agency compliance">
+			<FormFileDrop label="W-9" name="w9" fileDropProps={{ accept: 'application/pdf' }} />
+		</Form.Root>
+	);
+};
+
+/**
+ * A form with no default for the path starts the value as `undefined`;
+ * touching the field with no rejection behind it shows no error.
+ */
+export const StartsUndefined: Story = {
+	tags: testOnly,
+	render: () => <NoDefaultForm />,
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await userEvent.tab();
+		await expect(canvas.getByLabelText('W-9')).toHaveFocus();
+		await userEvent.tab();
+
+		await expect(canvas.getByLabelText('W-9')).toBeVisible();
+		await expect(canvas.queryByRole('alert')).toBeNull();
+	}
+};
