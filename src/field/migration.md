@@ -210,19 +210,32 @@ emptied.
 | `registerOptions` with `setValueAs`    | —                           | drop it: an empty field stores `null`; map it in the schema if the form needs more |
 | other `registerOptions`                | `rules`                     | `min` and `max` compare the number                                                 |
 | `maxValue`                             | `inputProps.maxNumber`      | blocks the keystroke, as the legacy key filter did                                 |
-| `minValue`                             | `rules.min`                 | drop it when it is `0`: the field takes no minus sign                              |
+| `minValue`                             | `rules.min`                 | or the schema, with a resolver; drop it when it is `0`                             |
 | `defaultValue`                         | `useForm`'s `defaultValues` | a number or `null`                                                                 |
 | `placeholder`, `autoFocus`             | `inputProps`                |                                                                                    |
 | `size`                                 | `inputProps.size`           | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`                 |
 | `type`                                 | —                           | drop it: the input is a text field with a digits-only keypad                       |
 | `displayErrorMessage={false}`          | —                           | not in v1, as for `FormText`                                                       |
 
-**Stored value.** The path must hold a number (`FormIntegerPath`): type it
-`number | null`, since emptying the field stores `null` even when the form
-starts it with a number. A legacy call
-site that stored the text (no `valueAsNumber`) changes its type and its
-schema: `z.string()` becomes `z.number()`, and the submit stops parsing.
+**Stored value.** The path must hold a `number | null` (`FormIntegerPath`):
+emptying the field stores `null` even when the form starts it with a number,
+so a path typed `number` alone does not compile. A legacy call site that
+stored the text (no `valueAsNumber`) changes its type and its schema:
+`z.string()` becomes `z.number()`, and the submit stops parsing.
 `rules.required` fails on `null` and passes on `0`.
+
+**With a resolver.** react-hook-form ignores `rules` when the form has a
+resolver, and every `FieldInteger` form in `agentero/mono` validates through
+zod, so the bounds and the required check stay in the schema, which must
+handle `null`:
+
+- An optional field takes `.nullable()`, or `.nullish()` if it may also be
+  missing. A field that used `setValueAs` to store `undefined`
+  (`FieldYearMonth`) now stores `null`, so its `.optional()` becomes
+  `.nullish()`.
+- A required field gives its own message for the type error, which is what an
+  empty field raises: `z.number({ message: 'Enter the loss ratio.' })`. Plain
+  `z.number()` shows zod's "expected number, received null".
 
 **What changes.**
 

@@ -6,16 +6,14 @@ import { type FormIntegerPath } from './index';
 type AgencyValues = {
 	employees: number;
 	lossRatio: number | null;
-	split: { agent?: number; agency: number | undefined };
+	split: { agent?: number | null; agency: number | undefined };
 	npn: string;
 	premium: string | null;
 	active: boolean;
 };
 
-it('should take only the paths holding a number on a typed form', () => {
-	expectTypeOf<FormIntegerPath<AgencyValues>>().toEqualTypeOf<
-		'employees' | 'lossRatio' | 'split.agent' | 'split.agency'
-	>();
+it('should take only the paths holding a number that can be null on a typed form', () => {
+	expectTypeOf<FormIntegerPath<AgencyValues>>().toEqualTypeOf<'lossRatio' | 'split.agent'>();
 });
 
 it('should take any path on an untyped form', () => {
