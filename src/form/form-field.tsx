@@ -103,8 +103,9 @@ export type FormFieldProps<
  *   `field.value` and `field.onChange` onto its control,
  * - `rootProps` for the field root (`FieldText`, `FieldTextArea`…): every
  *   prop the shell does not own, plus `invalid` and `disabled`,
- * - `shellProps` for `FormFieldShell`, or for `FormFieldContent` in a field
- *   whose control sits beside its text.
+ * - `shellProps` for `FormFieldShell`, for `FormFieldContent` in a field
+ *   whose control sits beside its text, or for `FormFieldGroupShell` in a
+ *   group of controls.
  */
 export const useFormField = <
 	TFieldValues extends FieldValues,
@@ -256,6 +257,6 @@ export const FormFieldGroupShell = ({ children, ...parts }: FormFieldGroupShellP
 			{parts.description && <Field.Description>{parts.description}</Field.Description>}
 		</Field.Content>
 		{children}
-		<Field.Error errors={parts.error ? [parts.error] : undefined} />
+		<Field.Error errors={parts.error ? [parts.error].flat() : undefined} />
 	</>
 );

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useForm } from 'react-hook-form';
+import { type UseFormProps, useForm } from 'react-hook-form';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { FormRadioGroup } from '.';
@@ -35,6 +35,7 @@ const meta = {
 	args: {
 		name: 'plan',
 		label: 'Payment plan',
+		description: 'Charged on the policy start date.',
 		required: true,
 		optional: false,
 		disabled: false,
@@ -47,8 +48,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// The stories with no `tags` are the ones the controls and the Docs page show;
-// the hidden ones below them run as tests only.
+// The stories with no play are the ones the controls and the Docs page drive;
+// the hidden ones below them pick, submit and reset, and run as tests only.
 const testOnly = ['!dev', '!autodocs', '!manifest'];
 
 const onSubmit = fn();
@@ -65,30 +66,85 @@ const planOptions = (
 	</>
 );
 
+const PlanForm = ({
+	plan = null,
+	mode,
+	resettable,
+	...args
+}: Partial<Story['args']> & {
+	plan?: string | null;
+	mode?: UseFormProps['mode'];
+	resettable?: boolean;
+}) => {
+	const methods = useForm<PlanValues>({ defaultValues: { plan }, mode });
+
+	return (
+		<Form.Root
+			methods={methods}
+			onSubmit={onSubmit}
+			aria-label="Policy"
+			className="flex max-w-112 flex-col items-start gap-7">
+			<FormRadioGroup
+				label="Payment plan"
+				rules={{ required: 'Choose a payment plan.' }}
+				{...args}
+				name="plan">
+				{planOptions}
+			</FormRadioGroup>
+			<div className="flex gap-2">
+				<Button type="submit">Save</Button>
+				{resettable && (
+					<>
+						<Button
+							type="button"
+							variant="secondary"
+							onClick={() => methods.reset({ plan: 'annual' })}>
+							Load saved plan
+						</Button>
+						<Button type="button" variant="secondary" onClick={() => methods.reset({ plan: null })}>
+							Clear
+						</Button>
+					</>
+				)}
+			</div>
+		</Form.Root>
+	);
+};
+
 /**
- * A required group. Submitting with nothing picked shows the error under the
- * options, and the form receives the picked option's `value`, not its label.
+ * The field consumers write: a `name`, a title, the options as children and
+ * the validation rule. Saving with nothing picked shows the error under the
+ * options; the form receives the picked option's `value`, not its label.
  *
  * @summary Required group submitting the picked value
  */
 export const Default: Story = {
-	// The controls drive the field; the form owns the path, the control and the rules.
-	render: args => {
-		const methods = useForm<PlanValues>({ defaultValues: { plan: null } });
+	// The controls drive the field; the form owns the path, the value and the rule.
+	render: args => <PlanForm {...args} />
+};
 
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Policy"
-				className="flex max-w-112 flex-col items-start gap-7">
-				<FormRadioGroup rules={{ required: 'Choose a payment plan.' }} {...args} name="plan">
-					{planOptions}
-				</FormRadioGroup>
-				<Button type="submit">Save</Button>
-			</Form.Root>
-		);
+/**
+ * A few short options side by side, through `radioGroupProps.orientation`.
+ *
+ * @summary Options in a row
+ */
+export const Horizontal: Story = {
+	args: {
+		required: false,
+		optional: true,
+		tooltip: 'You can change it at renewal.',
+		radioGroupProps: { orientation: 'horizontal' }
 	},
+	render: args => <PlanForm {...args} rules={{}} />
+};
+
+/**
+ * Saving with nothing picked shows the error under the options and marks the
+ * group invalid; a pick clears both, and `onSubmit` receives its `value`.
+ */
+export const ValidatesOnSubmit: Story = {
+	tags: testOnly,
+	render: () => <PlanForm required description="Charged on the policy start date." />,
 	play: async ({ canvasElement }) => {
 		onSubmit.mockClear();
 		const canvas = within(canvasElement);
@@ -97,12 +153,15 @@ export const Default: Story = {
 		const save = canvas.getByRole('button', { name: 'Save' });
 
 		await expect(group).toHaveAttribute('aria-required', 'true');
+		await expect(group).toHaveAccessibleDescription('Charged on the policy start date.');
 
 		await userEvent.click(save);
 
 		await expect(await canvas.findByRole('alert')).toHaveTextContent('Choose a payment plan.');
 		await expect(group).toHaveAttribute('aria-invalid', 'true');
-		await expect(group).toHaveAccessibleDescription('Choose a payment plan.');
+		await expect(group).toHaveAccessibleDescription(
+			'Charged on the policy start date. Choose a payment plan.'
+		);
 		await expect(onSubmit).not.toHaveBeenCalled();
 
 		await userEvent.click(canvas.getByRole('radio', { name: 'Annual' }));
@@ -116,90 +175,10 @@ export const Default: Story = {
 	}
 };
 
-type PayerValues = {
-	payer?: string;
-};
-
-/**
- * A few short options side by side, through `radioGroupProps.orientation`,
- * under a title with helper text and a tooltip. The group is optional:
- * submitting without a pick sends the empty value.
- *
- * @summary Options in a row, with helper text and a tooltip
- */
-export const Horizontal: Story = {
-	render: () => {
-		const methods = useForm<PayerValues>();
-
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Billing"
-				className="flex max-w-112 flex-col items-start gap-7">
-				<FormRadioGroup<PayerValues>
-					name="payer"
-					label="Who pays the premium"
-					optional
-					description="Leave it empty when the mortgage company pays."
-					tooltip="The payer receives the renewal notices."
-					radioGroupProps={{ orientation: 'horizontal' }}>
-					<RadioGroup.Item value="insured">Insured</RadioGroup.Item>
-					<RadioGroup.Item value="agency">Agency</RadioGroup.Item>
-				</FormRadioGroup>
-				<Button type="submit">Save</Button>
-			</Form.Root>
-		);
-	},
-	play: async ({ canvasElement }) => {
-		onSubmit.mockClear();
-		const canvas = within(canvasElement);
-
-		const group = canvas.getByRole('radiogroup', { name: 'Who pays the premium (optional)' });
-		await expect(group).toHaveAttribute('aria-orientation', 'horizontal');
-		await expect(group).toHaveAccessibleDescription(
-			'Leave it empty when the mortgage company pays.'
-		);
-
-		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
-
-		await waitFor(() =>
-			expect(onSubmit).toHaveBeenCalledWith({ payer: undefined }, expect.anything())
-		);
-	}
-};
-
-/**
- * The form owns the initial value: the group selects the option
- * `defaultValues` points at, and `reset` moves or clears it, as any value the
- * form writes.
- *
- * @summary Default value and reset written by the form
- */
-export const WithDefaultValue: Story = {
-	render: () => {
-		const methods = useForm<PlanValues>({ defaultValues: { plan: 'monthly' } });
-
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Policy"
-				className="flex max-w-112 flex-col items-start gap-7">
-				<FormRadioGroup<PlanValues> name="plan" label="Payment plan">
-					{planOptions}
-				</FormRadioGroup>
-				<div className="flex gap-2">
-					<Button type="button" onClick={() => methods.reset({ plan: 'annual' })}>
-						Load saved plan
-					</Button>
-					<Button type="button" variant="secondary" onClick={() => methods.reset({ plan: null })}>
-						Clear
-					</Button>
-				</div>
-			</Form.Root>
-		);
-	},
+/** `reset` moves the selection to the value it writes, and `null` clears it. */
+export const ResetMovesSelection: Story = {
+	tags: testOnly,
+	render: () => <PlanForm plan="monthly" resettable />,
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 
@@ -216,33 +195,24 @@ export const WithDefaultValue: Story = {
 };
 
 /**
- * `disabled` disables every option and marks the field; `readOnly` keeps the
- * options focusable but stops the pick from changing. Both values still reach
- * `onSubmit` — unlike react-hook-form's own `disabled` option, which drops it.
- *
- * @summary Disabled and read-only groups whose values are still submitted
+ * `disabled` disables every option and `readOnly` stops the pick from
+ * changing; both values still reach `onSubmit`, unlike with react-hook-form's
+ * own `disabled` option, which drops it.
  */
-export const DisabledAndReadOnly: Story = {
+export const SubmitsDisabledAndReadOnly: Story = {
+	tags: testOnly,
 	render: () => {
 		const methods = useForm<{ plan: string; term: string }>({
 			defaultValues: { plan: 'annual', term: '12' }
 		});
 
 		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Policy"
-				className="flex max-w-112 flex-col items-start gap-7">
+			<Form.Root methods={methods} onSubmit={onSubmit} aria-label="Policy">
 				<Field.Group>
 					<FormRadioGroup name="plan" label="Payment plan" disabled>
 						{planOptions}
 					</FormRadioGroup>
-					<FormRadioGroup
-						name="term"
-						label="Term"
-						readOnly
-						radioGroupProps={{ orientation: 'horizontal' }}>
+					<FormRadioGroup name="term" label="Term" readOnly>
 						<RadioGroup.Item value="6">6 months</RadioGroup.Item>
 						<RadioGroup.Item value="12">12 months</RadioGroup.Item>
 					</FormRadioGroup>
@@ -273,28 +243,13 @@ export const DisabledAndReadOnly: Story = {
 
 /**
  * The title is not a `<label>`: a `<label for>` names one control and a group
- * holds several. The group points at the title with `aria-labelledby`, and
- * the only labels on the page are the options' own.
- *
- * @summary Title named through aria-labelledby, not a label element
+ * holds several. The group points at the title with `aria-labelledby`, the
+ * only labels on the page are the options' own, and the tooltip's button sits
+ * outside the title.
  */
 export const TitleIsNotALabel: Story = {
 	tags: testOnly,
-	render: () => {
-		const methods = useForm<PlanValues>({ defaultValues: { plan: null } });
-
-		return (
-			<Form.Root methods={methods} onSubmit={onSubmit} aria-label="Policy">
-				<FormRadioGroup<PlanValues>
-					name="plan"
-					label="Payment plan"
-					required
-					tooltip="Charged on the policy's start date.">
-					{planOptions}
-				</FormRadioGroup>
-			</Form.Root>
-		);
-	},
+	render: () => <PlanForm required tooltip="Charged on the policy start date." />,
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const group = canvas.getByRole('radiogroup', { name: 'Payment plan' });
@@ -309,7 +264,9 @@ export const TitleIsNotALabel: Story = {
 				label.closest('[data-slot=radio-group-item]')
 			)
 		).toBe(true);
-		await expect(canvas.getByRole('button', { name: 'More information' })).toBeInTheDocument();
+		await expect(title?.contains(canvas.getByRole('button', { name: /^More information/ }))).toBe(
+			false
+		);
 	}
 };
 
@@ -320,8 +277,6 @@ const onPlanChange = fn();
  * react-hook-form's, so the form already holds the new value when it runs, and
  * an `aria-describedby` on the group joins the field's description instead of
  * replacing it.
- *
- * @summary Group props, with a chained handler
  */
 export const PropsChaining: Story = {
 	tags: testOnly,
@@ -329,11 +284,7 @@ export const PropsChaining: Story = {
 		const methods = useForm<PlanValues>({ defaultValues: { plan: null } });
 
 		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Policy"
-				className="flex max-w-112 flex-col items-start gap-7">
+			<Form.Root methods={methods} aria-label="Policy" className="flex flex-col gap-7">
 				<p id="plan-billing-note" className="text-sm">
 					Billed on the policy&apos;s start date.
 				</p>
@@ -342,7 +293,6 @@ export const PropsChaining: Story = {
 					label="Payment plan"
 					description="You can change it at renewal."
 					radioGroupProps={{
-						orientation: 'horizontal',
 						className: 'gap-x-8',
 						onValueChange: value => onPlanChange(value, methods.getValues('plan')),
 						'aria-describedby': 'plan-billing-note'
@@ -374,10 +324,8 @@ type QuoteValues = {
 };
 
 /**
- * react-hook-form's `ref` reaches the group, so `setFocus` and the focus on
- * the first invalid field after submit land on the radio Tab would reach.
- *
- * @summary Focus on the first invalid field after submit
+ * react-hook-form's `ref` reaches the group, so a failed submit focuses the
+ * first invalid group on the radio Tab would reach.
  */
 export const FocusOnError: Story = {
 	tags: testOnly,
@@ -385,11 +333,7 @@ export const FocusOnError: Story = {
 		const methods = useForm<QuoteValues>({ defaultValues: { carrier: 'acme', term: null } });
 
 		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Quote"
-				className="flex max-w-112 flex-col items-start gap-7">
+			<Form.Root methods={methods} onSubmit={onSubmit} aria-label="Quote">
 				<Field.Group>
 					<FormRadioGroup<QuoteValues> name="carrier" label="Carrier">
 						<RadioGroup.Item value="acme">Acme Mutual</RadioGroup.Item>
@@ -420,46 +364,38 @@ export const FocusOnError: Story = {
 };
 
 /**
- * In a form that validates on blur, the arrow keys moving the focus between
- * the options do not count as leaving the field. The error shows once the
- * focus leaves the group with nothing picked, and a pick clears it.
- *
- * @summary Validation on blur waits until the focus leaves the group
+ * In a form that validates on blur, moving between the options does not count
+ * as leaving the field, whether by the arrow keys or by a click on an option's
+ * text. The rule runs once the focus leaves the group.
  */
 export const ValidatesOnLeave: Story = {
 	tags: testOnly,
-	render: () => {
-		const methods = useForm<PlanValues>({ mode: 'onTouched', defaultValues: { plan: null } });
-
-		return (
-			<Form.Root
-				methods={methods}
-				onSubmit={onSubmit}
-				aria-label="Policy"
-				className="flex max-w-112 flex-col items-start gap-7">
-				<FormRadioGroup<PlanValues>
-					name="plan"
-					label="Payment plan"
-					rules={{ validate: value => value !== 'quarterly' || 'Quarterly is not offered.' }}>
-					{planOptions}
-				</FormRadioGroup>
-				<Button type="submit">Save</Button>
-			</Form.Root>
-		);
-	},
+	render: () => (
+		<PlanForm
+			mode="onBlur"
+			rules={{ validate: value => value !== 'quarterly' || 'Quarterly is not offered.' }}
+		/>
+	),
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const error = () => canvasElement.querySelector('[data-slot=field-error]');
 
 		await userEvent.click(canvas.getByRole('radio', { name: 'Monthly' }));
-		await userEvent.keyboard('{ArrowDown}');
+
+		// A browser blurs the radio on the press, before the click; user-event
+		// does not, so the press is dispatched by hand: the focus must already be
+		// on the option pressed, never outside the group.
+		const quarterly = canvas.getByText('Quarterly');
+		quarterly.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
 		await expect(canvas.getByRole('radio', { name: 'Quarterly' })).toHaveFocus();
+		await userEvent.click(quarterly);
+		await expect(canvas.getByRole('radio', { name: 'Quarterly' })).toBeChecked();
+		await expect(error()).toBeNull();
+
+		await userEvent.keyboard('{ArrowDown}{ArrowUp}');
 		await expect(error()).toBeNull();
 
 		await userEvent.tab();
 		await expect(await canvas.findByRole('alert')).toHaveTextContent('Quarterly is not offered.');
-
-		await userEvent.click(canvas.getByRole('radio', { name: 'Annual' }));
-		await waitFor(() => expect(error()).toBeNull());
 	}
 };

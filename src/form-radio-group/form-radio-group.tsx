@@ -15,7 +15,8 @@ import { Root, type RadioGroupRootProps } from '../radio-group/radio-group';
  * react-hook-form's, which are already wired, and `aria-describedby` ids join
  * the ones the field wires. react-hook-form owns `name` and `value` (start it
  * in `useForm`'s `defaultValues`) and receives the group's `controlRef`; the
- * field names the group with its `label` and sets `aria-invalid`; `disabled`,
+ * field names the group with its `label` (so neither `aria-label` nor
+ * `aria-labelledby` is taken) and sets `aria-invalid`; `disabled`,
  * `required` and `readOnly` are props of `FormRadioGroup`, so the title and the
  * root follow them too.
  */
@@ -29,6 +30,7 @@ export type FormRadioGroupRootProps = Omit<
 	| 'readOnly'
 	| 'controlRef'
 	| 'aria-invalid'
+	| 'aria-label'
 	| 'aria-labelledby'
 	| 'children'
 >;
@@ -77,9 +79,8 @@ export type FormRadioGroupProps<
  * it is how a pick the user must make is validated. `''` can be an option's
  * value, for a choice such as "None", but `rules.required` reads it as empty
  * too: a required group with that option validates through `rules.validate`.
- * A form validating on blur
- * validates the group when the focus leaves it, not when the arrow keys move
- * it from one option to the next.
+ * A form validating on blur validates the group when the focus leaves it, not
+ * when the arrow keys or a click move it from one option to the next.
  *
  * Use it for a pick from a handful of options that should all stay visible.
  * For a long list, use a select or a combobox; for several values, a checkbox

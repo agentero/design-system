@@ -334,7 +334,21 @@ export const Item = ({
 			data-slot="radio-group-item"
 			data-disabled={isDisabled || undefined}
 			className={cn(styles.item(), className)}>
-			<label htmlFor={id} data-slot="radio-group-item-label" className={styles.label()}>
+			{/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- it only moves the focus; the click still goes through the label */}
+			<label
+				htmlFor={id}
+				data-slot="radio-group-item-label"
+				className={styles.label()}
+				// A press on the text would blur the focused radio before its click
+				// reaches this one, with the focus nowhere in between, so a form
+				// validating on blur would see the group left. Move the focus
+				// straight to this radio instead.
+				onMouseDown={event => {
+					if (isDisabled || event.button !== 0) return;
+					if (radioRef.current?.contains(event.target as Node)) return;
+					event.preventDefault();
+					radioRef.current?.focus();
+				}}>
 				<span data-slot="radio-group-item-control" className={styles.control()}>
 					{/* Base UI's default <span> passes `id` to its hidden input, so no <label> names it. */}
 					<RadioPrimitive.Root
