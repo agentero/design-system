@@ -226,6 +226,13 @@ export const SubmitsDisabledAndReadOnly: Story = {
 		const canvas = within(canvasElement);
 
 		await expect(canvas.getByRole('radio', { name: 'Monthly' })).toBeDisabled();
+		// A press on a disabled option keeps the focus where it was instead of
+		// dropping it on <body>.
+		await expect(
+			canvas
+				.getByText('Monthly')
+				.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+		).toBe(false);
 		await expect(
 			canvas.getByRole('radiogroup', { name: 'Payment plan' }).closest('[data-slot=field]')
 		).toHaveAttribute('data-disabled');
@@ -366,7 +373,7 @@ export const FocusOnError: Story = {
 /**
  * In a form that validates on blur, moving between the options does not count
  * as leaving the field, whether by the arrow keys or by a click on an option's
- * text. The rule runs once the focus leaves the group.
+ * text or circle. The rule runs once the focus leaves the group.
  */
 export const ValidatesOnLeave: Story = {
 	tags: testOnly,
@@ -392,7 +399,14 @@ export const ValidatesOnLeave: Story = {
 		await expect(canvas.getByRole('radio', { name: 'Quarterly' })).toBeChecked();
 		await expect(error()).toBeNull();
 
-		await userEvent.keyboard('{ArrowDown}{ArrowUp}');
+		// The same on the circle, which Safari never focuses on a click.
+		const annual = canvas.getByRole('radio', { name: 'Annual' });
+		annual.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+		await expect(annual).toHaveFocus();
+		await userEvent.click(annual);
+		await expect(error()).toBeNull();
+
+		await userEvent.keyboard('{ArrowUp}');
 		await expect(error()).toBeNull();
 
 		await userEvent.tab();

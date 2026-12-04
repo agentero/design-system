@@ -339,15 +339,14 @@ export const Item = ({
 				htmlFor={id}
 				data-slot="radio-group-item-label"
 				className={styles.label()}
-				// A press on the text would blur the focused radio before its click
-				// reaches this one, with the focus nowhere in between, so a form
-				// validating on blur would see the group left. Move the focus
-				// straight to this radio instead.
+				// A press on the item would blur the focused radio before its click
+				// lands, with the focus on <body> in between (Safari does not focus a
+				// clicked button at all), so a form validating on blur would see the
+				// group left. Keep the focus and move it straight to this radio.
 				onMouseDown={event => {
-					if (isDisabled || event.button !== 0) return;
-					if (radioRef.current?.contains(event.target as Node)) return;
+					if (event.button !== 0) return;
 					event.preventDefault();
-					radioRef.current?.focus();
+					if (!isDisabled) radioRef.current?.focus({ focusVisible: false });
 				}}>
 				<span data-slot="radio-group-item-control" className={styles.control()}>
 					{/* Base UI's default <span> passes `id` to its hidden input, so no <label> names it. */}

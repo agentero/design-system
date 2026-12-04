@@ -60,7 +60,10 @@ export type FormFieldProps<
 	 * keeps its value while hidden.
 	 */
 	shouldUnregister?: boolean;
-	/** The caption, rendered as the field's label. Text in almost every case. */
+	/**
+	 * The caption: the field's label, or the title a group field's options are
+	 * named after. Text in almost every case.
+	 */
 	label: ReactNode;
 	/**
 	 * Helper text announced through the control's `aria-describedby`: under the
@@ -83,8 +86,8 @@ export type FormFieldProps<
 	 */
 	optional?: boolean;
 	/**
-	 * Marks the field required: an asterisk on the label and the native
-	 * `required` attribute on the control, which assistive technology
+	 * Marks the field required: an asterisk on the caption and `required` on
+	 * the control (`aria-required` on a group), which assistive technology
 	 * announces. It does not validate — pair it with `rules.required` or a
 	 * resolver — and it never triggers the browser bubble, since `Form.Root`
 	 * renders `noValidate`.
