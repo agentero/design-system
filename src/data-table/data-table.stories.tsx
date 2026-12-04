@@ -1,11 +1,11 @@
 import { ComponentProps, useMemo, useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { createColumnHelper, getSortedRowModel, type SortingState } from '@tanstack/react-table';
+import type { SortingState } from '@tanstack/react-table';
 import { ArrowRightIcon, EllipsisVerticalIcon, HomeIcon } from 'lucide-react';
 import { expect, userEvent, within } from 'storybook/test';
 
-import { DataTable } from '.';
+import { createDataTableColumnHelper, DataTable } from '.';
 import { Button } from '../button';
 import { DropdownMenu } from '../dropdown-menu';
 import { Pagination } from '../pagination';
@@ -101,9 +101,9 @@ const LEADS: Lead[] = [
 	}
 ];
 
-const columnHelper = createColumnHelper<Lead>();
+const columnHelper = createDataTableColumnHelper<Lead>();
 
-const columns = [
+const columns = columnHelper.columns([
 	columnHelper.accessor('contact', {
 		header: 'Applicant',
 		enableSorting: false,
@@ -187,7 +187,7 @@ const columns = [
 			</Table.RowActions>
 		)
 	})
-];
+]);
 
 /**
  * DataTable is the data-driven table compound built on TanStack Table. This
@@ -269,7 +269,6 @@ export const Leads: Story = {
 				columns={columns}
 				state={{ sorting }}
 				onSortingChange={setSorting}
-				getSortedRowModel={getSortedRowModel()}
 				enableSortingRemoval={false}
 				rowHref={lead => `/leads/${lead.leadId}`}>
 				<DataTable.ToolBar>
@@ -305,8 +304,16 @@ export const Leads: Story = {
 		await expect(canvas.getByText('Alice Williams')).toBeInTheDocument();
 		await expect(canvas.getByText(/1 - 6 of 6/)).toBeInTheDocument();
 
+		const created = canvas.getByRole('columnheader', { name: /Created/ });
+		const firstRow = () => canvas.getAllByRole('row')[1]?.textContent;
+
 		await userEvent.click(canvas.getByText('Created'));
-		await expect(canvas.getByText('Applicant')).toBeInTheDocument();
+		await expect(created).toHaveAttribute('aria-sort', 'descending');
+		await expect(firstRow()).toContain('Jun 13, 2026');
+
+		await userEvent.click(canvas.getByText('Created'));
+		await expect(created).toHaveAttribute('aria-sort', 'ascending');
+		await expect(firstRow()).toContain('Jun 2, 2026');
 	}
 };
 

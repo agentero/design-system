@@ -78,7 +78,7 @@ There is no wrapper component and no size scale. A lucide icon is a plain SVG th
 | Button icon-only | `lg` 28 · `md` 20 · `sm` 16 · `xs` 12 |
 | Tag (lead/trail) | `md`/`sm` 14 · `xs` 12 — icon-only `md` 16 · `sm` 14 · `xs` 12 |
 | Avatar fallback | `lg` 28 · `md` 20 · `sm` 16 · `xs` 14 (larger sizes keep `1.5em`) |
-| Alert | `md` 20 · `sm` 16; dismiss = icon-only Button of the same size |
+| Alert | 16; dismiss = icon-only Button `sm` (16) |
 | Toast | 20; dismiss = icon-only Button `sm` (16) |
 | DropdownMenu item | leading 20 · submenu chevron 20 |
 | Field label tooltip, Combobox, Command | 20 |
@@ -135,8 +135,9 @@ Uses `@storybook/mcp` to expose three tools — `docs-list`, `docs-show`, `docs-
 
 ### Publishing
 
-- `publish.yml` auto-publishes to npm on push to `master` (patch/minor bumps driven by commits).
-- `publish-major.yml` is triggered manually; use the `/publish-major` slash command which dispatches the workflow and reports back the run URL.
+- `publish.yml` auto-publishes to npm on push to `master`, and can also be run by hand on `master` from the Actions tab (the `npm` environment only deploys from `master`). It releases everything since the latest `v*` tag: a minor bump when that range adds a `src/*/index.ts`, a patch otherwise. A run that fails leaves no tag, so the next run picks up its commits too.
+- A major release is a manual run of `publish.yml` with `bump: major`; use the `/publish-major` slash command, which dispatches it and reports back the run URL.
+- `publish.yml` publishes through npm trusted publishing (OIDC), so there is no npm token. The trusted publisher in the package settings on npmjs.com is tied to the `publish.yml` filename and the `npm` environment and allowed to run `npm publish`. Renaming the workflow file or the environment, or publishing from another workflow, breaks publishing until a publisher on npmjs.com matches.
 
 ## Commits and pull requests
 
@@ -161,7 +162,7 @@ Write it in plain language.
 - **Formatter is `oxfmt`, not Prettier.** Config lives in `.oxfmtrc.json`. Tabs (width 2), single quotes, `bracketSameLine: true`, `trailingComma: none`, `arrowParens: 'avoid'`, and a custom import-sort order: `server-only` → `react` → `builtin` → `external` → `@agentero/*` → `lib/*`/`modules/*` → relative → style → unknown. Respect this — sorting or quoting the Prettier way will produce a diff CI rejects.
 - **Linter is `oxlint`, not ESLint.** Config in `.oxlintrc.json`. Plugin set is `typescript` / `react` / `vitest` / `jsx-a11y`. The `correctness` category (which includes `react/exhaustive-deps` and the `jsx-a11y` checks) is enforced as errors, plus `react/rules-of-hooks` (off in `*.stories.tsx`, whose `render` functions call hooks). `correctness` also includes the React Compiler checks: `react/refs` (no ref read or written during render) and `react/set-state-in-effect` (no synchronous `setState` in an effect). When the pattern is deliberate, disable that one line with `// oxlint-disable-next-line <plugin>/<rule> -- <why>`, or `{/* oxlint-disable-next-line <plugin>/<rule> -- <why> */}` among JSX children, where a `//` line is rendered as text. Always write the `<why>`: nothing checks it, but `pnpm lint` fails on a disable that no longer suppresses anything. A `role="status"` live region is one such case: `jsx-a11y/prefer-tag-over-role` would turn it into an `<output>`, a form control.
 - **Typechecker is `tsgo`** (TypeScript native preview). Behavior is ~equivalent to `tsc --noEmit`, but the binary is different — don't swap it back to `tsc` in scripts.
-- **pnpm 11**, pinned in `packageManager` (`brew install pnpm` once; it switches to the pinned version). Lockfile is `pnpm-lock.yaml`, `--frozen-lockfile` in CI. Node 24.
+- **pnpm 11**, pinned in `packageManager` (`brew install pnpm` once; it switches to the pinned version). Lockfile is `pnpm-lock.yaml`, `--frozen-lockfile` in CI. Node 26.
 - Every pnpm setting lives in `pnpm-workspace.yaml` (this repo is not a workspace): `minimumReleaseAge`, the `allowBuilds` list of dependencies that may run install scripts, and the security `overrides`. Do not add `resolutions` to `package.json`; pnpm ignores it.
 - The layout is strict: an import works only if `package.json` declares the package. Something that arrives only through another dependency fails in the build and in `tsgo`, so declare it.
 - pnpm rejects versions published less than a day ago (`minimumReleaseAge: 1440`), also with `--frozen-lockfile`. Wait a day or pin the previous version; do not lower the setting.

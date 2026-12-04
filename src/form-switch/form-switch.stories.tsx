@@ -195,7 +195,9 @@ export const NestedAndEmpty: Story = {
 		await expect(sms).not.toBeChecked();
 		await expect(sms).not.toHaveAttribute('aria-required');
 		await expect(
-			canvas.getByRole('button', { name: 'More information' }).closest('label')
+			canvas
+				.getByRole('button', { name: 'More information Text messages (optional)' })
+				.closest('label')
 		).toBeNull();
 	}
 };
