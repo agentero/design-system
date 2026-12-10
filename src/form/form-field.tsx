@@ -86,9 +86,10 @@ export type FormFieldProps<
 	 */
 	optional?: boolean;
 	/**
-	 * Marks the field required: an asterisk on the caption and `required` on
-	 * the control (`aria-required` on a group), which assistive technology
-	 * announces. It does not validate — pair it with `rules.required` or a
+	 * Marks the field required: an asterisk on the caption, and `required` on
+	 * the control where it has a required state (`aria-required` on a radio
+	 * group; a checkbox group has none), which assistive technology announces.
+	 * It does not validate — pair it with `rules.required` or a
 	 * resolver — and it never triggers the browser bubble, since `Form.Root`
 	 * renders `noValidate`.
 	 */
@@ -105,11 +106,14 @@ export type FormFieldProps<
  * A field root's props as a `Form<X>` takes them: without `invalid`, which the
  * field's state sets, and `children`, which the entry renders. `disabled` and
  * `required` come from `FormFieldProps` instead, whose docs describe them in a
- * form, so the Docs page shows one description for each.
+ * form, so the Docs page shows one description for each. The root's own
+ * `defaultValue`, `defaultChecked` and `onChange` are out too: on the wrapper
+ * they would compile and do nothing, where the form's value belongs in
+ * `useForm`'s `defaultValues` and a change handler on the control's props.
  */
 export type FormFieldRootProps<TRootProps> = Omit<
 	TRootProps,
-	'invalid' | 'children' | 'disabled' | 'required'
+	'invalid' | 'children' | 'disabled' | 'required' | 'defaultValue' | 'defaultChecked' | 'onChange'
 >;
 
 /**

@@ -387,26 +387,32 @@ export const ValidatesOnLeave: Story = {
 		const canvas = within(canvasElement);
 		const error = () => canvasElement.querySelector('[data-slot=field-error]');
 
-		await userEvent.click(canvas.getByRole('radio', { name: 'Monthly' }));
+		// Quarterly fails the rule, so a blur while it is picked would show the error.
+		await userEvent.click(canvas.getByRole('radio', { name: 'Quarterly' }));
+		await userEvent.click(canvas.getByText('Annual'));
+		await expect(canvas.getByRole('radio', { name: 'Annual' })).toBeChecked();
+		await expect(error()).toBeNull();
 
-		// A browser blurs the radio on the press, before the click; user-event
-		// does not, so the press is dispatched by hand: the focus must already be
-		// on the option pressed, never outside the group.
-		const quarterly = canvas.getByText('Quarterly');
-		quarterly.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-		await expect(canvas.getByRole('radio', { name: 'Quarterly' })).toHaveFocus();
+		// Chromium focuses a pressed button itself; Safari does not, so the press
+		// handler focuses the radio.
+		const quarterly = canvas.getByRole('radio', { name: 'Quarterly' });
 		await userEvent.click(quarterly);
-		await expect(canvas.getByRole('radio', { name: 'Quarterly' })).toBeChecked();
+		const monthly = canvas.getByRole('radio', { name: 'Monthly' });
+		monthly.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+		await expect(monthly).toHaveFocus();
+		await userEvent.click(monthly);
 		await expect(error()).toBeNull();
 
-		// The same on the circle, which Safari never focuses on a click.
-		const annual = canvas.getByRole('radio', { name: 'Annual' });
-		annual.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-		await expect(annual).toHaveFocus();
-		await userEvent.click(annual);
-		await expect(error()).toBeNull();
+		// A right press keeps the focus too.
+		await expect(
+			canvas
+				.getByText('Annual')
+				.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 2 }))
+		).toBe(false);
+		await expect(monthly).toHaveFocus();
 
-		await userEvent.keyboard('{ArrowUp}');
+		await userEvent.keyboard('{ArrowDown}');
+		await expect(quarterly).toBeChecked();
 		await expect(error()).toBeNull();
 
 		await userEvent.tab();

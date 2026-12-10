@@ -34,9 +34,8 @@ type LabelTextProps = Pick<LabelProps, 'optional' | 'required'> & { children?: R
 
 /**
  * What a label shows: the caption, its muted " (optional)" and its asterisk.
- * Internal: `Label` renders it inside a `<label>`, and a group field renders it
- * inside the title that names its group through `aria-labelledby`, where a
- * `<label for>` has no single control to point at.
+ * Internal: `Label` renders it inside a `<label>`, and a group field's title
+ * inside a `<span>`.
  */
 export const LabelText = ({ children, optional = false, required = false }: LabelTextProps) => {
 	// `required` wins over `optional` rather than throwing: a published component

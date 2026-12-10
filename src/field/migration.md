@@ -372,7 +372,15 @@ a string before storing it.
 **Empty.** `undefined` or `null` leaves every option unselected, and
 `rules.required` fails on it. `''` can be an option's value, for a choice such
 as "None", but `rules.required` reads it as empty too: a required group with
-that option validates through `rules.validate`.
+that option validates through `rules.validate`. A value no option holds, such
+as a boolean left in `defaultValues`, leaves every option unselected and still
+passes `rules.required`.
+
+**Change handlers.** The legacy `onGroupChange` and per-option `onChange` ran
+before the form stored the value and received the option's own `value`, a
+boolean where the option declared one. `radioGroupProps.onValueChange` runs
+after react-hook-form's and receives the stored string, so a handler that
+tested `!value` compares with `'false'` instead.
 
 **The title.** The legacy field rendered a `<fieldset>`; the title here is a
 `<span>` the group points at with `aria-labelledby`, and the description sits

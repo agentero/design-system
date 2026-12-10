@@ -14,17 +14,7 @@ import {
 } from '../form/form-field';
 import { Root, type RadioGroupRootProps } from '../radio-group/radio-group';
 
-/**
- * Props `FormRadioGroup` forwards to its `RadioGroup.Root`: `orientation`,
- * `onValueChange`, `className`, `aria-*`… `onValueChange` and `onBlur` run after
- * react-hook-form's, which are already wired, and `aria-describedby` ids join
- * the ones the field wires. react-hook-form owns `name` and `value` (start it
- * in `useForm`'s `defaultValues`) and receives the group's `controlRef`; the
- * field names the group with its `label` (so neither `aria-label` nor
- * `aria-labelledby` is taken) and sets `aria-invalid`; `disabled`,
- * `required` and `readOnly` are props of `FormRadioGroup`, so the title and the
- * root follow them too.
- */
+/** Props `FormRadioGroup` forwards to its `RadioGroup.Root`: see `radioGroupProps`. */
 export type FormRadioGroupRootProps = Omit<
 	RadioGroupRootProps,
 	| 'name'
@@ -60,7 +50,16 @@ export type FormRadioGroupProps<
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/** The options: one `RadioGroup.Item` each. */
 		children: ReactNode;
-		/** Everything else the `RadioGroup.Root` should receive, `orientation` included. */
+		/**
+		 * Everything else the `RadioGroup.Root` should receive: `orientation`,
+		 * `onValueChange`, `className`, `aria-*`… `onValueChange` runs after
+		 * react-hook-form's, with the picked option's string `value`, and so does
+		 * `onBlur`, on every blur (react-hook-form's only when the focus leaves the
+		 * group). `aria-describedby` ids join the ones the field wires. The field
+		 * owns `name`, `value`, `controlRef`, `aria-invalid` and the group's name,
+		 * which is its `label`; `disabled`, `required` and `readOnly` are props of
+		 * `FormRadioGroup`, so the title follows them too.
+		 */
 		radioGroupProps?: FormRadioGroupRootProps;
 	};
 
@@ -84,6 +83,9 @@ export type FormRadioGroupProps<
  * it is how a pick the user must make is validated. `''` can be an option's
  * value, for a choice such as "None", but `rules.required` reads it as empty
  * too: a required group with that option validates through `rules.validate`.
+ * A value the form writes (`defaultValues`, `reset`, `setValue`) that no
+ * option holds leaves every option unselected and still passes
+ * `rules.required`, so keep those values among the options.
  * A form validating on blur validates the group when the focus leaves it, not
  * when the arrow keys or a click move it from one option to the next.
  *

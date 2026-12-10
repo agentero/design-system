@@ -344,9 +344,8 @@ export const Item = ({
 				// clicked button at all), so a form validating on blur would see the
 				// group left. Keep the focus and move it straight to this radio.
 				onMouseDown={event => {
-					if (event.button !== 0) return;
 					event.preventDefault();
-					if (!isDisabled) radioRef.current?.focus({ focusVisible: false });
+					if (event.button === 0 && !isDisabled) radioRef.current?.focus({ focusVisible: false });
 				}}>
 				<span data-slot="radio-group-item-control" className={styles.control()}>
 					{/* Base UI's default <span> passes `id` to its hidden input, so no <label> names it. */}
