@@ -175,7 +175,9 @@ const ReportShownDate = ({ onChange }: { onChange: (shown: string | null) => voi
  *
  * The frame is a `role="group"` of `role="spinbutton"` segments, not an
  * `<input>`, so it takes its name from `aria-label` or `aria-labelledby`; a
- * `<label>` wrapping it focuses it but does not name it.
+ * `<label>` wrapping it focuses it but does not name it. It does not go
+ * inside an [InputGroup](?path=/docs/components-inputgroup--docs), which only
+ * frames a native input.
  * Inside a `FieldText` it takes the field's id, description, invalid, required,
  * disabled and read-only states, and is named after the field's label, as the
  * Combobox input is. The invalid state comes from `aria-invalid`, as on
