@@ -4,7 +4,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { InputTel, type InputTelProps } from '../input-tel';
 
 /**
@@ -45,7 +50,7 @@ export type FormTelProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormTelPath<TFieldValues> = FormTelPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `InputTel` should receive: `placeholder`,

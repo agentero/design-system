@@ -214,7 +214,9 @@ export const WithTooltip: Story = {
 			'Carrier newsletter (optional)'
 		);
 		await expect(
-			canvas.getByRole('button', { name: 'More information' }).closest('label')
+			canvas
+				.getByRole('button', { name: 'More information Carrier newsletter (optional)' })
+				.closest('label')
 		).toBeNull();
 	}
 };
@@ -226,7 +228,9 @@ export const TooltipDoesNotToggle: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 
-		await userEvent.click(canvas.getByRole('button', { name: 'More information' }));
+		await userEvent.click(
+			canvas.getByRole('button', { name: 'More information Carrier newsletter (optional)' })
+		);
 
 		await expect(canvas.getByRole('checkbox')).not.toBeChecked();
 	}

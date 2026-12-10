@@ -296,7 +296,9 @@ export const WithTooltip: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const toggle = canvas.getByRole('switch', { name: /Paperless billing/ });
-		const info = canvas.getByRole('button', { name: 'More information' });
+		const info = canvas.getByRole('button', {
+			name: 'More information Paperless billing (optional)'
+		});
 		const root = canvasElement.querySelector('[data-slot=field]')!.getBoundingClientRect();
 
 		await expect(toggle).toHaveAccessibleName('Paperless billing (optional)');
