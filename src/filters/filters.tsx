@@ -61,7 +61,10 @@ export const filtersRecipe = tv({
 		// The legacy box. Tall enough to cut the fifth option, so the list shows it scrolls.
 		searchList:
 			'h-37 w-full overflow-y-auto rounded-md border border-border-default-neutral-primary p-2',
-		empty: 'text-sm text-text-default-base-secondary'
+		empty: 'text-sm text-text-default-base-secondary',
+		loading: 'flex w-full flex-col gap-2',
+		loadingRow: 'flex h-6 items-center gap-3',
+		loadingControl: 'flex size-6 items-center justify-center'
 	}
 });
 
@@ -309,11 +312,19 @@ class OptionsBoundary extends Component<{ children: ReactNode }, { failed: boole
 	}
 }
 
-const OptionsSkeleton = () => (
-	<div data-slot="filters-loading" className="flex w-full flex-col gap-4">
-		<Skeleton className="h-4 w-40" />
-		<Skeleton className="h-4 w-32" />
-		<Skeleton className="h-4 w-36" />
+const skeletonWidths = ['w-28', 'w-36', 'w-24', 'w-32', 'w-28'];
+
+// Shaped like the checkbox rows it stands for, so the options take its place without a jump.
+const OptionsSkeleton = ({ rows }: { rows: number }) => (
+	<div data-slot="filters-loading" className={styles.loading()}>
+		{skeletonWidths.slice(0, rows).map((width, index) => (
+			<div key={index} className={styles.loadingRow()}>
+				<span className={styles.loadingControl()}>
+					<Skeleton className="size-4" />
+				</span>
+				<Skeleton className={`h-4 ${width}`} />
+			</div>
+		))}
 	</div>
 );
 
@@ -400,7 +411,7 @@ export const MultipleCheckbox = <Search extends object>({
 	return (
 		<Group label={label} labelId={labelId} onClear={isClearable ? () => setValue([]) : undefined}>
 			<OptionsBoundary>
-				<Suspense fallback={<OptionsSkeleton />}>
+				<Suspense fallback={<OptionsSkeleton rows={3} />}>
 					<Options options={options} labelId={labelId} value={value} onValueChange={setValue} />
 				</Suspense>
 			</OptionsBoundary>
@@ -451,7 +462,7 @@ export const MultipleCheckboxSyncSearch = <Search extends object>({
 			/>
 			<div ref={listRef} data-slot="filters-search-list" className={styles.searchList()}>
 				<OptionsBoundary>
-					<Suspense fallback={<OptionsSkeleton />}>
+					<Suspense fallback={<OptionsSkeleton rows={5} />}>
 						<Options
 							options={options}
 							query={query}

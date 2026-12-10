@@ -31,7 +31,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// The story with no play is the one the Docs page shows; the hidden ones below
+// The stories with no play are the ones the Docs page shows; the hidden ones
 // open the modal, pick and apply, and run as tests only.
 const testOnly = ['!dev', '!autodocs', '!manifest'];
 
@@ -75,7 +75,7 @@ const CarrierList = ({
 	const [filters, setFilters] = useState(initial);
 
 	return (
-		<div className="flex flex-col items-start gap-4 p-4">
+		<div className="p-4">
 			<Filters.Root<CarrierFilters>
 				filters={filters}
 				topSlot={topSlot}
@@ -95,7 +95,6 @@ const CarrierList = ({
 					options={stateOptions}
 				/>
 			</Filters.Root>
-			<output aria-label="Applied filters">{JSON.stringify(filters)}</output>
 		</div>
 	);
 };
@@ -113,6 +112,44 @@ const openFilters = async (canvasElement: HTMLElement) => {
  */
 export const Default: Story = {
 	render: () => <CarrierList />
+};
+
+/**
+ * With values applied, the trigger counts them in a badge and the modal opens
+ * on them. `isClearable` adds a "Clear filter" link under a filter.
+ */
+export const WithAppliedFilters: Story = {
+	render: () => <CarrierList isClearable initial={{ lobs: ['home', 'auto'], states: ['CA'] }} />
+};
+
+const pendingStates = new Promise<FiltersOption[]>(() => {});
+
+/** Options passed as a promise show rows of skeleton until it resolves. */
+export const LoadingOptions: Story = {
+	render: () => <CarrierList stateOptions={pendingStates} />
+};
+
+const presets: FiltersRootProps<CarrierFilters>['topSlot'] = api => (
+	<div className="flex flex-wrap gap-2">
+		<Button
+			type="button"
+			variant="secondary"
+			size="sm"
+			onClick={() => api.setFilters({ lobs: ['umbrella'], states: ['WA'] })}>
+			Northwest umbrella
+		</Button>
+		<Button type="button" variant="secondary" size="sm" onClick={api.clearFilters}>
+			Reset
+		</Button>
+	</div>
+);
+
+/**
+ * `topSlot` renders above the filters and reads and writes the draft, here as
+ * two presets: what one sets shows in the filters at once.
+ */
+export const WithTopSlot: Story = {
+	render: () => <CarrierList topSlot={presets} />
 };
 
 /**
@@ -284,27 +321,10 @@ export const FailsToLoadTheOptions: Story = {
 	}
 };
 
-/** The `topSlot` reads and writes the draft; what it sets shows in the filters at once. */
-export const TopSlot: Story = {
+/** What the `topSlot` sets or clears lands in the draft, and "Apply filters" sends it. */
+export const TopSlotEditsTheDraft: Story = {
 	tags: testOnly,
-	render: () => (
-		<CarrierList
-			topSlot={api => (
-				<div className="flex gap-2">
-					<Button
-						type="button"
-						variant="secondary"
-						size="sm"
-						onClick={() => api.setFilters({ lobs: ['umbrella'], states: ['WA'] })}>
-						Northwest umbrella
-					</Button>
-					<Button type="button" variant="secondary" size="sm" onClick={api.clearFilters}>
-						Reset
-					</Button>
-				</div>
-			)}
-		/>
-	),
+	render: () => <CarrierList topSlot={presets} />,
 	play: async ({ canvasElement }) => {
 		onFiltersChange.mockClear();
 		const dialog = await openFilters(canvasElement);
