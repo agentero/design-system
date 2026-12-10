@@ -25,6 +25,7 @@ wiring `useController` yourself.
 | `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`   |
 | `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
 | `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
+| `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`         |
 | Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
 
 ## Prop mapping for `FieldText` → `FormText`
@@ -339,3 +340,35 @@ marked its list with `data-react-aria-top-layer`; pass the same attribute in
 	{stateOptions}
 </FormSelect>
 ```
+
+## `FieldDate` → `FormDate`
+
+`FormDate` binds an `InputDate` the way `FormText` binds an `Input`: same field
+props, same layout, the same `required`, `invalid` and error wiring. Like the
+legacy field it is typed into, month, day and year, with no calendar.
+
+| Legacy                  | Here                        | Note                                                     |
+| ----------------------- | --------------------------- | -------------------------------------------------------- |
+| `size`                  | `inputProps.size`           | defaults to `md`, as the legacy date input did           |
+| `defaultValue`          | `useForm`'s `defaultValues` | as `YYYY-MM-DD`, see below                               |
+| `help`                  | `description`               | the helper text under the control                        |
+| `description`           | `tooltip`                   | legacy passed it to the label as `info`, an info tooltip |
+| `children` (sub-fields) | —                           | as for `FieldText`                                       |
+
+**Stored value.** `YYYY-MM-DD`, and `''` while the date is unfinished. The
+legacy field in `agentero/mono` stored `MM/DD/YYYY` and also read a proto
+`Date` from the form; here the path must hold a string in `YYYY-MM-DD`
+(`FormDatePath`). Convert at the form's edges: the values going into
+`defaultValues` or `reset`, and the ones `onSubmit` sends on. A value in any
+other format leaves the segments empty.
+
+**Unfinished dates.** The legacy field kept the last full date in the form
+while a segment was cleared, so a form could submit a date the field no
+longer showed. `FormDate` stores `''` as soon as a segment is empty or the
+day does not exist in that month (February 30th), so `rules.required` fails
+on it.
+
+**The year while it is typed.** The year is a date from its first digit, so
+typing `2027` stores `0002-…`, `0020-…` and `0202-…` on the way, as the legacy
+field did. A rule that compares dates should run on blur or on submit, not on
+every change.

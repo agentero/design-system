@@ -16,10 +16,10 @@ type NameProps = {
 
 /**
  * Merges the surrounding `InputContext` and `FieldContext` under the props of a
- * Base UI input (`Combobox.Input`, `Autocomplete.Input`). The field's `id`,
- * `aria-describedby`, `aria-invalid`, `required`, `disabled` and `readOnly`
- * reach the input; the adapter's `value`, `defaultValue` and `onChange` do not,
- * because the root owns the text.
+ * Base UI input (`Combobox.Input`, `Autocomplete.Input`) or of `InputDate`.
+ * The field's `id`, `aria-describedby`, `aria-invalid`, `required`, `disabled`
+ * and `readOnly` reach the input; the adapter's `value`, `defaultValue` and
+ * `onChange` do not, because the root owns the text.
  *
  * Inside a field it also names the input with `aria-labelledby` pointing at the
  * label. While the list is open, Base UI hides everything but the input and the
@@ -27,7 +27,8 @@ type NameProps = {
  * `<label for>` from the name. A direct reference survives that. Only as a
  * default: a name the consumer gave, either way, wins.
  *
- * Internal: shared by the Base UI backed inputs, not exported from a barrel.
+ * Internal: shared by the Base UI backed inputs and `InputDate`, not exported
+ * from a barrel.
  */
 export const useBaseInputContext = <Props extends NameProps>(props: Props) => {
 	const context = use(InputContext);
