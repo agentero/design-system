@@ -3,10 +3,14 @@
 import { ReactNode } from 'react';
 
 import {
+	type BrowserNativeObject,
 	type Control,
 	type FieldError,
 	type FieldPath,
 	type FieldValues,
+	type IsAny,
+	type OpaqueType,
+	type Primitive,
 	type UseControllerProps,
 	useController
 } from 'react-hook-form';
@@ -18,6 +22,71 @@ import { LabelText } from '../label/label';
 
 // The shell every `Form<X>` field shares. Internal: `/form` does not export it,
 // and it imports no control, so an entry built on it bundles only its own.
+
+// The paths of `T` whose value is a `V`, built key by key. react-hook-form's
+// `FieldPathByValue` filters `FieldPath<T>` instead, and that union has already
+// lost every path into a nested record with string keys: `creds.${string}`
+// absorbs `creds.${string}.${string}`, and the record left behind is not a
+// `V`. Here a key whose value is an object yields only the paths under it, so
+// nothing absorbs them. Same depth limit (10) and same leaves as
+// react-hook-form; the `Extract` keeps the result inside `FieldPath<T>`, which
+// also stops a recursive type where react-hook-form does.
+//
+// The three helpers are exported so the declaration emit can name them: left
+// local, it inlines their expansion into each entry's `.d.ts` and runs out of
+// memory (TS7056).
+export type PrevDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+export type PathsByValueStep<K extends string, TValue, V, D extends number> =
+	IsAny<TValue> extends true
+		? `${K}` | `${K}.${string}`
+		: [TValue] extends [V]
+			? `${K}`
+			: TValue extends Primitive | BrowserNativeObject | OpaqueType
+				? never
+				: `${K}.${PathsByValue<TValue, V, PrevDepth[D]>}`;
+
+export type PathsByValue<T, V, D extends number = 9> = [D] extends [never]
+	? never
+	: T extends ReadonlyArray<infer TItem>
+		? number extends T['length']
+			? PathsByValueStep<`${number}`, TItem, V, D>
+			: {
+					[K in Exclude<keyof T, keyof unknown[]>]-?: PathsByValueStep<K & string, T[K], V, D>;
+				}[Exclude<keyof T, keyof unknown[]>]
+		: { [K in keyof T]-?: PathsByValueStep<K & string, T[K], V, D> }[keyof T];
+
+/**
+ * The paths of a form's values that hold a string, `null` and `undefined`
+ * included: what every `Form<X>` entry storing a string binds to. A path into
+ * a nested record with string keys (`'CA.user'` on
+ * `Record<string, Record<string, string>>`) is one of them; a path to a
+ * number, a boolean or an object is not. Untyped forms (`FieldValues`) accept
+ * any path.
+ */
+export type FormStringPath<TFieldValues extends FieldValues> = Extract<
+	PathsByValue<TFieldValues, string | null | undefined>,
+	FieldPath<TFieldValues>
+>;
+
+/**
+ * A `Form<X>` entry's control props without the ones the field owns: `id`
+ * (the field's `controlId`), `name`, `value` and `defaultValue`
+ * (react-hook-form's), `ref`, and the state the label and the root follow as
+ * well (`disabled`, `required`, `readOnly`, `aria-invalid`).
+ */
+export type FormControlProps<TControlProps> = Omit<
+	TControlProps,
+	| 'id'
+	| 'name'
+	| 'value'
+	| 'defaultValue'
+	| 'ref'
+	| 'disabled'
+	| 'required'
+	| 'readOnly'
+	| 'aria-invalid'
+>;
 
 /**
  * Props every `Form<X>` field takes besides its control's: the binding to the

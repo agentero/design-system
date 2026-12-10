@@ -27,6 +27,7 @@ wiring `useController` yourself.
 | `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`                |
 | `FieldRadio`                       | `FormRadioGroup` from `@agentero/design-system/form-radio-group`       |
 | `FieldCheckboxGroup`               | `FormCheckboxGroup` from `@agentero/design-system/form-checkbox-group` |
+| `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`                    |
 | Other `Field<X>`                   | their `Form<X>`, as each control lands                                 |
 
 ## Prop mapping for `FieldText` → `FormText`
@@ -281,12 +282,9 @@ in `agentero/mono` render `isHidden ? FieldPassword : FieldText`. The same
 switch works here, `isHidden ? FormPassword : FormText`: both take the same
 field props, and an `inputProps` with `autoComplete` and without `type` fits
 both. That holds for `CarrierCredentialsFormFields`, whose values are a flat
-`Record<string, string>`. `AgenteroCredentialsStateFields` does not compile
-yet: its values are nested, `Record<string, Record<string, string>>`, and the
-path type every `Form<X>` entry shares rejects any path into a nested record
-with string keys (``name={`${state}.${name}`}`` resolves to `never`), with
-`FormText` as well. Keep that call site on the legacy fields until the path
-type accepts it.
+`Record<string, string>`, and for `AgenteroCredentialsStateFields`, whose
+values are nested, `Record<string, Record<string, string>>`: a typed form
+accepts ``name={`${state}.${name}`}`` there too.
 
 **Password inputs wired by hand.** Besides `FieldPassword`, both monos spread
 `register` into a bare `InputPassword` next to their own `Label` and error
@@ -416,3 +414,35 @@ checkboxes has no required state to announce.
 **The title.** As in `FormRadioGroup`: a `<span>` the group points at with
 `aria-labelledby`, with the description under it and the error under the
 options.
+
+## `FieldDate` → `FormDate`
+
+`FormDate` binds an `InputDate` the way `FormText` binds an `Input`: same field
+props, same layout, the same `required`, `invalid` and error wiring. Like the
+legacy field it is typed into, month, day and year, with no calendar.
+
+| Legacy                  | Here                        | Note                                                     |
+| ----------------------- | --------------------------- | -------------------------------------------------------- |
+| `size`                  | `inputProps.size`           | defaults to `md`, as the legacy date input did           |
+| `defaultValue`          | `useForm`'s `defaultValues` | as `YYYY-MM-DD`, see below                               |
+| `help`                  | `description`               | the helper text under the control                        |
+| `description`           | `tooltip`                   | legacy passed it to the label as `info`, an info tooltip |
+| `children` (sub-fields) | —                           | as for `FieldText`                                       |
+
+**Stored value.** `YYYY-MM-DD`, and `''` while the date is unfinished. The
+legacy field in `agentero/mono` stored `MM/DD/YYYY` and also read a proto
+`Date` from the form; here the path must hold a string in `YYYY-MM-DD`
+(`FormDatePath`). Convert at the form's edges: the values going into
+`defaultValues` or `reset`, and the ones `onSubmit` sends on. A value in any
+other format leaves the segments empty.
+
+**Unfinished dates.** The legacy field kept the last full date in the form
+while a segment was cleared, so a form could submit a date the field no
+longer showed. `FormDate` stores `''` as soon as a segment is empty or the
+day does not exist in that month (February 30th), so `rules.required` fails
+on it.
+
+**The year while it is typed.** The year is a date from its first digit, so
+typing `2027` stores `0002-…`, `0020-…` and `0202-…` on the way, as the legacy
+field did. A rule that compares dates should run on blur or on submit, not on
+every change.
