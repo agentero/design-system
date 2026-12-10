@@ -1,10 +1,21 @@
 'use client';
 
-import { ComponentPropsWithRef, createContext, ReactNode, use, useId, useState } from 'react';
+import {
+	ComponentPropsWithRef,
+	createContext,
+	ReactNode,
+	Ref,
+	use,
+	useId,
+	useImperativeHandle,
+	useMemo,
+	useRef,
+	useState
+} from 'react';
 
 import { tv, VariantProps } from 'tailwind-variants';
 
-import { cn, mergeProps } from '../../lib';
+import { cn, mergeProps, mergeRefs } from '../../lib';
 import { Checkbox } from '../checkbox';
 import { useFieldContext } from '../field';
 
@@ -52,6 +63,9 @@ type CheckboxGroupContextValue = {
 
 const CheckboxGroupContext = createContext<CheckboxGroupContextValue | null>(null);
 
+/** What `controlRef` receives: a handle a form library can focus. */
+export type CheckboxGroupControl = { focus: () => void };
+
 export type CheckboxGroupRootProps = Omit<
 	ComponentPropsWithRef<'div'>,
 	'defaultValue' | 'onChange'
@@ -70,6 +84,12 @@ export type CheckboxGroupRootProps = Omit<
 	orientation?: CheckboxGroupVariants['orientation'];
 	/** Form field name shared by every item; each checked item submits `name=value`. */
 	name?: string;
+	/**
+	 * Receives `{ focus }`, which moves focus to the first enabled checkbox.
+	 * Pass a form library's field ref here (react-hook-form's `field.ref`) so it
+	 * can focus the group on a failed submit.
+	 */
+	controlRef?: Ref<CheckboxGroupControl>;
 };
 
 /**
@@ -110,6 +130,8 @@ export const Root = ({
 	'aria-invalid': invalidProp,
 	'aria-labelledby': labelledByProp,
 	'aria-describedby': describedByProp,
+	ref,
+	controlRef,
 	className,
 	children,
 	...props
@@ -129,6 +151,14 @@ export const Root = ({
 		{ 'aria-describedby': describedByProp }
 	)['aria-describedby'];
 
+	const rootRef = useRef<HTMLDivElement>(null);
+	const mergedRef = useMemo(() => mergeRefs(rootRef, ref), [ref]);
+
+	useImperativeHandle(controlRef, () => ({
+		focus: () =>
+			rootRef.current?.querySelector<HTMLElement>('[role="checkbox"]:not([disabled])')?.focus()
+	}));
+
 	const toggle = (itemValue: string, checked: boolean) => {
 		if (readOnly) return;
 
@@ -144,6 +174,7 @@ export const Root = ({
 		<CheckboxGroupContext value={{ value, toggle, styles, name, disabled, readOnly, invalid }}>
 			<div
 				{...props}
+				ref={mergedRef}
 				// oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a <fieldset> would need a <legend>; aria-labelledby names the group
 				role="group"
 				data-slot="checkbox-group"
