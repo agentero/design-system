@@ -14,17 +14,7 @@ import {
 	useFormField
 } from '../form/form-field';
 
-/**
- * Props `FormCheckboxGroup` forwards to its `CheckboxGroup.Root`:
- * `orientation`, `onValueChange`, `className`, `aria-*`… `onValueChange` and
- * `onBlur` run after react-hook-form's, which are already wired, and
- * `aria-describedby` ids join the ones the field wires. react-hook-form owns
- * `name` and `value` (start it in `useForm`'s `defaultValues`) and receives the
- * group's `controlRef`; the field names the group with its `label` (so neither
- * `aria-label` nor `aria-labelledby` is taken) and sets `aria-invalid`;
- * `disabled` and `readOnly` are props of `FormCheckboxGroup`, so the title and
- * the root follow them too.
- */
+/** Props `FormCheckboxGroup` forwards to its `CheckboxGroup.Root`: see `checkboxGroupProps`. */
 export type FormCheckboxGroupRootProps = Omit<
 	CheckboxGroupRootProps,
 	| 'name'
@@ -59,7 +49,16 @@ export type FormCheckboxGroupProps<
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/** The options: one `CheckboxGroup.Item` each. */
 		children: ReactNode;
-		/** Everything else the `CheckboxGroup.Root` should receive, `orientation` included. */
+		/**
+		 * Everything else the `CheckboxGroup.Root` should receive: `orientation`,
+		 * `onValueChange`, `className`, `aria-*`… `onValueChange` runs after
+		 * react-hook-form's, with the checked list, and so does `onBlur`, on every
+		 * blur (react-hook-form's only when the focus leaves the group).
+		 * `aria-describedby` ids join the ones the field wires. The field owns
+		 * `name`, `value`, `controlRef`, `aria-invalid` and the group's name, which
+		 * is its `label`; `disabled` and `readOnly` are props of
+		 * `FormCheckboxGroup`, so the title follows them too.
+		 */
 		checkboxGroupProps?: FormCheckboxGroupRootProps;
 	};
 
@@ -68,9 +67,10 @@ export type FormCheckboxGroupProps<
  * title, its helper text, the options passed as children and the validation
  * error, wired through `useController`. It renders inside a `Form.Root`, which
  * provides the form, and needs only a `name`, which on a typed form must point
- * at a list of strings (`FormCheckboxGroupPath`). The `required`, `invalid`
- * and error states reach the title, the checkboxes' `aria-*` attributes and
- * the message with no ids written by hand.
+ * at a list of strings (`FormCheckboxGroupPath`). The `invalid` and error
+ * states reach the checkboxes' `aria-*` attributes and the message with no ids
+ * written by hand; `required` marks the title only, since a group of
+ * checkboxes has no required state to announce.
  *
  * The title names the group through `aria-labelledby`, as in
  * [FormRadioGroup](?path=/docs/components-formradiogroup--docs). The options
@@ -78,8 +78,8 @@ export type FormCheckboxGroupProps<
  * for a few short ones in a row.
  *
  * The form stores the checked options' `value`s. An empty value (`undefined`,
- * `null`) leaves every option unchecked and reaches the form as `[]` on the
- * first change. `rules.required` fails on an empty list, so it is how "check
+ * `null`) leaves every option unchecked and becomes a list on the first
+ * check. `rules.required` fails on an empty list, so it is how "check
  * at least one" is validated; mark the title with `required` as well.
  *
  * A form validating on blur validates the group when the focus leaves it, not

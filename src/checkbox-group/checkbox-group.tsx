@@ -104,7 +104,10 @@ export type CheckboxGroupRootProps = Omit<
  *
  * Every native `<div>` attribute is forwarded to the group except
  * `aria-invalid`, which goes to the checkboxes (`role="group"` does not
- * support it).
+ * support it). With react-hook-form, wire it through `Controller` (`value`,
+ * `onValueChange`, and `field.ref` as `controlRef`), or use `FormCheckboxGroup`.
+ * A press on an item's text or box keeps the focus in the group, so a form
+ * validating on blur does not see it left mid-pick.
  *
  * @summary Multi-select checkbox list holding its checked values as a string array
  *
@@ -154,10 +157,14 @@ export const Root = ({
 	const rootRef = useRef<HTMLDivElement>(null);
 	const mergedRef = useMemo(() => mergeRefs(rootRef, ref), [ref]);
 
-	useImperativeHandle(controlRef, () => ({
-		focus: () =>
-			rootRef.current?.querySelector<HTMLElement>('[role="checkbox"]:not([disabled])')?.focus()
-	}));
+	useImperativeHandle(
+		controlRef,
+		() => ({
+			focus: () =>
+				rootRef.current?.querySelector<HTMLElement>('[role="checkbox"]:not([disabled])')?.focus()
+		}),
+		[]
+	);
 
 	const toggle = (itemValue: string, checked: boolean) => {
 		if (readOnly) return;
@@ -247,9 +254,9 @@ export const Item = ({
 				// clicked button at all), so a form validating on blur would see the
 				// group left. Keep the focus and move it straight to this checkbox.
 				onMouseDown={event => {
-					if (event.button !== 0) return;
 					event.preventDefault();
-					if (!isDisabled) checkboxRef.current?.focus({ focusVisible: false });
+					if (event.button === 0 && !isDisabled)
+						checkboxRef.current?.focus({ focusVisible: false });
 				}}>
 				<span data-slot="checkbox-group-item-control" className={styles.control()}>
 					<Checkbox

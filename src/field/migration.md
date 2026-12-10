@@ -393,21 +393,25 @@ under it, above the options, as Figma lays it out.
 mapping above holds for every prop the two share. The options are children.
 What is specific to the checkbox group field:
 
-| Legacy                             | Here                               | Note                                                                          |
-| ---------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
-| `options` (`{ label, value }[]`)   | `CheckboxGroup.Item` children      | `<CheckboxGroup.Item value={value}>{label}</CheckboxGroup.Item>` for each one |
-| `disabled` (per option)            | `disabled` on its item             |                                                                               |
-| `defaultValue`                     | `useForm`'s `defaultValues`        | a list of strings                                                             |
-| `onChange` (per option)            | `checkboxGroupProps.onValueChange` | runs after react-hook-form's with the whole checked list                      |
-| `hasSelectAll`, `maxItemsToScroll` | —                                  | not in v1: no consumer uses them                                              |
-| `aria-labelledby`                  | `label`                            | every group is titled                                                         |
+| Legacy                           | Here                               | Note                                                                                                                |
+| -------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `options` (`{ label, value }[]`) | `CheckboxGroup.Item` children      | `<CheckboxGroup.Item value={value}>{label}</CheckboxGroup.Item>` for each one                                       |
+| `disabled` (per option)          | `disabled` on its item             |                                                                                                                     |
+| `disabled` (the field)           | `disabled`                         | the legacy field ignored it; here it disables every option                                                          |
+| `defaultValue`                   | `useForm`'s `defaultValues`        | a list of strings                                                                                                   |
+| `onChange` (per option)          | `checkboxGroupProps.onValueChange` | the legacy field declared it but never called it; this one runs after react-hook-form's with the whole checked list |
+| `hasSelectAll`                   | —                                  | not in v1: no consumer uses it                                                                                      |
+| `maxItemsToScroll`               | —                                  | not in v1: no form group has more than the 15 options the legacy list scrolled past                                 |
+| `aria-labelledby`                | `label`                            | every group is titled                                                                                               |
+| `children` (nested sub-fields)   | —                                  | the children are the options; the dependent sub-fields container is ENG-2170                                        |
 
 **Stored value.** The checked options' `value`s, in the order they were
 checked, as the legacy field stored them. An empty value (`undefined`, `null`)
-leaves every option unchecked and becomes `[]` on the first change.
+leaves every option unchecked and becomes a list on the first check.
 
 **Required.** `rules.required` fails on an empty list, so it validates "check
-at least one". Pass `required` too, for the asterisk on the title.
+at least one". Pass `required` too, for the asterisk on the title: a group of
+checkboxes has no required state to announce.
 
 **The title.** As in `FormRadioGroup`: a `<span>` the group points at with
 `aria-labelledby`, with the description under it and the error under the

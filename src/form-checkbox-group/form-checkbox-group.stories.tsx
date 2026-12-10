@@ -123,6 +123,21 @@ export const Default: Story = {
 };
 
 /**
+ * A few short options side by side, through `checkboxGroupProps.orientation`.
+ *
+ * @summary Options in a row
+ */
+export const Horizontal: Story = {
+	args: {
+		required: false,
+		optional: true,
+		tooltip: 'You can add lines later.',
+		checkboxGroupProps: { orientation: 'horizontal' }
+	},
+	render: args => <LinesForm {...args} rules={{}} />
+};
+
+/**
  * Saving with nothing checked shows the error under the options and marks
  * every checkbox invalid; a check clears both, and `onSubmit` receives the
  * checked values.
@@ -178,6 +193,44 @@ export const ResetMovesSelection: Story = {
 		await expect(canvas.getByRole('checkbox', { name: 'Auto' })).not.toBeChecked();
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Clear' }));
+		await waitFor(() =>
+			expect(canvas.queryByRole('checkbox', { checked: true })).not.toBeInTheDocument()
+		);
+	}
+};
+
+/**
+ * A form with no value for the group yet leaves every option unchecked, and a
+ * `reset()` back to it unchecks them again.
+ */
+export const ResetToNoValue: Story = {
+	tags: testOnly,
+	render: () => {
+		const methods = useForm<LinesValues>();
+
+		return (
+			<Form.Root
+				methods={methods}
+				onSubmit={onSubmit}
+				aria-label="Agency"
+				className="flex max-w-112 flex-col items-start gap-7">
+				<FormCheckboxGroup name="lines" label="Lines of business">
+					{lineOptions}
+				</FormCheckboxGroup>
+				<Button type="button" variant="secondary" onClick={() => methods.reset()}>
+					Start over
+				</Button>
+			</Form.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await expect(canvas.queryByRole('checkbox', { checked: true })).not.toBeInTheDocument();
+		await userEvent.click(canvas.getByRole('checkbox', { name: 'Auto' }));
+		await expect(canvas.getByRole('checkbox', { name: 'Auto' })).toBeChecked();
+
+		await userEvent.click(canvas.getByRole('button', { name: 'Start over' }));
 		await waitFor(() =>
 			expect(canvas.queryByRole('checkbox', { checked: true })).not.toBeInTheDocument()
 		);
@@ -352,24 +405,27 @@ export const ValidatesOnLeave: Story = {
 		const canvas = within(canvasElement);
 		const error = () => canvasElement.querySelector('[data-slot=field-error]');
 
-		await userEvent.click(canvas.getByRole('checkbox', { name: 'Home' }));
-
-		// A browser blurs the checkbox on the press, before the click; user-event
-		// does not, so the press is dispatched by hand: the focus must already be
-		// on the option pressed, never outside the group.
-		const umbrella = canvas.getByText('Umbrella');
-		umbrella.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-		await expect(canvas.getByRole('checkbox', { name: 'Umbrella' })).toHaveFocus();
-		await userEvent.click(umbrella);
-		await expect(canvas.getByRole('checkbox', { name: 'Umbrella' })).toBeChecked();
+		// Umbrella fails the rule, so a blur while it is checked would show the error.
+		await userEvent.click(canvas.getByRole('checkbox', { name: 'Umbrella' }));
+		await userEvent.click(canvas.getByText('Home'));
+		await expect(canvas.getByRole('checkbox', { name: 'Home' })).toBeChecked();
 		await expect(error()).toBeNull();
 
-		// The same on the box, which Safari never focuses on a click.
+		// Chromium focuses a pressed button itself; Safari does not, so the press
+		// handler focuses the checkbox.
 		const auto = canvas.getByRole('checkbox', { name: 'Auto' });
 		auto.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
 		await expect(auto).toHaveFocus();
 		await userEvent.click(auto);
 		await expect(error()).toBeNull();
+
+		// A right press keeps the focus too.
+		await expect(
+			canvas
+				.getByText('Home')
+				.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 2 }))
+		).toBe(false);
+		await expect(auto).toHaveFocus();
 
 		await userEvent.tab();
 		await expect(error()).toBeNull();
