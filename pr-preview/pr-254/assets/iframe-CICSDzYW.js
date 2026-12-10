@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-CpHQo-05.js";e();
