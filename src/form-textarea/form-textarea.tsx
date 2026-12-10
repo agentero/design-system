@@ -1,13 +1,15 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldTextArea, type FieldTextAreaProps } from '../field-textarea';
 import {
-	FormFieldShell,
+	type FormControlProps,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	FormFieldShell,
+	type FormStringPath,
 	useFormField
 } from '../form/form-field';
 import { TextArea, type TextAreaProps } from '../textarea';
@@ -24,18 +26,7 @@ import { TextArea, type TextAreaProps } from '../textarea';
  * following. `aria-describedby` stays open: its ids join the ones the field
  * wires rather than replacing them.
  */
-export type FormTextAreaTextAreaProps = Omit<
-	TextAreaProps,
-	| 'id'
-	| 'name'
-	| 'value'
-	| 'defaultValue'
-	| 'ref'
-	| 'disabled'
-	| 'required'
-	| 'readOnly'
-	| 'aria-invalid'
->;
+export type FormTextAreaTextAreaProps = FormControlProps<TextAreaProps>;
 
 /**
  * The paths of a form's values a `FormTextArea` can bind to: those holding a
@@ -44,10 +35,7 @@ export type FormTextAreaTextAreaProps = Omit<
  * an object is rejected at compile time. Untyped forms (`FieldValues`) accept
  * any path.
  */
-export type FormTextAreaPath<TFieldValues extends FieldValues> = FieldPathByValue<
-	TFieldValues,
-	string | null | undefined
->;
+export type FormTextAreaPath<TFieldValues extends FieldValues> = FormStringPath<TFieldValues>;
 
 export type FormTextAreaProps<
 	TFieldValues extends FieldValues = FieldValues,
