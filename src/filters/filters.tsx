@@ -18,6 +18,7 @@ import { Button } from '../button';
 import { CheckboxGroup } from '../checkbox-group';
 import { InputSearch } from '../input-search';
 import { Modal } from '../modal';
+import { Select as SelectMenu } from '../select';
 import { Skeleton } from '../skeleton';
 
 export const filtersRecipe = tv({
@@ -49,6 +50,8 @@ export const filtersRecipe = tv({
 		// The legacy `@agentero/ui` look, the same in agentero/mono and producerflow: the modal has no
 		// padding of its own, a small centered title over a rule, and the footer over another.
 		content: 'gap-0 py-0',
+		// Only groups the body and the footer, so Enter in a field applies the filters.
+		form: 'contents',
 		// `pl-14` adds the width of the close button to the left, so the title centers on the modal.
 		title:
 			'grid grid-cols-[1fr_auto] gap-3 border-b border-border-default-base-primary p-3 pl-14 text-center text-sm leading-5.5',
@@ -58,6 +61,7 @@ export const filtersRecipe = tv({
 		controls: 'flex w-full flex-col items-start gap-4',
 		label: 'text-sm font-semibold text-text-default-base-primary',
 		options: 'w-full',
+		select: 'w-full',
 		// The legacy box. Tall enough to cut the fifth option, so the list shows it scrolls.
 		searchList:
 			'h-37 w-full overflow-y-auto rounded-md border border-border-default-neutral-primary p-2',
@@ -70,7 +74,8 @@ export const filtersRecipe = tv({
 
 const styles = filtersRecipe();
 
-export type FiltersOption = { value: string; label: string };
+/** An option of a filter. A number `value` fits a key holding a `number[]`, such as an enum. */
+export type FiltersOption = { value: string | number; label: string };
 
 /** The draft a `Filters.Root` hands to the `topSlot` it renders above the filters. */
 export type FiltersTopSlotApi<Search extends object> = {
@@ -142,11 +147,19 @@ const useFiltersContext = (part: string) => {
 	return context;
 };
 
-/** The keys of `Search` holding a `string[]`, or any key when `Search` is not typed. */
+/** The keys of `Search` holding a `string[]` or a `number[]`, or any key when `Search` is not typed. */
 export type FiltersArrayKey<Search extends object> = string extends keyof Search
 	? string
 	: {
-			[Key in keyof Search]-?: NonNullable<Search[Key]> extends string[] ? Key : never;
+			[Key in keyof Search]-?: NonNullable<Search[Key]> extends string[] | number[] ? Key : never;
+		}[keyof Search] &
+			string;
+
+/** The keys of `Search` holding a `string`, or any key when `Search` is not typed. */
+export type FiltersStringKey<Search extends object> = string extends keyof Search
+	? string
+	: {
+			[Key in keyof Search]-?: NonNullable<Search[Key]> extends string ? Key : never;
 		}[keyof Search] &
 			string;
 
@@ -162,7 +175,7 @@ export type FiltersRootProps<Search extends object> = {
 	onFiltersChange: (filters: Partial<Search>) => void;
 	/** Content rendered above the filters, handed the draft to read and write. */
 	topSlot?: (api: FiltersTopSlotApi<Search>) => ReactNode;
-	/** The filters: `Filters.MultipleCheckbox` and `Filters.MultipleCheckboxSyncSearch`. */
+	/** The filters: `Filters.MultipleCheckbox`, `Filters.MultipleCheckboxSyncSearch` and `Filters.Select`. */
 	children: ReactNode;
 };
 
@@ -251,22 +264,32 @@ const Draft = <Search extends object>({
 				values: draft,
 				setValue: (name, value) => setDraft(current => ({ ...current, [name]: value }))
 			}}>
-			<Modal.Body data-slot="filters-body" className={styles.body()}>
-				{topSlot?.({
-					getFilters: () => draft,
-					setFilters: values => setDraft(current => ({ ...current, ...values })),
-					clearFilters: clearAll
-				})}
-				{children}
-			</Modal.Body>
-			<Modal.Footer data-slot="filters-footer" className={styles.footer()}>
-				<Button type="button" variant="ghost" size="md" onClick={clearAll}>
-					Clear all
-				</Button>
-				<Button type="button" size="md" onClick={() => onApply(draft)}>
-					{pending > 0 ? `Apply filters (${pending})` : 'Apply filters'}
-				</Button>
-			</Modal.Footer>
+			<form
+				noValidate
+				className={styles.form()}
+				onSubmit={event => {
+					event.preventDefault();
+					// The modal is portaled, but React still bubbles the submit to a form around the trigger.
+					event.stopPropagation();
+					onApply(draft);
+				}}>
+				<Modal.Body data-slot="filters-body" className={styles.body()}>
+					{topSlot?.({
+						getFilters: () => draft,
+						setFilters: values => setDraft(current => ({ ...current, ...values })),
+						clearFilters: clearAll
+					})}
+					{children}
+				</Modal.Body>
+				<Modal.Footer data-slot="filters-footer" className={styles.footer()}>
+					<Button type="button" variant="ghost" size="md" onClick={clearAll}>
+						Clear all
+					</Button>
+					<Button type="submit" size="md">
+						{pending > 0 ? `Apply filters (${pending})` : 'Apply filters'}
+					</Button>
+				</Modal.Footer>
+			</form>
 		</FiltersContext>
 	);
 };
@@ -340,10 +363,12 @@ const Options = ({
 	query?: string;
 	filter?: (query: string) => FiltersOption[];
 	labelId: string;
-	value: string[];
-	onValueChange: (value: string[]) => void;
+	value: FiltersOption['value'][];
+	onValueChange: (value: FiltersOption['value'][]) => void;
 }) => {
 	const all = options instanceof Promise ? use(options) : options;
+	// The checkboxes take strings; a number value goes back to the filter as the number it was.
+	const original = new Map([...value, ...all.map(option => option.value)].map(v => [String(v), v]));
 	const shown =
 		query === undefined
 			? all
@@ -356,11 +381,11 @@ const Options = ({
 	return (
 		<CheckboxGroup.Root
 			aria-labelledby={labelId}
-			value={value}
-			onValueChange={onValueChange}
+			value={value.map(String)}
+			onValueChange={next => onValueChange(next.map(key => original.get(key) ?? key))}
 			className={styles.options()}>
 			{shown.map(option => (
-				<CheckboxGroup.Item key={option.value} value={option.value}>
+				<CheckboxGroup.Item key={option.value} value={String(option.value)}>
 					{option.label}
 				</CheckboxGroup.Item>
 			))}
@@ -373,13 +398,13 @@ const useArrayFilter = (name: string, part: string) => {
 	const value = values[name];
 
 	return {
-		value: Array.isArray(value) ? (value as string[]) : [],
-		setValue: (next: string[]) => setValue(name, next)
+		value: Array.isArray(value) ? (value as FiltersOption['value'][]) : [],
+		setValue: (next: FiltersOption['value'][]) => setValue(name, next)
 	};
 };
 
 export type FiltersMultipleCheckboxProps<Search extends object> = {
-	/** The key of the filters it edits, one holding a `string[]`. */
+	/** The key of the filters it edits, one holding a `string[]` or a `number[]`. */
 	name: FiltersArrayKey<Search>;
 	/** Heading of the filter, and the name of its checkbox group. */
 	label: string;
@@ -394,7 +419,7 @@ export type FiltersMultipleCheckboxProps<Search extends object> = {
 
 /**
  * One filter of a `Filters.Root`: a heading and a checkbox per option, editing
- * a `string[]` key of the filters. Each checked option counts once in the
+ * a `string[]` or `number[]` key of the filters. Each checked option counts once in the
  * trigger's badge.
  *
  * @summary Checkbox filter editing a string array key
@@ -478,3 +503,72 @@ export const MultipleCheckboxSyncSearch = <Search extends object>({
 	);
 };
 MultipleCheckboxSyncSearch.displayName = 'Filters.MultipleCheckboxSyncSearch';
+
+// Radix keeps `''` for "nothing picked", so the empty option needs a value of its own.
+const emptyValue = '__filters-empty__';
+
+export type FiltersSelectProps<Search extends object> = {
+	/** The key of the filters it edits, one holding a `string`. */
+	name: FiltersStringKey<Search>;
+	/** Heading of the filter, and the name of its select. */
+	label: string;
+	/** The options. A `value` cannot be `''`: an empty filter is `emptyOption` or the placeholder. */
+	options: FiltersOption[];
+	/**
+	 * Label of a first option that empties the filter, such as "All carriers".
+	 * Without it, an empty filter shows `placeholder` and only "Clear filter" or
+	 * "Clear all" empty it.
+	 */
+	emptyOption?: string;
+	/** Shown while the filter is empty and there is no `emptyOption`. */
+	placeholder?: string;
+	/** Adds a "Clear filter" link under the select. Defaults to `false`. */
+	isClearable?: boolean;
+};
+
+/**
+ * One filter of a `Filters.Root` picking a single option: a heading and a
+ * select, editing a `string` key of the filters. Emptied, the key is `null`.
+ * A picked option counts once in the trigger's badge.
+ *
+ * @summary Select filter editing a string key
+ */
+export const Select = <Search extends object>({
+	name,
+	label,
+	options,
+	emptyOption,
+	placeholder,
+	isClearable = false
+}: FiltersSelectProps<Search>) => {
+	const labelId = useId();
+	const { values, setValue } = useFiltersContext('Filters.Select');
+	const value = values[name];
+	const picked = typeof value === 'string' && value !== '' ? value : emptyOption ? emptyValue : '';
+
+	return (
+		<Group
+			label={label}
+			labelId={labelId}
+			onClear={isClearable ? () => setValue(name, null) : undefined}>
+			<SelectMenu.Root
+				value={picked}
+				onValueChange={next => setValue(name, next === emptyValue ? null : next)}>
+				<SelectMenu.Trigger
+					aria-labelledby={labelId}
+					placeholder={placeholder}
+					className={styles.select()}
+				/>
+				<SelectMenu.Content>
+					{emptyOption && <SelectMenu.Item value={emptyValue}>{emptyOption}</SelectMenu.Item>}
+					{options.map(option => (
+						<SelectMenu.Item key={option.value} value={String(option.value)}>
+							{option.label}
+						</SelectMenu.Item>
+					))}
+				</SelectMenu.Content>
+			</SelectMenu.Root>
+		</Group>
+	);
+};
+Select.displayName = 'Filters.Select';

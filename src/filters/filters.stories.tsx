@@ -38,6 +38,7 @@ const testOnly = ['!dev', '!autodocs', '!manifest'];
 type CarrierFilters = {
 	lobs: string[];
 	states: string[];
+	requested?: string | null;
 	appointed?: boolean | null;
 	searchText?: string;
 	page?: number;
@@ -57,6 +58,12 @@ const states: FiltersOption[] = [
 	{ value: 'NV', label: 'Nevada' },
 	{ value: 'TX', label: 'Texas' },
 	{ value: 'WA', label: 'Washington' }
+];
+
+const periods: FiltersOption[] = [
+	{ value: '7', label: 'Last 7 days' },
+	{ value: '30', label: 'Last 30 days' },
+	{ value: '90', label: 'Last 90 days' }
 ];
 
 const onFiltersChange = fn();
@@ -94,6 +101,12 @@ const CarrierList = ({
 					label="State"
 					options={stateOptions}
 				/>
+				<Filters.Select<CarrierFilters>
+					name="requested"
+					label="Requested"
+					options={periods}
+					emptyOption="Any time"
+				/>
 			</Filters.Root>
 		</div>
 	);
@@ -105,10 +118,10 @@ const openFilters = async (canvasElement: HTMLElement) => {
 };
 
 /**
- * A list page's filters: a checkbox filter and a searchable one for a long
- * list. Open the modal, check some options and apply them.
+ * A list page's filters: a checkbox filter, a searchable one for a long list
+ * and a select. Open the modal, pick some options and apply them.
  *
- * @summary Filters modal with a checkbox and a searchable filter
+ * @summary Filters modal with checkbox, searchable and select filters
  */
 export const Default: Story = {
 	render: () => <CarrierList />
@@ -135,7 +148,10 @@ const presets: FiltersRootProps<CarrierFilters>['topSlot'] = api => (
 			type="button"
 			variant="secondary"
 			size="sm"
-			onClick={() => api.setFilters({ lobs: ['umbrella'], states: ['WA'] })}>
+			onClick={() => {
+				api.clearFilters();
+				api.setFilters({ lobs: ['umbrella'], states: ['WA'] });
+			}}>
 			Northwest umbrella
 		</Button>
 		<Button type="button" variant="secondary" size="sm" onClick={api.clearFilters}>
@@ -146,7 +162,8 @@ const presets: FiltersRootProps<CarrierFilters>['topSlot'] = api => (
 
 /**
  * `topSlot` renders above the filters and reads and writes the draft, here as
- * two presets: what one sets shows in the filters at once.
+ * two presets: what one sets shows in the filters at once. A preset that
+ * replaces the draft calls `clearFilters` and then `setFilters`.
  */
 export const WithTopSlot: Story = {
 	render: () => <CarrierList topSlot={presets} />
@@ -324,12 +341,14 @@ export const FailsToLoadTheOptions: Story = {
 /** What the `topSlot` sets or clears lands in the draft, and "Apply filters" sends it. */
 export const TopSlotEditsTheDraft: Story = {
 	tags: testOnly,
-	render: () => <CarrierList topSlot={presets} />,
+	render: () => <CarrierList topSlot={presets} initial={{ lobs: ['auto'], states: ['CA'] }} />,
 	play: async ({ canvasElement }) => {
 		onFiltersChange.mockClear();
 		const dialog = await openFilters(canvasElement);
 
 		await userEvent.click(dialog.getByRole('button', { name: 'Northwest umbrella' }));
+		await expect(dialog.getByRole('checkbox', { name: 'Auto' })).not.toBeChecked();
+		await expect(dialog.getByRole('checkbox', { name: 'California' })).not.toBeChecked();
 		await expect(dialog.getByRole('checkbox', { name: 'Umbrella' })).toBeChecked();
 		await expect(dialog.getByRole('checkbox', { name: 'Washington' })).toBeChecked();
 		await userEvent.click(dialog.getByRole('button', { name: 'Reset' }));
@@ -338,5 +357,100 @@ export const TopSlotEditsTheDraft: Story = {
 
 		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (1)' }));
 		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: ['auto'], states: [] });
+	}
+};
+
+/** A select filter stores the option picked; its empty option sets the key back to `null`. */
+export const SelectsAnOption: Story = {
+	tags: testOnly,
+	render: () => <CarrierList />,
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		let dialog = await openFilters(canvasElement);
+		const requested = () => dialog.getByRole('combobox', { name: 'Requested' });
+		await expect(requested()).toHaveTextContent('Any time');
+
+		await userEvent.click(requested());
+		await userEvent.click(await screen.findByRole('option', { name: 'Last 30 days' }));
+		await expect(requested()).toHaveTextContent('Last 30 days');
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (1)' }));
+		await expect(onFiltersChange).toHaveBeenLastCalledWith({
+			lobs: [],
+			states: [],
+			requested: '30'
+		});
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+		dialog = await openFilters(canvasElement);
+		await userEvent.click(requested());
+		await userEvent.click(await screen.findByRole('option', { name: 'Any time' }));
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters' }));
+		await expect(onFiltersChange).toHaveBeenLastCalledWith({
+			lobs: [],
+			states: [],
+			requested: null
+		});
+	}
+};
+
+const onPageSubmit = fn();
+
+/**
+ * Enter in a field of the modal applies the filters, as the button does, and
+ * does not submit a form the trigger sits in.
+ */
+export const EnterApplies: Story = {
+	tags: testOnly,
+	render: () => (
+		<form
+			onSubmit={event => {
+				event.preventDefault();
+				onPageSubmit();
+			}}>
+			<CarrierList />
+		</form>
+	),
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		onPageSubmit.mockClear();
+		const dialog = await openFilters(canvasElement);
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Home' }));
+		await userEvent.type(dialog.getByRole('searchbox', { name: 'Search State' }), 'tex{Enter}');
+
+		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: ['home'], states: [] });
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+		await expect(onPageSubmit).not.toHaveBeenCalled();
+	}
+};
+
+type ProducerFilters = { statuses: number[] };
+
+const onProducerFiltersChange = fn();
+
+/** Options with number values edit a `number[]` key, such as an enum, and apply numbers. */
+export const NumberValues: Story = {
+	tags: testOnly,
+	render: () => (
+		<Filters.Root<ProducerFilters>
+			filters={{ statuses: [1] }}
+			onFiltersChange={onProducerFiltersChange}>
+			<Filters.MultipleCheckbox<ProducerFilters>
+				name="statuses"
+				label="Onboarding status"
+				options={[
+					{ value: 1, label: 'Approved' },
+					{ value: 2, label: 'Ready to quote' },
+					{ value: 3, label: 'Terminated' }
+				]}
+			/>
+		</Filters.Root>
+	),
+	play: async ({ canvasElement }) => {
+		onProducerFiltersChange.mockClear();
+		const dialog = await openFilters(canvasElement);
+		await expect(dialog.getByRole('checkbox', { name: 'Approved' })).toBeChecked();
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Terminated' }));
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (2)' }));
+		await expect(onProducerFiltersChange).toHaveBeenCalledWith({ statuses: [1, 3] });
 	}
 };

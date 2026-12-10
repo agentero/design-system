@@ -1,22 +1,34 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { type FiltersArrayKey, countFilters } from './index';
+import { type FiltersArrayKey, type FiltersStringKey, countFilters } from './index';
 
 type CarrierFilters = {
 	lobs: string[];
 	states?: string[] | null;
+	statuses: number[];
+	carrier?: string | null;
 	appointed: boolean;
 	searchText: string;
 	page: number;
 };
 
 describe('FiltersArrayKey', () => {
-	it('should take only the keys holding a string array on a typed filters object', () => {
-		expectTypeOf<FiltersArrayKey<CarrierFilters>>().toEqualTypeOf<'lobs' | 'states'>();
+	it('should take only the keys holding a string or number array on a typed filters object', () => {
+		expectTypeOf<FiltersArrayKey<CarrierFilters>>().toEqualTypeOf<'lobs' | 'states' | 'statuses'>();
 	});
 
 	it('should take any key on an untyped one', () => {
 		expectTypeOf<FiltersArrayKey<Record<string, unknown>>>().toEqualTypeOf<string>();
+	});
+});
+
+describe('FiltersStringKey', () => {
+	it('should take only the keys holding a string on a typed filters object', () => {
+		expectTypeOf<FiltersStringKey<CarrierFilters>>().toEqualTypeOf<'carrier' | 'searchText'>();
+	});
+
+	it('should take any key on an untyped one', () => {
+		expectTypeOf<FiltersStringKey<Record<string, unknown>>>().toEqualTypeOf<string>();
 	});
 });
 
