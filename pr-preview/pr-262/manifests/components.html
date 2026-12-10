@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.7s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.3s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9496,8 +9496,8 @@ resizes the zone and the preview alike, here to 300px for a longer document.</di
     <div class="meta" title="./src/filters/filters.stories.tsx">components-filters · ./src/filters/filters.stories.tsx</div>
     <div>Modal of filters for a list page, applied together</div>
     <div class="hint">Filters is the &quot;Filters&quot; button of a list page and the modal it opens. The
-modal edits a draft of the page&#39;s filters; &quot;Apply filters&quot; hands the whole
-draft back, and the button counts what is applied in a badge.</div>
+modal edits a draft of the page&#39;s filters; &quot;Apply filters&quot; hands the draft&#39;s
+filters back, and the button counts what is applied in a badge.</div>
     <div class="kv"><span class="chip">summary: Modal of filters for a list page, applied together</span><span class="chip">example: ```tsx
 import { Filters } from &#39;@agentero/design-system/filters&#39;;
 
@@ -9544,7 +9544,11 @@ children: ReactNode
 filters: Partial&lt;CarrierFilters&gt;
 
 /**
- * Receives every value of the draft when &quot;Apply filters&quot; is pressed, then the modal closes.
+ * Receives the draft&#39;s filters when &quot;Apply filters&quot; is pressed, then the
+ * modal closes. The page&#39;s query and paging keys are left out, so merge the
+ * values into the page&#39;s state instead of replacing it. &quot;Clear all&quot; empties
+ * a `string` key to `&#39;&#39;` and a list to `[]`, but any other key to `null`,
+ * whatever its type says, as nuqs drops a `null` from the URL.
  */
 onFiltersChange: (filters: Partial&lt;CarrierFilters&gt;) =&gt; void
 
