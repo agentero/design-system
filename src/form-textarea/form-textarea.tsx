@@ -6,8 +6,9 @@ import { mergeProps } from '../../lib';
 import { FieldTextArea, type FieldTextAreaProps } from '../field-textarea';
 import {
 	type FormControlProps,
-	FormFieldShell,
 	type FormFieldProps,
+	type FormFieldRootProps,
+	FormFieldShell,
 	type FormStringPath,
 	useFormField
 } from '../form/form-field';
@@ -40,7 +41,7 @@ export type FormTextAreaProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormTextAreaPath<TFieldValues> = FormTextAreaPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextAreaProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextAreaProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `TextArea` should receive: `placeholder`, `rows`,

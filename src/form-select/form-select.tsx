@@ -9,6 +9,7 @@ import { Field, type FieldRootProps } from '../field';
 import {
 	FormFieldShell,
 	type FormFieldProps,
+	type FormFieldRootProps,
 	type FormStringPath,
 	useFormField
 } from '../form/form-field';
@@ -70,7 +71,7 @@ export type FormSelectProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormSelectPath<TFieldValues> = FormSelectPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldRootProps, 'invalid' | 'children' | 'readOnly'> &
+> = Omit<FormFieldRootProps<FieldRootProps>, 'readOnly'> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/** The options: `Select.Item`s, optionally in `Select.Group`s with a `Select.Separator` between them. */
 		children: ReactNode;

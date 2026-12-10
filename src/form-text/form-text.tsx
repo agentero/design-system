@@ -6,8 +6,9 @@ import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
 import {
 	type FormControlProps,
-	FormFieldShell,
 	type FormFieldProps,
+	type FormFieldRootProps,
+	FormFieldShell,
 	type FormStringPath,
 	useFormField
 } from '../form/form-field';
@@ -40,7 +41,7 @@ export type FormTextProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormTextPath<TFieldValues> = FormTextPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `Input` should receive: `type`, `placeholder`,

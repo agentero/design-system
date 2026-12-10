@@ -5,7 +5,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 import { mergeProps } from '../../lib';
 import { Checkbox, type CheckboxProps } from '../checkbox';
 import { FieldCheckbox, type FieldCheckboxProps } from '../field-checkbox';
-import { FormFieldContent, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldContent,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 
 /** Props `FormCheckbox` forwards to its `Checkbox`: see `checkboxProps`. */
 export type FormCheckboxCheckboxProps = Omit<
@@ -38,7 +43,7 @@ export type FormCheckboxProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormCheckboxPath<TFieldValues> = FormCheckboxPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldCheckboxProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldCheckboxProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `Checkbox` should receive: `className`, `aria-*`…

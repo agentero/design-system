@@ -6,8 +6,9 @@ import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
 import {
 	type FormControlProps,
-	FormFieldShell,
 	type FormFieldProps,
+	type FormFieldRootProps,
+	FormFieldShell,
 	type FormStringPath,
 	useFormField
 } from '../form/form-field';
@@ -46,7 +47,7 @@ export type FormPasswordProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormPasswordPath<TFieldValues> = FormPasswordPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldTextProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldTextProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `InputPassword` should receive: `autoComplete`,
