@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">60 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/60 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/497 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/497 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">60 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/60 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/498 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/498 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.6s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9783,9 +9783,10 @@ optional?: boolean
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -9916,7 +9917,7 @@ fires, `getValues` already returns the new value.</div>
       <div class="badges">
         <label for="c-24-components-formcheckboxgroup-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-24-components-formcheckboxgroup-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-24-components-formcheckboxgroup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -9959,7 +9960,14 @@ validation error, wired through `useController`. It renders inside a
             <pre><code>Component: src/form-checkbox-group/index.ts::FormCheckboxGroup</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Everything else the `CheckboxGroup.Root` should receive, `orientation` included.
+ * Everything else the `CheckboxGroup.Root` should receive: `orientation`,
+ * `onValueChange`, `className`, `aria-*`… `onValueChange` runs after
+ * react-hook-form&#39;s, with the checked list, and so does `onBlur`, on every
+ * blur (react-hook-form&#39;s only when the focus leaves the group).
+ * `aria-describedby` ids join the ones the field wires. The field owns
+ * `name`, `value`, `controlRef`, `aria-invalid` and the group&#39;s name, which
+ * is its `label`; `disabled` and `readOnly` are props of
+ * `FormCheckboxGroup`, so the title follows them too.
  */
 checkboxGroupProps?: FormCheckboxGroupRootProps
 
@@ -10019,9 +10027,10 @@ optional?: boolean
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10087,6 +10096,26 @@ options; the form receives the checked options&#39; `value`s, not their labels.<
     optional={false}
     disabled={false}
     readOnly={false}&gt;{null}&lt;/LinesForm&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Horizontal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Options in a row</div>
+              <div class="hint">A few short options side by side, through `checkboxGroupProps.orientation`.</div>
+              <pre><code>const Horizontal = () =&gt; &lt;LinesForm
+    name=&quot;lines&quot;
+    label=&quot;Lines of business&quot;
+    description=&quot;The lines the agency writes.&quot;
+    required={false}
+    optional
+    disabled={false}
+    readOnly={false}
+    tooltip=&quot;You can add lines later.&quot;
+    checkboxGroupProps={{ orientation: &#39;horizontal&#39; }}
+    rules={{}}&gt;{null}&lt;/LinesForm&gt;;</code></pre>
               
             </div>
         </div>
@@ -10242,9 +10271,10 @@ rejectMessage?: string = &quot;This file type isn&#39;t accepted.&quot;
 removable?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10480,9 +10510,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10716,9 +10747,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -11199,9 +11231,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -11580,7 +11613,14 @@ name: &quot;plan&quot;
 optional?: boolean
 
 /**
- * Everything else the `RadioGroup.Root` should receive, `orientation` included.
+ * Everything else the `RadioGroup.Root` should receive: `orientation`,
+ * `onValueChange`, `className`, `aria-*`… `onValueChange` runs after
+ * react-hook-form&#39;s, with the picked option&#39;s string `value`, and so does
+ * `onBlur`, on every blur (react-hook-form&#39;s only when the focus leaves the
+ * group). `aria-describedby` ids join the ones the field wires. The field
+ * owns `name`, `value`, `controlRef`, `aria-invalid` and the group&#39;s name,
+ * which is its `label`; `disabled`, `required` and `readOnly` are props of
+ * `FormRadioGroup`, so the title follows them too.
  */
 radioGroupProps?: FormRadioGroupRootProps
 
@@ -11591,9 +11631,10 @@ radioGroupProps?: FormRadioGroupRootProps
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -11819,9 +11860,10 @@ optional?: boolean
 orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&quot;
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -12182,9 +12224,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot;
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -12509,9 +12552,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -12919,9 +12963,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -13412,9 +13457,10 @@ optional?: boolean
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the caption and `required` on
- * the control (`aria-required` on a group), which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */

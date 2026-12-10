@@ -2460,7 +2460,7 @@
         "displayName": "CheckboxGroup.Root",
         "exportName": "CheckboxGroup",
         "filePath": "/home/runner/work/design-system/design-system/src/checkbox-group/index.ts",
-        "description": "Multi-select list of checkboxes that holds its checked values as a\n`string[]`. Renders `role=\"group\"`: name it with `aria-labelledby` or\n`aria-label`, or put it inside a `Field.Root`, which names, describes,\ninvalidates, disables and makes it read-only (the group's own props win).\n\nNot for options inside a `Command` or `Combobox` list, where a focusable\ncheckbox would nest inside the option: use the Combobox's multiple\nselection. There is no `required`: \"at least one\" belongs to the form layer.\n\nEvery native `<div>` attribute is forwarded to the group except\n`aria-invalid`, which goes to the checkboxes (`role=\"group\"` does not\nsupport it).",
+        "description": "Multi-select list of checkboxes that holds its checked values as a\n`string[]`. Renders `role=\"group\"`: name it with `aria-labelledby` or\n`aria-label`, or put it inside a `Field.Root`, which names, describes,\ninvalidates, disables and makes it read-only (the group's own props win).\n\nNot for options inside a `Command` or `Combobox` list, where a focusable\ncheckbox would nest inside the option: use the Combobox's multiple\nselection. There is no `required`: \"at least one\" belongs to the form layer.\n\nEvery native `<div>` attribute is forwarded to the group except\n`aria-invalid`, which goes to the checkboxes (`role=\"group\"` does not\nsupport it). With react-hook-form, wire it through `Controller` (`value`,\n`onValueChange`, and `field.ref` as `controlRef`), or use `FormCheckboxGroup`.\nA press on an item's text or box keeps the focus in the group, so a form\nvalidating on blur does not see it left mid-pick.",
         "jsDocTags": {
           "summary": [
             "Multi-select checkbox list holding its checked values as a string array"
@@ -7159,7 +7159,7 @@
         "displayName": "FormCheckboxGroup",
         "exportName": "FormCheckboxGroup",
         "filePath": "/home/runner/work/design-system/design-system/src/form-checkbox-group/index.ts",
-        "description": "A complete checkbox group field bound to one react-hook-form value: a\ntitle, its helper text, the options passed as children and the validation\nerror, wired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a list of strings (`FormCheckboxGroupPath`). The `required`, `invalid`\nand error states reach the title, the checkboxes' `aria-*` attributes and\nthe message with no ids written by hand.\n\nThe title names the group through `aria-labelledby`, as in\n[FormRadioGroup](?path=/docs/components-formradiogroup--docs). The options\nstack by default; pass `checkboxGroupProps={{ orientation: 'horizontal' }}`\nfor a few short ones in a row.\n\nThe form stores the checked options' `value`s. An empty value (`undefined`,\n`null`) leaves every option unchecked and reaches the form as `[]` on the\nfirst change. `rules.required` fails on an empty list, so it is how \"check\nat least one\" is validated; mark the title with `required` as well.\n\nA form validating on blur validates the group when the focus leaves it, not\nwhen it moves from one checkbox to the next.\n\nUse it for several values from a handful of options that should all stay\nvisible. For one value, use a radio group; for a long list, a combobox with\nmultiple selection.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "description": "A complete checkbox group field bound to one react-hook-form value: a\ntitle, its helper text, the options passed as children and the validation\nerror, wired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a list of strings (`FormCheckboxGroupPath`). The `invalid` and error\nstates reach the checkboxes' `aria-*` attributes and the message with no ids\nwritten by hand; `required` marks the title only, since a group of\ncheckboxes has no required state to announce.\n\nThe title names the group through `aria-labelledby`, as in\n[FormRadioGroup](?path=/docs/components-formradiogroup--docs). The options\nstack by default; pass `checkboxGroupProps={{ orientation: 'horizontal' }}`\nfor a few short ones in a row.\n\nThe form stores the checked options' `value`s. An empty value (`undefined`,\n`null`) leaves every option unchecked and becomes a list on the first\ncheck. `rules.required` fails on an empty list, so it is how \"check\nat least one\" is validated; mark the title with `required` as well.\n\nA form validating on blur validates the group when the focus leaves it, not\nwhen it moves from one checkbox to the next.\n\nUse it for several values from a handful of options that should all stay\nvisible. For one value, use a radio group; for a long list, a combobox with\nmultiple selection.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
         "jsDocTags": {
           "summary": [
             "Title, CheckboxGroup, description and error bound to one react-hook-form field"
@@ -7380,7 +7380,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7437,7 +7437,7 @@
             "type": {
               "name": "FormCheckboxGroupRootProps"
             },
-            "description": "Everything else the `CheckboxGroup.Root` should receive, `orientation` included.",
+            "description": "Everything else the `CheckboxGroup.Root` should receive: `orientation`,\n`onValueChange`, `className`, `aria-*`… `onValueChange` runs after\nreact-hook-form's, with the checked list, and so does `onBlur`, on every\nblur (react-hook-form's only when the focus leaves the group).\n`aria-describedby` ids join the ones the field wires. The field owns\n`name`, `value`, `controlRef`, `aria-invalid` and the group's name, which\nis its `label`; `disabled` and `readOnly` are props of\n`FormCheckboxGroup`, so the title follows them too.",
             "defaultValue": null,
             "parent": {
               "name": "FormCheckboxGroupProps",
@@ -7459,6 +7459,13 @@
           "snippet": "const Default = () => <LinesForm\n    name=\"lines\"\n    label=\"Lines of business\"\n    description=\"The lines the agency writes.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false}>{null}</LinesForm>;",
           "description": "The field consumers write: a `name`, a title, the options as children and\nthe validation rule. Saving with nothing checked shows the error under the\noptions; the form receives the checked options' `value`s, not their labels.",
           "summary": "Required group submitting the checked values"
+        },
+        {
+          "id": "components-formcheckboxgroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <LinesForm\n    name=\"lines\"\n    label=\"Lines of business\"\n    description=\"The lines the agency writes.\"\n    required={false}\n    optional\n    disabled={false}\n    readOnly={false}\n    tooltip=\"You can add lines later.\"\n    checkboxGroupProps={{ orientation: 'horizontal' }}\n    rules={{}}>{null}</LinesForm>;",
+          "description": "A few short options side by side, through `checkboxGroupProps.orientation`.",
+          "summary": "Options in a row"
         }
       ],
       "import": "import { Button, CheckboxGroup, Field, Form, FormCheckboxGroup } from '@agentero/design-system';"
@@ -7721,7 +7728,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8064,7 +8071,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8464,7 +8471,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8824,7 +8831,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9233,7 +9240,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9350,7 +9357,7 @@
         "displayName": "FormRadioGroup",
         "exportName": "FormRadioGroup",
         "filePath": "/home/runner/work/design-system/design-system/src/form-radio-group/index.ts",
-        "description": "A complete radio group field bound to one react-hook-form value: a title,\nits helper text, the options passed as children and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a string (`FormRadioGroupPath`). The `required`, `invalid` and error\nstates reach the title, the group's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe title names the group through `aria-labelledby`: it is not a `<label>`,\nwhich names a single control. Its description sits under it and the error\nunder the options. The options stack by default; pass\n`radioGroupProps={{ orientation: 'horizontal' }}` for a few short ones side\nby side.\n\nThe form stores the picked option's `value`. An empty value (`undefined`,\n`null`) leaves every option unselected, and `rules.required` fails on it, so\nit is how a pick the user must make is validated. `''` can be an option's\nvalue, for a choice such as \"None\", but `rules.required` reads it as empty\ntoo: a required group with that option validates through `rules.validate`.\nA form validating on blur validates the group when the focus leaves it, not\nwhen the arrow keys or a click move it from one option to the next.\n\nUse it for a pick from a handful of options that should all stay visible.\nFor a long list, use a select or a combobox; for several values, a checkbox\ngroup. For another layout, compose the primitives yourself: `useController`\nwith `Field.Root`, a title the group points at, `RadioGroup` (`field.ref` as\nits `controlRef`), `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "description": "A complete radio group field bound to one react-hook-form value: a title,\nits helper text, the options passed as children and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a string (`FormRadioGroupPath`). The `required`, `invalid` and error\nstates reach the title, the group's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe title names the group through `aria-labelledby`: it is not a `<label>`,\nwhich names a single control. Its description sits under it and the error\nunder the options. The options stack by default; pass\n`radioGroupProps={{ orientation: 'horizontal' }}` for a few short ones side\nby side.\n\nThe form stores the picked option's `value`. An empty value (`undefined`,\n`null`) leaves every option unselected, and `rules.required` fails on it, so\nit is how a pick the user must make is validated. `''` can be an option's\nvalue, for a choice such as \"None\", but `rules.required` reads it as empty\ntoo: a required group with that option validates through `rules.validate`.\nA value the form writes (`defaultValues`, `reset`, `setValue`) that no\noption holds leaves every option unselected and still passes\n`rules.required`, so keep those values among the options.\nA form validating on blur validates the group when the focus leaves it, not\nwhen the arrow keys or a click move it from one option to the next.\n\nUse it for a pick from a handful of options that should all stay visible.\nFor a long list, use a select or a combobox; for several values, a checkbox\ngroup. For another layout, compose the primitives yourself: `useController`\nwith `Field.Root`, a title the group points at, `RadioGroup` (`field.ref` as\nits `controlRef`), `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
         "jsDocTags": {
           "summary": [
             "Title, RadioGroup, description and error bound to one react-hook-form field"
@@ -9571,7 +9578,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9628,7 +9635,7 @@
             "type": {
               "name": "FormRadioGroupRootProps"
             },
-            "description": "Everything else the `RadioGroup.Root` should receive, `orientation` included.",
+            "description": "Everything else the `RadioGroup.Root` should receive: `orientation`,\n`onValueChange`, `className`, `aria-*`… `onValueChange` runs after\nreact-hook-form's, with the picked option's string `value`, and so does\n`onBlur`, on every blur (react-hook-form's only when the focus leaves the\ngroup). `aria-describedby` ids join the ones the field wires. The field\nowns `name`, `value`, `controlRef`, `aria-invalid` and the group's name,\nwhich is its `label`; `disabled`, `required` and `readOnly` are props of\n`FormRadioGroup`, so the title follows them too.",
             "defaultValue": null,
             "parent": {
               "name": "FormRadioGroupProps",
@@ -9931,7 +9938,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10366,7 +10373,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10784,7 +10791,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -11179,7 +11186,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -11564,7 +11571,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the caption and `required` on\nthe control (`aria-required` on a group), which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -16976,6 +16983,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5565
+    "durationMs": 5722
   }
 }
