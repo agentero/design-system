@@ -7483,7 +7483,7 @@
         "displayName": "FormDate",
         "exportName": "FormDate",
         "filePath": "/home/runner/work/design-system/design-system/src/form-date/index.ts",
-        "description": "A complete date field bound to one react-hook-form value: label, an\n`InputDate` the user types month, day and year into, helper text and\nvalidation error, laid out in the standard order and wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a string\n(`FormDatePath`). The `required`, `invalid` and error states reach the\nlabel, the segments' `aria-*` attributes and the message with no ids written\nby hand.\n\nThe form stores the date as `YYYY-MM-DD`, and `''` while a segment is empty\nor the day does not exist in that month, so `rules.required` fails on an\nunfinished date and an optional string schema still accepts an empty one. An\nempty value (`''`, `undefined`, `null`) leaves the segments empty. The year\nis a date from its first digit, so a rule comparing dates sees `0002-…`\nwhile the year is typed: validate on blur or on submit, not on every change.\n`inputProps.min` and `max` paint a date outside them invalid but do not\nvalidate; put the bound in `rules` too for the message.\n\nA failed submit focuses the month. A form that validates on blur validates\nwhen the focus leaves the field, not when it moves between segments.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "description": "A complete date field bound to one react-hook-form value: label, an\n`InputDate` the user types month, day and year into, helper text and\nvalidation error, laid out in the standard order and wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a string\n(`FormDatePath`). The `required`, `invalid` and error states reach the\nlabel, the segments' `aria-*` attributes and the message with no ids written\nby hand.\n\nThe form stores the date as `YYYY-MM-DD`, and `''` while a segment is empty\nor the day does not exist in that month, so `rules.required` fails on an\nunfinished date and an optional string schema still accepts an empty one. An\nempty value (`''`, `undefined`, `null`), or one that is not `YYYY-MM-DD`,\nleaves the segments empty, and `reset` also clears segments typed halfway.\nThe year is a date from its first digit, so a rule comparing dates sees\n`0002-…` while the year is typed: validate on blur or on submit, not on every\nchange.\n`inputProps.min` and `max` paint a date outside them invalid but do not\nvalidate; put the bound in `rules` too for the message.\n\nA failed submit focuses the month. A form that validates on blur validates\nwhen the focus leaves the field, not when it moves between segments.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
         "jsDocTags": {
           "summary": [
             "Label, InputDate, description and error bound to one react-hook-form field"
@@ -11685,7 +11685,7 @@
         "displayName": "InputDate",
         "exportName": "InputDate",
         "filePath": "/home/runner/work/design-system/design-system/src/input-date/input-date.tsx",
-        "description": "InputDate is a date field the user types into, month, day and year as\nseparate segments in the US order (`MM/DD/YYYY`), drawn as an\n[Input](?path=/docs/components-input--docs) frame. Each segment takes digits\nor the arrow keys; the focus moves to the next segment once one is complete,\nand Backspace clears the one in focus. It has no calendar.\n\nThe value is a `YYYY-MM-DD` string: `value` and `defaultValue` take it, and\n`onValueChange` receives it once the three segments are filled in, on every\ndigit of the year, and `null` as soon as one of them is cleared or the day\ndoes not exist in that month, so a form never keeps a date the field no\nlonger shows. `name` submits it through a hidden input. `min` and `max` mark\na date outside them invalid.\n\nThe frame is a `role=\"group\"` of `role=\"spinbutton\"` segments, not an\n`<input>`, so it takes its name from `aria-label` or `aria-labelledby`; a\n`<label>` wrapping it focuses it but does not name it. It does not go\ninside an [InputGroup](?path=/docs/components-inputgroup--docs), which only\nframes a native input.\nInside a `FieldText` it takes the field's id, description, invalid, required,\ndisabled and read-only states, and is named after the field's label, as the\nCombobox input is. The invalid state comes from `aria-invalid`, as on\n`Input`. `onBlur` runs when the focus leaves the field, not between\nsegments.",
+        "description": "InputDate is a date field the user types into, month, day and year as\nseparate segments in the US order (`MM/DD/YYYY`), drawn as an\n[Input](?path=/docs/components-input--docs) frame. Each segment takes digits\nor the arrow keys; the focus moves to the next segment once one is complete,\nand Backspace clears the one in focus. It has no calendar.\n\nThe value is a `YYYY-MM-DD` string: `value` and `defaultValue` take it, and\nany other string shows as an empty field. `onValueChange` receives it once\nthe three segments are filled in, on every digit of the year, and `null` as\nsoon as one of them is cleared or the day does not exist in that month, so a\nform never keeps a date the field no longer shows. `name` submits it through\na hidden input, left out while the field is disabled, and a native form\nreset starts the segments over. `min` and `max` mark a date outside them\ninvalid.\n\nThe frame is a `role=\"group\"` of `role=\"spinbutton\"` segments, not an\n`<input>`, so it takes its name from `aria-label` or `aria-labelledby`; a\n`<label>` wrapping it focuses it but does not name it. It does not go\ninside an [InputGroup](?path=/docs/components-inputgroup--docs), which only\nframes a native input.\nInside a `FieldText` it takes the field's id, description, invalid, required,\ndisabled and read-only states, and is named after the field's label, as the\nCombobox input is. The invalid state comes from `aria-invalid`, as on\n`Input`. `onBlur` runs when the focus leaves the field, not between\nsegments.",
         "jsDocTags": {
           "summary": [
             "Typed US date field with month, day and year segments"
@@ -12087,6 +12087,34 @@
           "snippet": "const InAField = () => <FieldText>\n    <Label>Effective date</Label>\n    <InputDate aria-label=\"Effective date\" onValueChange={fn()} />\n    <Field.Description>The day the policy starts.</Field.Description>\n</FieldText>;",
           "description": "Inside a `FieldText`, with a label and a description: the field names the\ndate group after its label and describes it with the description.",
           "summary": "Date field with a label and a description"
+        },
+        {
+          "id": "components-inputdate--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex flex-col gap-4\">\n    <InputDate onValueChange={fn()} size=\"sm\" aria-label=\"Small date\" />\n    <InputDate onValueChange={fn()} size=\"md\" aria-label=\"Medium date\" />\n    <InputDate onValueChange={fn()} size=\"lg\" aria-label=\"Large date\" />\n</div>;",
+          "description": "The three heights, `sm` (32px), `md` (40px, the default) and `lg` (48px),\nas on `Input`.",
+          "summary": "The three field heights side by side"
+        },
+        {
+          "id": "components-inputdate--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <FieldText invalid>\n    <Label>Effective date</Label>\n    <InputDate\n        aria-label=\"Effective date\"\n        onValueChange={fn()}\n        defaultValue=\"2027-02-13\" />\n    <Field.Error errors={[{ message: 'The policy cannot start on a weekend.' }]} />\n</FieldText>;",
+          "description": "Inside an invalid `FieldText`, the field takes `aria-invalid`, which draws the\nerror border, and is described by the error, as an `Input` is.",
+          "summary": "Invalid date field with its error"
+        },
+        {
+          "id": "components-inputdate--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <InputDate\n    aria-label=\"Effective date\"\n    onValueChange={fn()}\n    disabled\n    defaultValue=\"2027-01-15\" />;",
+          "description": "A disabled field shows its date dimmed, leaves the tab order and is left out\nof a form's data.",
+          "summary": "Disabled date field"
+        },
+        {
+          "id": "components-inputdate--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <InputDate\n    aria-label=\"Effective date\"\n    onValueChange={fn()}\n    readOnly\n    defaultValue=\"2027-01-15\" />;",
+          "description": "A read-only field keeps its date focusable and submitted, but the segments\ndo not change.",
+          "summary": "Read-only date field"
         }
       ],
       "import": "import { Button, Field, FieldText, InputDate, Label } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
@@ -17090,6 +17118,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 4534
+    "durationMs": 6730
   }
 }

@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">60 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/60 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/497 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/497 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">60 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/60 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/501 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/501 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.5s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>6.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -14024,7 +14024,7 @@ they cannot change.</div>
       <div class="badges">
         <label for="c-36-components-inputdate-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-36-components-inputdate-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-36-components-inputdate-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -14183,6 +14183,69 @@ date group after its label and describes it with the description.</div>
     &lt;InputDate aria-label=&quot;Effective date&quot; onValueChange={fn()} /&gt;
     &lt;Field.Description&gt;The day the policy starts.&lt;/Field.Description&gt;
 &lt;/FieldText&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>The three field heights side by side</div>
+              <div class="hint">The three heights, `sm` (32px), `md` (40px, the default) and `lg` (48px),
+as on `Input`.</div>
+              <pre><code>const Sizes = () =&gt; &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
+    &lt;InputDate onValueChange={fn()} size=&quot;sm&quot; aria-label=&quot;Small date&quot; /&gt;
+    &lt;InputDate onValueChange={fn()} size=&quot;md&quot; aria-label=&quot;Medium date&quot; /&gt;
+    &lt;InputDate onValueChange={fn()} size=&quot;lg&quot; aria-label=&quot;Large date&quot; /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Invalid date field with its error</div>
+              <div class="hint">Inside an invalid `FieldText`, the field takes `aria-invalid`, which draws the
+error border, and is described by the error, as an `Input` is.</div>
+              <pre><code>const Invalid = () =&gt; &lt;FieldText invalid&gt;
+    &lt;Label&gt;Effective date&lt;/Label&gt;
+    &lt;InputDate
+        aria-label=&quot;Effective date&quot;
+        onValueChange={fn()}
+        defaultValue=&quot;2027-02-13&quot; /&gt;
+    &lt;Field.Error errors={[{ message: &#39;The policy cannot start on a weekend.&#39; }]} /&gt;
+&lt;/FieldText&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Disabled date field</div>
+              <div class="hint">A disabled field shows its date dimmed, leaves the tab order and is left out
+of a form&#39;s data.</div>
+              <pre><code>const Disabled = () =&gt; &lt;InputDate
+    aria-label=&quot;Effective date&quot;
+    onValueChange={fn()}
+    disabled
+    defaultValue=&quot;2027-01-15&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Read Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Read-only date field</div>
+              <div class="hint">A read-only field keeps its date focusable and submitted, but the segments
+do not change.</div>
+              <pre><code>const ReadOnly = () =&gt; &lt;InputDate
+    aria-label=&quot;Effective date&quot;
+    onValueChange={fn()}
+    readOnly
+    defaultValue=&quot;2027-01-15&quot; /&gt;;</code></pre>
               
             </div>
         </div>
