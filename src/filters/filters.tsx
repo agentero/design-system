@@ -1,6 +1,15 @@
 'use client';
 
-import { Component, type ReactNode, Suspense, createContext, use, useId, useState } from 'react';
+import {
+	Component,
+	type ReactNode,
+	Suspense,
+	createContext,
+	use,
+	useId,
+	useRef,
+	useState
+} from 'react';
 
 import { ListFilterIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
@@ -37,13 +46,21 @@ export const filtersRecipe = tv({
 			'data-count:not-data-[count=0]:before:text-text-default-base-inverse-primary',
 			'data-count:not-data-[count=0]:before:content-[attr(data-count)]'
 		],
-		body: 'flex flex-col gap-8',
-		footer: 'justify-between',
-		group: 'flex flex-col items-start gap-4',
+		// The legacy `@agentero/ui` look, the same in agentero/mono and producerflow: the modal has no
+		// padding of its own, a small centered title over a rule, and the footer over another.
+		content: 'gap-0 py-0',
+		// `pl-14` adds the width of the close button to the left, so the title centers on the modal.
+		title:
+			'grid grid-cols-[1fr_auto] gap-3 border-b border-border-default-base-primary p-3 pl-14 text-center text-sm leading-5.5',
+		body: 'my-0 flex min-h-0 flex-1 flex-col gap-6 px-6 py-8',
+		footer: 'justify-between border-t border-border-default-base-primary px-6 py-4',
+		group: 'flex flex-col gap-3',
+		controls: 'flex w-full flex-col items-start gap-4',
 		label: 'text-sm font-semibold text-text-default-base-primary',
 		options: 'w-full',
-		// Tall enough to cut the fifth option in half, so the list shows it scrolls.
-		searchList: '-m-1 h-36 w-[calc(100%+0.5rem)] overflow-y-auto p-1',
+		// The legacy box. Tall enough to cut the fifth option, so the list shows it scrolls.
+		searchList:
+			'h-37 w-full overflow-y-auto rounded-md border border-border-default-neutral-primary p-2',
 		empty: 'text-sm text-text-default-base-secondary'
 	}
 });
@@ -195,8 +212,8 @@ export const Root = <Search extends object>({
 					Filters
 				</Button>
 			</Modal.Trigger>
-			<Modal.Content>
-				<Modal.Title>Filters</Modal.Title>
+			<Modal.Content className={styles.content()}>
+				<Modal.Title className={styles.title()}>Filters</Modal.Title>
 				{/* Inside the content, so the draft starts over from `filters` each time it opens. */}
 				<Draft
 					filters={filters}
@@ -240,10 +257,10 @@ const Draft = <Search extends object>({
 				{children}
 			</Modal.Body>
 			<Modal.Footer data-slot="filters-footer" className={styles.footer()}>
-				<Button type="button" variant="ghost" onClick={clearAll}>
+				<Button type="button" variant="ghost" size="md" onClick={clearAll}>
 					Clear all
 				</Button>
-				<Button type="button" onClick={() => onApply(draft)}>
+				<Button type="button" size="md" onClick={() => onApply(draft)}>
 					{pending > 0 ? `Apply filters (${pending})` : 'Apply filters'}
 				</Button>
 			</Modal.Footer>
@@ -266,12 +283,14 @@ const Group = ({
 		<h3 id={labelId} className={styles.label()}>
 			{label}
 		</h3>
-		{children}
-		{onClear && (
-			<Button type="button" variant="link" onClick={onClear}>
-				Clear filter
-			</Button>
-		)}
+		<div className={styles.controls()}>
+			{children}
+			{onClear && (
+				<Button type="button" variant="link" onClick={onClear}>
+					Clear filter
+				</Button>
+			)}
+		</div>
 	</div>
 );
 
@@ -415,6 +434,7 @@ export const MultipleCheckboxSyncSearch = <Search extends object>({
 }: FiltersMultipleCheckboxSyncSearchProps<Search>) => {
 	const labelId = useId();
 	const [query, setQuery] = useState('');
+	const listRef = useRef<HTMLDivElement>(null);
 	const { value, setValue } = useArrayFilter(name, 'Filters.MultipleCheckboxSyncSearch');
 
 	return (
@@ -423,10 +443,13 @@ export const MultipleCheckboxSyncSearch = <Search extends object>({
 				aria-label={`Search ${label}`}
 				clearLabel={`Clear ${label} search`}
 				value={query}
-				onChange={event => setQuery(event.target.value)}
+				onChange={event => {
+					setQuery(event.target.value);
+					listRef.current?.scrollTo(0, 0);
+				}}
 				className="w-full"
 			/>
-			<div data-slot="filters-search-list" className={styles.searchList()}>
+			<div ref={listRef} data-slot="filters-search-list" className={styles.searchList()}>
 				<OptionsBoundary>
 					<Suspense fallback={<OptionsSkeleton />}>
 						<Options

@@ -219,6 +219,13 @@ export const SearchesTheOptions: Story = {
 		const search = dialog.getByRole('searchbox', { name: 'Search State' });
 
 		await userEvent.click(dialog.getByRole('checkbox', { name: 'Arizona' }));
+		const list = document.querySelector<HTMLElement>('[data-slot="filters-search-list"]')!;
+		list.scrollTop = list.scrollHeight;
+		await expect(list.scrollTop).toBeGreaterThan(0);
+		// Every state has an "a", so the list stays as long and only the search can scroll it back.
+		await userEvent.type(search, 'a');
+		await expect(list.scrollTop).toBe(0);
+		await userEvent.clear(search);
 		await userEvent.type(search, 'co');
 		await expect(dialog.getByRole('checkbox', { name: 'Colorado' })).toBeInTheDocument();
 		await expect(dialog.queryByRole('checkbox', { name: 'Arizona' })).not.toBeInTheDocument();
