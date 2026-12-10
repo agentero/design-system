@@ -7465,6 +7465,359 @@
       ],
       "import": "import { Button, Field, Form, FormCheckbox } from '@agentero/design-system';"
     },
+    "components-formdate": {
+      "id": "components-formdate",
+      "name": "FormDate",
+      "path": "./src/form-date/form-date.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Label, InputDate, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormDate\n  name=\"effectiveDate\"\n  label=\"Effective date\"\n  required\n  rules={{ required: 'Enter the effective date.' }}\n/>"
+        ]
+      },
+      "description": "FormDate is a complete date field bound to one react-hook-form value: label,\n`InputDate`, helper text and validation error in the standard order, wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`. The form stores the date as `YYYY-MM-DD`, and `''` while it is\nunfinished.",
+      "summary": "Label, InputDate, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormDate",
+        "exportName": "FormDate",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-date/index.ts",
+        "description": "A complete date field bound to one react-hook-form value: label, an\n`InputDate` the user types month, day and year into, helper text and\nvalidation error, laid out in the standard order and wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a string\n(`FormDatePath`). The `required`, `invalid` and error states reach the\nlabel, the segments' `aria-*` attributes and the message with no ids written\nby hand.\n\nThe form stores the date as `YYYY-MM-DD`, and `''` while a segment is empty\nor the day does not exist in that month, so `rules.required` fails on an\nunfinished date and an optional string schema still accepts an empty one. An\nempty value (`''`, `undefined`, `null`), or one that is not `YYYY-MM-DD`,\nleaves the segments empty, and `reset` also clears segments typed halfway.\nThe year is a date from its first digit, so a rule comparing dates sees\n`0002-…` while the year is typed: validate on blur or on submit, not on every\nchange.\n`inputProps.min` and `max` paint a date outside them invalid but do not\nvalidate; put the bound in `rules` too for the message.\n\nA failed submit focuses the month. A form that validates on blur validates\nwhen the focus leaves the field, not when it moves between segments.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Label, InputDate, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormDate\n  name=\"effectiveDate\"\n  label=\"Effective date\"\n  required\n  rules={{ required: 'Enter the effective date.' }}\n/>"
+          ]
+        },
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"responsive\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"responsive\""
+                }
+              ]
+            },
+            "description": "Layout of the field. `vertical` (default) stacks label, control and\nmessages. `horizontal` is one row at every width: the first child fills it\nand the rest keep their natural width, aligned to the right, so the\ncontrols of stacked fields line up. `responsive` stacks below `28rem` and\nbehaves like `horizontal` from there, measured on the field itself, so it\nneeds no particular wrapper. In both, `Field.Content` groups a control with\nits messages, or a label with its description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"effectiveDate\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"effectiveDate\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "inputProps": {
+            "name": "inputProps",
+            "required": false,
+            "type": {
+              "name": "FormDateInputProps"
+            },
+            "description": "Everything else the `InputDate` should receive: `min`, `max`, `size`,\n`className`, `aria-*`… `onValueChange` and `onBlur` run after\nreact-hook-form's, and `aria-describedby` ids join the ones the field\nwires. The field owns `id` (choose it with `controlId`), `name`,\n`value`, `controlRef` and `aria-invalid`; `disabled`, `readOnly` and\n`required` are props of `FormDate`, so the label follows them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormDateProps",
+              "fileName": "src/form-date/form-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-date/form-date.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formdate--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PolicyForm\n    name=\"effectiveDate\"\n    label=\"Effective date\"\n    description=\"The day the policy starts.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false} />;",
+          "description": "The field consumers write: a `name`, a label and the validation rule. Saving\nwith no date shows the error; the form receives the date as `YYYY-MM-DD`.",
+          "summary": "Required date field submitting YYYY-MM-DD"
+        }
+      ],
+      "import": "import { Button, Form, FormDate } from '@agentero/design-system';"
+    },
     "components-formfiledrop": {
       "id": "components-formfiledrop",
       "name": "FormFileDrop",
@@ -11310,6 +11663,461 @@
         }
       ],
       "import": "import { Avatar, Button, HoverCard } from '@agentero/design-system';"
+    },
+    "components-inputdate": {
+      "id": "components-inputdate",
+      "name": "InputDate",
+      "path": "./src/input-date/input-date.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Typed US date field with month, day and year segments"
+        ],
+        "dataAttribute": [
+          "{string} data-slot - Always set to \"input-date\" on the frame"
+        ],
+        "example": [
+          "<FieldText>\n  <Label>Effective date</Label>\n  <InputDate name=\"effectiveDate\" onValueChange={setEffectiveDate} />\n</FieldText>"
+        ]
+      },
+      "description": "InputDate is a typed US date field: month, day and year as separate\nsegments in an `Input` frame. Its value is a `YYYY-MM-DD` string, and\n`onValueChange` receives it once the three segments are filled in.",
+      "summary": "Typed US date field with month, day and year segments",
+      "reactComponentMeta": {
+        "displayName": "InputDate",
+        "exportName": "InputDate",
+        "filePath": "/home/runner/work/design-system/design-system/src/input-date/input-date.tsx",
+        "description": "InputDate is a date field the user types into, month, day and year as\nseparate segments in the US order (`MM/DD/YYYY`), drawn as an\n[Input](?path=/docs/components-input--docs) frame. Each segment takes digits\nor the arrow keys; the focus moves to the next segment once one is complete,\nand Backspace clears the one in focus. It has no calendar.\n\nThe value is a `YYYY-MM-DD` string: `value` and `defaultValue` take it, and\nany other string shows as an empty field. `onValueChange` receives it once\nthe three segments are filled in, on every digit of the year, and `null` as\nsoon as one of them is cleared or the day does not exist in that month, so a\nform never keeps a date the field no longer shows. `name` submits it through\na hidden input, left out while the field is disabled, and a native form\nreset starts the segments over. `min` and `max` mark a date outside them\ninvalid.\n\nThe frame is a `role=\"group\"` of `role=\"spinbutton\"` segments, not an\n`<input>`, so it takes its name from `aria-label` or `aria-labelledby`; a\n`<label>` wrapping it focuses it but does not name it. It does not go\ninside an [InputGroup](?path=/docs/components-inputgroup--docs), which only\nframes a native input.\nInside a `FieldText` it takes the field's id, description, invalid, required,\ndisabled and read-only states, and is named after the field's label, as the\nCombobox input is. The invalid state comes from `aria-invalid`, as on\n`Input`. `onBlur` runs when the focus leaves the field, not between\nsegments.",
+        "jsDocTags": {
+          "summary": [
+            "Typed US date field with month, day and year segments"
+          ],
+          "dataAttribute": [
+            "{string} data-slot - Always set to \"input-date\" on the frame"
+          ],
+          "example": [
+            "<FieldText>\n  <Label>Effective date</Label>\n  <InputDate name=\"effectiveDate\" onValueChange={setEffectiveDate} />\n</FieldText>"
+          ]
+        },
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the frame. Inside a `FieldText` it comes from the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the hidden input that submits the date as `YYYY-MM-DD` with a native form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "The date, as `YYYY-MM-DD`, for a controlled field. `null` or `''` leaves\nit empty; a string that is not a date does too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "The starting date, as `YYYY-MM-DD`, for an uncontrolled field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string | null) => void"
+            },
+            "description": "Called with the date as `YYYY-MM-DD` once month, day and year are filled\nin, and with `null` when one of them is cleared or the day does not exist\nin that month. The year is a date from\nits first digit, so typing `2027` passes through `0002`, `0020` and `0202`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Earliest date, as `YYYY-MM-DD`. A date before it marks the field invalid.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Latest date, as `YYYY-MM-DD`. A date after it marks the field invalid.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Control height, as on `Input`. Defaults to `'md'`.\n- `sm` (32px) — dense layouts.\n- `md` (40px) — standard form density.\n- `lg` (48px) — low-density forms; also raises the text to `base`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks every segment `aria-required`. It does not validate.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "aria-invalid": {
+            "name": "aria-invalid",
+            "required": false,
+            "type": {
+              "name": "boolean | \"true\" | \"false\" | undefined"
+            },
+            "description": "Paints the destructive border and marks the segments invalid.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<Element>"
+            },
+            "description": "Runs when the focus leaves the field, not when it moves between segments.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<Element>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "controlRef": {
+            "name": "controlRef",
+            "required": false,
+            "type": {
+              "name": "Ref<InputDateControl> | undefined"
+            },
+            "description": "Receives `{ focus }`. Pass a form library's field ref here (react-hook-form's `field.ref`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Styles the frame.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputDateProps",
+              "fileName": "src/input-date/input-date.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/input-date/input-date.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-inputdate--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InputDate aria-label=\"Effective date\" onValueChange={fn()} />;",
+          "description": "An empty date field. Type the digits and the focus moves from month to day\nto year; the arrow keys step the segment in focus.",
+          "summary": "Empty date field with month, day and year segments"
+        },
+        {
+          "id": "components-inputdate--in-a-field",
+          "name": "In A Field",
+          "snippet": "const InAField = () => <FieldText>\n    <Label>Effective date</Label>\n    <InputDate aria-label=\"Effective date\" onValueChange={fn()} />\n    <Field.Description>The day the policy starts.</Field.Description>\n</FieldText>;",
+          "description": "Inside a `FieldText`, with a label and a description: the field names the\ndate group after its label and describes it with the description.",
+          "summary": "Date field with a label and a description"
+        },
+        {
+          "id": "components-inputdate--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex flex-col gap-4\">\n    <InputDate onValueChange={fn()} size=\"sm\" aria-label=\"Small date\" />\n    <InputDate onValueChange={fn()} size=\"md\" aria-label=\"Medium date\" />\n    <InputDate onValueChange={fn()} size=\"lg\" aria-label=\"Large date\" />\n</div>;",
+          "description": "The three heights, `sm` (32px), `md` (40px, the default) and `lg` (48px),\nas on `Input`.",
+          "summary": "The three field heights side by side"
+        },
+        {
+          "id": "components-inputdate--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <FieldText invalid>\n    <Label>Effective date</Label>\n    <InputDate\n        aria-label=\"Effective date\"\n        onValueChange={fn()}\n        defaultValue=\"2027-02-13\" />\n    <Field.Error errors={[{ message: 'The policy cannot start on a weekend.' }]} />\n</FieldText>;",
+          "description": "Inside an invalid `FieldText`, the field takes `aria-invalid`, which draws the\nerror border, and is described by the error, as an `Input` is.",
+          "summary": "Invalid date field with its error"
+        },
+        {
+          "id": "components-inputdate--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <InputDate\n    aria-label=\"Effective date\"\n    onValueChange={fn()}\n    disabled\n    defaultValue=\"2027-01-15\" />;",
+          "description": "A disabled field shows its date dimmed, leaves the tab order and is left out\nof a form's data.",
+          "summary": "Disabled date field"
+        },
+        {
+          "id": "components-inputdate--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <InputDate\n    aria-label=\"Effective date\"\n    onValueChange={fn()}\n    readOnly\n    defaultValue=\"2027-01-15\" />;",
+          "description": "A read-only field keeps its date focusable and submitted, but the segments\ndo not change.",
+          "summary": "Read-only date field"
+        }
+      ],
+      "import": "import { Button, Field, FieldText, InputDate, Label } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
     },
     "components-inputgroup": {
       "id": "components-inputgroup",
@@ -16310,6 +17118,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5307
+    "durationMs": 5794
   }
 }
