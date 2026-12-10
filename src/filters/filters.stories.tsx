@@ -1,0 +1,299 @@
+import { useState } from 'react';
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+
+import { Filters, type FiltersOption, type FiltersRootProps } from '.';
+import { Button } from '../button';
+
+/**
+ * Filters is the "Filters" button of a list page and the modal it opens. The
+ * modal edits a draft of the page's filters; "Apply filters" hands the whole
+ * draft back, and the button counts what is applied in a badge.
+ */
+const meta = {
+	title: 'Components/Filters',
+	component: Filters.Root,
+	tags: ['autodocs'],
+	argTypes: {
+		filters: { control: false },
+		topSlot: { control: false },
+		children: { control: false }
+	},
+	args: {
+		filters: {},
+		onFiltersChange: fn(),
+		children: null
+	}
+} satisfies Meta<typeof Filters.Root>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+// The story with no play is the one the Docs page shows; the hidden ones below
+// open the modal, pick and apply, and run as tests only.
+const testOnly = ['!dev', '!autodocs', '!manifest'];
+
+type CarrierFilters = {
+	lobs: string[];
+	states: string[];
+	appointed?: boolean | null;
+	searchText?: string;
+	page?: number;
+};
+
+const lobs: FiltersOption[] = [
+	{ value: 'home', label: 'Home' },
+	{ value: 'auto', label: 'Auto' },
+	{ value: 'umbrella', label: 'Umbrella' }
+];
+
+const states: FiltersOption[] = [
+	{ value: 'AZ', label: 'Arizona' },
+	{ value: 'CA', label: 'California' },
+	{ value: 'CO', label: 'Colorado' },
+	{ value: 'FL', label: 'Florida' },
+	{ value: 'NV', label: 'Nevada' },
+	{ value: 'TX', label: 'Texas' },
+	{ value: 'WA', label: 'Washington' }
+];
+
+const onFiltersChange = fn();
+
+const CarrierList = ({
+	initial = { lobs: [], states: [] },
+	isClearable,
+	stateOptions = states,
+	topSlot
+}: {
+	initial?: Partial<CarrierFilters>;
+	isClearable?: boolean;
+	stateOptions?: FiltersOption[] | Promise<FiltersOption[]>;
+	topSlot?: FiltersRootProps<CarrierFilters>['topSlot'];
+}) => {
+	const [filters, setFilters] = useState(initial);
+
+	return (
+		<div className="flex flex-col items-start gap-4 p-4">
+			<Filters.Root<CarrierFilters>
+				filters={filters}
+				topSlot={topSlot}
+				onFiltersChange={next => {
+					onFiltersChange(next);
+					setFilters(next);
+				}}>
+				<Filters.MultipleCheckbox<CarrierFilters>
+					name="lobs"
+					label="Line of business"
+					options={lobs}
+					isClearable={isClearable}
+				/>
+				<Filters.MultipleCheckboxSyncSearch<CarrierFilters>
+					name="states"
+					label="State"
+					options={stateOptions}
+				/>
+			</Filters.Root>
+			<output aria-label="Applied filters">{JSON.stringify(filters)}</output>
+		</div>
+	);
+};
+
+const openFilters = async (canvasElement: HTMLElement) => {
+	await userEvent.click(within(canvasElement).getByRole('button', { name: /^Filters/ }));
+	return within(await screen.findByRole('dialog', { name: 'Filters' }));
+};
+
+/**
+ * A list page's filters: a checkbox filter and a searchable one for a long
+ * list. Open the modal, check some options and apply them.
+ *
+ * @summary Filters modal with a checkbox and a searchable filter
+ */
+export const Default: Story = {
+	render: () => <CarrierList />
+};
+
+/**
+ * Nothing reaches the page until "Apply filters", which sends the whole draft,
+ * keeps the page's own keys, closes the modal and puts the count on the
+ * trigger.
+ */
+export const AppliesTheDraft: Story = {
+	tags: testOnly,
+	render: () => <CarrierList initial={{ lobs: [], states: [], searchText: 'acme', page: 2 }} />,
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('button', { name: /^Filters/ });
+		await expect(trigger).toHaveAttribute('data-count', '0');
+
+		const dialog = await openFilters(canvasElement);
+		await expect(dialog.getByRole('group', { name: 'Line of business' })).toBeInTheDocument();
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Home' }));
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Texas' }));
+		await expect(trigger).toHaveAttribute('data-count', '0');
+		await expect(onFiltersChange).not.toHaveBeenCalled();
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (2)' }));
+		await expect(onFiltersChange).toHaveBeenCalledWith({
+			lobs: ['home'],
+			states: ['TX'],
+			searchText: 'acme',
+			page: 2
+		});
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+		await expect(trigger).toHaveAttribute('data-count', '2');
+		await expect(trigger).toHaveAccessibleName('Filters, 2 applied');
+		await expect(trigger).toHaveFocus();
+	}
+};
+
+/** Closing the modal without applying drops the draft: it opens again on the applied values. */
+export const DropsTheDraftOnClose: Story = {
+	tags: testOnly,
+	render: () => <CarrierList initial={{ lobs: ['auto'], states: [] }} />,
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		let dialog = await openFilters(canvasElement);
+		await expect(dialog.getByRole('checkbox', { name: 'Auto' })).toBeChecked();
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Auto' }));
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Home' }));
+		await userEvent.click(dialog.getByRole('button', { name: 'Close' }));
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+		dialog = await openFilters(canvasElement);
+		await expect(dialog.getByRole('checkbox', { name: 'Auto' })).toBeChecked();
+		await expect(dialog.getByRole('checkbox', { name: 'Home' })).not.toBeChecked();
+		await expect(onFiltersChange).not.toHaveBeenCalled();
+	}
+};
+
+/**
+ * "Clear all" empties every filter in the draft and keeps the page's own keys;
+ * "Clear filter" empties one.
+ */
+export const Clears: Story = {
+	tags: testOnly,
+	render: () => (
+		<CarrierList
+			isClearable
+			initial={{ lobs: ['home', 'auto'], states: ['CA'], appointed: true, searchText: 'acme' }}
+		/>
+	),
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		const trigger = within(canvasElement).getByRole('button', { name: /^Filters/ });
+		await expect(trigger).toHaveAttribute('data-count', '4');
+
+		const dialog = await openFilters(canvasElement);
+		await userEvent.click(dialog.getByRole('button', { name: 'Clear filter' }));
+		await expect(dialog.getByRole('checkbox', { name: 'Home' })).not.toBeChecked();
+		await expect(dialog.getByRole('checkbox', { name: 'California' })).toBeChecked();
+		await expect(dialog.getByRole('button', { name: 'Apply filters (2)' })).toBeInTheDocument();
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Clear all' }));
+		await expect(dialog.getByRole('checkbox', { name: 'California' })).not.toBeChecked();
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters' }));
+		await expect(onFiltersChange).toHaveBeenCalledWith({
+			lobs: [],
+			states: [],
+			appointed: null,
+			searchText: 'acme'
+		});
+		await expect(trigger).toHaveAttribute('data-count', '0');
+	}
+};
+
+/**
+ * The search narrows the options shown; an option checked and searched out of
+ * view stays checked, and a search with no match says so.
+ */
+export const SearchesTheOptions: Story = {
+	tags: testOnly,
+	render: () => <CarrierList />,
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		const dialog = await openFilters(canvasElement);
+		const search = dialog.getByRole('searchbox', { name: 'Search State' });
+
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Arizona' }));
+		await userEvent.type(search, 'co');
+		await expect(dialog.getByRole('checkbox', { name: 'Colorado' })).toBeInTheDocument();
+		await expect(dialog.queryByRole('checkbox', { name: 'Arizona' })).not.toBeInTheDocument();
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Colorado' }));
+
+		await userEvent.type(search, 'x');
+		await expect(dialog.getByText('No results')).toBeInTheDocument();
+		await userEvent.click(dialog.getByRole('button', { name: 'Clear State search' }));
+		await expect(dialog.getByRole('checkbox', { name: 'Arizona' })).toBeChecked();
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (2)' }));
+		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: [], states: ['AZ', 'CO'] });
+	}
+};
+
+let resolveStates: (options: FiltersOption[]) => void = () => {};
+
+/** Options passed as a promise show a skeleton until it resolves. */
+export const LoadsTheOptions: Story = {
+	tags: testOnly,
+	render: () => (
+		<CarrierList
+			stateOptions={
+				new Promise<FiltersOption[]>(resolve => {
+					resolveStates = resolve;
+				})
+			}
+		/>
+	),
+	play: async ({ canvasElement }) => {
+		await openFilters(canvasElement);
+		const dialog = within(screen.getByRole('dialog'));
+		await expect(dialog.getByRole('checkbox', { name: 'Home' })).toBeInTheDocument();
+		await expect(
+			screen.getByRole('dialog').querySelector('[data-slot=filters-loading]')
+		).not.toBeNull();
+
+		resolveStates(states);
+		await expect(await dialog.findByRole('checkbox', { name: 'Texas' })).toBeInTheDocument();
+	}
+};
+
+/** The `topSlot` reads and writes the draft; what it sets shows in the filters at once. */
+export const TopSlot: Story = {
+	tags: testOnly,
+	render: () => (
+		<CarrierList
+			topSlot={api => (
+				<div className="flex gap-2">
+					<Button
+						type="button"
+						variant="secondary"
+						size="sm"
+						onClick={() => api.setFilters({ lobs: ['umbrella'], states: ['WA'] })}>
+						Northwest umbrella
+					</Button>
+					<Button type="button" variant="secondary" size="sm" onClick={api.clearFilters}>
+						Reset
+					</Button>
+				</div>
+			)}
+		/>
+	),
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		const dialog = await openFilters(canvasElement);
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Northwest umbrella' }));
+		await expect(dialog.getByRole('checkbox', { name: 'Umbrella' })).toBeChecked();
+		await expect(dialog.getByRole('checkbox', { name: 'Washington' })).toBeChecked();
+		await userEvent.click(dialog.getByRole('button', { name: 'Reset' }));
+		await expect(dialog.getByRole('checkbox', { name: 'Umbrella' })).not.toBeChecked();
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Auto' }));
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (1)' }));
+		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: ['auto'], states: [] });
+	}
+};

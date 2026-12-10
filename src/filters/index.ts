@@ -1,0 +1,15 @@
+import { MultipleCheckbox, MultipleCheckboxSyncSearch, Root } from './filters';
+
+export { countFilters, filtersRecipe } from './filters';
+
+export type {
+	FiltersArrayKey,
+	FiltersMultipleCheckboxProps,
+	FiltersMultipleCheckboxSyncSearchProps,
+	FiltersOption,
+	FiltersRootProps,
+	FiltersTopSlotApi
+} from './filters';
+
+// Assembled here, outside the 'use client' module. See src/tabs/index.ts.
+export const Filters = { Root, MultipleCheckbox, MultipleCheckboxSyncSearch };
