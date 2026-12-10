@@ -7483,7 +7483,7 @@
         "displayName": "FormCombobox",
         "exportName": "FormCombobox",
         "filePath": "/home/runner/work/design-system/design-system/src/form-combobox/index.ts",
-        "description": "A complete combobox field bound to one react-hook-form value: label, a\n`Combobox` filtering the `items` as the user types, helper text and\nvalidation error, laid out in the standard order and wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a string\n(`FormComboboxPath`), and the `items`. The `required`, `invalid` and error\nstates reach the label, the input's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe form stores the picked item's `value`, and the input shows its `label`.\nClearing the field stores `''`, so `rules.required` fails on it and an\noptional string schema still accepts it. An empty value (`''`, `undefined`,\n`null`) leaves the input empty. A value the form writes (`defaultValues`,\n`reset`, `setValue`) that no item holds leaves the input empty too and still\npasses `rules.required`, so keep those values among the items.\n\nText typed without a pick is a query, not a value: closing the list drops\nit. A form that validates on blur validates when the focus leaves the\nfield, not when the clear button or the chevron is pressed. `readOnly` keeps\nthe value but lets the list open; `disabled` locks the whole field.\n\nUse it for a pick from a list long enough to search. For a short known list,\nuse `FormSelect`. The items are filtered in memory: a search against an API,\nor rows other than the label, need the primitives composed by hand —\n`useController` with `FieldText`, `Field.Label`, `Combobox`,\n`Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "description": "A complete combobox field bound to one react-hook-form value: label, a\n`Combobox` filtering the `items` as the user types, helper text and\nvalidation error, laid out in the standard order and wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a string\n(`FormComboboxPath`), and the `items`. The `required`, `invalid` and error\nstates reach the label, the input's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe form stores the picked item's `value`, and the input shows its `label`.\nClearing the field stores `''`, so `rules.required` fails on it and an\noptional string schema still accepts it. An empty value (`''`, `undefined`,\n`null`) leaves the input empty. A value the form writes (`defaultValues`,\n`reset`, `setValue`) that no item holds leaves the input empty too and still\npasses `rules.required`, so keep those values among the items.\n\nText typed without a pick is a query, not a value: closing the list drops\nit. Escape on a closed list clears the value, as the clear button does. A\nform that validates on blur validates when the focus leaves the field, not\nwhen an option, the list, the clear button or the chevron is pressed.\n`readOnly` keeps the value but lets the list open; `disabled` locks the\nwhole field.\n\nUse it for a pick from a list long enough to search. For a short known list,\nuse `FormSelect`. The items are filtered in memory: a search against an API,\nor rows other than the label, need the primitives composed by hand —\n`useController` with `FieldText`, `Field.Label`, `Combobox`,\n`Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
         "jsDocTags": {
           "summary": [
             "Label, Combobox, description and error bound to one react-hook-form field"
@@ -7790,9 +7790,9 @@
             "name": "items",
             "required": true,
             "type": {
-              "name": "FormComboboxItem[]"
+              "name": "readonly FormComboboxItem[]"
             },
-            "description": "The options, filtered in memory as the user types. Each one's `value` is what the form stores.",
+            "description": "The options, filtered in memory as the user types. Each one's `value` is\nwhat the form stores, and cannot be `''`, which is \"nothing picked\".",
             "defaultValue": null,
             "parent": {
               "name": "FormComboboxProps",
@@ -7832,7 +7832,7 @@
             "type": {
               "name": "FormComboboxRootProps"
             },
-            "description": "Everything else the `Combobox.Root` should receive.",
+            "description": "Everything else the `Combobox.Root` should receive: `onValueChange`,\n`onInputValueChange`, `filter`, `open`, `minInputLength`… `onValueChange`\nruns after react-hook-form's, with the picked item or `null` once\ncleared, so cancelling it does not undo the change. The field owns\n`name`, `value`, `items`, the typed text and the item mapping;\n`disabled` and `readOnly` are props of `FormCombobox`, so the label\nfollows them too.",
             "defaultValue": null,
             "parent": {
               "name": "FormComboboxProps",
@@ -7851,7 +7851,7 @@
             "type": {
               "name": "FormComboboxInputProps"
             },
-            "description": "Everything else the `Combobox.Input` should receive, `placeholder` and `variant` included.",
+            "description": "Everything else the `Combobox.Input` should receive: `placeholder`,\n`variant`, `size`, `showClear`, `clearLabel`, `className`, `aria-*`…\n`onBlur` runs after react-hook-form's, and `aria-describedby` ids join\nthe ones the field wires. The field owns `id` (choose it with\n`controlId`), `aria-invalid` and the ref, which react-hook-form uses to\nfocus the field on a failed submit.",
             "defaultValue": null,
             "parent": {
               "name": "FormComboboxProps",
@@ -7870,7 +7870,7 @@
             "type": {
               "name": "FormComboboxContentProps"
             },
-            "description": "Everything else the `Combobox.Content` should receive.",
+            "description": "Everything else the `Combobox.Content` should receive: `side`, `align`,\n`className`, data attributes for a surrounding layer… `data-*` keys are\ntyped because an object literal, unlike a JSX attribute, takes only the\nkeys its type declares.",
             "defaultValue": null,
             "parent": {
               "name": "FormComboboxProps",
@@ -16741,6 +16741,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5032
+    "durationMs": 6321
   }
 }

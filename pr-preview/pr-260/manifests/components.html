@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.0s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>6.3s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9953,12 +9953,21 @@ stores the picked item&#39;s `value`; the input shows its `label`.</div>
             <pre><code>Component: src/form-combobox/index.ts::FormCombobox</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Everything else the `Combobox.Root` should receive.
+ * Everything else the `Combobox.Root` should receive: `onValueChange`,
+ * `onInputValueChange`, `filter`, `open`, `minInputLength`… `onValueChange`
+ * runs after react-hook-form&#39;s, with the picked item or `null` once
+ * cleared, so cancelling it does not undo the change. The field owns
+ * `name`, `value`, `items`, the typed text and the item mapping;
+ * `disabled` and `readOnly` are props of `FormCombobox`, so the label
+ * follows them too.
  */
 comboboxProps?: FormComboboxRootProps
 
 /**
- * Everything else the `Combobox.Content` should receive.
+ * Everything else the `Combobox.Content` should receive: `side`, `align`,
+ * `className`, data attributes for a surrounding layer… `data-*` keys are
+ * typed because an object literal, unlike a JSX attribute, takes only the
+ * keys its type declares.
  */
 contentProps?: FormComboboxContentProps
 
@@ -9997,14 +10006,20 @@ disabled?: boolean
 emptyMessage?: ReactNode = &#39;No options found&#39;
 
 /**
- * Everything else the `Combobox.Input` should receive, `placeholder` and `variant` included.
+ * Everything else the `Combobox.Input` should receive: `placeholder`,
+ * `variant`, `size`, `showClear`, `clearLabel`, `className`, `aria-*`…
+ * `onBlur` runs after react-hook-form&#39;s, and `aria-describedby` ids join
+ * the ones the field wires. The field owns `id` (choose it with
+ * `controlId`), `aria-invalid` and the ref, which react-hook-form uses to
+ * focus the field on a failed submit.
  */
 inputProps?: FormComboboxInputProps
 
 /**
- * The options, filtered in memory as the user types. Each one&#39;s `value` is what the form stores.
+ * The options, filtered in memory as the user types. Each one&#39;s `value` is
+ * what the form stores, and cannot be `&#39;&#39;`, which is &quot;nothing picked&quot;.
  */
-items: FormComboboxItem[]
+items: readonly FormComboboxItem[]
 
 /**
  * The caption, rendered as the field&#39;s label. Text in almost every case.
