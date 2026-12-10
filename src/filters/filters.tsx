@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, Suspense, createContext, use, useId, useState } from 'react';
+import { Component, type ReactNode, Suspense, createContext, use, useId, useState } from 'react';
 
 import { ListFilterIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
@@ -42,7 +42,8 @@ export const filtersRecipe = tv({
 		group: 'flex flex-col items-start gap-4',
 		label: 'text-sm font-semibold text-text-default-base-primary',
 		options: 'w-full',
-		searchList: '-m-1 h-33 w-[calc(100%+0.5rem)] overflow-y-auto p-1',
+		// Tall enough to cut the fifth option in half, so the list shows it scrolls.
+		searchList: '-m-1 h-36 w-[calc(100%+0.5rem)] overflow-y-auto p-1',
 		empty: 'text-sm text-text-default-base-secondary'
 	}
 });
@@ -274,6 +275,21 @@ const Group = ({
 	</div>
 );
 
+// Options that fail to load leave the filter with a line saying so instead of
+// taking the page down with them.
+class OptionsBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+	state = { failed: false };
+
+	static getDerivedStateFromError() {
+		return { failed: true };
+	}
+
+	render() {
+		if (this.state.failed) return <p className={styles.empty()}>The options could not be loaded</p>;
+		return this.props.children;
+	}
+}
+
 const OptionsSkeleton = () => (
 	<div data-slot="filters-loading" className="flex w-full flex-col gap-4">
 		<Skeleton className="h-4 w-40" />
@@ -337,7 +353,10 @@ export type FiltersMultipleCheckboxProps<Search extends object> = {
 	name: FiltersArrayKey<Search>;
 	/** Heading of the filter, and the name of its checkbox group. */
 	label: string;
-	/** The options, or a promise of them: the filter shows a skeleton until it resolves. */
+	/**
+	 * The options, or a promise of them: the filter shows a skeleton until it
+	 * resolves, and a line saying the options could not be loaded if it rejects.
+	 */
 	options: FiltersOption[] | Promise<FiltersOption[]>;
 	/** Adds a "Clear filter" link under the options. Defaults to `false`. */
 	isClearable?: boolean;
@@ -361,9 +380,11 @@ export const MultipleCheckbox = <Search extends object>({
 
 	return (
 		<Group label={label} labelId={labelId} onClear={isClearable ? () => setValue([]) : undefined}>
-			<Suspense fallback={<OptionsSkeleton />}>
-				<Options options={options} labelId={labelId} value={value} onValueChange={setValue} />
-			</Suspense>
+			<OptionsBoundary>
+				<Suspense fallback={<OptionsSkeleton />}>
+					<Options options={options} labelId={labelId} value={value} onValueChange={setValue} />
+				</Suspense>
+			</OptionsBoundary>
 		</Group>
 	);
 };
@@ -406,16 +427,18 @@ export const MultipleCheckboxSyncSearch = <Search extends object>({
 				className="w-full"
 			/>
 			<div data-slot="filters-search-list" className={styles.searchList()}>
-				<Suspense fallback={<OptionsSkeleton />}>
-					<Options
-						options={options}
-						query={query}
-						filter={onSearch}
-						labelId={labelId}
-						value={value}
-						onValueChange={setValue}
-					/>
-				</Suspense>
+				<OptionsBoundary>
+					<Suspense fallback={<OptionsSkeleton />}>
+						<Options
+							options={options}
+							query={query}
+							filter={onSearch}
+							labelId={labelId}
+							value={value}
+							onValueChange={setValue}
+						/>
+					</Suspense>
+				</OptionsBoundary>
 			</div>
 		</Group>
 	);

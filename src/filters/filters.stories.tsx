@@ -261,6 +261,22 @@ export const LoadsTheOptions: Story = {
 	}
 };
 
+const failingStates = Promise.reject<FiltersOption[]>(new Error('Network error'));
+// Handled here so the test runner does not report the rejection the story is about.
+failingStates.catch(() => {});
+
+/** Options whose promise rejects leave a line in their filter; the rest of the modal works. */
+export const FailsToLoadTheOptions: Story = {
+	tags: testOnly,
+	render: () => <CarrierList stateOptions={failingStates} />,
+	play: async ({ canvasElement }) => {
+		const dialog = await openFilters(canvasElement);
+		await expect(await dialog.findByText('The options could not be loaded')).toBeInTheDocument();
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Home' }));
+		await expect(dialog.getByRole('button', { name: 'Apply filters (1)' })).toBeInTheDocument();
+	}
+};
+
 /** The `topSlot` reads and writes the draft; what it sets shows in the filters at once. */
 export const TopSlot: Story = {
 	tags: testOnly,
