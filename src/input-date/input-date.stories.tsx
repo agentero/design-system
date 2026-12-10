@@ -78,6 +78,58 @@ export const InAField: Story = {
 };
 
 /**
+ * The three heights, `sm` (32px), `md` (40px, the default) and `lg` (48px),
+ * as on `Input`.
+ *
+ * @summary The three field heights side by side
+ */
+export const Sizes: Story = {
+	render: ({ 'aria-label': _ariaLabel, ...args }) => (
+		<div className="flex flex-col gap-4">
+			<InputDate {...args} size="sm" aria-label="Small date" />
+			<InputDate {...args} size="md" aria-label="Medium date" />
+			<InputDate {...args} size="lg" aria-label="Large date" />
+		</div>
+	)
+};
+
+/**
+ * Inside an invalid `FieldText`, the field takes `aria-invalid`, which draws the
+ * error border, and is described by the error, as an `Input` is.
+ *
+ * @summary Invalid date field with its error
+ */
+export const Invalid: Story = {
+	render: ({ 'aria-label': _ariaLabel, ...args }) => (
+		<FieldText invalid>
+			<Label>Effective date</Label>
+			<InputDate {...args} defaultValue="2027-02-13" />
+			<Field.Error errors={[{ message: 'The policy cannot start on a weekend.' }]} />
+		</FieldText>
+	)
+};
+
+/**
+ * A disabled field shows its date dimmed, leaves the tab order and is left out
+ * of a form's data.
+ *
+ * @summary Disabled date field
+ */
+export const Disabled: Story = {
+	args: { disabled: true, defaultValue: '2027-01-15' }
+};
+
+/**
+ * A read-only field keeps its date focusable and submitted, but the segments
+ * do not change.
+ *
+ * @summary Read-only date field
+ */
+export const ReadOnly: Story = {
+	args: { readOnly: true, defaultValue: '2027-01-15' }
+};
+
+/**
  * Typing the eight digits fills the three segments and calls `onValueChange`
  * with the date as `YYYY-MM-DD`. A Backspace on the year empties the value
  * again while month and day stay.
@@ -100,6 +152,43 @@ export const TypesADate: Story = {
 		await expect(args.onValueChange).toHaveBeenLastCalledWith(null);
 		await expect(month).toHaveTextContent('01');
 		await expect(day).toHaveTextContent('15');
+	}
+};
+
+/**
+ * An uncontrolled field starts from `defaultValue`; clearing a segment calls
+ * `onValueChange` with `null` and keeps the other two.
+ */
+export const StartsFromADefaultValue: Story = {
+	tags: testOnly,
+	args: { defaultValue: '2027-01-15' },
+	play: async ({ args, canvasElement }) => {
+		const [month, day, year] = segments(canvasElement);
+		await expect(month).toHaveTextContent('01');
+		await expect(day).toHaveTextContent('15');
+		await expect(year).toHaveTextContent('2027');
+		await expect(args.onValueChange).not.toHaveBeenCalled();
+
+		await userEvent.click(year);
+		await userEvent.keyboard('{Backspace}{Backspace}{Backspace}{Backspace}');
+		await expect(args.onValueChange).toHaveBeenLastCalledWith(null);
+		await expect(month).toHaveTextContent('01');
+		await expect(day).toHaveTextContent('15');
+	}
+};
+
+/**
+ * A value that is not `YYYY-MM-DD` shows as empty and is not reported back, so
+ * a form holding one is not marked as changed.
+ */
+export const IgnoresAValueThatIsNotADate: Story = {
+	tags: testOnly,
+	args: { value: '01/15/2027' },
+	play: async ({ args, canvasElement }) => {
+		const [month] = segments(canvasElement);
+		await expect(month).toHaveTextContent('mm');
+		await new Promise(resolve => setTimeout(resolve, 50));
+		await expect(args.onValueChange).not.toHaveBeenCalled();
 	}
 };
 
@@ -271,6 +360,62 @@ export const SubmitsWithANativeForm: Story = {
 		await userEvent.keyboard('01152027');
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 		await expect(args.onValueChange).toHaveBeenLastCalledWith('2027-01-15');
+
+		await userEvent.click(segments(canvasElement)[2]);
+		await userEvent.keyboard('{Backspace}{Backspace}{Backspace}{Backspace}');
+		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+		await expect(args.onValueChange).toHaveBeenLastCalledWith('');
+	}
+};
+
+/** A disabled field is left out of the form's data, as a disabled `Input` is. */
+export const LeavesADisabledDateOut: Story = {
+	tags: testOnly,
+	render: args => (
+		<form
+			aria-label="Policy"
+			onSubmit={event => {
+				event.preventDefault();
+				args.onValueChange?.(new FormData(event.currentTarget).get('effectiveDate') as string);
+			}}>
+			<InputDate {...args} onValueChange={undefined} name="effectiveDate" disabled />
+			<Button type="submit">Save</Button>
+		</form>
+	),
+	args: { defaultValue: '2027-01-15' },
+	play: async ({ args, canvasElement }) => {
+		await userEvent.click(within(canvasElement).getByRole('button', { name: 'Save' }));
+		await expect(args.onValueChange).toHaveBeenLastCalledWith(null);
+	}
+};
+
+/**
+ * A native form reset starts the segments over, also when only some were
+ * typed, and an uncontrolled field goes back to its `defaultValue`.
+ */
+export const StartsOverOnAFormReset: Story = {
+	tags: testOnly,
+	render: args => (
+		<form aria-label="Policy" className="flex flex-col gap-2">
+			<InputDate {...args} aria-label="Effective date" name="effectiveDate" />
+			<InputDate {...args} aria-label="Renewal date" defaultValue="2028-01-15" />
+			<Button type="reset">Reset</Button>
+		</form>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const effective = () => within(canvas.getByRole('group', { name: 'Effective date' }));
+		const renewal = () => within(canvas.getByRole('group', { name: 'Renewal date' }));
+
+		await userEvent.click(effective().getAllByRole('spinbutton')[0]!);
+		await userEvent.keyboard('0115');
+		await userEvent.click(renewal().getAllByRole('spinbutton')[2]!);
+		await userEvent.keyboard('{Backspace}');
+		await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+
+		await waitFor(() => expect(effective().getAllByRole('spinbutton')[0]).toHaveTextContent('mm'));
+		await expect(effective().getAllByRole('spinbutton')[1]).toHaveTextContent('dd');
+		await expect(renewal().getAllByRole('spinbutton')[2]).toHaveTextContent('2028');
 	}
 };
 

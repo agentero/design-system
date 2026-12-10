@@ -167,11 +167,13 @@ const ReportShownDate = ({ onChange }: { onChange: (shown: string | null) => voi
  * and Backspace clears the one in focus. It has no calendar.
  *
  * The value is a `YYYY-MM-DD` string: `value` and `defaultValue` take it, and
- * `onValueChange` receives it once the three segments are filled in, on every
- * digit of the year, and `null` as soon as one of them is cleared or the day
- * does not exist in that month, so a form never keeps a date the field no
- * longer shows. `name` submits it through a hidden input. `min` and `max` mark
- * a date outside them invalid.
+ * any other string shows as an empty field. `onValueChange` receives it once
+ * the three segments are filled in, on every digit of the year, and `null` as
+ * soon as one of them is cleared or the day does not exist in that month, so a
+ * form never keeps a date the field no longer shows. `name` submits it through
+ * a hidden input, left out while the field is disabled, and a native form
+ * reset starts the segments over. `min` and `max` mark a date outside them
+ * invalid.
  *
  * The frame is a `role="group"` of `role="spinbutton"` segments, not an
  * `<input>`, so it takes its name from `aria-label` or `aria-labelledby`; a
@@ -249,11 +251,12 @@ export const InputDate = (props: InputDateProps) => {
 	}, [id, disabled]);
 
 	// `reported` is the last date handed to the consumer. The segments are fed
-	// a new date only when the consumer's value moves away from it (a reset), so
-	// a cleared segment that reports `null` leaves the other two in place.
+	// a new date only when the consumer's value moves away from it, so a cleared
+	// segment that reports `null` leaves the other two in place. A value that is
+	// not `YYYY-MM-DD` counts as empty, so the field does not report it back.
 	const isControlled = value !== undefined;
 	const [ownValue, setOwnValue] = useState(defaultValue || null);
-	const external = (isControlled ? value : ownValue) || null;
+	const external = toCalendarDate(isControlled ? value : ownValue)?.toString() ?? null;
 	const [reported, setReported] = useState(external);
 	const [segmentsDate, setSegmentsDate] = useState(() => toCalendarDate(external));
 	if (external !== reported) {
@@ -294,7 +297,7 @@ export const InputDate = (props: InputDateProps) => {
 					{segment => <DateSegment segment={segment} className={styles.segment()} />}
 				</DateInput>
 				<ReportShownDate onChange={report} />
-				{name && <input type="hidden" name={name} value={reported ?? ''} />}
+				{name && <input type="hidden" name={name} value={reported ?? ''} disabled={disabled} />}
 			</DateField>
 		</I18nProvider>
 	);

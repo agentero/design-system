@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
@@ -56,9 +58,11 @@ export type FormDateProps<
  * The form stores the date as `YYYY-MM-DD`, and `''` while a segment is empty
  * or the day does not exist in that month, so `rules.required` fails on an
  * unfinished date and an optional string schema still accepts an empty one. An
- * empty value (`''`, `undefined`, `null`) leaves the segments empty. The year
- * is a date from its first digit, so a rule comparing dates sees `0002-…`
- * while the year is typed: validate on blur or on submit, not on every change.
+ * empty value (`''`, `undefined`, `null`), or one that is not `YYYY-MM-DD`,
+ * leaves the segments empty, and `reset` also clears segments typed halfway.
+ * The year is a date from its first digit, so a rule comparing dates sees
+ * `0002-…` while the year is typed: validate on blur or on submit, not on every
+ * change.
  * `inputProps.min` and `max` paint a date outside them invalid but do not
  * validate; put the bound in `rules` too for the message.
  *
@@ -86,7 +90,17 @@ export const FormDate = <
 	inputProps,
 	...props
 }: FormDateProps<TFieldValues, TName, TTransformedValues>) => {
-	const { field, rootProps, shellProps } = useFormField(props);
+	const { field, fieldState, rootProps, shellProps } = useFormField(props);
+
+	// Segments typed halfway leave the form value empty, so a reset to an empty
+	// value does not change it. A reset untouches the field, though, and the date
+	// field starts over then.
+	const [resets, setResets] = useState(0);
+	const [touched, setTouched] = useState(fieldState.isTouched);
+	if (fieldState.isTouched !== touched) {
+		setTouched(fieldState.isTouched);
+		if (!fieldState.isTouched) setResets(count => count + 1);
+	}
 
 	const controlProps: Partial<InputDateProps> = {
 		name: field.name,
@@ -99,7 +113,7 @@ export const FormDate = <
 	return (
 		<FieldText {...rootProps}>
 			<FormFieldShell {...shellProps} wrapContent>
-				<InputDate {...mergeProps(controlProps, inputProps ?? {})} />
+				<InputDate key={resets} {...mergeProps(controlProps, inputProps ?? {})} />
 			</FormFieldShell>
 		</FieldText>
 	);

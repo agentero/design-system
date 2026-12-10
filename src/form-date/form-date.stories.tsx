@@ -196,6 +196,25 @@ export const ResetShowsTheDate: Story = {
 	}
 };
 
+/**
+ * Segments typed halfway leave the form value empty, so resetting to `''`
+ * changes no value; the field still starts over, as a reset untouches it.
+ */
+export const ResetDropsAnUnfinishedDate: Story = {
+	tags: testOnly,
+	render: () => <PolicyForm resettable />,
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await typeDate(canvasElement, '0115');
+		await expect(segmentsIn(canvasElement)[1]).toHaveTextContent('15');
+		await userEvent.click(canvas.getByRole('button', { name: 'Start over' }));
+
+		await waitFor(() => expect(segmentsIn(canvasElement)[0]).toHaveTextContent('mm'));
+		await expect(segmentsIn(canvasElement)[1]).toHaveTextContent('dd');
+	}
+};
+
 /** A form that validates on blur validates once the focus leaves the field, not between segments. */
 export const ValidatesOnLeave: Story = {
 	tags: testOnly,
