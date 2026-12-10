@@ -220,6 +220,7 @@ export const Item = ({
 }: CheckboxGroupItemProps) => {
 	const context = use(CheckboxGroupContext);
 	const generatedId = useId();
+	const checkboxRef = useRef<HTMLButtonElement>(null);
 
 	if (!context) throw new Error('CheckboxGroup.Item must be rendered inside CheckboxGroup.Root.');
 
@@ -236,9 +237,23 @@ export const Item = ({
 			data-disabled={isDisabled || undefined}
 			className={cn(styles.item(), className)}>
 			{/* The label wraps the box's slot and the gap too, so the whole row toggles. */}
-			<label htmlFor={id} data-slot="checkbox-group-item-label" className={styles.label()}>
+			{/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- it only moves the focus; the click still goes through the label */}
+			<label
+				htmlFor={id}
+				data-slot="checkbox-group-item-label"
+				className={styles.label()}
+				// A press on the item would blur the focused checkbox before its click
+				// lands, with the focus on <body> in between (Safari does not focus a
+				// clicked button at all), so a form validating on blur would see the
+				// group left. Keep the focus and move it straight to this checkbox.
+				onMouseDown={event => {
+					if (event.button !== 0) return;
+					event.preventDefault();
+					if (!isDisabled) checkboxRef.current?.focus({ focusVisible: false });
+				}}>
 				<span data-slot="checkbox-group-item-control" className={styles.control()}>
 					<Checkbox
+						ref={checkboxRef}
 						id={id}
 						name={context.name}
 						value={value}

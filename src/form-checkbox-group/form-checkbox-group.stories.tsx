@@ -216,6 +216,13 @@ export const SubmitsDisabledAndReadOnly: Story = {
 		const canvas = within(canvasElement);
 
 		await expect(canvas.getByRole('checkbox', { name: 'Auto' })).toBeDisabled();
+		// A press on a disabled option keeps the focus where it was instead of
+		// dropping it on <body>.
+		await expect(
+			canvas
+				.getByText('Auto')
+				.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+		).toBe(false);
 		await expect(
 			canvas.getByRole('group', { name: 'Lines of business' }).closest('[data-slot=field]')
 		).toHaveAttribute('data-disabled');
@@ -329,9 +336,9 @@ export const FocusOnError: Story = {
 };
 
 /**
- * In a form that validates on blur, tabbing from one checkbox to the next does
- * not count as leaving the field. The rule runs once the focus leaves the
- * group.
+ * In a form that validates on blur, moving between the options does not count
+ * as leaving the field, whether by Tab or by a press on an option's text or
+ * box. The rule runs once the focus leaves the group.
  */
 export const ValidatesOnLeave: Story = {
 	tags: testOnly,
@@ -346,14 +353,27 @@ export const ValidatesOnLeave: Story = {
 		const error = () => canvasElement.querySelector('[data-slot=field-error]');
 
 		await userEvent.click(canvas.getByRole('checkbox', { name: 'Home' }));
-		await userEvent.tab();
-		await userEvent.tab();
-		await userEvent.keyboard(' ');
+
+		// A browser blurs the checkbox on the press, before the click; user-event
+		// does not, so the press is dispatched by hand: the focus must already be
+		// on the option pressed, never outside the group.
+		const umbrella = canvas.getByText('Umbrella');
+		umbrella.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+		await expect(canvas.getByRole('checkbox', { name: 'Umbrella' })).toHaveFocus();
+		await userEvent.click(umbrella);
 		await expect(canvas.getByRole('checkbox', { name: 'Umbrella' })).toBeChecked();
-		await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+		await expect(error()).toBeNull();
+
+		// The same on the box, which Safari never focuses on a click.
+		const auto = canvas.getByRole('checkbox', { name: 'Auto' });
+		auto.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+		await expect(auto).toHaveFocus();
+		await userEvent.click(auto);
 		await expect(error()).toBeNull();
 
 		await userEvent.tab();
+		await expect(error()).toBeNull();
+
 		await userEvent.tab();
 		await expect(await canvas.findByRole('alert')).toHaveTextContent('Umbrella is not offered.');
 	}
