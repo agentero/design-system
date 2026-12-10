@@ -8,8 +8,8 @@ import { Button } from '../button';
 
 /**
  * Filters is the "Filters" button of a list page and the modal it opens. The
- * modal edits a draft of the page's filters; "Apply filters" hands the whole
- * draft back, and the button counts what is applied in a badge.
+ * modal edits a draft of the page's filters; "Apply filters" hands the draft's
+ * filters back, and the button counts what is applied in a badge.
  */
 const meta = {
 	title: 'Components/Filters',
@@ -38,7 +38,7 @@ const testOnly = ['!dev', '!autodocs', '!manifest'];
 type CarrierFilters = {
 	lobs: string[];
 	states: string[];
-	requested?: string | null;
+	requested?: string;
 	appointed?: boolean | null;
 	searchText?: string;
 	page?: number;
@@ -88,7 +88,7 @@ const CarrierList = ({
 				topSlot={topSlot}
 				onFiltersChange={next => {
 					onFiltersChange(next);
-					setFilters(next);
+					setFilters(current => ({ ...current, ...next }));
 				}}>
 				<Filters.MultipleCheckbox<CarrierFilters>
 					name="lobs"
@@ -170,9 +170,9 @@ export const WithTopSlot: Story = {
 };
 
 /**
- * Nothing reaches the page until "Apply filters", which sends the whole draft,
- * keeps the page's own keys, closes the modal and puts the count on the
- * trigger.
+ * Nothing reaches the page until "Apply filters", which sends the draft's
+ * filters without the page's own keys, closes the modal and puts the count on
+ * the trigger.
  */
 export const AppliesTheDraft: Story = {
 	tags: testOnly,
@@ -191,12 +191,7 @@ export const AppliesTheDraft: Story = {
 		await expect(onFiltersChange).not.toHaveBeenCalled();
 
 		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (2)' }));
-		await expect(onFiltersChange).toHaveBeenCalledWith({
-			lobs: ['home'],
-			states: ['TX'],
-			searchText: 'acme',
-			page: 2
-		});
+		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: ['home'], states: ['TX'] });
 		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 		await expect(trigger).toHaveAttribute('data-count', '2');
 		await expect(trigger).toHaveAccessibleName('Filters, 2 applied');
@@ -225,27 +220,33 @@ export const DropsTheDraftOnClose: Story = {
 };
 
 /**
- * "Clear all" empties every filter in the draft and keeps the page's own keys;
- * "Clear filter" empties one.
+ * "Clear all" empties every filter in the draft, a text to `''` and any other
+ * value that is not a list to `null`; "Clear filter" empties one.
  */
 export const Clears: Story = {
 	tags: testOnly,
 	render: () => (
 		<CarrierList
 			isClearable
-			initial={{ lobs: ['home', 'auto'], states: ['CA'], appointed: true, searchText: 'acme' }}
+			initial={{
+				lobs: ['home', 'auto'],
+				states: ['CA'],
+				requested: '30',
+				appointed: true,
+				searchText: 'acme'
+			}}
 		/>
 	),
 	play: async ({ canvasElement }) => {
 		onFiltersChange.mockClear();
 		const trigger = within(canvasElement).getByRole('button', { name: /^Filters/ });
-		await expect(trigger).toHaveAttribute('data-count', '4');
+		await expect(trigger).toHaveAttribute('data-count', '5');
 
 		const dialog = await openFilters(canvasElement);
 		await userEvent.click(dialog.getByRole('button', { name: 'Clear filter' }));
 		await expect(dialog.getByRole('checkbox', { name: 'Home' })).not.toBeChecked();
 		await expect(dialog.getByRole('checkbox', { name: 'California' })).toBeChecked();
-		await expect(dialog.getByRole('button', { name: 'Apply filters (2)' })).toBeInTheDocument();
+		await expect(dialog.getByRole('button', { name: 'Apply filters (3)' })).toBeInTheDocument();
 
 		await userEvent.click(dialog.getByRole('button', { name: 'Clear all' }));
 		await expect(dialog.getByRole('checkbox', { name: 'California' })).not.toBeChecked();
@@ -253,8 +254,8 @@ export const Clears: Story = {
 		await expect(onFiltersChange).toHaveBeenCalledWith({
 			lobs: [],
 			states: [],
-			appointed: null,
-			searchText: 'acme'
+			requested: '',
+			appointed: null
 		});
 		await expect(trigger).toHaveAttribute('data-count', '0');
 	}
@@ -360,7 +361,7 @@ export const TopSlotEditsTheDraft: Story = {
 	}
 };
 
-/** A select filter stores the option picked; its empty option sets the key back to `null`. */
+/** A select filter stores the option picked; its empty option sets the key back to `''`. */
 export const SelectsAnOption: Story = {
 	tags: testOnly,
 	render: () => <CarrierList />,
@@ -388,7 +389,7 @@ export const SelectsAnOption: Story = {
 		await expect(onFiltersChange).toHaveBeenLastCalledWith({
 			lobs: [],
 			states: [],
-			requested: null
+			requested: ''
 		});
 	}
 };

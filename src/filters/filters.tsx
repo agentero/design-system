@@ -126,12 +126,24 @@ export const countFilters = (filters: object) =>
 		0
 	);
 
+const emptyValueOf = (value: unknown) => {
+	if (typeof value === 'string') return '';
+	return Array.isArray(value) && !isNumberRange(value) ? [] : null;
+};
+
 const clearValues = <Search extends object>(filters: Partial<Search>) =>
 	Object.fromEntries(
 		Object.entries(filters).map(([key, value]) => [
 			key,
-			pageKeys.has(key) ? value : Array.isArray(value) && !isNumberRange(value) ? [] : null
+			pageKeys.has(key) ? value : emptyValueOf(value)
 		])
+	) as Partial<Search>;
+
+// The page's own keys stay out of what is applied, so a search typed while the
+// modal is open is not put back to the one it opened with.
+const withoutPageKeys = <Search extends object>(filters: Partial<Search>) =>
+	Object.fromEntries(
+		Object.entries(filters).filter(([key]) => !pageKeys.has(key))
 	) as Partial<Search>;
 
 type FiltersContextValue = {
@@ -171,7 +183,13 @@ export type FiltersRootProps<Search extends object> = {
 	 * "Clear all" keeps them.
 	 */
 	filters: Partial<Search>;
-	/** Receives every value of the draft when "Apply filters" is pressed, then the modal closes. */
+	/**
+	 * Receives the draft's filters when "Apply filters" is pressed, then the
+	 * modal closes. The page's query and paging keys are left out, so merge the
+	 * values into the page's state instead of replacing it. "Clear all" empties
+	 * a `string` key to `''` and a list to `[]`, but any other key to `null`,
+	 * whatever its type says, as nuqs drops a `null` from the URL.
+	 */
 	onFiltersChange: (filters: Partial<Search>) => void;
 	/** Content rendered above the filters, handed the draft to read and write. */
 	topSlot?: (api: FiltersTopSlotApi<Search>) => ReactNode;
@@ -271,7 +289,7 @@ const Draft = <Search extends object>({
 					event.preventDefault();
 					// The modal is portaled, but React still bubbles the submit to a form around the trigger.
 					event.stopPropagation();
-					onApply(draft);
+					onApply(withoutPageKeys(draft));
 				}}>
 				<Modal.Body data-slot="filters-body" className={styles.body()}>
 					{topSlot?.({
@@ -528,7 +546,7 @@ export type FiltersSelectProps<Search extends object> = {
 
 /**
  * One filter of a `Filters.Root` picking a single option: a heading and a
- * select, editing a `string` key of the filters. Emptied, the key is `null`.
+ * select, editing a `string` key of the filters. Emptied, the key is `''`.
  * A picked option counts once in the trigger's badge.
  *
  * @summary Select filter editing a string key
@@ -550,10 +568,10 @@ export const Select = <Search extends object>({
 		<Group
 			label={label}
 			labelId={labelId}
-			onClear={isClearable ? () => setValue(name, null) : undefined}>
+			onClear={isClearable ? () => setValue(name, '') : undefined}>
 			<SelectMenu.Root
 				value={picked}
-				onValueChange={next => setValue(name, next === emptyValue ? null : next)}>
+				onValueChange={next => setValue(name, next === emptyValue ? '' : next)}>
 				<SelectMenu.Trigger
 					aria-labelledby={labelId}
 					placeholder={placeholder}
