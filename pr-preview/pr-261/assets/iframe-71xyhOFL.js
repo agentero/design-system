@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BIUMBY0G.js";e();
