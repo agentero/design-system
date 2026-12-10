@@ -296,3 +296,41 @@ export const FocusesThroughControlRef: Story = {
 		await waitFor(() => expect(segments(canvasElement)[0]).toHaveFocus());
 	}
 };
+
+/**
+ * Inside a wrapping `<label>`, a click on a segment keeps the focus there and
+ * a click on the label text focuses the month. A `className` sizes the frame,
+ * also in a flex row.
+ */
+export const InsideALabelAndARow: Story = {
+	tags: testOnly,
+	render: args => (
+		<div className="flex flex-col gap-6">
+			{/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the case under test: a label wrapping a field that is not a native control */}
+			<label className="flex flex-col gap-2 text-sm">
+				Wrapped date
+				<InputDate {...args} />
+			</label>
+			<div data-testid="row" className="flex items-center gap-2">
+				<InputDate aria-label="Row date" className="w-40" />
+				<Button>Go</Button>
+			</div>
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const [month, , year] = segments(canvas.getByRole('group', { name: 'Effective date' }));
+
+		await userEvent.click(year);
+		await expect(year).toHaveFocus();
+		await userEvent.click(canvas.getByText('Wrapped date'));
+		await expect(month).toHaveFocus();
+		await userEvent.keyboard('01');
+		await expect(month).toHaveTextContent('01');
+
+		const frame = canvas.getByRole('group', { name: 'Row date' }).getBoundingClientRect();
+		const go = canvas.getByRole('button', { name: 'Go' }).getBoundingClientRect();
+		await expect(frame.width).toBe(160);
+		await expect(go.left - frame.right).toBe(8);
+	}
+};

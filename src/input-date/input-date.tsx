@@ -174,7 +174,8 @@ const ReportShownDate = ({ onChange }: { onChange: (shown: string | null) => voi
  * a date outside them invalid.
  *
  * The frame is a `role="group"` of `role="spinbutton"` segments, not an
- * `<input>`, so it takes its name from `aria-label` or `aria-labelledby`.
+ * `<input>`, so it takes its name from `aria-label` or `aria-labelledby`; a
+ * `<label>` wrapping it focuses it but does not name it.
  * Inside a `FieldText` it takes the field's id, description, invalid, required,
  * disabled and read-only states, and is named after the field's label, as the
  * Combobox input is. The invalid state comes from `aria-invalid`, as on
@@ -223,17 +224,26 @@ export const InputDate = (props: InputDateProps) => {
 		[]
 	);
 
-	// A `<label for>` only focuses a native control, and the frame is a group of
-	// spinbuttons, so a click on the field's label focuses the month here.
+	// A label only focuses a native control, and the frame is a group of
+	// spinbuttons: a click on the field's label focuses the month here. A label
+	// wrapping the field would hand the click to react-aria's hidden date input,
+	// taking the focus off the segment clicked, so that hand-off is cancelled.
 	useEffect(() => {
-		if (!id || disabled) return;
+		if (disabled) return;
 		const onClick = (event: MouseEvent) => {
-			if (!(event.target instanceof Element)) return;
-			if (!event.target.closest(`label[for="${CSS.escape(id)}"]`)) return;
-			rootRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus();
+			const root = rootRef.current;
+			if (!root || !(event.target instanceof Element)) return;
+			const wrapping = event.target.closest('label');
+			const isWrapping = !!wrapping?.contains(root);
+			const isFor = !!id && !!event.target.closest(`label[for="${CSS.escape(id)}"]`);
+			if (!isWrapping && !isFor) return;
+			if (isWrapping) event.preventDefault();
+			if (root.contains(event.target)) return;
+			root.querySelector<HTMLElement>('[role="spinbutton"]')?.focus();
 		};
-		document.addEventListener('click', onClick);
-		return () => document.removeEventListener('click', onClick);
+		// Captured: the segments stop the click before it bubbles to the document.
+		document.addEventListener('click', onClick, true);
+		return () => document.removeEventListener('click', onClick, true);
 	}, [id, disabled]);
 
 	// `reported` is the last date handed to the consumer. The segments are fed
@@ -276,7 +286,8 @@ export const InputDate = (props: InputDateProps) => {
 				aria-labelledby={ariaLabelledBy}
 				onBlur={onBlur}
 				onFocus={onFocus}
-				className="w-full">
+				// The frame takes the layout, so a `className` sizing it works in a flex row.
+				className="contents">
 				<DateInput data-slot="input-date" data-size={size} className={cn(styles.root(), className)}>
 					{segment => <DateSegment segment={segment} className={styles.segment()} />}
 				</DateInput>
