@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.1s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3778,11 +3778,11 @@ or Space leaves it as it was, and it does not darken on hover.</div>
     return (
         &lt;div className=&quot;flex items-center gap-2&quot;&gt;
             &lt;Checkbox
-                id=&quot;controlled&quot;
+                id=&quot;auto-renew&quot;
                 checked={accepted}
                 onCheckedChange={value =&gt; setAccepted(value === true)}
             /&gt;
-            &lt;Label htmlFor=&quot;controlled&quot;&gt;Auto-renew policy {accepted ? &#39;(on)&#39; : &#39;(off)&#39;}&lt;/Label&gt;
+            &lt;Label htmlFor=&quot;auto-renew&quot;&gt;Auto-renew policy {accepted ? &#39;(on)&#39; : &#39;(off)&#39;}&lt;/Label&gt;
         &lt;/div&gt;
     );
 };</code></pre>
@@ -3804,11 +3804,11 @@ or Space leaves it as it was, and it does not darken on hover.</div>
         &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
             &lt;div className=&quot;flex items-center gap-2&quot;&gt;
                 &lt;Checkbox
-                    id=&quot;select-all&quot;
+                    id=&quot;all-carriers&quot;
                     checked={allSelected ? true : selected.length &gt; 0 ? &#39;indeterminate&#39; : false}
                     onCheckedChange={value =&gt; setSelected(value === true ? carriers : [])}
                 /&gt;
-                &lt;Label htmlFor=&quot;select-all&quot;&gt;Select all carriers&lt;/Label&gt;
+                &lt;Label htmlFor=&quot;all-carriers&quot;&gt;Select all carriers&lt;/Label&gt;
             &lt;/div&gt;
             &lt;div className=&quot;ms-6 flex flex-col gap-2&quot;&gt;
                 {carriers.map(carrier =&gt; (
@@ -9490,7 +9490,7 @@ resizes the zone and the preview alike, here to 300px for a longer document.</di
         
         <label for="c-22-components-filters-stories" class="badge ok as-toggle">4 stories</label>
         
-        
+        <label for="c-22-components-filters-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/filters/filters.stories.tsx">components-filters · ./src/filters/filters.stories.tsx</div>
@@ -9515,7 +9515,7 @@ type CarrierFilters = { states: string[]; lobs: string[]; searchText: string };
   
   <input id="c-22-components-filters-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-22-components-filters-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-22-components-filters-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -9619,6 +9619,146 @@ replaces the draft calls `clearFilters` and then `setFilters`.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Filters.MultipleCheckbox</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/src/filters/index.ts</div>
+      <div>Checkbox filter editing a string array key</div>
+      <div class="hint">One filter of a `Filters.Root`: a heading and a checkbox per option, editing
+a `string[]` or `number[]` key of the filters. Each checked option counts once in the
+trigger&#39;s badge.</div>
+      <div class="kv"><span class="chip">summary: Checkbox filter editing a string array key</span></div>
+      <pre><code>import { Filters } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/filters/index.ts::Filters (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Adds a &quot;Clear filter&quot; link under the options. Defaults to `false`.
+ */
+isClearable?: boolean = false
+
+/**
+ * Heading of the filter, and the name of its checkbox group.
+ */
+label: string
+
+/**
+ * The key of the filters it edits, one holding a `string[]` or a `number[]`.
+ */
+name: &quot;lobs&quot; | &quot;states&quot;
+
+/**
+ * The options, or a promise of them: the filter shows a skeleton until it
+ * resolves, and a line saying the options could not be loaded if it rejects.
+ */
+options: FiltersOption[] | Promise&lt;FiltersOption[]&gt;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Filters.MultipleCheckboxSyncSearch</span>
+        <span class="badge ok">
+          5 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/src/filters/index.ts</div>
+      <div>Checkbox filter with a search field, for long lists</div>
+      <div class="hint">`Filters.MultipleCheckbox` for a long list: a search field above the
+options, which scroll in a fixed height. The search narrows what is shown
+only; an option checked and then searched out of view stays checked.</div>
+      <div class="kv"><span class="chip">summary: Checkbox filter with a search field, for long lists</span></div>
+      <pre><code>import { Filters } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/filters/index.ts::Filters (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Adds a &quot;Clear filter&quot; link under the options. Defaults to `false`.
+ */
+isClearable?: boolean = false
+
+/**
+ * Heading of the filter, and the name of its checkbox group.
+ */
+label: string
+
+/**
+ * The key of the filters it edits, one holding a `string[]` or a `number[]`.
+ */
+name: &quot;lobs&quot; | &quot;states&quot;
+
+/**
+ * Returns the options to show for the text typed. Defaults to the options
+ * whose label contains it, case ignored.
+ */
+onSearch?: (query: string) =&gt; FiltersOption[]
+
+/**
+ * The options, or a promise of them: the filter shows a skeleton until it
+ * resolves, and a line saying the options could not be loaded if it rejects.
+ */
+options: FiltersOption[] | Promise&lt;FiltersOption[]&gt;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Filters.Select</span>
+        <span class="badge ok">
+          6 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/src/filters/index.ts</div>
+      <div>Select filter editing a string key</div>
+      <div class="hint">One filter of a `Filters.Root` picking a single option: a heading and a
+select, editing a `string` key of the filters. Emptied, the key is `&#39;&#39;`.
+A picked option counts once in the trigger&#39;s badge.</div>
+      <div class="kv"><span class="chip">summary: Select filter editing a string key</span></div>
+      <pre><code>import { Filters } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/filters/index.ts::Filters (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Label of a first option that empties the filter, such as &quot;All carriers&quot;.
+ * Without it, an empty filter shows `placeholder` and only &quot;Clear filter&quot; or
+ * &quot;Clear all&quot; empty it.
+ */
+emptyOption?: string
+
+/**
+ * Adds a &quot;Clear filter&quot; link under the select. Defaults to `false`.
+ */
+isClearable?: boolean = false
+
+/**
+ * Heading of the filter, and the name of its select.
+ */
+label: string
+
+/**
+ * The key of the filters it edits, one holding a `string`.
+ */
+name: &quot;requested&quot; | &quot;searchText&quot;
+
+/**
+ * The options. A `value` cannot be `&#39;&#39;`: an empty filter is `emptyOption` or the placeholder.
+ */
+options: FiltersOption[]
+
+/**
+ * Shown while the filter is empty and there is no `emptyOption`.
+ */
+placeholder?: string</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -18457,8 +18597,8 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
 
     return (
         &lt;div className=&quot;flex items-center gap-2&quot;&gt;
-            &lt;Switch id=&quot;controlled&quot; checked={enabled} onCheckedChange={setEnabled} /&gt;
-            &lt;label htmlFor=&quot;controlled&quot; className=&quot;text-sm text-text-default-base-primary&quot;&gt;
+            &lt;Switch id=&quot;notifications&quot; checked={enabled} onCheckedChange={setEnabled} /&gt;
+            &lt;label htmlFor=&quot;notifications&quot; className=&quot;text-sm text-text-default-base-primary&quot;&gt;
                 Notifications {enabled ? &#39;on&#39; : &#39;off&#39;}
             &lt;/label&gt;
         &lt;/div&gt;
@@ -18476,8 +18616,8 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
 (wired via `htmlFor`/`id`); `reverse` places the label before the toggle.</div>
               <pre><code>const WithLabel = () =&gt; (
     &lt;div className=&quot;flex items-center gap-6&quot;&gt;
-        &lt;Switch id=&quot;with-label&quot; label=&quot;Email&quot; defaultChecked /&gt;
-        &lt;Switch id=&quot;with-label-reverse&quot; label=&quot;SMS&quot; reverse /&gt;
+        &lt;Switch id=&quot;email-alerts&quot; label=&quot;Email&quot; defaultChecked /&gt;
+        &lt;Switch id=&quot;sms-alerts&quot; label=&quot;SMS&quot; reverse /&gt;
     &lt;/div&gt;
 );</code></pre>
               
@@ -18491,7 +18631,9 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
               <div class="hint">`readOnly` keeps the toggle focusable and announced as read-only, but
 neither a click nor a key flips it. Use it to show a setting the viewer
 cannot change; `disabled` takes it out of the tab order instead.</div>
-              <pre><code>const ReadOnly = () =&gt; &lt;Switch id=&quot;read-only&quot; label=&quot;Instant appointments&quot; defaultChecked readOnly /&gt;;</code></pre>
+              <pre><code>const ReadOnly = () =&gt; (
+    &lt;Switch id=&quot;instant-appointments&quot; label=&quot;Instant appointments&quot; defaultChecked readOnly /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
