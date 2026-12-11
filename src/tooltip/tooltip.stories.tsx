@@ -203,7 +203,7 @@ export const InsideAForm: Story = {
 	}
 };
 
-/** Content that wraps onto two lines fills the first line, so the box is as wide as its text. */
+/** Content that wraps onto two lines puts every word that fits on the first line, so the gap on its right is narrower than the next word. */
 export const TwoLineContent: Story = {
 	args: {
 		content: 'Merged into a regional carrier network.'
