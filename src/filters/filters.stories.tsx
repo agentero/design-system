@@ -14,6 +14,11 @@ import { Button } from '../button';
 const meta = {
 	title: 'Components/Filters',
 	component: Filters.Root,
+	subcomponents: {
+		'Filters.MultipleCheckbox': Filters.MultipleCheckbox,
+		'Filters.MultipleCheckboxSyncSearch': Filters.MultipleCheckboxSyncSearch,
+		'Filters.Select': Filters.Select
+	},
 	tags: ['autodocs'],
 	argTypes: {
 		filters: { control: false },
