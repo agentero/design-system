@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.7s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3778,11 +3778,11 @@ or Space leaves it as it was, and it does not darken on hover.</div>
     return (
         &lt;div className=&quot;flex items-center gap-2&quot;&gt;
             &lt;Checkbox
-                id=&quot;controlled&quot;
+                id=&quot;auto-renew&quot;
                 checked={accepted}
                 onCheckedChange={value =&gt; setAccepted(value === true)}
             /&gt;
-            &lt;Label htmlFor=&quot;controlled&quot;&gt;Auto-renew policy {accepted ? &#39;(on)&#39; : &#39;(off)&#39;}&lt;/Label&gt;
+            &lt;Label htmlFor=&quot;auto-renew&quot;&gt;Auto-renew policy {accepted ? &#39;(on)&#39; : &#39;(off)&#39;}&lt;/Label&gt;
         &lt;/div&gt;
     );
 };</code></pre>
@@ -3804,11 +3804,11 @@ or Space leaves it as it was, and it does not darken on hover.</div>
         &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
             &lt;div className=&quot;flex items-center gap-2&quot;&gt;
                 &lt;Checkbox
-                    id=&quot;select-all&quot;
+                    id=&quot;all-carriers&quot;
                     checked={allSelected ? true : selected.length &gt; 0 ? &#39;indeterminate&#39; : false}
                     onCheckedChange={value =&gt; setSelected(value === true ? carriers : [])}
                 /&gt;
-                &lt;Label htmlFor=&quot;select-all&quot;&gt;Select all carriers&lt;/Label&gt;
+                &lt;Label htmlFor=&quot;all-carriers&quot;&gt;Select all carriers&lt;/Label&gt;
             &lt;/div&gt;
             &lt;div className=&quot;ms-6 flex flex-col gap-2&quot;&gt;
                 {carriers.map(carrier =&gt; (
@@ -18597,8 +18597,8 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
 
     return (
         &lt;div className=&quot;flex items-center gap-2&quot;&gt;
-            &lt;Switch id=&quot;controlled&quot; checked={enabled} onCheckedChange={setEnabled} /&gt;
-            &lt;label htmlFor=&quot;controlled&quot; className=&quot;text-sm text-text-default-base-primary&quot;&gt;
+            &lt;Switch id=&quot;notifications&quot; checked={enabled} onCheckedChange={setEnabled} /&gt;
+            &lt;label htmlFor=&quot;notifications&quot; className=&quot;text-sm text-text-default-base-primary&quot;&gt;
                 Notifications {enabled ? &#39;on&#39; : &#39;off&#39;}
             &lt;/label&gt;
         &lt;/div&gt;
@@ -18616,8 +18616,8 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
 (wired via `htmlFor`/`id`); `reverse` places the label before the toggle.</div>
               <pre><code>const WithLabel = () =&gt; (
     &lt;div className=&quot;flex items-center gap-6&quot;&gt;
-        &lt;Switch id=&quot;with-label&quot; label=&quot;Email&quot; defaultChecked /&gt;
-        &lt;Switch id=&quot;with-label-reverse&quot; label=&quot;SMS&quot; reverse /&gt;
+        &lt;Switch id=&quot;email-alerts&quot; label=&quot;Email&quot; defaultChecked /&gt;
+        &lt;Switch id=&quot;sms-alerts&quot; label=&quot;SMS&quot; reverse /&gt;
     &lt;/div&gt;
 );</code></pre>
               
@@ -18631,7 +18631,9 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
               <div class="hint">`readOnly` keeps the toggle focusable and announced as read-only, but
 neither a click nor a key flips it. Use it to show a setting the viewer
 cannot change; `disabled` takes it out of the tab order instead.</div>
-              <pre><code>const ReadOnly = () =&gt; &lt;Switch id=&quot;read-only&quot; label=&quot;Instant appointments&quot; defaultChecked readOnly /&gt;;</code></pre>
+              <pre><code>const ReadOnly = () =&gt; (
+    &lt;Switch id=&quot;instant-appointments&quot; label=&quot;Instant appointments&quot; defaultChecked readOnly /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">

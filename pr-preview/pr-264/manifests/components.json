@@ -3037,14 +3037,14 @@
         {
           "id": "components-checkbox--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = () => {\n    const [accepted, setAccepted] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Checkbox\n                id=\"controlled\"\n                checked={accepted}\n                onCheckedChange={value => setAccepted(value === true)}\n            />\n            <Label htmlFor=\"controlled\">Auto-renew policy {accepted ? '(on)' : '(off)'}</Label>\n        </div>\n    );\n};",
+          "snippet": "const Controlled = () => {\n    const [accepted, setAccepted] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Checkbox\n                id=\"auto-renew\"\n                checked={accepted}\n                onCheckedChange={value => setAccepted(value === true)}\n            />\n            <Label htmlFor=\"auto-renew\">Auto-renew policy {accepted ? '(on)' : '(off)'}</Label>\n        </div>\n    );\n};",
           "description": "",
           "summary": "Controlled checkbox driven by component state"
         },
         {
           "id": "components-checkbox--select-all",
           "name": "Select All",
-          "snippet": "const SelectAll = () => {\n    const carriers = ['Openly', 'Lemonade', 'Bamboo'];\n    const [selected, setSelected] = useState<string[]>(['Openly']);\n    const allSelected = selected.length === carriers.length;\n\n    return (\n        <div className=\"flex flex-col gap-3\">\n            <div className=\"flex items-center gap-2\">\n                <Checkbox\n                    id=\"select-all\"\n                    checked={allSelected ? true : selected.length > 0 ? 'indeterminate' : false}\n                    onCheckedChange={value => setSelected(value === true ? carriers : [])}\n                />\n                <Label htmlFor=\"select-all\">Select all carriers</Label>\n            </div>\n            <div className=\"ms-6 flex flex-col gap-2\">\n                {carriers.map(carrier => (\n                    <div key={carrier} className=\"flex items-center gap-2\">\n                        <Checkbox\n                            id={carrier}\n                            checked={selected.includes(carrier)}\n                            onCheckedChange={value =>\n                                setSelected(prev =>\n                                    value === true ? [...prev, carrier] : prev.filter(name => name !== carrier)\n                                )\n                            }\n                        />\n                        <Label htmlFor={carrier}>{carrier}</Label>\n                    </div>\n                ))}\n            </div>\n        </div>\n    );\n};",
+          "snippet": "const SelectAll = () => {\n    const carriers = ['Openly', 'Lemonade', 'Bamboo'];\n    const [selected, setSelected] = useState<string[]>(['Openly']);\n    const allSelected = selected.length === carriers.length;\n\n    return (\n        <div className=\"flex flex-col gap-3\">\n            <div className=\"flex items-center gap-2\">\n                <Checkbox\n                    id=\"all-carriers\"\n                    checked={allSelected ? true : selected.length > 0 ? 'indeterminate' : false}\n                    onCheckedChange={value => setSelected(value === true ? carriers : [])}\n                />\n                <Label htmlFor=\"all-carriers\">Select all carriers</Label>\n            </div>\n            <div className=\"ms-6 flex flex-col gap-2\">\n                {carriers.map(carrier => (\n                    <div key={carrier} className=\"flex items-center gap-2\">\n                        <Checkbox\n                            id={carrier}\n                            checked={selected.includes(carrier)}\n                            onCheckedChange={value =>\n                                setSelected(prev =>\n                                    value === true ? [...prev, carrier] : prev.filter(name => name !== carrier)\n                                )\n                            }\n                        />\n                        <Label htmlFor={carrier}>{carrier}</Label>\n                    </div>\n                ))}\n            </div>\n        </div>\n    );\n};",
           "description": "",
           "summary": "Parent select-all checkbox governing a group"
         },
@@ -15853,19 +15853,19 @@
         {
           "id": "components-switch--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = () => {\n    const [enabled, setEnabled] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Switch id=\"controlled\" checked={enabled} onCheckedChange={setEnabled} />\n            <label htmlFor=\"controlled\" className=\"text-sm text-text-default-base-primary\">\n                Notifications {enabled ? 'on' : 'off'}\n            </label>\n        </div>\n    );\n};",
+          "snippet": "const Controlled = () => {\n    const [enabled, setEnabled] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Switch id=\"notifications\" checked={enabled} onCheckedChange={setEnabled} />\n            <label htmlFor=\"notifications\" className=\"text-sm text-text-default-base-primary\">\n                Notifications {enabled ? 'on' : 'off'}\n            </label>\n        </div>\n    );\n};",
           "description": "Controlled switch wired to component state via `checked` + `onCheckedChange`."
         },
         {
           "id": "components-switch--with-label",
           "name": "With Label",
-          "snippet": "const WithLabel = () => (\n    <div className=\"flex items-center gap-6\">\n        <Switch id=\"with-label\" label=\"Email\" defaultChecked />\n        <Switch id=\"with-label-reverse\" label=\"SMS\" reverse />\n    </div>\n);",
+          "snippet": "const WithLabel = () => (\n    <div className=\"flex items-center gap-6\">\n        <Switch id=\"email-alerts\" label=\"Email\" defaultChecked />\n        <Switch id=\"sms-alerts\" label=\"SMS\" reverse />\n    </div>\n);",
           "description": "The built-in `label` prop renders an associated text label beside the toggle\n(wired via `htmlFor`/`id`); `reverse` places the label before the toggle."
         },
         {
           "id": "components-switch--read-only",
           "name": "Read Only",
-          "snippet": "const ReadOnly = () => <Switch id=\"read-only\" label=\"Instant appointments\" defaultChecked readOnly />;",
+          "snippet": "const ReadOnly = () => (\n    <Switch id=\"instant-appointments\" label=\"Instant appointments\" defaultChecked readOnly />\n);",
           "description": "`readOnly` keeps the toggle focusable and announced as read-only, but\nneither a click nor a key flips it. Use it to show a setting the viewer\ncannot change; `disabled` takes it out of the tab order instead.",
           "summary": "Focusable toggle that does not flip"
         },
@@ -17660,6 +17660,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5727
+    "durationMs": 4118
   }
 }
