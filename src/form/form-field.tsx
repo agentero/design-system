@@ -15,7 +15,10 @@ import {
 	useController
 } from 'react-hook-form';
 
-import { Field, type FieldLabelProps } from '../field';
+import { Field, type FieldLabelProps, fieldRecipe, useFieldContext } from '../field';
+import { LabelTooltip } from '../field/field';
+import { labelRecipe } from '../label';
+import { LabelText } from '../label/label';
 
 // The shell every `Form<X>` field shares. Internal: `/form` does not export it,
 // and it imports no control, so an entry built on it bundles only its own.
@@ -126,12 +129,16 @@ export type FormFieldProps<
 	 * keeps its value while hidden.
 	 */
 	shouldUnregister?: boolean;
-	/** The caption, rendered as the field's label. Text in almost every case. */
+	/**
+	 * The caption: the field's label, or the title a group field's options are
+	 * named after. Text in almost every case.
+	 */
 	label: ReactNode;
 	/**
-	 * Helper text shown under the control, above the error when there is one,
-	 * and announced through its `aria-describedby`. Use it for guidance the
-	 * user needs before typing; put details worth a click in `tooltip` instead.
+	 * Helper text announced through the control's `aria-describedby`: under the
+	 * control and above the error in most fields, under the title in a group
+	 * field. Use it for guidance the user needs before filling the field; put
+	 * details worth a click in `tooltip` instead.
 	 */
 	description?: ReactNode;
 	/**
@@ -148,9 +155,10 @@ export type FormFieldProps<
 	 */
 	optional?: boolean;
 	/**
-	 * Marks the field required: an asterisk on the label and the native
-	 * `required` attribute on the control, which assistive technology
-	 * announces. It does not validate — pair it with `rules.required` or a
+	 * Marks the field required: an asterisk on the caption, and `required` on
+	 * the control where it has a required state (`aria-required` on a radio
+	 * group; a checkbox group has none), which assistive technology announces.
+	 * It does not validate — pair it with `rules.required` or a
 	 * resolver — and it never triggers the browser bubble, since `Form.Root`
 	 * renders `noValidate`.
 	 */
@@ -167,11 +175,14 @@ export type FormFieldProps<
  * A field root's props as a `Form<X>` takes them: without `invalid`, which the
  * field's state sets, and `children`, which the entry renders. `disabled` and
  * `required` come from `FormFieldProps` instead, whose docs describe them in a
- * form, so the Docs page shows one description for each.
+ * form, so the Docs page shows one description for each. The root's own
+ * `defaultValue`, `defaultChecked` and `onChange` are out too: on the wrapper
+ * they would compile and do nothing, where the form's value belongs in
+ * `useForm`'s `defaultValues` and a change handler on the control's props.
  */
 export type FormFieldRootProps<TRootProps> = Omit<
 	TRootProps,
-	'invalid' | 'children' | 'disabled' | 'required'
+	'invalid' | 'children' | 'disabled' | 'required' | 'defaultValue' | 'defaultChecked' | 'onChange'
 >;
 
 /**
@@ -182,8 +193,9 @@ export type FormFieldRootProps<TRootProps> = Omit<
  *   `field.value` and `field.onChange` onto its control,
  * - `rootProps` for the field root (`FieldText`, `FieldTextArea`…): every
  *   prop the shell does not own, plus `invalid` and `disabled`,
- * - `shellProps` for `FormFieldShell`, or for `FormFieldContent` in a field
- *   whose control sits beside its text.
+ * - `shellProps` for `FormFieldShell`, for `FormFieldContent` in a field
+ *   whose control sits beside its text, or for `FormFieldGroupShell` in a
+ *   group of controls.
  */
 export const useFormField = <
 	TFieldValues extends FieldValues,
@@ -273,10 +285,8 @@ export type FormFieldShellProps = FormFieldPartsProps & {
  *
  * It fits a field with a single control and its label above it. A field whose
  * control sits beside its text (a switch, a checkbox) renders
- * `FormFieldContent` next to the control instead. A group of controls (radio
- * group, checkbox group) is named by a title through `aria-labelledby`, not by
- * a `<label for>`: those entries lay out their own parts and use only
- * `useFormField`.
+ * `FormFieldContent` next to the control instead, and a group of controls (a
+ * radio group, a checkbox group) renders `FormFieldGroupShell`.
  */
 export const FormFieldShell = ({ wrapContent, children, ...parts }: FormFieldShellProps) => {
 	const body = (
@@ -306,4 +316,50 @@ export const FormFieldContent = (parts: FormFieldContentProps) => (
 		<FormFieldLabel {...parts} />
 		<FormFieldMessages {...parts} />
 	</Field.Content>
+);
+
+// The title of a group field: what `Field.Label` shows, in a `<span>` rather
+// than a `<label>`. A `<label for>` names one control and a group holds
+// several, so the group points at this title with `aria-labelledby` instead
+// (the controls read the field's `labelId` for it) and the browser reports no
+// label without a control.
+const FormFieldGroupTitle = ({ label, tooltip, tooltipSide, optional }: FormFieldPartsProps) => {
+	const field = useFieldContext();
+
+	return (
+		<div data-slot="field-label" className={fieldRecipe().label()}>
+			<span id={field?.labelId} data-slot="label" className={labelRecipe().root()}>
+				<LabelText optional={optional} required={field?.required}>
+					{label}
+				</LabelText>
+			</span>
+
+			{tooltip && (
+				<LabelTooltip tooltip={tooltip} tooltipSide={tooltipSide} labelId={field?.labelId} />
+			)}
+		</div>
+	);
+};
+
+export type FormFieldGroupShellProps = FormFieldPartsProps & {
+	/** The group of controls. */
+	children: ReactNode;
+};
+
+/**
+ * The parts of a `Form<X>` field whose control is a group of options: the
+ * title with its description above the options, and the error under them, as
+ * Figma lays out a radio group. Render it inside the field root, which
+ * provides the ids: the title takes the field's `labelId`, and the group reads
+ * it, with the messages' ids, from the field's context.
+ */
+export const FormFieldGroupShell = ({ children, ...parts }: FormFieldGroupShellProps) => (
+	<>
+		<Field.Content>
+			<FormFieldGroupTitle {...parts} />
+			{parts.description && <Field.Description>{parts.description}</Field.Description>}
+		</Field.Content>
+		{children}
+		<Field.Error errors={parts.error ? [parts.error].flat() : undefined} />
+	</>
 );
