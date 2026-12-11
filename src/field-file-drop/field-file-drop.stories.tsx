@@ -175,9 +175,9 @@ export const Filled: Story = {
 		const canvas = within(canvasElement);
 
 		await expect(canvas.getByTitle('File preview')).toHaveAttribute('src', storedW9Url);
-		await expect(canvas.getByRole('button', { name: 'Replace file' })).toHaveAccessibleDescription(
-			'Signed in the last 12 months.'
-		);
+		await expect(
+			canvas.getByRole('button', { name: 'Replace file W-9' })
+		).toHaveAccessibleDescription('Signed in the last 12 months.');
 	}
 };
 
@@ -188,7 +188,7 @@ export const RemovesAndPicksAgain: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 
-		await userEvent.click(canvas.getByRole('button', { name: 'Remove' }));
+		await userEvent.click(canvas.getByRole('button', { name: 'Remove W-9' }));
 
 		const input = canvas.getByLabelText<HTMLInputElement>('W-9');
 
@@ -242,7 +242,7 @@ export const RejectsThenAccepts: Story = {
 
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
 		await expect(await canvas.findByTitle('File preview')).toBeVisible();
-		await expect(canvas.getByRole('button', { name: 'Replace file' })).not.toHaveAttribute(
+		await expect(canvas.getByRole('button', { name: 'Replace file W-9' })).not.toHaveAttribute(
 			'aria-invalid'
 		);
 	}
@@ -347,7 +347,37 @@ export const ReadOnly: Story = {
 		const canvas = within(canvasElement);
 
 		await expect(canvas.getByTitle('File preview')).toHaveAttribute('src', storedW9Url);
-		await expect(canvas.queryByRole('button', { name: 'Replace file' })).toBeNull();
-		await expect(canvas.queryByRole('button', { name: 'Remove' })).toBeNull();
+		await expect(canvas.queryByRole('button')).toBeNull();
+	}
+};
+
+/**
+ * Two uploads on one form, as in the shared coverages screen: each field's
+ * label follows "Replace file" and "Remove" in their names, so a screen reader
+ * tells the E&O's buttons from the W-9's.
+ */
+export const NamesButtonsAfterTheField: Story = {
+	tags: testOnly,
+	render: () => (
+		<div className="flex flex-col gap-6">
+			{['E&O declarations page', 'W-9'].map(label => (
+				<FieldFileDrop key={label}>
+					<Label>{label}</Label>
+					<FileDrop value={{ url: storedW9Url }} onFileRemove={() => {}} />
+				</FieldFileDrop>
+			))}
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await expect(
+			canvas.getByRole('button', { name: 'Replace file E&O declarations page' })
+		).toBeVisible();
+		await expect(
+			canvas.getByRole('button', { name: 'Remove E&O declarations page' })
+		).toBeVisible();
+		await expect(canvas.getByRole('button', { name: 'Replace file W-9' })).toBeVisible();
+		await expect(canvas.getByRole('button', { name: 'Remove W-9' })).toBeVisible();
 	}
 };
