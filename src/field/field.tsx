@@ -3,15 +3,18 @@
 import {
 	ComponentPropsWithRef,
 	ReactNode,
+	use,
 	useCallback,
 	useId,
 	useLayoutEffect,
 	useState
 } from 'react';
 
+import { InfoIcon } from 'lucide-react';
 import { tv, VariantProps } from 'tailwind-variants';
 
 import { cn } from '../../lib';
+import { legacyIconFill } from '../icons/legacy-fill';
 import { Label as BaseLabel, LabelContext, type LabelProps } from '../label';
 import { Tooltip, type TooltipProps } from '../tooltip';
 import {
@@ -23,7 +26,6 @@ import {
 	type FieldMessageKind,
 	useFieldContext
 } from './context';
-import { IconInfoOutline } from './icons';
 
 /**
  * Style recipe for Field. Slots: `group`, `root`, `content`, `label`,
@@ -43,7 +45,8 @@ export const fieldRecipe = tv({
 		label: 'flex flex-wrap items-center gap-1',
 		labelTooltip: [
 			'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm',
-			'text-icon-input-default [&_svg]:size-5 [&_path]:fill-current',
+			'text-icon-input-default [&_svg]:size-5',
+			legacyIconFill,
 			'focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-button-primary'
 		],
 		description: [
@@ -269,7 +272,8 @@ export type FieldLabelProps = LabelProps & {
 	/**
 	 * Hint revealed on hover or focus from an info icon beside the caption. The
 	 * icon is a sibling of the `<label>`, never inside it, so it keeps its own
-	 * accessible name and clicking it does not focus the control.
+	 * accessible name ("More information" and the caption) and clicking it does
+	 * not focus the control.
 	 */
 	tooltip?: ReactNode;
 	/** Preferred side of the tooltip. Defaults to `'top'`. */
@@ -287,23 +291,35 @@ export type FieldLabelProps = LabelProps & {
  * @example
  * <Field.Label required tooltip="Issued by the IRS">Tax ID</Field.Label>
  */
-export const Label = ({ tooltip, tooltipSide, ...props }: FieldLabelProps) => (
-	<div data-slot="field-label" className={slots.label()}>
-		<BaseLabel {...props} />
+export const Label = ({ tooltip, tooltipSide, id: idProp, ...props }: FieldLabelProps) => {
+	const generatedId = useId();
+	// Inside a Field.Root the label already has an id in LabelContext, which a
+	// group control points its aria-labelledby at; keep it.
+	const labelId = idProp ?? use(LabelContext)?.id ?? `${generatedId}-label`;
+	const tooltipId = `${generatedId}-tooltip`;
 
-		{tooltip && (
-			<Tooltip content={tooltip} side={tooltipSide} asChild>
-				<button
-					type="button"
-					data-slot="field-label-tooltip"
-					aria-label="More information"
-					className={slots.labelTooltip()}>
-					<IconInfoOutline />
-				</button>
-			</Tooltip>
-		)}
-	</div>
-);
+	return (
+		<div data-slot="field-label" className={slots.label()}>
+			<BaseLabel id={labelId} {...props} />
+
+			{tooltip && (
+				<Tooltip content={tooltip} side={tooltipSide} asChild>
+					{/* Named "More information" followed by the caption, so a form with several
+					    tooltips does not announce a row of identical buttons. */}
+					<button
+						type="button"
+						id={tooltipId}
+						data-slot="field-label-tooltip"
+						aria-label="More information"
+						aria-labelledby={`${tooltipId} ${labelId}`}
+						className={slots.labelTooltip()}>
+						<InfoIcon />
+					</button>
+				</Tooltip>
+			)}
+		</div>
+	);
+};
 Label.displayName = 'Field.Label';
 
 /**

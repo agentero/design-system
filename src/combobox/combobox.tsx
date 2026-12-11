@@ -13,14 +13,16 @@ import {
 } from 'react';
 
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
+import { ChevronDownIcon, SearchIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
 
 import { cn } from '../../lib';
 import { useFieldContext } from '../field';
+import { CircleXFilledIcon } from '../icons/custom';
 import { inputRecipe, InputSize } from '../input';
 import { InputGroup } from '../input-group';
 import { Skeleton as SkeletonBlock } from '../skeleton';
-import { IconCancel, IconCheck, IconKeyboardArrowDown, IconSearch } from './icons';
+import { IconCheck } from './icons';
 import { useBaseInputContext } from './input-context';
 
 // Shared by `list` and `skeleton`, and by `item` and `skeletonRow`, so the placeholder rows take
@@ -46,9 +48,9 @@ export const comboboxRecipe = tv({
 		// Clear and trigger share one shape: a bare 24px icon button inside the frame's padding.
 		action: [
 			'flex size-6 shrink-0 cursor-pointer items-center justify-center self-center rounded-sm',
-			'[&>svg>path]:fill-icon-input-default hover:[&>svg>path]:fill-icon-default-base-primary',
+			'text-icon-input-default hover:text-icon-default-base-primary [&>svg]:size-5',
 			'focus-visible:outline-2 focus-visible:outline-border-input-focus',
-			'disabled:cursor-default disabled:[&>svg>path]:fill-icon-input-disable'
+			'disabled:cursor-default disabled:text-icon-input-disable'
 		],
 		trigger: 'data-popup-open:rotate-180',
 		// With a clear button beside it, the chevron gives way to it once there is a value, as in
@@ -60,7 +62,7 @@ export const comboboxRecipe = tv({
 			'[[data-slot=combobox-field]:not([data-placeholder]):not(:has(input:read-only))_&]:hidden',
 		content: [
 			'w-(--anchor-width) max-h-(--available-height) overflow-hidden rounded-md',
-			'border border-border-default-base-primary bg-bg-default-base-primary shadow-lg',
+			'border border-border-default-base-primary bg-bg-default-base-primary shadow-xl',
 			// With no row and no `Empty` to show, the border alone would read as a stray line.
 			'[&:not(:has(>:not(:empty)))]:hidden'
 		],
@@ -260,6 +262,7 @@ export const Root = <Value, Multiple extends boolean | undefined = false, Item =
 	// A ref, not state: Base UI reports the new text before it asks to open on that same
 	// keystroke, so the check has to see it before React re-renders.
 	const query = useRef(String(props.inputValue ?? props.defaultInputValue ?? ''));
+	// oxlint-disable-next-line react/refs -- the controlled text has to be in the ref before Base UI's next event
 	if (props.inputValue !== undefined) query.current = String(props.inputValue);
 	const isShort = (value: string) => value.trim().length < minInputLength;
 	// Once the list has closed, Base UI writes the selected label back into the input — or
@@ -504,7 +507,7 @@ export const Input = ({
 			className={variant === 'plain' ? 'px-4' : undefined}>
 			{variant === 'search' && (
 				<InputGroup.Addon>
-					<IconSearch />
+					<SearchIcon />
 				</InputGroup.Addon>
 			)}
 			<ComboboxPrimitive.Input
@@ -519,7 +522,7 @@ export const Input = ({
 					data-slot="combobox-clear"
 					aria-label={clearLabel}
 					className={cn(slots.action(), slots.clear())}>
-					<IconCancel />
+					<CircleXFilledIcon />
 				</ComboboxPrimitive.Clear>
 			)}
 			{variant === 'select' && !multiple && (
@@ -530,7 +533,7 @@ export const Input = ({
 					// alone, the chevron would still open the list and change the value.
 					disabled={rest.disabled}
 					className={cn(slots.action(), slots.trigger(), clearable && slots.triggerReplaced())}>
-					<IconKeyboardArrowDown />
+					<ChevronDownIcon />
 				</ComboboxPrimitive.Trigger>
 			)}
 		</ComboboxPrimitive.InputGroup>

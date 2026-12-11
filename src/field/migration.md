@@ -16,11 +16,17 @@ new `Field<X>` is the presentational layer underneath, with no form library in
 it — reach for it only when the layout is not the standard one and you are
 wiring `useController` yourself.
 
-| Legacy                             | Here                                                |
-| ---------------------------------- | --------------------------------------------------- |
-| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`     |
-| `FieldText`                        | `FormText` from `@agentero/design-system/form-text` |
-| Other `Field<X>`                   | their `Form<X>`, as each control lands              |
+| Legacy                             | Here                                                        |
+| ---------------------------------- | ----------------------------------------------------------- |
+| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`             |
+| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`         |
+| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`           |
+| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`     |
+| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`   |
+| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
+| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
+| `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`         |
+| Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
 
 ## Prop mapping for `FieldText` → `FormText`
 
@@ -83,7 +89,8 @@ Known blocked call sites, all the same field and all in `producerflow/mono`
 - `producerflow-ui/modules/agencies/ui/shared/FirmFormFields.tsx`
 
 `agentero/mono` has no coercing `FieldText`; its `valueAsNumber` and
-`setValueAs` sit on `FieldInteger`, which migrates with its own `Form<X>`.
+`setValueAs` sit on `FieldInteger`, which migrates to
+[`FormInteger`](#fieldinteger--forminteger) and stores a number.
 
 ## Validation library
 
@@ -103,3 +110,265 @@ Two shapes are worth knowing:
   declared without a `path` that points at a leaf — lands on that path's
   `error.root` and belongs to no field, so no `FormText` renders it. Give the
   refinement a leaf `path`, or render a `Field.Error` where the group lives.
+
+## `FieldPhoneNumber` → `FormTel`
+
+`FormTel` is `FormText` with an `InputTel` in place of the `Input`, so the
+`FieldText` mapping above holds for every prop the two share. What is specific
+to the phone field:
+
+| Legacy                        | Here                        | Note                                                                                                    |
+| ----------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `registerOptions`             | `rules`                     | react-hook-form's rules, without `valueAs*` or `setValueAs` ([Coercion](#coercion-gates-the-migration)) |
+| `defaultValue`                | `useForm`'s `defaultValues` | written masked, `(555) 123-4567`                                                                        |
+| `placeholder`, `autoFocus`    | `inputProps`                |                                                                                                         |
+| `size`                        | `inputProps.size`           | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`                                      |
+| `type`                        | —                           | `InputTel` owns it: always `tel`                                                                        |
+| `displayErrorMessage={false}` | —                           | not in v1, as for `FormText`                                                                            |
+
+**Stored value.** The form holds the masked text, `(555) 123-4567`, as the
+legacy field did. A partial number may end in a separator: typing leaves the
+one before the next digit (`(555) 123-`), deleting trims it (`(555) 123`).
+Schemas that validate the legacy value keep working unchanged.
+
+**What changes.**
+
+- The `+1` prefix is part of `InputTel`. Of the two legacy fields, only
+  `producerflow/mono`'s drew it, around its own input; `agentero/mono`'s
+  already rendered this `InputTel`. Nothing to do at the call site.
+- A value the form writes (`defaultValues`, `reset`, `setValue`) is shown as
+  given: the mask only runs on what the user types or pastes. The legacy field
+  behaved the same way, so a call site that loads bare digits from the API was
+  already showing them unmasked. Those digits look filled in but fail a
+  `pattern` rule for the masked format on submit, so mask them before writing.
+
+## `FieldNumber` → `FormNumber`
+
+`FormNumber` is `FormText` with an `InputNumber` in place of the `Input`. What
+is specific to the numeric field:
+
+| Legacy                                                          | Here                        | Note                                                                                                    |
+| --------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `registerOptions`                                               | `rules`                     | react-hook-form's rules, without `valueAs*` or `setValueAs` ([Coercion](#coercion-gates-the-migration)) |
+| `defaultValue`                                                  | `useForm`'s `defaultValues` | the legacy prop set the input only, not the form                                                        |
+| `thousandSeparator`, `allowLeadingZeros`                        | `inputProps`                | `thousandSeparator` now defaults to `false`, see below                                                  |
+| `placeholder`, `autoFocus`, `maxLength`, `onFocus`, `onKeyDown` | `inputProps`                |                                                                                                         |
+| `inputClassName` (`producerflow/mono`)                          | `inputProps.className`      |                                                                                                         |
+| `size`                                                          | `inputProps.size`           | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`                                      |
+| `maxValue`                                                      | `inputProps.maxNumber`      | the legacy `max` attribute did nothing on a text input; `maxNumber` blocks the keystroke                |
+| `minValue`                                                      | `rules.validate`            | parse the text there; see below                                                                         |
+| `type`                                                          | —                           | drop it: `type` no longer picks the keypad (see below); keep `inputProps.type: 'password'` for a PIN    |
+| `status` (`producerflow/mono`)                                  | —                           | the field's validation state drives the border                                                          |
+| `displayErrorMessage={false}`                                   | —                           | not in v1, as for `FormText`                                                                            |
+
+**Stored value.** The form holds the formatted text, as the legacy field did:
+`"1,234"` with a separator, `"001234"` for an identifier, `""` when empty.
+Parse it where the number is used. A form that types the path as `number` does
+not compile against `FormNumberPath`: type it as a string and parse it in the
+resolver or on submit.
+
+With `zodResolver`, the form's values take the schema's input type. Under zod 4
+`z.coerce.number()` and `z.preprocess(...)` take `unknown`, which does not
+compile either. Declare the field as a string and transform it, so the path
+binds and `onSubmit` still receives the number:
+
+```ts
+amount: z.string()
+	.transform(value => Number(value.replaceAll(',', '')))
+	.pipe(z.number().min(100));
+```
+
+**What changes.**
+
+- `thousandSeparator` defaults to `false`; the legacy default was `true`. An
+  amount field that relied on it passes `inputProps={{ thousandSeparator: true }}`.
+  An identifier field (NPN, ZIP code) drops the `thousandSeparator={false}` it
+  had to pass.
+- With `thousandSeparator` set, leading zeros are dropped. The legacy field
+  showed `0,001,234`.
+- The keypad is decimal (`inputMode="decimal"`) whatever the `type`.
+  `producerflow/mono`'s legacy field showed the phone keypad, through its
+  default `type="tel"`; an identifier field that wants digits only passes
+  `inputProps.inputMode: 'numeric'`. `agentero/mono` already renders the
+  design-system `InputNumber`, so its keypad does not change.
+- react-hook-form's `min` and `max` rules read the text as a number. They work
+  on `"1234"`, but with `thousandSeparator` set they pass silently on
+  `"1,234"`, which reads as `NaN`. Bound such an amount with
+  `inputProps.maxNumber` or with a `validate` rule that strips the commas:
+  `validate: value => Number(value.replaceAll(',', '')) >= 100 || 'Enter at least 100.'`.
+  A plain `Number(value)` is `NaN` on `"1,000"` too.
+
+## `FieldInteger` → `FormInteger`
+
+`FormInteger` is `FormText` with an `InputInteger` in place of the `Input`, so
+the `FieldText` mapping above holds for every prop the two share. Unlike the
+other text fields it stores a **number**: `1234`, or `null` once the field is
+emptied.
+
+| Legacy                                 | Here                        | Note                                                                               |
+| -------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| `registerOptions` with `valueAsNumber` | —                           | drop it: the field already stores a number                                         |
+| `registerOptions` with `setValueAs`    | —                           | drop it: an empty field stores `null`; map it in the schema if the form needs more |
+| other `registerOptions`                | `rules`                     | `min` and `max` compare the number                                                 |
+| `maxValue`                             | `inputProps.maxNumber`      | blocks the keystroke, as the legacy key filter did                                 |
+| `minValue`                             | `rules.min`                 | or the schema, with a resolver; drop it when it is `0`                             |
+| `defaultValue`                         | `useForm`'s `defaultValues` | a number or `null`                                                                 |
+| `placeholder`, `autoFocus`             | `inputProps`                |                                                                                    |
+| `size`                                 | `inputProps.size`           | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`                 |
+| `type`                                 | —                           | drop it: the input is a text field with a digits-only keypad                       |
+| `displayErrorMessage={false}`          | —                           | not in v1, as for `FormText`                                                       |
+
+**Stored value.** The path must hold a `number | null` (`FormIntegerPath`):
+emptying the field stores `null` even when the form starts it with a number,
+so a path typed `number` alone does not compile. A legacy call site that
+stored the text (no `valueAsNumber`) changes its type and its schema:
+`z.string()` becomes `z.number()`, and the submit stops parsing.
+`rules.required` fails on `null` and passes on `0`.
+
+**With a resolver.** react-hook-form ignores `rules` when the form has a
+resolver, and every `FieldInteger` form in `agentero/mono` validates through
+zod, so the bounds and the required check stay in the schema, which must
+handle `null`:
+
+- An optional field takes `.nullable()`, or `.nullish()` if it may also be
+  missing. A field that used `setValueAs` to store `undefined`
+  (`FieldYearMonth`) now stores `null`, so its `.optional()` becomes
+  `.nullish()`.
+- A required field gives its own message for the type error, which is what an
+  empty field raises: `z.number({ message: 'Enter the loss ratio.' })`. Plain
+  `z.number()` shows zod's "expected number, received null".
+
+**What changes.**
+
+- The input is a text field, not `type="number"`: the mouse wheel and the
+  arrow keys no longer change the value, and the browser's spinner is gone.
+- A minus sign, a decimal point, an exponent and a comma typed are ignored, as
+  the legacy key filter did. A pasted number keeps its whole part: `1,234`
+  stays `1234`, `1.5` becomes `1`.
+- Zeros typed in front go as soon as another digit follows (`007` → `7`).
+- `inputProps.thousandSeparator` groups the digits on screen; the form still
+  stores the number.
+
+## `FieldPassword` → `FormPassword`
+
+`FormPassword` is `FormText` with an `InputPassword` in place of the `Input`.
+What is specific to the password field:
+
+| Legacy                     | Here                      | Note                                                               |
+| -------------------------- | ------------------------- | ------------------------------------------------------------------ |
+| `autoComplete`             | `inputProps.autoComplete` | now required; see below                                            |
+| `autoFocus`, `placeholder` | `inputProps`              |                                                                    |
+| `size`                     | `inputProps.size`         | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm` |
+| `type`                     | —                         | the show/hide toggle owns it                                       |
+
+**`autoComplete`.** Required: a `FormPassword` without it does not compile.
+Pick the value by what the field holds:
+
+- `current-password` on sign-in, and for the current password in a
+  password-change form.
+- `new-password` where the user picks a password (sign-up, activation, the new
+  password in a change form) and for credentials of another service, such as
+  an integration's API key or a carrier login, so the browser does not fill
+  the user's own password there. `agentero/mono`'s carrier credentials form
+  already does this.
+
+**Stored value.** The text as typed, as before. The show/hide toggle only
+changes what the input displays.
+
+**A field that picks its control at runtime.** The carrier credentials forms
+in `agentero/mono` render `isHidden ? FieldPassword : FieldText`. The same
+switch works here, `isHidden ? FormPassword : FormText`: both take the same
+field props, and an `inputProps` with `autoComplete` and without `type` fits
+both. That holds for `CarrierCredentialsFormFields`, whose values are a flat
+`Record<string, string>`, and for `AgenteroCredentialsStateFields`, whose
+values are nested, `Record<string, Record<string, string>>`: a typed form
+accepts ``name={`${state}.${name}`}`` there too.
+
+**Password inputs wired by hand.** Besides `FieldPassword`, both monos spread
+`register` into a bare `InputPassword` next to their own `Label` and error
+message: the sign-in, activation and password-change forms in `agentero/mono`,
+and the sign-up `PasswordForm` in `producerflow/mono`. Each of those becomes
+one `FormPassword`. The sign-up form shows only the required error under the
+field and lists the strength rules in a separate checklist. The checklist can
+stay as it is, or the rules move into `rules.validate` with
+`criteriaMode: 'all'` and the field lists the ones that failed.
+
+## `FieldSelect` → `FormSelect`
+
+`FormSelect` binds a `Select` the way `FormText` binds an `Input`: same field
+props, same layout, the same `required`, `invalid` and error wiring. Its
+options are children instead of an array prop.
+
+| Legacy                  | Here                        | Note                                                                         |
+| ----------------------- | --------------------------- | ---------------------------------------------------------------------------- |
+| `values`                | children                    | one `Select.Item` per option: `{label, value}` becomes `<Select.Item value>` |
+| `placeholder`           | `triggerProps.placeholder`  |                                                                              |
+| `size`                  | `triggerProps.size`         | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`           |
+| `onChange`              | `selectProps.onValueChange` | runs after react-hook-form's, with the picked value                          |
+| `defaultValue`          | `useForm`'s `defaultValues` | see below                                                                    |
+| `help`                  | `description`               | the helper text under the control                                            |
+| `description`           | `tooltip`                   | legacy passed it to the label as `info`, an info tooltip                     |
+| `getReadonlyValue`      | —                           | the read-only view belongs to dynamic forms, as for `FieldText`              |
+| `children` (sub-fields) | —                           | as for `FieldText`                                                           |
+
+**Default value.** `agentero/mono`'s legacy field picked the first option
+when the form had no value and the field had no placeholder. `FormSelect`
+never picks for the user: an empty value shows the placeholder. A call site
+that relied on the first option must put that value in `defaultValues`.
+
+**Stored value.** The picked option's `value`, a string. The legacy field
+stringified the form's value before matching it to an option, so a form
+holding a number still showed its option; here the path must hold a string
+(`FormSelectPath`), and a number in `defaultValues` must become one.
+
+**An option for "none".** Radix keeps `''` for "nothing picked", so an option
+cannot have `value=""`. The legacy field worked around it by showing that
+option's label as the placeholder. Give the placeholder that text instead,
+or use a real value for the option.
+
+**Validation on blur.** The legacy field marked itself touched as soon as its
+list opened, so a form validating on blur showed the error before the user
+picked. `FormSelect` waits until the focus leaves the select.
+
+**Inside a legacy modal.** `agentero/mono`'s legacy `Modal` is a react-aria
+dialog that hides and blocks anything portalled out of it. The legacy field
+marked its list with `data-react-aria-top-layer`; pass the same attribute in
+`contentProps` while the field renders in one of those modals:
+
+```tsx
+<FormSelect name="state" label="State" contentProps={{ 'data-react-aria-top-layer': true }}>
+	{stateOptions}
+</FormSelect>
+```
+
+## `FieldDate` → `FormDate`
+
+`FormDate` binds an `InputDate` the way `FormText` binds an `Input`: same field
+props, same layout, the same `required`, `invalid` and error wiring. Like the
+legacy field it is typed into, month, day and year, with no calendar.
+
+| Legacy                  | Here                        | Note                                                     |
+| ----------------------- | --------------------------- | -------------------------------------------------------- |
+| `size`                  | `inputProps.size`           | defaults to `md`, as the legacy date input did           |
+| `defaultValue`          | `useForm`'s `defaultValues` | as `YYYY-MM-DD`, see below                               |
+| `help`                  | `description`               | the helper text under the control                        |
+| `description`           | `tooltip`                   | legacy passed it to the label as `info`, an info tooltip |
+| `children` (sub-fields) | —                           | as for `FieldText`                                       |
+
+**Stored value.** `YYYY-MM-DD`, and `''` while the date is unfinished. The
+legacy field in `agentero/mono` stored `MM/DD/YYYY` and also read a proto
+`Date` from the form; here the path must hold a string in `YYYY-MM-DD`
+(`FormDatePath`). Convert at the form's edges: the values going into
+`defaultValues` or `reset`, and the ones `onSubmit` sends on. A value in any
+other format leaves the segments empty.
+
+**Unfinished dates.** The legacy field kept the last full date in the form
+while a segment was cleared, so a form could submit a date the field no
+longer showed. `FormDate` stores `''` as soon as a segment is empty or the
+day does not exist in that month (February 30th), so `rules.required` fails
+on it.
+
+**The year while it is typed.** The year is a date from its first digit, so
+typing `2027` stores `0002-…`, `0020-…` and `0202-…` on the way, as the legacy
+field did. A rule that compares dates should run on blur or on submit, not on
+every change.

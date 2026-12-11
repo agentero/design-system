@@ -85,7 +85,7 @@ function bundleMcpServer(): Plugin {
 			if (!fs.existsSync(path.join(manifestsSrc, 'components.json'))) {
 				console.warn(
 					'\n⚠ Skipping MCP server: storybook-static/manifests/components.json not found.' +
-						'\n  Run "yarn build-storybook" first to include the MCP server in the build.\n'
+						'\n  Run "pnpm build-storybook" first to include the MCP server in the build.\n'
 				);
 				return;
 			}
@@ -190,7 +190,16 @@ export default defineConfig({
 			: [
 					dts({
 						entryRoot: '.',
-						exclude: ['**/*.stories.ts', '**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx']
+						exclude: ['**/*.stories.ts', '**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx'],
+						// A declaration it cannot emit is only logged, and the entry ships without
+						// its index.d.ts, so consumers get `any`. Fail the build instead.
+						afterDiagnostic: diagnostics => {
+							if (diagnostics.length) {
+								throw new Error(
+									`Declaration emit reported ${diagnostics.length} error(s); see the log above.`
+								);
+							}
+						}
 					}),
 					generatePackageJson(),
 					bundleMcpServer(),

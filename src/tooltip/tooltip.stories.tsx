@@ -1,5 +1,7 @@
+import type { SubmitEvent } from 'react';
+
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from '../button';
 import { Tooltip, TooltipProvider } from './tooltip';
@@ -175,6 +177,42 @@ export const AsChild: Story = {
 		const tooltips = await body.findAllByText(/opens in a new tab/i);
 		await expect(tooltips.length).toBeGreaterThan(0);
 	}
+};
+
+const onSubmit = fn((event: SubmitEvent) => event.preventDefault());
+
+/** Without `asChild` the trigger is a `type="button"`, so a tooltip inside a form never submits it. */
+export const InsideAForm: Story = {
+	args: { asChild: false },
+	render: args => (
+		<form onSubmit={onSubmit}>
+			<Tooltip {...args} content="Rated through ITC">
+				<span className="rounded-sm border border-border-default-base-primary px-1.5 text-xs">
+					RATER
+				</span>
+			</Tooltip>
+		</form>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('button', { name: /rater/i });
+
+		await expect(trigger).toHaveAttribute('type', 'button');
+		await userEvent.click(trigger);
+		await expect(onSubmit).not.toHaveBeenCalled();
+	}
+};
+
+/** Content that wraps onto two lines puts every word that fits on the first line, so the gap on its right is narrower than the next word. */
+export const TwoLineContent: Story = {
+	args: {
+		content: 'Merged into a regional carrier network.'
+	},
+	render: args => (
+		<Tooltip {...args}>
+			<Button variant="secondary">Retired</Button>
+		</Tooltip>
+	)
 };
 
 /** Content wraps at the `32ch` max width. */
