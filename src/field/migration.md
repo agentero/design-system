@@ -25,6 +25,7 @@ wiring `useController` yourself.
 | `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`   |
 | `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
 | `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
+| `FieldCombobox`                    | `FormCombobox` from `@agentero/design-system/form-combobox` |
 | `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`         |
 | Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
 
@@ -340,6 +341,30 @@ marked its list with `data-react-aria-top-layer`; pass the same attribute in
 	{stateOptions}
 </FormSelect>
 ```
+
+## `FieldCombobox` → `FormCombobox`
+
+`FormCombobox` binds a `Combobox` the way `FormSelect` binds a `Select`: same
+field props, same layout, the same `required`, `invalid` and error wiring.
+The options stay an array, since the combobox filters them as the user types.
+
+| Legacy         | Here                        | Note                                                                       |
+| -------------- | --------------------------- | -------------------------------------------------------------------------- |
+| `options`      | `items`                     | the same `{ value, label }` objects                                        |
+| `placeholder`  | `inputProps.placeholder`    |                                                                            |
+| `size`         | `inputProps.size`           | defaults to `md`, as the legacy field did                                  |
+| —              | `inputProps.variant`        | defaults to `search`; the legacy field drew the `select` variant's chevron |
+| `defaultValue` | `useForm`'s `defaultValues` |                                                                            |
+| `help`         | `description`               | the helper text under the control                                          |
+| `label`        | `label`                     | required here: every field is labelled                                     |
+
+**Stored value.** The picked item's `value`, a string, and `''` once the
+field is cleared, by its clear button or by Escape on a closed list, as the
+legacy field stored. So no item's `value` can be `''`. A value no item holds
+leaves the input empty.
+
+**The selected row.** The legacy field drew a check icon after the picked
+option. The DS combobox draws none: the input already shows the picked label.
 
 ## `FieldDate` → `FormDate`
 
