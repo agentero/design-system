@@ -109,7 +109,9 @@ export const WithLabel: Story = {
  * @summary Focusable toggle that does not flip
  */
 export const ReadOnly: Story = {
-	render: () => <Switch id="read-only" label="Instant appointments" defaultChecked readOnly />,
+	render: () => (
+		<Switch id="instant-appointments" label="Instant appointments" defaultChecked readOnly />
+	),
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 
