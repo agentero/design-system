@@ -7122,6 +7122,147 @@
       ],
       "import": "import { Button, DropdownMenu, FileDrop, Label } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';"
     },
+    "components-filters": {
+      "id": "components-filters",
+      "name": "Filters.Root",
+      "path": "./src/filters/filters.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Modal of filters for a list page, applied together"
+        ],
+        "example": [
+          "```tsx\nimport { Filters } from '@agentero/design-system/filters';\n\ntype CarrierFilters = { states: string[]; lobs: string[]; searchText: string };\n\n<Filters.Root<CarrierFilters> filters={filters} onFiltersChange={setFilters}>\n  <Filters.MultipleCheckbox<CarrierFilters> name=\"lobs\" label=\"Line of business\" options={lobs} />\n  <Filters.MultipleCheckboxSyncSearch<CarrierFilters> name=\"states\" label=\"State\" options={states} />\n</Filters.Root>\n```"
+        ],
+        "dataAttribute": [
+          "{number} data-count - On the trigger: how many values are applied"
+        ]
+      },
+      "description": "Filters is the \"Filters\" button of a list page and the modal it opens. The\nmodal edits a draft of the page's filters; \"Apply filters\" hands the draft's\nfilters back, and the button counts what is applied in a badge.",
+      "summary": "Modal of filters for a list page, applied together",
+      "reactComponentMeta": {
+        "displayName": "Filters.Root",
+        "exportName": "Filters",
+        "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+        "description": "Filters for a list page: a \"Filters\" button that opens a modal with the\nfilters a page passes as children. The modal edits a draft of `filters`:\n\"Apply filters\" sends the whole draft to `onFiltersChange` and closes it,\n\"Clear all\" empties every filter, and closing it any other way drops the\ndraft. The button shows how many values are applied in a badge.\n\nPass the filters type as the generic, `<Filters.Root<CarrierFilters>>`, and\nthe same type to each filter, so `name` only takes the keys that fit it.",
+        "jsDocTags": {
+          "summary": [
+            "Modal of filters for a list page, applied together"
+          ],
+          "example": [
+            "```tsx\nimport { Filters } from '@agentero/design-system/filters';\n\ntype CarrierFilters = { states: string[]; lobs: string[]; searchText: string };\n\n<Filters.Root<CarrierFilters> filters={filters} onFiltersChange={setFilters}>\n  <Filters.MultipleCheckbox<CarrierFilters> name=\"lobs\" label=\"Line of business\" options={lobs} />\n  <Filters.MultipleCheckboxSyncSearch<CarrierFilters> name=\"states\" label=\"State\" options={states} />\n</Filters.Root>\n```"
+          ],
+          "dataAttribute": [
+            "{number} data-count - On the trigger: how many values are applied"
+          ]
+        },
+        "props": {
+          "filters": {
+            "name": "filters",
+            "required": true,
+            "type": {
+              "name": "Partial<CarrierFilters>"
+            },
+            "description": "The applied values. The modal starts from them each time it opens, and the\ntrigger's badge counts them. The page's own query and paging keys\n(`searchText`, `page`, `limit`…) may stay in: they are not counted, and\n\"Clear all\" keeps them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "onFiltersChange": {
+            "name": "onFiltersChange",
+            "required": true,
+            "type": {
+              "name": "(filters: Partial<CarrierFilters>) => void"
+            },
+            "description": "Receives the draft's filters when \"Apply filters\" is pressed, then the\nmodal closes. The page's query and paging keys are left out, so merge the\nvalues into the page's state instead of replacing it. \"Clear all\" empties\na `string` key to `''` and a list to `[]`, but any other key to `null`,\nwhatever its type says, as nuqs drops a `null` from the URL.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "topSlot": {
+            "name": "topSlot",
+            "required": false,
+            "type": {
+              "name": "(api: FiltersTopSlotApi<CarrierFilters>) => ReactNode"
+            },
+            "description": "Content rendered above the filters, handed the draft to read and write.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The filters: `Filters.MultipleCheckbox`, `Filters.MultipleCheckboxSyncSearch` and `Filters.Select`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-filters--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CarrierList />;",
+          "description": "A list page's filters: a checkbox filter, a searchable one for a long list\nand a select. Open the modal, pick some options and apply them.",
+          "summary": "Filters modal with checkbox, searchable and select filters"
+        },
+        {
+          "id": "components-filters--with-applied-filters",
+          "name": "With Applied Filters",
+          "snippet": "const WithAppliedFilters = () => <CarrierList isClearable initial={{ lobs: ['home', 'auto'], states: ['CA'] }} />;",
+          "description": "With values applied, the trigger counts them in a badge and the modal opens\non them. `isClearable` adds a \"Clear filter\" link under a filter."
+        },
+        {
+          "id": "components-filters--loading-options",
+          "name": "Loading Options",
+          "snippet": "const LoadingOptions = () => <CarrierList stateOptions={pendingStates} />;",
+          "description": "Options passed as a promise show rows of skeleton until it resolves."
+        },
+        {
+          "id": "components-filters--with-top-slot",
+          "name": "With Top Slot",
+          "snippet": "const WithTopSlot = () => <CarrierList topSlot={presets} />;",
+          "description": "`topSlot` renders above the filters and reads and writes the draft, here as\ntwo presets: what one sets shows in the filters at once. A preset that\nreplaces the draft calls `clearFilters` and then `setFilters`."
+        }
+      ],
+      "import": "import { Button, Filters } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
+    },
     "components-formcheckbox": {
       "id": "components-formcheckbox",
       "name": "FormCheckbox",
@@ -17011,6 +17152,12 @@
           "description": "Without `asChild` the trigger is a `type=\"button\"`, so a tooltip inside a form never submits it."
         },
         {
+          "id": "components-tooltip--two-line-content",
+          "name": "Two Line Content",
+          "snippet": "const TwoLineContent = () => <Tooltip content=\"Merged into a regional carrier network.\" side=\"top\" asChild>\n    <Button variant=\"secondary\">Retired</Button>\n</Tooltip>;",
+          "description": "Content that wraps onto two lines puts every word that fits on the first line, so the gap on its right is narrower than the next word."
+        },
+        {
           "id": "components-tooltip--long-content",
           "name": "Long Content",
           "snippet": "const LongContent = () => <Tooltip\n    content=\"This carrier requires a completed appointment before you can request quotes for this line of business.\"\n    side=\"top\"\n    asChild>\n    <Button variant=\"secondary\">Why is this disabled?</Button>\n</Tooltip>;",
@@ -17118,6 +17265,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5794
+    "durationMs": 5062
   }
 }
