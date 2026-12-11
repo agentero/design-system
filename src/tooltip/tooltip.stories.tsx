@@ -203,6 +203,18 @@ export const InsideAForm: Story = {
 	}
 };
 
+/** Content that wraps onto two lines fills the first line, so the box is as wide as its text. */
+export const TwoLineContent: Story = {
+	args: {
+		content: 'Merged into a regional carrier network.'
+	},
+	render: args => (
+		<Tooltip {...args}>
+			<Button variant="secondary">Retired</Button>
+		</Tooltip>
+	)
+};
+
 /** Content wraps at the `32ch` max width. */
 export const LongContent: Story = {
 	args: {
