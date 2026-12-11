@@ -1,10 +1,21 @@
 'use client';
 
-import { ComponentPropsWithRef, createContext, ReactNode, use, useId, useState } from 'react';
+import {
+	ComponentPropsWithRef,
+	createContext,
+	ReactNode,
+	Ref,
+	use,
+	useId,
+	useImperativeHandle,
+	useMemo,
+	useRef,
+	useState
+} from 'react';
 
 import { tv, VariantProps } from 'tailwind-variants';
 
-import { cn, mergeProps } from '../../lib';
+import { cn, mergeProps, mergeRefs } from '../../lib';
 import { Checkbox } from '../checkbox';
 import { useFieldContext } from '../field';
 
@@ -52,6 +63,9 @@ type CheckboxGroupContextValue = {
 
 const CheckboxGroupContext = createContext<CheckboxGroupContextValue | null>(null);
 
+/** What `controlRef` receives: a handle a form library can focus. */
+export type CheckboxGroupControl = { focus: () => void };
+
 export type CheckboxGroupRootProps = Omit<
 	ComponentPropsWithRef<'div'>,
 	'defaultValue' | 'onChange'
@@ -70,6 +84,12 @@ export type CheckboxGroupRootProps = Omit<
 	orientation?: CheckboxGroupVariants['orientation'];
 	/** Form field name shared by every item; each checked item submits `name=value`. */
 	name?: string;
+	/**
+	 * Receives `{ focus }`, which moves focus to the first enabled checkbox.
+	 * Pass a form library's field ref here (react-hook-form's `field.ref`) so it
+	 * can focus the group on a failed submit.
+	 */
+	controlRef?: Ref<CheckboxGroupControl>;
 };
 
 /**
@@ -84,7 +104,10 @@ export type CheckboxGroupRootProps = Omit<
  *
  * Every native `<div>` attribute is forwarded to the group except
  * `aria-invalid`, which goes to the checkboxes (`role="group"` does not
- * support it).
+ * support it). With react-hook-form, wire it through `Controller` (`value`,
+ * `onValueChange`, and `field.ref` as `controlRef`), or use `FormCheckboxGroup`.
+ * A press on an item's text or box keeps the focus in the group, so a form
+ * validating on blur does not see it left mid-pick.
  *
  * @summary Multi-select checkbox list holding its checked values as a string array
  *
@@ -110,6 +133,8 @@ export const Root = ({
 	'aria-invalid': invalidProp,
 	'aria-labelledby': labelledByProp,
 	'aria-describedby': describedByProp,
+	ref,
+	controlRef,
 	className,
 	children,
 	...props
@@ -129,6 +154,18 @@ export const Root = ({
 		{ 'aria-describedby': describedByProp }
 	)['aria-describedby'];
 
+	const rootRef = useRef<HTMLDivElement>(null);
+	const mergedRef = useMemo(() => mergeRefs(rootRef, ref), [ref]);
+
+	useImperativeHandle(
+		controlRef,
+		() => ({
+			focus: () =>
+				rootRef.current?.querySelector<HTMLElement>('[role="checkbox"]:not([disabled])')?.focus()
+		}),
+		[]
+	);
+
 	const toggle = (itemValue: string, checked: boolean) => {
 		if (readOnly) return;
 
@@ -144,6 +181,7 @@ export const Root = ({
 		<CheckboxGroupContext value={{ value, toggle, styles, name, disabled, readOnly, invalid }}>
 			<div
 				{...props}
+				ref={mergedRef}
 				// oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a <fieldset> would need a <legend>; aria-labelledby names the group
 				role="group"
 				data-slot="checkbox-group"
@@ -189,6 +227,7 @@ export const Item = ({
 }: CheckboxGroupItemProps) => {
 	const context = use(CheckboxGroupContext);
 	const generatedId = useId();
+	const checkboxRef = useRef<HTMLButtonElement>(null);
 
 	if (!context) throw new Error('CheckboxGroup.Item must be rendered inside CheckboxGroup.Root.');
 
@@ -205,9 +244,23 @@ export const Item = ({
 			data-disabled={isDisabled || undefined}
 			className={cn(styles.item(), className)}>
 			{/* The label wraps the box's slot and the gap too, so the whole row toggles. */}
-			<label htmlFor={id} data-slot="checkbox-group-item-label" className={styles.label()}>
+			{/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- it only moves the focus; the click still goes through the label */}
+			<label
+				htmlFor={id}
+				data-slot="checkbox-group-item-label"
+				className={styles.label()}
+				// A press on the item would blur the focused checkbox before its click
+				// lands, with the focus on <body> in between (Safari does not focus a
+				// clicked button at all), so a form validating on blur would see the
+				// group left. Keep the focus and move it straight to this checkbox.
+				onMouseDown={event => {
+					event.preventDefault();
+					if (event.button === 0 && !isDisabled)
+						checkboxRef.current?.focus({ focusVisible: false });
+				}}>
 				<span data-slot="checkbox-group-item-control" className={styles.control()}>
 					<Checkbox
+						ref={checkboxRef}
 						id={id}
 						name={context.name}
 						value={value}
