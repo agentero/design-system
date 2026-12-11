@@ -14,6 +14,7 @@ import {
 import { ListFilterIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
 
+import { cn } from '../../lib';
 import { Button } from '../button';
 import { CheckboxGroup } from '../checkbox-group';
 import { InputSearch } from '../input-search';
@@ -62,9 +63,9 @@ export const filtersRecipe = tv({
 		label: 'text-sm font-semibold text-text-default-base-primary',
 		options: 'w-full',
 		select: 'w-full',
-		// The legacy box. Tall enough to cut the fifth option, so the list shows it scrolls.
+		// The legacy box, as tall as in agentero/mono. It cuts the fourth option, so the list shows it scrolls.
 		searchList:
-			'h-37 w-full overflow-y-auto rounded-md border border-border-default-neutral-primary p-2',
+			'h-33 w-full overflow-y-auto rounded-md border border-border-default-neutral-primary p-2',
 		empty: 'text-sm text-text-default-base-secondary',
 		loading: 'flex w-full flex-col gap-2',
 		loadingRow: 'flex h-6 items-center gap-3',
@@ -119,7 +120,10 @@ const countValue = (value: unknown) => {
 	return value === true || typeof value === 'number' ? 1 : 0;
 };
 
-/** Every checked option counts once; a range, a `true`, a number or a text count once each. */
+/**
+ * Every checked option counts once; a range, a `true`, a number or a text count once each. Exported
+ * for the tests only: the package does not expose it.
+ */
 export const countFilters = (filters: object) =>
 	Object.entries(filters).reduce(
 		(count, [key, value]) => (pageKeys.has(key) ? count : count + countValue(value)),
@@ -246,7 +250,12 @@ export const Root = <Search extends object>({
 					Filters
 				</Button>
 			</Modal.Trigger>
-			<Modal.Content className={styles.content()}>
+			<Modal.Content
+				className={styles.content()}
+				onEscapeKeyDown={event => {
+					// An Escape in a search field with text empties it first; the next one closes the modal.
+					if (isFilledSearch(event.target)) event.preventDefault();
+				}}>
 				<Modal.Title className={styles.title()}>Filters</Modal.Title>
 				{/* Inside the content, so the draft starts over from `filters` each time it opens. */}
 				<Draft
@@ -264,6 +273,9 @@ export const Root = <Search extends object>({
 };
 Root.displayName = 'Filters.Root';
 
+const isFilledSearch = (target: EventTarget | null) =>
+	target instanceof HTMLInputElement && target.type === 'search' && target.value !== '';
+
 const Draft = <Search extends object>({
 	filters,
 	topSlot,
@@ -272,7 +284,14 @@ const Draft = <Search extends object>({
 }: Pick<FiltersRootProps<Search>, 'filters' | 'topSlot' | 'children'> & {
 	onApply: (filters: Partial<Search>) => void;
 }) => {
-	const [draft, setDraft] = useState(filters);
+	const [draft, setDraftState] = useState(filters);
+	// The latest draft, ahead of the render it schedules, so a `topSlot` that calls `clearFilters` and
+	// then `getFilters` in one handler reads the cleared values.
+	const latest = useRef(filters);
+	const setDraft = (update: (current: Partial<Search>) => Partial<Search>) => {
+		latest.current = update(latest.current);
+		setDraftState(latest.current);
+	};
 	const clearAll = () => setDraft(current => clearValues(current));
 	const pending = countFilters(draft);
 
@@ -292,8 +311,9 @@ const Draft = <Search extends object>({
 					onApply(withoutPageKeys(draft));
 				}}>
 				<Modal.Body data-slot="filters-body" className={styles.body()}>
+					{/* oxlint-disable-next-line react/refs -- the topSlot reads the ref in its handlers, not while rendering */}
 					{topSlot?.({
-						getFilters: () => draft,
+						getFilters: () => latest.current,
 						setFilters: values => setDraft(current => ({ ...current, ...values })),
 						clearFilters: clearAll
 					})}
@@ -363,7 +383,7 @@ const OptionsSkeleton = ({ rows }: { rows: number }) => (
 				<span className={styles.loadingControl()}>
 					<Skeleton className="size-4" />
 				</span>
-				<Skeleton className={`h-4 ${width}`} />
+				<Skeleton className={cn('h-4', width)} />
 			</div>
 		))}
 	</div>
@@ -496,10 +516,14 @@ export const MultipleCheckboxSyncSearch = <Search extends object>({
 			<InputSearch
 				aria-label={`Search ${label}`}
 				clearLabel={`Clear ${label} search`}
+				size="sm"
 				value={query}
 				onChange={event => {
 					setQuery(event.target.value);
 					listRef.current?.scrollTo(0, 0);
+				}}
+				onKeyDown={event => {
+					if (event.key === 'Escape') setQuery('');
 				}}
 				className="w-full"
 			/>

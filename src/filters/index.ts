@@ -1,6 +1,6 @@
 import { MultipleCheckbox, MultipleCheckboxSyncSearch, Root, Select } from './filters';
 
-export { countFilters, filtersRecipe } from './filters';
+export { filtersRecipe } from './filters';
 
 export type {
 	FiltersArrayKey,

@@ -72,11 +72,13 @@ const CarrierList = ({
 	initial = { lobs: [], states: [] },
 	isClearable,
 	stateOptions = states,
+	onSearch,
 	topSlot
 }: {
 	initial?: Partial<CarrierFilters>;
 	isClearable?: boolean;
 	stateOptions?: FiltersOption[] | Promise<FiltersOption[]>;
+	onSearch?: (query: string) => FiltersOption[];
 	topSlot?: FiltersRootProps<CarrierFilters>['topSlot'];
 }) => {
 	const [filters, setFilters] = useState(initial);
@@ -100,6 +102,7 @@ const CarrierList = ({
 					name="states"
 					label="State"
 					options={stateOptions}
+					onSearch={onSearch}
 				/>
 				<Filters.Select<CarrierFilters>
 					name="requested"
@@ -339,6 +342,56 @@ export const FailsToLoadTheOptions: Story = {
 	}
 };
 
+/**
+ * `onSearch` replaces the label match: here a state is found by its code, which
+ * no label contains.
+ */
+export const SearchesWithOnSearch: Story = {
+	tags: testOnly,
+	render: () => (
+		<CarrierList
+			onSearch={query =>
+				states.filter(state => String(state.value).toLowerCase() === query.toLowerCase())
+			}
+		/>
+	),
+	play: async ({ canvasElement }) => {
+		const dialog = await openFilters(canvasElement);
+		await userEvent.type(dialog.getByRole('searchbox', { name: 'Search State' }), 'nv');
+		await expect(dialog.getByRole('checkbox', { name: 'Nevada' })).toBeInTheDocument();
+		await expect(dialog.queryByRole('checkbox', { name: 'Arizona' })).not.toBeInTheDocument();
+	}
+};
+
+/**
+ * Escape in a search field with text empties it and keeps the modal and its
+ * draft; the next Escape closes the modal.
+ */
+export const EscapeEmptiesTheSearchFirst: Story = {
+	tags: testOnly,
+	render: () => <CarrierList />,
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		const dialog = await openFilters(canvasElement);
+		await userEvent.click(dialog.getByRole('checkbox', { name: 'Home' }));
+		const search = dialog.getByRole('searchbox', { name: 'Search State' });
+		await userEvent.type(search, 'ca');
+
+		await userEvent.keyboard('{Escape}');
+		await expect(search).toHaveValue('');
+		// The modal stays mounted while it animates out, so its state is what says it is still open.
+		await expect(screen.getByRole('dialog', { name: 'Filters' })).toHaveAttribute(
+			'data-state',
+			'open'
+		);
+		await expect(dialog.getByRole('checkbox', { name: 'Home' })).toBeChecked();
+
+		await userEvent.keyboard('{Escape}');
+		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+		await expect(onFiltersChange).not.toHaveBeenCalled();
+	}
+};
+
 /** What the `topSlot` sets or clears lands in the draft, and "Apply filters" sends it. */
 export const TopSlotEditsTheDraft: Story = {
 	tags: testOnly,
@@ -358,6 +411,38 @@ export const TopSlotEditsTheDraft: Story = {
 
 		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (1)' }));
 		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: ['auto'], states: [] });
+	}
+};
+
+const keepWashington: FiltersRootProps<CarrierFilters>['topSlot'] = api => (
+	<Button
+		type="button"
+		variant="secondary"
+		size="sm"
+		onClick={() => {
+			api.clearFilters();
+			api.setFilters({ ...api.getFilters(), states: ['WA'] });
+		}}>
+		Only Washington
+	</Button>
+);
+
+/** `getFilters` reads the draft as the handler left it, so a `clearFilters` just before is already in. */
+export const TopSlotReadsTheLatestDraft: Story = {
+	tags: testOnly,
+	render: () => (
+		<CarrierList topSlot={keepWashington} initial={{ lobs: ['auto'], states: ['CA'] }} />
+	),
+	play: async ({ canvasElement }) => {
+		onFiltersChange.mockClear();
+		const dialog = await openFilters(canvasElement);
+		await userEvent.click(dialog.getByRole('button', { name: 'Only Washington' }));
+		await expect(dialog.getByRole('checkbox', { name: 'Auto' })).not.toBeChecked();
+		await expect(dialog.getByRole('checkbox', { name: 'California' })).not.toBeChecked();
+		await expect(dialog.getByRole('checkbox', { name: 'Washington' })).toBeChecked();
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (1)' }));
+		await expect(onFiltersChange).toHaveBeenCalledWith({ lobs: [], states: ['WA'] });
 	}
 };
 
@@ -453,5 +538,41 @@ export const NumberValues: Story = {
 		await userEvent.click(dialog.getByRole('checkbox', { name: 'Terminated' }));
 		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (2)' }));
 		await expect(onProducerFiltersChange).toHaveBeenCalledWith({ statuses: [1, 3] });
+	}
+};
+
+type PeriodFilters = { requested: string };
+
+const onPeriodFiltersChange = fn();
+
+/**
+ * Without `emptyOption`, an empty select shows its `placeholder`, and only
+ * "Clear filter" (`isClearable`) or "Clear all" empty it again.
+ */
+export const ClearsASelect: Story = {
+	tags: testOnly,
+	render: () => (
+		<Filters.Root<PeriodFilters>
+			filters={{ requested: '7' }}
+			onFiltersChange={onPeriodFiltersChange}>
+			<Filters.Select<PeriodFilters>
+				name="requested"
+				label="Requested"
+				options={periods}
+				placeholder="Pick a period"
+				isClearable
+			/>
+		</Filters.Root>
+	),
+	play: async ({ canvasElement }) => {
+		onPeriodFiltersChange.mockClear();
+		const dialog = await openFilters(canvasElement);
+		const requested = dialog.getByRole('combobox', { name: 'Requested' });
+		await expect(requested).toHaveTextContent('Last 7 days');
+
+		await userEvent.click(dialog.getByRole('button', { name: 'Clear filter' }));
+		await expect(requested).toHaveTextContent('Pick a period');
+		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters' }));
+		await expect(onPeriodFiltersChange).toHaveBeenCalledWith({ requested: '' });
 	}
 };

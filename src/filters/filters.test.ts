@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { type FiltersArrayKey, type FiltersStringKey, countFilters } from './index';
+import { countFilters } from './filters';
+import type { FiltersArrayKey, FiltersStringKey } from './index';
 
 type CarrierFilters = {
 	lobs: string[];
