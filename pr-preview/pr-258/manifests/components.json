@@ -2460,7 +2460,7 @@
         "displayName": "CheckboxGroup.Root",
         "exportName": "CheckboxGroup",
         "filePath": "/home/runner/work/design-system/design-system/src/checkbox-group/index.ts",
-        "description": "Multi-select list of checkboxes that holds its checked values as a\n`string[]`. Renders `role=\"group\"`: name it with `aria-labelledby` or\n`aria-label`, or put it inside a `Field.Root`, which names, describes,\ninvalidates, disables and makes it read-only (the group's own props win).\n\nNot for options inside a `Command` or `Combobox` list, where a focusable\ncheckbox would nest inside the option: use the Combobox's multiple\nselection. There is no `required`: \"at least one\" belongs to the form layer.\n\nEvery native `<div>` attribute is forwarded to the group except\n`aria-invalid`, which goes to the checkboxes (`role=\"group\"` does not\nsupport it). With react-hook-form, wire it through `Controller` (`value`,\n`onValueChange`, and `field.ref` as `controlRef`), or use `FormCheckboxGroup`.\nA press on an item's text or box keeps the focus in the group, so a form\nvalidating on blur does not see it left mid-pick.",
+        "description": "Multi-select list of checkboxes that holds its checked values as a\n`string[]`. Renders `role=\"group\"`: name it with `aria-labelledby` or\n`aria-label`, or put it inside a `Field.Root`, which names, describes,\ninvalidates, disables and makes it read-only (the group's own props win).\n\nNot for options inside a `Command` or `Combobox` list, where a focusable\ncheckbox would nest inside the option: use the Combobox's multiple\nselection. There is no `required`: \"at least one\" belongs to the form layer.\n\nEvery native `<div>` attribute is forwarded to the group except\n`aria-invalid`, which goes to the checkboxes (`role=\"group\"` does not\nsupport it). With react-hook-form, wire it through `Controller` (`value`,\n`onValueChange`, `field.ref` as `controlRef`, and an `onBlur` that calls\n`field.onBlur` only when the focus leaves the group, as the `WithReactHookForm`\nstory does), or use `FormCheckboxGroup`.\nA press on an item's text or box keeps the focus in the group, so a form\nvalidating on blur does not see it left mid-pick.",
         "jsDocTags": {
           "summary": [
             "Multi-select checkbox list holding its checked values as a string array"
@@ -2740,9 +2740,16 @@
           "snippet": "const InsideFieldOverridden = () => <Field.Root disabled>\n    <Field.Content>\n        <Field.Label>Lines of business</Field.Label>\n        <Field.Description>The lines this agency writes.</Field.Description>\n    </Field.Content>\n    <p id=\"lobs-note\">Ask the principal before changing them.</p>\n    <CheckboxGroup.Root\n        aria-label=\"Lines written\"\n        defaultValue={['home']}\n        aria-describedby=\"lobs-note\"\n        disabled={false}>\n        {LOBS.map(({ value, label }) => (\n            <CheckboxGroup.Item key={value} value={value}>\n                {label}\n            </CheckboxGroup.Item>\n        ))}\n    </CheckboxGroup.Root>\n</Field.Root>;",
           "description": "`aria-label` and `disabled={false}` on the group win over the field. Its own\n`aria-describedby` joins the field's messages instead of replacing them.",
           "summary": "Own props override the Field wiring"
+        },
+        {
+          "id": "components-checkboxgroup--with-react-hook-form",
+          "name": "With React Hook Form",
+          "snippet": "const WithReactHookForm = () => {\n    const { control, handleSubmit } = useForm<{ lobs: string[] }>({\n        mode: 'onBlur',\n        defaultValues: { lobs: [] }\n    });\n    const [submitted, setSubmitted] = useState<string | null>(null);\n\n    return (\n        <form\n            className=\"flex flex-col items-start gap-6\"\n            onSubmit={handleSubmit(data => setSubmitted(data.lobs.join(', ')))}>\n            <Controller\n                name=\"lobs\"\n                control={control}\n                rules={{ validate: lobs => lobs.length > 0 || 'Select at least one line of business' }}\n                render={({ field, fieldState }) => (\n                    <Field.Root invalid={fieldState.invalid} required>\n                        <Field.Label>Lines of business</Field.Label>\n                        <CheckboxGroup.Root\n                            controlRef={field.ref}\n                            value={field.value}\n                            onValueChange={field.onChange}\n                            onBlur={event => {\n                                if (event.currentTarget.contains(event.relatedTarget)) return;\n                                field.onBlur();\n                            }}>\n                            {LOBS.map(({ value, label }) => (\n                                <CheckboxGroup.Item key={value} value={value}>\n                                    {label}\n                                </CheckboxGroup.Item>\n                            ))}\n                        </CheckboxGroup.Root>\n                        <Field.Error errors={[fieldState.error]} />\n                    </Field.Root>\n                )}\n            />\n            <Button type=\"submit\">Submit</Button>\n            {submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n        </form>\n    );\n};",
+          "description": "Wired to react-hook-form through `Controller`. Tab moves the focus from one\ncheckbox to the next, so a plain `onBlur={field.onBlur}` would validate on\nevery step: report the blur only when the focus leaves the group, as\n`FormCheckboxGroup` does.",
+          "summary": "react-hook-form wiring that validates when the focus leaves the group"
         }
       ],
-      "import": "import { CheckboxGroup, Field } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
+      "import": "import { Button, CheckboxGroup, Field } from '@agentero/design-system';\nimport { Controller } from 'react-hook-form';\nimport { fn } from 'storybook/test';"
     },
     "components-checkbox": {
       "id": "components-checkbox",
@@ -3056,14 +3063,14 @@
         {
           "id": "components-checkbox--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = () => {\n    const [accepted, setAccepted] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Checkbox\n                id=\"controlled\"\n                checked={accepted}\n                onCheckedChange={value => setAccepted(value === true)}\n            />\n            <Label htmlFor=\"controlled\">Auto-renew policy {accepted ? '(on)' : '(off)'}</Label>\n        </div>\n    );\n};",
+          "snippet": "const Controlled = () => {\n    const [accepted, setAccepted] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Checkbox\n                id=\"auto-renew\"\n                checked={accepted}\n                onCheckedChange={value => setAccepted(value === true)}\n            />\n            <Label htmlFor=\"auto-renew\">Auto-renew policy {accepted ? '(on)' : '(off)'}</Label>\n        </div>\n    );\n};",
           "description": "",
           "summary": "Controlled checkbox driven by component state"
         },
         {
           "id": "components-checkbox--select-all",
           "name": "Select All",
-          "snippet": "const SelectAll = () => {\n    const carriers = ['Openly', 'Lemonade', 'Bamboo'];\n    const [selected, setSelected] = useState<string[]>(['Openly']);\n    const allSelected = selected.length === carriers.length;\n\n    return (\n        <div className=\"flex flex-col gap-3\">\n            <div className=\"flex items-center gap-2\">\n                <Checkbox\n                    id=\"select-all\"\n                    checked={allSelected ? true : selected.length > 0 ? 'indeterminate' : false}\n                    onCheckedChange={value => setSelected(value === true ? carriers : [])}\n                />\n                <Label htmlFor=\"select-all\">Select all carriers</Label>\n            </div>\n            <div className=\"ms-6 flex flex-col gap-2\">\n                {carriers.map(carrier => (\n                    <div key={carrier} className=\"flex items-center gap-2\">\n                        <Checkbox\n                            id={carrier}\n                            checked={selected.includes(carrier)}\n                            onCheckedChange={value =>\n                                setSelected(prev =>\n                                    value === true ? [...prev, carrier] : prev.filter(name => name !== carrier)\n                                )\n                            }\n                        />\n                        <Label htmlFor={carrier}>{carrier}</Label>\n                    </div>\n                ))}\n            </div>\n        </div>\n    );\n};",
+          "snippet": "const SelectAll = () => {\n    const carriers = ['Openly', 'Lemonade', 'Bamboo'];\n    const [selected, setSelected] = useState<string[]>(['Openly']);\n    const allSelected = selected.length === carriers.length;\n\n    return (\n        <div className=\"flex flex-col gap-3\">\n            <div className=\"flex items-center gap-2\">\n                <Checkbox\n                    id=\"all-carriers\"\n                    checked={allSelected ? true : selected.length > 0 ? 'indeterminate' : false}\n                    onCheckedChange={value => setSelected(value === true ? carriers : [])}\n                />\n                <Label htmlFor=\"all-carriers\">Select all carriers</Label>\n            </div>\n            <div className=\"ms-6 flex flex-col gap-2\">\n                {carriers.map(carrier => (\n                    <div key={carrier} className=\"flex items-center gap-2\">\n                        <Checkbox\n                            id={carrier}\n                            checked={selected.includes(carrier)}\n                            onCheckedChange={value =>\n                                setSelected(prev =>\n                                    value === true ? [...prev, carrier] : prev.filter(name => name !== carrier)\n                                )\n                            }\n                        />\n                        <Label htmlFor={carrier}>{carrier}</Label>\n                    </div>\n                ))}\n            </div>\n        </div>\n    );\n};",
           "description": "",
           "summary": "Parent select-all checkbox governing a group"
         },
@@ -7140,6 +7147,542 @@
         }
       ],
       "import": "import { Button, DropdownMenu, FileDrop, Label } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';"
+    },
+    "components-filters": {
+      "id": "components-filters",
+      "name": "Filters.Root",
+      "path": "./src/filters/filters.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Modal of filters for a list page, applied together"
+        ],
+        "example": [
+          "```tsx\nimport { Filters } from '@agentero/design-system/filters';\n\ntype CarrierFilters = { states: string[]; lobs: string[]; searchText: string };\n\n<Filters.Root<CarrierFilters> filters={filters} onFiltersChange={setFilters}>\n  <Filters.MultipleCheckbox<CarrierFilters> name=\"lobs\" label=\"Line of business\" options={lobs} />\n  <Filters.MultipleCheckboxSyncSearch<CarrierFilters> name=\"states\" label=\"State\" options={states} />\n</Filters.Root>\n```"
+        ],
+        "dataAttribute": [
+          "{number} data-count - On the trigger: how many values are applied"
+        ]
+      },
+      "description": "Filters is the \"Filters\" button of a list page and the modal it opens. The\nmodal edits a draft of the page's filters; \"Apply filters\" hands the draft's\nfilters back, and the button counts what is applied in a badge.",
+      "summary": "Modal of filters for a list page, applied together",
+      "reactComponentMeta": {
+        "displayName": "Filters.Root",
+        "exportName": "Filters",
+        "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+        "description": "Filters for a list page: a \"Filters\" button that opens a modal with the\nfilters a page passes as children. The modal edits a draft of `filters`:\n\"Apply filters\" sends the whole draft to `onFiltersChange` and closes it,\n\"Clear all\" empties every filter, and closing it any other way drops the\ndraft. The button shows how many values are applied in a badge.\n\nPass the filters type as the generic, `<Filters.Root<CarrierFilters>>`, and\nthe same type to each filter, so `name` only takes the keys that fit it.",
+        "jsDocTags": {
+          "summary": [
+            "Modal of filters for a list page, applied together"
+          ],
+          "example": [
+            "```tsx\nimport { Filters } from '@agentero/design-system/filters';\n\ntype CarrierFilters = { states: string[]; lobs: string[]; searchText: string };\n\n<Filters.Root<CarrierFilters> filters={filters} onFiltersChange={setFilters}>\n  <Filters.MultipleCheckbox<CarrierFilters> name=\"lobs\" label=\"Line of business\" options={lobs} />\n  <Filters.MultipleCheckboxSyncSearch<CarrierFilters> name=\"states\" label=\"State\" options={states} />\n</Filters.Root>\n```"
+          ],
+          "dataAttribute": [
+            "{number} data-count - On the trigger: how many values are applied"
+          ]
+        },
+        "props": {
+          "filters": {
+            "name": "filters",
+            "required": true,
+            "type": {
+              "name": "Partial<CarrierFilters>"
+            },
+            "description": "The applied values. The modal starts from them each time it opens, and the\ntrigger's badge counts them. The page's own query and paging keys\n(`searchText`, `page`, `limit`…) may stay in: they are not counted, and\n\"Clear all\" keeps them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "onFiltersChange": {
+            "name": "onFiltersChange",
+            "required": true,
+            "type": {
+              "name": "(filters: Partial<CarrierFilters>) => void"
+            },
+            "description": "Receives the draft's filters when \"Apply filters\" is pressed, then the\nmodal closes. The page's query and paging keys are left out, so merge the\nvalues into the page's state instead of replacing it. \"Clear all\" empties\na `string` key to `''` and a list to `[]`, but any other key to `null`,\nwhatever its type says, as nuqs drops a `null` from the URL.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "topSlot": {
+            "name": "topSlot",
+            "required": false,
+            "type": {
+              "name": "(api: FiltersTopSlotApi<CarrierFilters>) => ReactNode"
+            },
+            "description": "Content rendered above the filters, handed the draft to read and write.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The filters: `Filters.MultipleCheckbox`, `Filters.MultipleCheckboxSyncSearch` and `Filters.Select`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Filters.MultipleCheckbox": {
+          "name": "Filters.MultipleCheckbox",
+          "path": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+          "description": "One filter of a `Filters.Root`: a heading and a checkbox per option, editing\na `string[]` or `number[]` key of the filters. Each checked option counts once in the\ntrigger's badge.",
+          "summary": "Checkbox filter editing a string array key",
+          "import": "import { Filters } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Checkbox filter editing a string array key"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Filters.MultipleCheckbox",
+            "exportName": "Filters",
+            "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+            "description": "One filter of a `Filters.Root`: a heading and a checkbox per option, editing\na `string[]` or `number[]` key of the filters. Each checked option counts once in the\ntrigger's badge.",
+            "jsDocTags": {
+              "summary": [
+                "Checkbox filter editing a string array key"
+              ]
+            },
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"lobs\" | \"states\"",
+                  "value": [
+                    {
+                      "value": "\"lobs\""
+                    },
+                    {
+                      "value": "\"states\""
+                    }
+                  ]
+                },
+                "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Heading of the filter, and the name of its checkbox group.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "options": {
+                "name": "options",
+                "required": true,
+                "type": {
+                  "name": "FiltersOption[] | Promise<FiltersOption[]>"
+                },
+                "description": "The options, or a promise of them: the filter shows a skeleton until it\nresolves, and a line saying the options could not be loaded if it rejects.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "isClearable": {
+                "name": "isClearable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Adds a \"Clear filter\" link under the options. Defaults to `false`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "Filters.MultipleCheckboxSyncSearch": {
+          "name": "Filters.MultipleCheckboxSyncSearch",
+          "path": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+          "description": "`Filters.MultipleCheckbox` for a long list: a search field above the\noptions, which scroll in a fixed height. The search narrows what is shown\nonly; an option checked and then searched out of view stays checked.",
+          "summary": "Checkbox filter with a search field, for long lists",
+          "import": "import { Filters } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Checkbox filter with a search field, for long lists"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Filters.MultipleCheckboxSyncSearch",
+            "exportName": "Filters",
+            "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+            "description": "`Filters.MultipleCheckbox` for a long list: a search field above the\noptions, which scroll in a fixed height. The search narrows what is shown\nonly; an option checked and then searched out of view stays checked.",
+            "jsDocTags": {
+              "summary": [
+                "Checkbox filter with a search field, for long lists"
+              ]
+            },
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"lobs\" | \"states\"",
+                  "value": [
+                    {
+                      "value": "\"lobs\""
+                    },
+                    {
+                      "value": "\"states\""
+                    }
+                  ]
+                },
+                "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Heading of the filter, and the name of its checkbox group.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "options": {
+                "name": "options",
+                "required": true,
+                "type": {
+                  "name": "FiltersOption[] | Promise<FiltersOption[]>"
+                },
+                "description": "The options, or a promise of them: the filter shows a skeleton until it\nresolves, and a line saying the options could not be loaded if it rejects.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "isClearable": {
+                "name": "isClearable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Adds a \"Clear filter\" link under the options. Defaults to `false`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "onSearch": {
+                "name": "onSearch",
+                "required": false,
+                "type": {
+                  "name": "(query: string) => FiltersOption[]"
+                },
+                "description": "Returns the options to show for the text typed. Defaults to the options\nwhose label contains it, case ignored.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxSyncSearchProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "Filters.Select": {
+          "name": "Filters.Select",
+          "path": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+          "description": "One filter of a `Filters.Root` picking a single option: a heading and a\nselect, editing a `string` key of the filters. Emptied, the key is `''`.\nA picked option counts once in the trigger's badge.",
+          "summary": "Select filter editing a string key",
+          "import": "import { Filters } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Select filter editing a string key"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Filters.Select",
+            "exportName": "Filters",
+            "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+            "description": "One filter of a `Filters.Root` picking a single option: a heading and a\nselect, editing a `string` key of the filters. Emptied, the key is `''`.\nA picked option counts once in the trigger's badge.",
+            "jsDocTags": {
+              "summary": [
+                "Select filter editing a string key"
+              ]
+            },
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"requested\" | \"searchText\"",
+                  "value": [
+                    {
+                      "value": "\"requested\""
+                    },
+                    {
+                      "value": "\"searchText\""
+                    }
+                  ]
+                },
+                "description": "The key of the filters it edits, one holding a `string`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Heading of the filter, and the name of its select.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "options": {
+                "name": "options",
+                "required": true,
+                "type": {
+                  "name": "FiltersOption[]"
+                },
+                "description": "The options. A `value` cannot be `''`: an empty filter is `emptyOption` or the placeholder.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "emptyOption": {
+                "name": "emptyOption",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Label of a first option that empties the filter, such as \"All carriers\".\nWithout it, an empty filter shows `placeholder` and only \"Clear filter\" or\n\"Clear all\" empty it.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "placeholder": {
+                "name": "placeholder",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Shown while the filter is empty and there is no `emptyOption`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "isClearable": {
+                "name": "isClearable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Adds a \"Clear filter\" link under the select. Defaults to `false`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-filters--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CarrierList />;",
+          "description": "A list page's filters: a checkbox filter, a searchable one for a long list\nand a select. Open the modal, pick some options and apply them.",
+          "summary": "Filters modal with checkbox, searchable and select filters"
+        },
+        {
+          "id": "components-filters--with-applied-filters",
+          "name": "With Applied Filters",
+          "snippet": "const WithAppliedFilters = () => <CarrierList isClearable initial={{ lobs: ['home', 'auto'], states: ['CA'] }} />;",
+          "description": "With values applied, the trigger counts them in a badge and the modal opens\non them. `isClearable` adds a \"Clear filter\" link under a filter."
+        },
+        {
+          "id": "components-filters--loading-options",
+          "name": "Loading Options",
+          "snippet": "const LoadingOptions = () => <CarrierList stateOptions={pendingStates} />;",
+          "description": "Options passed as a promise show rows of skeleton until it resolves."
+        },
+        {
+          "id": "components-filters--with-top-slot",
+          "name": "With Top Slot",
+          "snippet": "const WithTopSlot = () => <CarrierList topSlot={presets} />;",
+          "description": "`topSlot` renders above the filters and reads and writes the draft, here as\ntwo presets: what one sets shows in the filters at once. A preset that\nreplaces the draft calls `clearFilters` and then `setFilters`."
+        }
+      ],
+      "import": "import { Button, Filters } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
     },
     "components-formcheckboxgroup": {
       "id": "components-formcheckboxgroup",
@@ -15990,19 +16533,19 @@
         {
           "id": "components-switch--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = () => {\n    const [enabled, setEnabled] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Switch id=\"controlled\" checked={enabled} onCheckedChange={setEnabled} />\n            <label htmlFor=\"controlled\" className=\"text-sm text-text-default-base-primary\">\n                Notifications {enabled ? 'on' : 'off'}\n            </label>\n        </div>\n    );\n};",
+          "snippet": "const Controlled = () => {\n    const [enabled, setEnabled] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Switch id=\"notifications\" checked={enabled} onCheckedChange={setEnabled} />\n            <label htmlFor=\"notifications\" className=\"text-sm text-text-default-base-primary\">\n                Notifications {enabled ? 'on' : 'off'}\n            </label>\n        </div>\n    );\n};",
           "description": "Controlled switch wired to component state via `checked` + `onCheckedChange`."
         },
         {
           "id": "components-switch--with-label",
           "name": "With Label",
-          "snippet": "const WithLabel = () => (\n    <div className=\"flex items-center gap-6\">\n        <Switch id=\"with-label\" label=\"Email\" defaultChecked />\n        <Switch id=\"with-label-reverse\" label=\"SMS\" reverse />\n    </div>\n);",
+          "snippet": "const WithLabel = () => (\n    <div className=\"flex items-center gap-6\">\n        <Switch id=\"email-alerts\" label=\"Email\" defaultChecked />\n        <Switch id=\"sms-alerts\" label=\"SMS\" reverse />\n    </div>\n);",
           "description": "The built-in `label` prop renders an associated text label beside the toggle\n(wired via `htmlFor`/`id`); `reverse` places the label before the toggle."
         },
         {
           "id": "components-switch--read-only",
           "name": "Read Only",
-          "snippet": "const ReadOnly = () => <Switch id=\"read-only\" label=\"Instant appointments\" defaultChecked readOnly />;",
+          "snippet": "const ReadOnly = () => (\n    <Switch id=\"instant-appointments\" label=\"Instant appointments\" defaultChecked readOnly />\n);",
           "description": "`readOnly` keeps the toggle focusable and announced as read-only, but\nneither a click nor a key flips it. Use it to show a setting the viewer\ncannot change; `disabled` takes it out of the tab order instead.",
           "summary": "Focusable toggle that does not flip"
         },
@@ -17684,6 +18227,12 @@
           "description": "Without `asChild` the trigger is a `type=\"button\"`, so a tooltip inside a form never submits it."
         },
         {
+          "id": "components-tooltip--two-line-content",
+          "name": "Two Line Content",
+          "snippet": "const TwoLineContent = () => <Tooltip content=\"Merged into a regional carrier network.\" side=\"top\" asChild>\n    <Button variant=\"secondary\">Retired</Button>\n</Tooltip>;",
+          "description": "Content that wraps onto two lines puts every word that fits on the first line, so the gap on its right is narrower than the next word."
+        },
+        {
           "id": "components-tooltip--long-content",
           "name": "Long Content",
           "snippet": "const LongContent = () => <Tooltip\n    content=\"This carrier requires a completed appointment before you can request quotes for this line of business.\"\n    side=\"top\"\n    asChild>\n    <Button variant=\"secondary\">Why is this disabled?</Button>\n</Tooltip>;",
@@ -17791,6 +18340,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5307
+    "durationMs": 5843
   }
 }
