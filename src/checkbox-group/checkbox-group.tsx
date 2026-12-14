@@ -105,7 +105,9 @@ export type CheckboxGroupRootProps = Omit<
  * Every native `<div>` attribute is forwarded to the group except
  * `aria-invalid`, which goes to the checkboxes (`role="group"` does not
  * support it). With react-hook-form, wire it through `Controller` (`value`,
- * `onValueChange`, and `field.ref` as `controlRef`), or use `FormCheckboxGroup`.
+ * `onValueChange`, `field.ref` as `controlRef`, and an `onBlur` that calls
+ * `field.onBlur` only when the focus leaves the group, as the `WithReactHookForm`
+ * story does), or use `FormCheckboxGroup`.
  * A press on an item's text or box keeps the focus in the group, so a form
  * validating on blur does not see it left mid-pick.
  *
