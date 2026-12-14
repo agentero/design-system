@@ -9,7 +9,7 @@ export const tooltipRecipe = tv({
 	base: [
 		'z-(--z-index-tooltip) max-w-[32ch] px-3 py-2',
 		'rounded-sm border border-border-default-base-primary bg-bg-default-base-primary shadow-sm',
-		'text-xs text-pretty text-text-default-base-secondary select-none'
+		'text-xs text-text-default-base-secondary select-none'
 	]
 });
 
