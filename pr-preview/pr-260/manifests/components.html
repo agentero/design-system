@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">61 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/61 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/502 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/502 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">64 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/64 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/514 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/514 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>6.1s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3778,11 +3778,11 @@ or Space leaves it as it was, and it does not darken on hover.</div>
     return (
         &lt;div className=&quot;flex items-center gap-2&quot;&gt;
             &lt;Checkbox
-                id=&quot;controlled&quot;
+                id=&quot;auto-renew&quot;
                 checked={accepted}
                 onCheckedChange={value =&gt; setAccepted(value === true)}
             /&gt;
-            &lt;Label htmlFor=&quot;controlled&quot;&gt;Auto-renew policy {accepted ? &#39;(on)&#39; : &#39;(off)&#39;}&lt;/Label&gt;
+            &lt;Label htmlFor=&quot;auto-renew&quot;&gt;Auto-renew policy {accepted ? &#39;(on)&#39; : &#39;(off)&#39;}&lt;/Label&gt;
         &lt;/div&gt;
     );
 };</code></pre>
@@ -3804,11 +3804,11 @@ or Space leaves it as it was, and it does not darken on hover.</div>
         &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
             &lt;div className=&quot;flex items-center gap-2&quot;&gt;
                 &lt;Checkbox
-                    id=&quot;select-all&quot;
+                    id=&quot;all-carriers&quot;
                     checked={allSelected ? true : selected.length &gt; 0 ? &#39;indeterminate&#39; : false}
                     onCheckedChange={value =&gt; setSelected(value === true ? carriers : [])}
                 /&gt;
-                &lt;Label htmlFor=&quot;select-all&quot;&gt;Select all carriers&lt;/Label&gt;
+                &lt;Label htmlFor=&quot;all-carriers&quot;&gt;Select all carriers&lt;/Label&gt;
             &lt;/div&gt;
             &lt;div className=&quot;ms-6 flex flex-col gap-2&quot;&gt;
                 {carriers.map(carrier =&gt; (
@@ -3896,9 +3896,9 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CheckboxGroup.Root</h2>
       <div class="badges">
-        <label for="c-7-components-checkboxgroup-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-7-components-checkboxgroup-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-7-components-checkboxgroup-stories" class="badge ok as-toggle">14 stories</label>
+        <label for="c-7-components-checkboxgroup-stories" class="badge ok as-toggle">15 stories</label>
         
         
       </div>
@@ -3929,11 +3929,18 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: src/checkbox-group/index.ts::CheckboxGroup</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * Receives `{ focus }`, which moves focus to the first enabled checkbox.
+ * Pass a form library&#39;s field ref here (react-hook-form&#39;s `field.ref`) so it
+ * can focus the group on a failed submit.
+ */
+controlRef?: Ref&lt;CheckboxGroupControl&gt; | undefined
+
+/**
  * Initial list of checked item values for an uncontrolled group.
  */
 defaultValue?: string[] = []
@@ -3978,7 +3985,8 @@ value?: string[]</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { CheckboxGroup, Field } from '@agentero/design-system';
+                <pre><code>import { Button, CheckboxGroup, Field } from '@agentero/design-system';
+import { Controller } from 'react-hook-form';
 import { fn } from 'storybook/test';</code></pre>
               </div>
           
@@ -4290,6 +4298,59 @@ the selection with `FormData.getAll`.</div>
         ))}
     &lt;/CheckboxGroup.Root&gt;
 &lt;/Field.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With React Hook Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>react-hook-form wiring that validates when the focus leaves the group</div>
+              <div class="hint">Wired to react-hook-form through `Controller`. Tab moves the focus from one
+checkbox to the next, so a plain `onBlur={field.onBlur}` would validate on
+every step: report the blur only when the focus leaves the group, as
+`FormCheckboxGroup` does.</div>
+              <pre><code>const WithReactHookForm = () =&gt; {
+    const { control, handleSubmit } = useForm&lt;{ lobs: string[] }&gt;({
+        mode: &#39;onBlur&#39;,
+        defaultValues: { lobs: [] }
+    });
+    const [submitted, setSubmitted] = useState&lt;string | null&gt;(null);
+
+    return (
+        &lt;form
+            className=&quot;flex flex-col items-start gap-6&quot;
+            onSubmit={handleSubmit(data =&gt; setSubmitted(data.lobs.join(&#39;, &#39;)))}&gt;
+            &lt;Controller
+                name=&quot;lobs&quot;
+                control={control}
+                rules={{ validate: lobs =&gt; lobs.length &gt; 0 || &#39;Select at least one line of business&#39; }}
+                render={({ field, fieldState }) =&gt; (
+                    &lt;Field.Root invalid={fieldState.invalid} required&gt;
+                        &lt;Field.Label&gt;Lines of business&lt;/Field.Label&gt;
+                        &lt;CheckboxGroup.Root
+                            controlRef={field.ref}
+                            value={field.value}
+                            onValueChange={field.onChange}
+                            onBlur={event =&gt; {
+                                if (event.currentTarget.contains(event.relatedTarget)) return;
+                                field.onBlur();
+                            }}&gt;
+                            {LOBS.map(({ value, label }) =&gt; (
+                                &lt;CheckboxGroup.Item key={value} value={value}&gt;
+                                    {label}
+                                &lt;/CheckboxGroup.Item&gt;
+                            ))}
+                        &lt;/CheckboxGroup.Root&gt;
+                        &lt;Field.Error errors={[fieldState.error]} /&gt;
+                    &lt;/Field.Root&gt;
+                )}
+            /&gt;
+            &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+            {submitted &amp;&amp; &lt;output className=&quot;text-sm&quot;&gt;Submitted: {submitted}&lt;/output&gt;}
+        &lt;/form&gt;
+    );
+};</code></pre>
               
             </div>
         </div>
@@ -9472,6 +9533,296 @@ resizes the zone and the preview alike, here to 300px for a longer document.</di
   </div>
 </article>
 <article
+  id="components-filters"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Filters.Root">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Filters.Root</h2>
+      <div class="badges">
+        <label for="c-22-components-filters-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-22-components-filters-stories" class="badge ok as-toggle">4 stories</label>
+        
+        <label for="c-22-components-filters-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/filters/filters.stories.tsx">components-filters · ./src/filters/filters.stories.tsx</div>
+    <div>Modal of filters for a list page, applied together</div>
+    <div class="hint">Filters is the &quot;Filters&quot; button of a list page and the modal it opens. The
+modal edits a draft of the page&#39;s filters; &quot;Apply filters&quot; hands the draft&#39;s
+filters back, and the button counts what is applied in a badge.</div>
+    <div class="kv"><span class="chip">summary: Modal of filters for a list page, applied together</span><span class="chip">example: ```tsx
+import { Filters } from &#39;@agentero/design-system/filters&#39;;
+
+type CarrierFilters = { states: string[]; lobs: string[]; searchText: string };
+
+&lt;Filters.Root&lt;CarrierFilters&gt; filters={filters} onFiltersChange={setFilters}&gt;
+  &lt;Filters.MultipleCheckbox&lt;CarrierFilters&gt; name=&quot;lobs&quot; label=&quot;Line of business&quot; options={lobs} /&gt;
+  &lt;Filters.MultipleCheckboxSyncSearch&lt;CarrierFilters&gt; name=&quot;states&quot; label=&quot;State&quot; options={states} /&gt;
+&lt;/Filters.Root&gt;
+```</span><span class="chip">dataAttribute: {number} data-count - On the trigger: how many values are applied</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-22-components-filters-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  <input id="c-22-components-filters-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-22-components-filters-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/filters/index.ts::Filters</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The filters: `Filters.MultipleCheckbox`, `Filters.MultipleCheckboxSyncSearch` and `Filters.Select`.
+ */
+children: ReactNode
+
+/**
+ * The applied values. The modal starts from them each time it opens, and the
+ * trigger&#39;s badge counts them. The page&#39;s own query and paging keys
+ * (`searchText`, `page`, `limit`…) may stay in: they are not counted, and
+ * &quot;Clear all&quot; keeps them.
+ */
+filters: Partial&lt;CarrierFilters&gt;
+
+/**
+ * Receives the draft&#39;s filters when &quot;Apply filters&quot; is pressed, then the
+ * modal closes. The page&#39;s query and paging keys are left out, so merge the
+ * values into the page&#39;s state instead of replacing it. &quot;Clear all&quot; empties
+ * a `string` key to `&#39;&#39;` and a list to `[]`, but any other key to `null`,
+ * whatever its type says, as nuqs drops a `null` from the URL.
+ */
+onFiltersChange: (filters: Partial&lt;CarrierFilters&gt;) =&gt; void
+
+/**
+ * Content rendered above the filters, handed the draft to read and write.
+ */
+topSlot?: (api: FiltersTopSlotApi&lt;CarrierFilters&gt;) =&gt; ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Filters } from '@agentero/design-system';
+import { fn } from 'storybook/test';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Filters modal with checkbox, searchable and select filters</div>
+              <div class="hint">A list page&#39;s filters: a checkbox filter, a searchable one for a long list
+and a select. Open the modal, pick some options and apply them.</div>
+              <pre><code>const Default = () =&gt; &lt;CarrierList /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Applied Filters</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With values applied, the trigger counts them in a badge and the modal opens
+on them. `isClearable` adds a &quot;Clear filter&quot; link under a filter.</div>
+              <pre><code>const WithAppliedFilters = () =&gt; &lt;CarrierList isClearable initial={{ lobs: [&#39;home&#39;, &#39;auto&#39;], states: [&#39;CA&#39;] }} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading Options</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Options passed as a promise show rows of skeleton until it resolves.</div>
+              <pre><code>const LoadingOptions = () =&gt; &lt;CarrierList stateOptions={pendingStates} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Top Slot</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`topSlot` renders above the filters and reads and writes the draft, here as
+two presets: what one sets shows in the filters at once. A preset that
+replaces the draft calls `clearFilters` and then `setFilters`.</div>
+              <pre><code>const WithTopSlot = () =&gt; &lt;CarrierList topSlot={presets} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Filters.MultipleCheckbox</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/src/filters/index.ts</div>
+      <div>Checkbox filter editing a string array key</div>
+      <div class="hint">One filter of a `Filters.Root`: a heading and a checkbox per option, editing
+a `string[]` or `number[]` key of the filters. Each checked option counts once in the
+trigger&#39;s badge.</div>
+      <div class="kv"><span class="chip">summary: Checkbox filter editing a string array key</span></div>
+      <pre><code>import { Filters } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/filters/index.ts::Filters (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Adds a &quot;Clear filter&quot; link under the options. Defaults to `false`.
+ */
+isClearable?: boolean = false
+
+/**
+ * Heading of the filter, and the name of its checkbox group.
+ */
+label: string
+
+/**
+ * The key of the filters it edits, one holding a `string[]` or a `number[]`.
+ */
+name: &quot;lobs&quot; | &quot;states&quot;
+
+/**
+ * The options, or a promise of them: the filter shows a skeleton until it
+ * resolves, and a line saying the options could not be loaded if it rejects.
+ */
+options: FiltersOption[] | Promise&lt;FiltersOption[]&gt;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Filters.MultipleCheckboxSyncSearch</span>
+        <span class="badge ok">
+          5 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/src/filters/index.ts</div>
+      <div>Checkbox filter with a search field, for long lists</div>
+      <div class="hint">`Filters.MultipleCheckbox` for a long list: a search field above the
+options, which scroll in a fixed height. The search narrows what is shown
+only; an option checked and then searched out of view stays checked.</div>
+      <div class="kv"><span class="chip">summary: Checkbox filter with a search field, for long lists</span></div>
+      <pre><code>import { Filters } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/filters/index.ts::Filters (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Adds a &quot;Clear filter&quot; link under the options. Defaults to `false`.
+ */
+isClearable?: boolean = false
+
+/**
+ * Heading of the filter, and the name of its checkbox group.
+ */
+label: string
+
+/**
+ * The key of the filters it edits, one holding a `string[]` or a `number[]`.
+ */
+name: &quot;lobs&quot; | &quot;states&quot;
+
+/**
+ * Returns the options to show for the text typed. Defaults to the options
+ * whose label contains it, case ignored.
+ */
+onSearch?: (query: string) =&gt; FiltersOption[]
+
+/**
+ * The options, or a promise of them: the filter shows a skeleton until it
+ * resolves, and a line saying the options could not be loaded if it rejects.
+ */
+options: FiltersOption[] | Promise&lt;FiltersOption[]&gt;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Filters.Select</span>
+        <span class="badge ok">
+          6 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/src/filters/index.ts</div>
+      <div>Select filter editing a string key</div>
+      <div class="hint">One filter of a `Filters.Root` picking a single option: a heading and a
+select, editing a `string` key of the filters. Emptied, the key is `&#39;&#39;`.
+A picked option counts once in the trigger&#39;s badge.</div>
+      <div class="kv"><span class="chip">summary: Select filter editing a string key</span></div>
+      <pre><code>import { Filters } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/filters/index.ts::Filters (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Label of a first option that empties the filter, such as &quot;All carriers&quot;.
+ * Without it, an empty filter shows `placeholder` and only &quot;Clear filter&quot; or
+ * &quot;Clear all&quot; empty it.
+ */
+emptyOption?: string
+
+/**
+ * Adds a &quot;Clear filter&quot; link under the select. Defaults to `false`.
+ */
+isClearable?: boolean = false
+
+/**
+ * Heading of the filter, and the name of its select.
+ */
+label: string
+
+/**
+ * The key of the filters it edits, one holding a `string`.
+ */
+name: &quot;requested&quot; | &quot;searchText&quot;
+
+/**
+ * The options. A `value` cannot be `&#39;&#39;`: an empty filter is `emptyOption` or the placeholder.
+ */
+options: FiltersOption[]
+
+/**
+ * Shown while the filter is empty and there is no `emptyOption`.
+ */
+placeholder?: string</code></pre>
+    </div>
+  
+        </div>
+  </div>
+</article>
+<article
   id="components-form"
   class="card 
   no-error
@@ -9486,9 +9837,9 @@ resizes the zone and the preview alike, here to 300px for a longer document.</di
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Form.Root</h2>
       <div class="badges">
-        <label for="c-22-components-form-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-23-components-form-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-22-components-form-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-23-components-form-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -9517,10 +9868,10 @@ keep a single copy, since the provider and the fields share one context.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-22-components-form-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-components-form-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-22-components-form-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-components-form-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9660,9 +10011,9 @@ Validation is react-hook-form&#39;s alone.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormCheckbox</h2>
       <div class="badges">
-        <label for="c-23-components-formcheckbox-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-24-components-formcheckbox-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-23-components-formcheckbox-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-24-components-formcheckbox-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -9689,10 +10040,10 @@ the `FieldCheckbox`, `Checkbox`, `Label` and `Field.*` primitives directly.</div
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-23-components-formcheckbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-components-formcheckbox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-components-formcheckbox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-components-formcheckbox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9735,9 +10086,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -9749,7 +10101,8 @@ description?: ReactNode
 disabled?: boolean
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -9774,9 +10127,10 @@ optional?: boolean
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -9891,6 +10245,229 @@ fires, `getValues` already returns the new value.</div>
   </div>
 </article>
 <article
+  id="components-formcheckboxgroup"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FormCheckboxGroup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FormCheckboxGroup</h2>
+      <div class="badges">
+        <label for="c-25-components-formcheckboxgroup-props" class="badge ok as-toggle">14 prop types</label>
+        
+        <label for="c-25-components-formcheckboxgroup-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/form-checkbox-group/form-checkbox-group.stories.tsx">components-formcheckboxgroup · ./src/form-checkbox-group/form-checkbox-group.stories.tsx</div>
+    <div>Title, CheckboxGroup, description and error bound to one react-hook-form field</div>
+    <div class="hint">FormCheckboxGroup is a complete checkbox group field bound to one
+react-hook-form value: a title, its helper text, the options and the
+validation error, wired through `useController`. It renders inside a
+`Form.Root`, needs only a `name`, and takes the options as children
+(`CheckboxGroup.Item`). The form stores the checked options&#39; `value`s.</div>
+    <div class="kv"><span class="chip">summary: Title, CheckboxGroup, description and error bound to one react-hook-form field</span><span class="chip">example: &lt;FormCheckboxGroup
+  name=&quot;lines&quot;
+  label=&quot;Lines of business&quot;
+  required
+  rules={{ required: &#39;Choose at least one line.&#39; }}&gt;
+  &lt;CheckboxGroup.Item value=&quot;home&quot;&gt;Home&lt;/CheckboxGroup.Item&gt;
+  &lt;CheckboxGroup.Item value=&quot;auto&quot;&gt;Auto&lt;/CheckboxGroup.Item&gt;
+&lt;/FormCheckboxGroup&gt;</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-25-components-formcheckboxgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-25-components-formcheckboxgroup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">14 prop types</span>
+            </div>
+            <pre><code>Component: src/form-checkbox-group/index.ts::FormCheckboxGroup</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Everything else the `CheckboxGroup.Root` should receive: `orientation`,
+ * `onValueChange`, `className`, `aria-*`… `onValueChange` runs after
+ * react-hook-form&#39;s, with the checked list, and so does `onBlur`, on every
+ * blur (react-hook-form&#39;s only when the focus leaves the group).
+ * `aria-describedby` ids join the ones the field wires. The field owns
+ * `name`, `value`, `controlRef`, `aria-invalid` and the group&#39;s name, which
+ * is its `label`; `disabled` and `readOnly` are props of
+ * `FormCheckboxGroup`, so the title follows them too.
+ */
+checkboxGroupProps?: FormCheckboxGroupRootProps
+
+/**
+ * The options: one `CheckboxGroup.Item` each.
+ */
+children: ReactNode
+
+/**
+ * The form&#39;s `control`, from `useForm()`. Defaults to the one the
+ * surrounding `Form.Root` provides; pass it explicitly to get `name`
+ * inference without writing the generic, or when the field renders outside
+ * a `Form.Root`. A `control` whose resolver transforms the values is
+ * accepted as is.
+ */
+control?: Control&lt;FieldValues, any, unknown&gt;
+
+/**
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
+ */
+description?: ReactNode
+
+/**
+ * Disables the control and marks the field. Unlike react-hook-form&#39;s own
+ * `disabled` option, the value stays in the submitted data: disabling a
+ * field is a presentation decision, not a change to the form&#39;s values.
+ */
+disabled?: boolean
+
+/**
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
+ */
+label: ReactNode
+
+/**
+ * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
+ * Type it against the form&#39;s values by passing their type as the
+ * component&#39;s first generic, or by passing `control`: the path must then
+ * exist and hold a value of the field&#39;s type.
+ */
+name: &quot;lines&quot;
+
+/**
+ * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
+ * rather than required ones; ignored when `required` is set.
+ */
+optional?: boolean
+
+/**
+ * Makes the control read-only through its context (focusable and copyable,
+ * not editable, still submitted) and sets `data-readonly` on the root.
+ */
+readOnly?: boolean
+
+/**
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
+ * resolver — and it never triggers the browser bubble, since `Form.Root`
+ * renders `noValidate`.
+ */
+required?: boolean
+
+/**
+ * react-hook-form validation rules for this field (`required`, `pattern`,
+ * `validate`…), same as `register`&#39;s. They only validate: `rules.required`
+ * does not mark the field `required` — that is a separate, visible decision.
+ * They are skipped while the field is `disabled` or `readOnly`: the user
+ * cannot change the value, so a failing rule would block the submit with
+ * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
+ */
+rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;lines&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+
+/**
+ * Drops the value from the form when the field unmounts, react-hook-form&#39;s
+ * `shouldUnregister`. Defaults to `false`: a field revealed by another one
+ * keeps its value while hidden.
+ */
+shouldUnregister?: boolean
+
+/**
+ * Content of an info tooltip rendered beside the label, for details that
+ * would clutter the description. The trigger is a sibling of the label, so
+ * the field&#39;s accessible name stays the label text.
+ */
+tooltip?: ReactNode
+
+/**
+ * Preferred side of the tooltip. Defaults to `&#39;top&#39;`.
+ */
+tooltipSide?: &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, CheckboxGroup, Field, Form, FormCheckboxGroup } from '@agentero/design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Required group submitting the checked values</div>
+              <div class="hint">The field consumers write: a `name`, a title, the options as children and
+the validation rule. Saving with nothing checked shows the error under the
+options; the form receives the checked options&#39; `value`s, not their labels.</div>
+              <pre><code>const Default = () =&gt; &lt;LinesForm
+    name=&quot;lines&quot;
+    label=&quot;Lines of business&quot;
+    description=&quot;The lines the agency writes.&quot;
+    required
+    optional={false}
+    disabled={false}
+    readOnly={false}&gt;{null}&lt;/LinesForm&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Horizontal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Options in a row</div>
+              <div class="hint">A few short options side by side, through `checkboxGroupProps.orientation`.</div>
+              <pre><code>const Horizontal = () =&gt; &lt;LinesForm
+    name=&quot;lines&quot;
+    label=&quot;Lines of business&quot;
+    description=&quot;The lines the agency writes.&quot;
+    required={false}
+    optional
+    disabled={false}
+    readOnly={false}
+    tooltip=&quot;You can add lines later.&quot;
+    checkboxGroupProps={{ orientation: &#39;horizontal&#39; }}
+    rules={{}}&gt;{null}&lt;/LinesForm&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-formcombobox"
   class="card 
   no-error
@@ -9905,9 +10482,9 @@ fires, `getValues` already returns the new value.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormCombobox</h2>
       <div class="badges">
-        <label for="c-24-components-formcombobox-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-26-components-formcombobox-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-24-components-formcombobox-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-26-components-formcombobox-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -9935,10 +10512,10 @@ stores the picked item&#39;s `value`; the input shows its `label`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-24-components-formcombobox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-components-formcombobox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-components-formcombobox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-26-components-formcombobox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9987,9 +10564,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -10022,7 +10600,8 @@ inputProps?: FormComboboxInputProps
 items: readonly FormComboboxItem[]
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -10058,9 +10637,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10129,6 +10709,35 @@ the error, and the form receives the picked item&#39;s `value`, not its label.</
     items={[]} /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Default Value</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Default value, reset to another value and to empty</div>
+              <div class="hint">A value in `useForm`&#39;s `defaultValues` shows its label in the input.
+`reset` (and `setValue`) moves the field: the input shows the new value&#39;s
+label, or empties for an empty value.</div>
+              <pre><code>const WithDefaultValue = () =&gt; &lt;PolicyForm resettable carrier=&quot;acme&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled And Read Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Disabled and read-only fields submitting their value</div>
+              <div class="hint">A `disabled` or `readOnly` field keeps its value in the submitted data and
+skips its rules. Read-only still opens the list but keeps the value on a
+pick.</div>
+              <pre><code>const DisabledAndReadOnly = () =&gt; (
+    &lt;div className=&quot;flex flex-col gap-10&quot;&gt;
+        &lt;PolicyForm disabled carrier=&quot;beacon&quot; formLabel=&quot;Disabled policy&quot; /&gt;
+        &lt;PolicyForm readOnly carrier=&quot;acme&quot; formLabel=&quot;Read-only policy&quot; /&gt;
+    &lt;/div&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -10149,9 +10758,9 @@ the error, and the form receives the picked item&#39;s `value`, not its label.</
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormDate</h2>
       <div class="badges">
-        <label for="c-25-components-formdate-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-27-components-formdate-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-25-components-formdate-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-27-components-formdate-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -10174,10 +10783,10 @@ unfinished.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-25-components-formdate-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-components-formdate-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-25-components-formdate-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-27-components-formdate-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10207,9 +10816,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -10231,7 +10841,8 @@ disabled?: boolean
 inputProps?: FormDateInputProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -10267,9 +10878,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10356,9 +10968,9 @@ with no date shows the error; the form receives the date as `YYYY-MM-DD`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormFileDrop</h2>
       <div class="badges">
-        <label for="c-26-components-formfiledrop-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-28-components-formfiledrop-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-26-components-formfiledrop-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-28-components-formfiledrop-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -10387,10 +10999,10 @@ the `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.</div
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-26-components-formfiledrop-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-components-formfiledrop-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-26-components-formfiledrop-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-28-components-formfiledrop-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10420,9 +11032,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -10448,7 +11061,8 @@ disabled?: boolean
 fileDropProps?: FormFileDropFileDropProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -10487,9 +11101,10 @@ rejectMessage?: string = &quot;This file type isn&#39;t accepted.&quot;
 removable?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10603,9 +11218,9 @@ next to &quot;Replace file&quot;: it stores `null` and brings the drop zone back
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormInteger</h2>
       <div class="badges">
-        <label for="c-27-components-forminteger-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-29-components-forminteger-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-27-components-forminteger-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-29-components-forminteger-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -10632,10 +11247,10 @@ same layout, same wiring. `maxNumber` and the formatting go in `inputProps`.</di
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-27-components-forminteger-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-components-forminteger-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-27-components-forminteger-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-29-components-forminteger-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10665,9 +11280,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -10687,7 +11303,8 @@ disabled?: boolean
 inputProps?: FormIntegerInputProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -10723,9 +11340,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -10836,9 +11454,9 @@ saving with the field empty fails `rules.required`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormNumber</h2>
       <div class="badges">
-        <label for="c-28-components-formnumber-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-30-components-formnumber-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-28-components-formnumber-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-30-components-formnumber-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -10865,10 +11483,10 @@ same layout, same wiring. The formatting goes in `inputProps`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-28-components-formnumber-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-components-formnumber-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-28-components-formnumber-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-components-formnumber-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10898,9 +11516,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -10921,7 +11540,8 @@ disabled?: boolean
 inputProps?: FormNumberInputProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -10957,9 +11577,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -11316,9 +11937,9 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormPassword</h2>
       <div class="badges">
-        <label for="c-29-components-formpassword-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-31-components-formpassword-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-29-components-formpassword-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-31-components-formpassword-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -11346,10 +11967,10 @@ because the toggle owns it, and `inputProps.autoComplete` is required.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-29-components-formpassword-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-components-formpassword-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-29-components-formpassword-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-components-formpassword-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11379,9 +12000,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -11402,7 +12024,8 @@ disabled?: boolean
 inputProps: FormPasswordInputProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -11438,9 +12061,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -11710,6 +12334,230 @@ drops it.</div>
   </div>
 </article>
 <article
+  id="components-formradiogroup"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FormRadioGroup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FormRadioGroup</h2>
+      <div class="badges">
+        <label for="c-32-components-formradiogroup-props" class="badge ok as-toggle">14 prop types</label>
+        
+        <label for="c-32-components-formradiogroup-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/form-radio-group/form-radio-group.stories.tsx">components-formradiogroup · ./src/form-radio-group/form-radio-group.stories.tsx</div>
+    <div>Title, RadioGroup, description and error bound to one react-hook-form field</div>
+    <div class="hint">FormRadioGroup is a complete radio group field bound to one react-hook-form
+value: a title, its helper text, the options and the validation error,
+wired through `useController`. It renders inside a `Form.Root`, needs only a
+`name`, and takes the options as children (`RadioGroup.Item`). The form
+stores the picked option&#39;s `value`; an empty value leaves every option
+unselected.</div>
+    <div class="kv"><span class="chip">summary: Title, RadioGroup, description and error bound to one react-hook-form field</span><span class="chip">example: &lt;FormRadioGroup
+  name=&quot;plan&quot;
+  label=&quot;Payment plan&quot;
+  required
+  rules={{ required: &#39;Choose a payment plan.&#39; }}&gt;
+  &lt;RadioGroup.Item value=&quot;monthly&quot;&gt;Monthly&lt;/RadioGroup.Item&gt;
+  &lt;RadioGroup.Item value=&quot;annual&quot;&gt;Annual&lt;/RadioGroup.Item&gt;
+&lt;/FormRadioGroup&gt;</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-32-components-formradiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-32-components-formradiogroup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">14 prop types</span>
+            </div>
+            <pre><code>Component: src/form-radio-group/index.ts::FormRadioGroup</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The options: one `RadioGroup.Item` each.
+ */
+children: ReactNode
+
+/**
+ * The form&#39;s `control`, from `useForm()`. Defaults to the one the
+ * surrounding `Form.Root` provides; pass it explicitly to get `name`
+ * inference without writing the generic, or when the field renders outside
+ * a `Form.Root`. A `control` whose resolver transforms the values is
+ * accepted as is.
+ */
+control?: Control&lt;FieldValues, any, unknown&gt;
+
+/**
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
+ */
+description?: ReactNode
+
+/**
+ * Disables the control and marks the field. Unlike react-hook-form&#39;s own
+ * `disabled` option, the value stays in the submitted data: disabling a
+ * field is a presentation decision, not a change to the form&#39;s values.
+ */
+disabled?: boolean
+
+/**
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
+ */
+label: ReactNode
+
+/**
+ * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
+ * Type it against the form&#39;s values by passing their type as the
+ * component&#39;s first generic, or by passing `control`: the path must then
+ * exist and hold a value of the field&#39;s type.
+ */
+name: &quot;plan&quot;
+
+/**
+ * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
+ * rather than required ones; ignored when `required` is set.
+ */
+optional?: boolean
+
+/**
+ * Everything else the `RadioGroup.Root` should receive: `orientation`,
+ * `onValueChange`, `className`, `aria-*`… `onValueChange` runs after
+ * react-hook-form&#39;s, with the picked option&#39;s string `value`, and so does
+ * `onBlur`, on every blur (react-hook-form&#39;s only when the focus leaves the
+ * group). `aria-describedby` ids join the ones the field wires. The field
+ * owns `name`, `value`, `controlRef`, `aria-invalid` and the group&#39;s name,
+ * which is its `label`; `disabled`, `required` and `readOnly` are props of
+ * `FormRadioGroup`, so the title follows them too.
+ */
+radioGroupProps?: FormRadioGroupRootProps
+
+/**
+ * Makes the control read-only through its context (focusable and copyable,
+ * not editable, still submitted) and sets `data-readonly` on the root.
+ */
+readOnly?: boolean
+
+/**
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
+ * resolver — and it never triggers the browser bubble, since `Form.Root`
+ * renders `noValidate`.
+ */
+required?: boolean
+
+/**
+ * react-hook-form validation rules for this field (`required`, `pattern`,
+ * `validate`…), same as `register`&#39;s. They only validate: `rules.required`
+ * does not mark the field `required` — that is a separate, visible decision.
+ * They are skipped while the field is `disabled` or `readOnly`: the user
+ * cannot change the value, so a failing rule would block the submit with
+ * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
+ */
+rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;plan&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+
+/**
+ * Drops the value from the form when the field unmounts, react-hook-form&#39;s
+ * `shouldUnregister`. Defaults to `false`: a field revealed by another one
+ * keeps its value while hidden.
+ */
+shouldUnregister?: boolean
+
+/**
+ * Content of an info tooltip rendered beside the label, for details that
+ * would clutter the description. The trigger is a sibling of the label, so
+ * the field&#39;s accessible name stays the label text.
+ */
+tooltip?: ReactNode
+
+/**
+ * Preferred side of the tooltip. Defaults to `&#39;top&#39;`.
+ */
+tooltipSide?: &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Field, Form, FormRadioGroup, RadioGroup } from '@agentero/design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Required group submitting the picked value</div>
+              <div class="hint">The field consumers write: a `name`, a title, the options as children and
+the validation rule. Saving with nothing picked shows the error under the
+options; the form receives the picked option&#39;s `value`, not its label.</div>
+              <pre><code>const Default = () =&gt; &lt;PlanForm
+    name=&quot;plan&quot;
+    label=&quot;Payment plan&quot;
+    description=&quot;Charged on the policy start date.&quot;
+    required
+    optional={false}
+    disabled={false}
+    readOnly={false}&gt;{null}&lt;/PlanForm&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Horizontal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Options in a row</div>
+              <div class="hint">A few short options side by side, through `radioGroupProps.orientation`.</div>
+              <pre><code>const Horizontal = () =&gt; &lt;PlanForm
+    name=&quot;plan&quot;
+    label=&quot;Payment plan&quot;
+    description=&quot;Charged on the policy start date.&quot;
+    required={false}
+    optional
+    disabled={false}
+    readOnly={false}
+    tooltip=&quot;You can change it at renewal.&quot;
+    radioGroupProps={{ orientation: &#39;horizontal&#39; }}
+    rules={{}}&gt;{null}&lt;/PlanForm&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-formselect"
   class="card 
   no-error
@@ -11724,9 +12572,9 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormSelect</h2>
       <div class="badges">
-        <label for="c-30-components-formselect-props" class="badge ok as-toggle">17 prop types</label>
+        <label for="c-33-components-formselect-props" class="badge ok as-toggle">17 prop types</label>
         
-        <label for="c-30-components-formselect-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-33-components-formselect-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -11753,10 +12601,10 @@ placeholder.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-30-components-formselect-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-components-formselect-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-30-components-formselect-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-components-formselect-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11796,9 +12644,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -11810,7 +12659,8 @@ description?: ReactNode
 disabled?: boolean
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -11840,9 +12690,10 @@ optional?: boolean
 orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&quot;
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -12094,9 +12945,9 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormSwitch</h2>
       <div class="badges">
-        <label for="c-31-components-formswitch-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-34-components-formswitch-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-31-components-formswitch-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-34-components-formswitch-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -12122,10 +12973,10 @@ the `FieldSwitch`, `Label`, `Switch` and `Field.*` primitives directly.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-31-components-formswitch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-components-formswitch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-31-components-formswitch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-components-formswitch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12155,9 +13006,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -12169,7 +13021,8 @@ description?: ReactNode
 disabled?: boolean
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -12201,9 +13054,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot;
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -12403,9 +13257,9 @@ fires, `getValues` already returns the new value.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormTel</h2>
       <div class="badges">
-        <label for="c-32-components-formtel-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-35-components-formtel-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-32-components-formtel-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-35-components-formtel-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -12435,10 +13289,10 @@ same layout, same wiring.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-32-components-formtel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-components-formtel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-32-components-formtel-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-components-formtel-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12468,9 +13322,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -12490,7 +13345,8 @@ disabled?: boolean
 inputProps?: FormTelInputProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -12526,9 +13382,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -12811,9 +13668,9 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormText</h2>
       <div class="badges">
-        <label for="c-33-components-formtext-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-36-components-formtext-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-33-components-formtext-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-36-components-formtext-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -12843,10 +13700,10 @@ with the `FieldText`, `Label`, `Input` and `Field.*` primitives directly.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-33-components-formtext-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-components-formtext-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-components-formtext-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-components-formtext-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12876,9 +13733,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -12898,7 +13756,8 @@ disabled?: boolean
 inputProps?: FormTextInputProps
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -12934,9 +13793,10 @@ orientation?: &quot;vertical&quot; | &quot;horizontal&quot; | &quot;responsive&q
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -13322,9 +14182,9 @@ hand.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormTextArea</h2>
       <div class="badges">
-        <label for="c-34-components-formtextarea-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-37-components-formtextarea-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-34-components-formtextarea-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-37-components-formtextarea-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -13353,10 +14213,10 @@ the `FieldTextArea`, `Label`, `TextArea` and `Field.*` primitives directly.</div
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-34-components-formtextarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-components-formtextarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-34-components-formtextarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-components-formtextarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13386,9 +14246,10 @@ control?: Control&lt;FieldValues, any, unknown&gt;
 controlId?: string
 
 /**
- * Helper text shown under the control, above the error when there is one,
- * and announced through its `aria-describedby`. Use it for guidance the
- * user needs before typing; put details worth a click in `tooltip` instead.
+ * Helper text announced through the control&#39;s `aria-describedby`: under the
+ * control and above the error in most fields, under the title in a group
+ * field. Use it for guidance the user needs before filling the field; put
+ * details worth a click in `tooltip` instead.
  */
 description?: ReactNode
 
@@ -13400,7 +14261,8 @@ description?: ReactNode
 disabled?: boolean
 
 /**
- * The caption, rendered as the field&#39;s label. Text in almost every case.
+ * The caption: the field&#39;s label, or the title a group field&#39;s options are
+ * named after. Text in almost every case.
  */
 label: ReactNode
 
@@ -13425,9 +14287,10 @@ optional?: boolean
 readOnly?: boolean
 
 /**
- * Marks the field required: an asterisk on the label and the native
- * `required` attribute on the control, which assistive technology
- * announces. It does not validate — pair it with `rules.required` or a
+ * Marks the field required: an asterisk on the caption, and `required` on
+ * the control where it has a required state (`aria-required` on a radio
+ * group; a checkbox group has none), which assistive technology announces.
+ * It does not validate — pair it with `rules.required` or a
  * resolver — and it never triggers the browser bubble, since `Form.Root`
  * renders `noValidate`.
  */
@@ -13760,9 +14623,9 @@ by hand.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HoverCard.Root</h2>
       <div class="badges">
-        <label for="c-35-components-hovercard-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-38-components-hovercard-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-35-components-hovercard-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-38-components-hovercard-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -13794,10 +14657,10 @@ import { HoverCard } from &#39;@agentero/design-system/hover-card&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-35-components-hovercard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-components-hovercard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-35-components-hovercard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-38-components-hovercard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14054,9 +14917,9 @@ trigger-dense UIs where an instant preview reads as more responsive.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Input</h2>
       <div class="badges">
-        <label for="c-36-components-input-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-39-components-input-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-36-components-input-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-39-components-input-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -14079,10 +14942,10 @@ what assistive technology announces.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-36-components-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-components-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-36-components-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-components-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14266,9 +15129,9 @@ they cannot change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputDate</h2>
       <div class="badges">
-        <label for="c-37-components-inputdate-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-40-components-inputdate-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-37-components-inputdate-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-40-components-inputdate-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -14287,10 +15150,10 @@ segments in an `Input` frame. Its value is a `YYYY-MM-DD` string, and
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-37-components-inputdate-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-components-inputdate-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-37-components-inputdate-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-40-components-inputdate-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14514,7 +15377,7 @@ do not change.</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-38-components-inputgroup-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-41-components-inputgroup-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -14537,7 +15400,7 @@ hands its state to the frame through `:has()`, so focus, `disabled`,
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-38-components-inputgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-components-inputgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -14825,9 +15688,9 @@ button&#39;s start corners with the frame.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputInteger</h2>
       <div class="badges">
-        <label for="c-39-components-inputinteger-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-42-components-inputinteger-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-39-components-inputinteger-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-42-components-inputinteger-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -14849,10 +15712,10 @@ surrounding `FieldText`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-39-components-inputinteger-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-components-inputinteger-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-39-components-inputinteger-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-components-inputinteger-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14997,9 +15860,9 @@ required, invalid and disabled states from the field.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputNumber</h2>
       <div class="badges">
-        <label for="c-40-components-inputnumber-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-43-components-inputnumber-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-40-components-inputnumber-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-43-components-inputnumber-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -15021,10 +15884,10 @@ key. It is an `Input` driven by
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-40-components-inputnumber-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-components-inputnumber-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-40-components-inputnumber-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-43-components-inputnumber-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15372,9 +16235,9 @@ plain `Input`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputPassword</h2>
       <div class="badges">
-        <label for="c-41-components-inputpassword-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-44-components-inputpassword-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-41-components-inputpassword-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-44-components-inputpassword-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -15395,10 +16258,10 @@ rendered while the input is disabled.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-41-components-inputpassword-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-components-inputpassword-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-41-components-inputpassword-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-44-components-inputpassword-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15548,9 +16411,9 @@ the field through the frame. A disabled field removes the toggle too.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputSearch</h2>
       <div class="badges">
-        <label for="c-42-components-inputsearch-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-45-components-inputsearch-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-42-components-inputsearch-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-45-components-inputsearch-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -15573,10 +16436,10 @@ once there is text. It is an `Input` of `type=&quot;search&quot;` inside an
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-42-components-inputsearch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-components-inputsearch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-42-components-inputsearch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-components-inputsearch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15790,9 +16653,9 @@ several search fields does not read &quot;Clear search&quot; twice.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputTel</h2>
       <div class="badges">
-        <label for="c-43-components-inputtel-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-46-components-inputtel-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-43-components-inputtel-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-46-components-inputtel-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -15813,10 +16676,10 @@ with the masked text already in `event.target.value`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-43-components-inputtel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-components-inputtel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-43-components-inputtel-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-46-components-inputtel-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16070,9 +16933,9 @@ with the input.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Label</h2>
       <div class="badges">
-        <label for="c-44-components-label-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-47-components-label-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-44-components-label-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-47-components-label-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -16092,10 +16955,10 @@ still has to carry `required` / `aria-required`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-44-components-label-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-components-label-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-44-components-label-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-47-components-label-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16114,12 +16977,12 @@ still has to carry `required` / `aria-required`.</div>
 /**
  * Appends a muted &quot; (optional)&quot; suffix. Ignored when `required` is set.
  */
-optional?: boolean = false
+optional?: boolean
 
 /**
  * Appends a decorative asterisk. Mark the control itself `required` too — the asterisk is `aria-hidden`.
  */
-required?: boolean = false</code></pre>
+required?: boolean</code></pre>
           </div>
         </div>
     
@@ -16227,9 +17090,9 @@ field&#39;s control with no `htmlFor`. An explicit `htmlFor` still wins.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Loading</h2>
       <div class="badges">
-        <label for="c-45-components-loading-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-48-components-loading-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-45-components-loading-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-48-components-loading-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -16246,10 +17109,10 @@ parent font size via `em`-based size variants (`sm`, `md`, `lg`).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-45-components-loading-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-components-loading-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-45-components-loading-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-48-components-loading-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16410,9 +17273,9 @@ against the dark background.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Modal.Root</h2>
       <div class="badges">
-        <label for="c-46-components-modal-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-49-components-modal-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-46-components-modal-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-49-components-modal-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -16458,10 +17321,10 @@ import { Modal } from &#39;@agentero/design-system/modal&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-46-components-modal-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-components-modal-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-46-components-modal-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-49-components-modal-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16690,9 +17553,9 @@ announced as an `alertdialog`. Only the footer actions close it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-47-components-pagination-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-50-components-pagination-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-47-components-pagination-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-50-components-pagination-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -16722,10 +17585,10 @@ const [page, setPage] = useState(1);
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-47-components-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-components-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-47-components-pagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-50-components-pagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16891,9 +17754,9 @@ entries summary follow along.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Popover.Root</h2>
       <div class="badges">
-        <label for="c-48-components-popover-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-51-components-popover-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-48-components-popover-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-51-components-popover-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -16922,10 +17785,10 @@ import { Popover } from &#39;@agentero/design-system/popover&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-48-components-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-components-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-48-components-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-51-components-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17190,9 +18053,9 @@ focus returning to its trigger once the modal closes.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Progress</h2>
       <div class="badges">
-        <label for="c-49-components-progress-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-52-components-progress-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-49-components-progress-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-52-components-progress-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -17211,10 +18074,10 @@ with `currentColor`, so recolor it with a plain text class — e.g.
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-49-components-progress-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-components-progress-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-49-components-progress-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-52-components-progress-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17338,9 +18201,9 @@ percentage: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup.Root</h2>
       <div class="badges">
-        <label for="c-50-components-radiogroup-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-53-components-radiogroup-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-50-components-radiogroup-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-53-components-radiogroup-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -17358,10 +18221,10 @@ percentage: number</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-50-components-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-components-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-50-components-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-53-components-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17760,9 +18623,9 @@ enabled, disabled, invalid and read-only, each with one item selected.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select.Root</h2>
       <div class="badges">
-        <label for="c-51-components-select-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-54-components-select-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-51-components-select-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-54-components-select-stories" class="badge ok as-toggle">13 stories</label>
         
         
       </div>
@@ -17786,10 +18649,10 @@ value; `Trigger` is the closed field and `Content` the list of `Item`s.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-51-components-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-components-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-51-components-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-54-components-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18279,7 +19142,7 @@ the picked option on top of it, instead of below.</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-52-components-skeleton-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-55-components-skeleton-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -18296,7 +19159,7 @@ shape it with Tailwind classes to mirror the content it stands in for.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-52-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -18399,9 +19262,9 @@ shape it with Tailwind classes to mirror the content it stands in for.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-53-components-switch-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-56-components-switch-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-53-components-switch-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-56-components-switch-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -18417,10 +19280,10 @@ a Checkbox for a single boolean that applies instantly, and pair it with a
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-53-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-53-components-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-56-components-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18551,8 +19414,8 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
 
     return (
         &lt;div className=&quot;flex items-center gap-2&quot;&gt;
-            &lt;Switch id=&quot;controlled&quot; checked={enabled} onCheckedChange={setEnabled} /&gt;
-            &lt;label htmlFor=&quot;controlled&quot; className=&quot;text-sm text-text-default-base-primary&quot;&gt;
+            &lt;Switch id=&quot;notifications&quot; checked={enabled} onCheckedChange={setEnabled} /&gt;
+            &lt;label htmlFor=&quot;notifications&quot; className=&quot;text-sm text-text-default-base-primary&quot;&gt;
                 Notifications {enabled ? &#39;on&#39; : &#39;off&#39;}
             &lt;/label&gt;
         &lt;/div&gt;
@@ -18570,8 +19433,8 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
 (wired via `htmlFor`/`id`); `reverse` places the label before the toggle.</div>
               <pre><code>const WithLabel = () =&gt; (
     &lt;div className=&quot;flex items-center gap-6&quot;&gt;
-        &lt;Switch id=&quot;with-label&quot; label=&quot;Email&quot; defaultChecked /&gt;
-        &lt;Switch id=&quot;with-label-reverse&quot; label=&quot;SMS&quot; reverse /&gt;
+        &lt;Switch id=&quot;email-alerts&quot; label=&quot;Email&quot; defaultChecked /&gt;
+        &lt;Switch id=&quot;sms-alerts&quot; label=&quot;SMS&quot; reverse /&gt;
     &lt;/div&gt;
 );</code></pre>
               
@@ -18585,7 +19448,9 @@ size?: &quot;sm&quot; | &quot;md&quot;</code></pre>
               <div class="hint">`readOnly` keeps the toggle focusable and announced as read-only, but
 neither a click nor a key flips it. Use it to show a setting the viewer
 cannot change; `disabled` takes it out of the tab order instead.</div>
-              <pre><code>const ReadOnly = () =&gt; &lt;Switch id=&quot;read-only&quot; label=&quot;Instant appointments&quot; defaultChecked readOnly /&gt;;</code></pre>
+              <pre><code>const ReadOnly = () =&gt; (
+    &lt;Switch id=&quot;instant-appointments&quot; label=&quot;Instant appointments&quot; defaultChecked readOnly /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -18630,9 +19495,9 @@ cannot change; `disabled` takes it out of the tab order instead.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table.Root</h2>
       <div class="badges">
-        <label for="c-54-components-table-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-57-components-table-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-54-components-table-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-57-components-table-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -18663,10 +19528,10 @@ import { Table } from &#39;@agentero/design-system/table&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-54-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-54-components-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-components-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18991,9 +19856,9 @@ keeps the menu open.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs.Root</h2>
       <div class="badges">
-        <label for="c-55-components-tabs-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-58-components-tabs-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-55-components-tabs-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-58-components-tabs-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -19024,10 +19889,10 @@ import { Tabs } from &#39;@agentero/design-system/tabs&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-55-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-55-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-58-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19259,9 +20124,9 @@ tablist role is announced.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tag</h2>
       <div class="badges">
-        <label for="c-56-components-tag-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-59-components-tag-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-56-components-tag-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-59-components-tag-stories" class="badge ok as-toggle">13 stories</label>
         
         
       </div>
@@ -19280,10 +20145,10 @@ it an interactive link or button, which adds the pointer cursor and hover fill.<
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-56-components-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-components-tag-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-56-components-tag-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-components-tag-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19746,9 +20611,9 @@ leading + trailing icons, and icon-only.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextArea</h2>
       <div class="badges">
-        <label for="c-57-components-textarea-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-60-components-textarea-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-57-components-textarea-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-60-components-textarea-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -19765,10 +20630,10 @@ states. It wires nothing on its own: `id`, `aria-invalid` and
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-57-components-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-components-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-components-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-components-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19963,9 +20828,9 @@ form&#39;s validation can reject it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toast</h2>
       <div class="badges">
-        <label for="c-58-components-toast-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-61-components-toast-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-58-components-toast-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-61-components-toast-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -19984,10 +20849,10 @@ common feedback patterns.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-58-components-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-components-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-58-components-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-61-components-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20427,9 +21292,9 @@ action (e.g., a sync icon for a sync-in-progress toast).</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-59-components-tooltip-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-62-components-tooltip-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-59-components-tooltip-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-62-components-tooltip-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -20448,10 +21313,10 @@ on hover or focus.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-59-components-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-components-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-59-components-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-62-components-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20637,6 +21502,18 @@ import { Button } from '../button';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Two Line Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Content that wraps onto two lines puts every word that fits on the first line, so the gap on its right is narrower than the next word.</div>
+              <pre><code>const TwoLineContent = () =&gt; &lt;Tooltip content=&quot;Merged into a regional carrier network.&quot; side=&quot;top&quot; asChild&gt;
+    &lt;Button variant=&quot;secondary&quot;&gt;Retired&lt;/Button&gt;
+&lt;/Tooltip&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Long Content</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -20670,9 +21547,9 @@ import { Button } from '../button';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ValidationList</h2>
       <div class="badges">
-        <label for="c-60-components-validationlist-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-63-components-validationlist-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-60-components-validationlist-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-63-components-validationlist-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -20693,10 +21570,10 @@ your form validation; it does not own the input or block submission.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-60-components-validationlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-components-validationlist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-60-components-validationlist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-63-components-validationlist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
