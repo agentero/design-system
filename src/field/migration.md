@@ -16,18 +16,19 @@ new `Field<X>` is the presentational layer underneath, with no form library in
 it — reach for it only when the layout is not the standard one and you are
 wiring `useController` yourself.
 
-| Legacy                             | Here                                                             |
-| ---------------------------------- | ---------------------------------------------------------------- |
-| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`                  |
-| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`              |
-| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`                |
-| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`          |
-| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`        |
-| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password`      |
-| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`          |
-| `FieldRadio`                       | `FormRadioGroup` from `@agentero/design-system/form-radio-group` |
-| `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`              |
-| Other `Field<X>`                   | their `Form<X>`, as each control lands                           |
+| Legacy                             | Here                                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`                        |
+| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`                    |
+| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`                      |
+| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`                |
+| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`              |
+| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password`            |
+| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`                |
+| `FieldRadio`                       | `FormRadioGroup` from `@agentero/design-system/form-radio-group`       |
+| `FieldCheckboxGroup`               | `FormCheckboxGroup` from `@agentero/design-system/form-checkbox-group` |
+| `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`                    |
+| Other `Field<X>`                   | their `Form<X>`, as each control lands                                 |
 
 ## Prop mapping for `FieldText` → `FormText`
 
@@ -383,6 +384,36 @@ tested `!value` compares with `'false'` instead.
 **The title.** The legacy field rendered a `<fieldset>`; the title here is a
 `<span>` the group points at with `aria-labelledby`, and the description sits
 under it, above the options, as Figma lays it out.
+
+## `FieldCheckboxGroup` → `FormCheckboxGroup`
+
+`FormCheckboxGroup` takes the field props `FormText` takes, so the `FieldText`
+mapping above holds for every prop the two share. The options are children.
+What is specific to the checkbox group field:
+
+| Legacy                           | Here                               | Note                                                                                                                |
+| -------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `options` (`{ label, value }[]`) | `CheckboxGroup.Item` children      | `<CheckboxGroup.Item value={value}>{label}</CheckboxGroup.Item>` for each one                                       |
+| `disabled` (per option)          | `disabled` on its item             |                                                                                                                     |
+| `disabled` (the field)           | `disabled`                         | the legacy field ignored it; here it disables every option                                                          |
+| `defaultValue`                   | `useForm`'s `defaultValues`        | a list of strings                                                                                                   |
+| `onChange` (per option)          | `checkboxGroupProps.onValueChange` | the legacy field declared it but never called it; this one runs after react-hook-form's with the whole checked list |
+| `hasSelectAll`                   | —                                  | not in v1: no consumer uses it                                                                                      |
+| `maxItemsToScroll`               | —                                  | not in v1: no form group has more than the 15 options the legacy list scrolled past                                 |
+| `aria-labelledby`                | `label`                            | every group is titled                                                                                               |
+| `children` (nested sub-fields)   | —                                  | the children are the options; the dependent sub-fields container is ENG-2170                                        |
+
+**Stored value.** The checked options' `value`s, in the order they were
+checked, as the legacy field stored them. An empty value (`undefined`, `null`)
+leaves every option unchecked and becomes a list on the first check.
+
+**Required.** `rules.required` fails on an empty list, so it validates "check
+at least one". Pass `required` too, for the asterisk on the title: a group of
+checkboxes has no required state to announce.
+
+**The title.** As in `FormRadioGroup`: a `<span>` the group points at with
+`aria-labelledby`, with the description under it and the error under the
+options.
 
 ## `FieldDate` → `FormDate`
 
