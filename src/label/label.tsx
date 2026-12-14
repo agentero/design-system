@@ -1,6 +1,6 @@
 'use client';
 
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, ReactNode } from 'react';
 
 import * as LabelPrimitive from '@radix-ui/react-label';
 import { tv, VariantProps } from 'tailwind-variants';
@@ -30,6 +30,40 @@ export type LabelProps = ComponentPropsWithRef<typeof LabelPrimitive.Root> &
 		required?: boolean;
 	};
 
+type LabelTextProps = Pick<LabelProps, 'optional' | 'required'> & { children?: ReactNode };
+
+/**
+ * What a label shows: the caption, its muted " (optional)" and its asterisk.
+ * Internal: `Label` renders it inside a `<label>`, and a group field's title
+ * inside a `<span>`.
+ */
+export const LabelText = ({ children, optional = false, required = false }: LabelTextProps) => {
+	// `required` wins over `optional` rather than throwing: a published component
+	// should not crash the page over contradictory props.
+	const showOptional = optional && !required;
+	const styles = labelRecipe();
+
+	return (
+		<>
+			<span className={styles.text()}>
+				{children}
+				{showOptional && (
+					<>
+						{' '}
+						<span className={styles.optional()}>(optional)</span>
+					</>
+				)}
+			</span>
+
+			{required && (
+				<span aria-hidden className={styles.required()}>
+					*
+				</span>
+			)}
+		</>
+	);
+};
+
 /**
  * Accessible caption for a form control, built on Radix's Label primitive so it
  * associates with the control via `htmlFor` and does not select text on
@@ -53,36 +87,16 @@ export type LabelProps = ComponentPropsWithRef<typeof LabelPrimitive.Root> &
 export const Label = (props: LabelProps) => {
 	// A surrounding container may supply `htmlFor` and `required` through
 	// `LabelContext`; the label's own props always win over it.
-	const {
-		className,
-		children,
-		optional = false,
-		required = false,
-		...rest
-	} = useLabelContext(props);
-
-	// `required` wins over `optional` rather than throwing: a published component
-	// should not crash the page over contradictory props.
-	const showOptional = optional && !required;
-	const styles = labelRecipe();
+	const { className, children, optional, required, ...rest } = useLabelContext(props);
 
 	return (
-		<LabelPrimitive.Root data-slot="label" className={cn(styles.root(), className)} {...rest}>
-			<span className={styles.text()}>
+		<LabelPrimitive.Root
+			data-slot="label"
+			className={cn(labelRecipe().root(), className)}
+			{...rest}>
+			<LabelText optional={optional} required={required}>
 				{children}
-				{showOptional && (
-					<>
-						{' '}
-						<span className={styles.optional()}>(optional)</span>
-					</>
-				)}
-			</span>
-
-			{required && (
-				<span aria-hidden className={styles.required()}>
-					*
-				</span>
-			)}
+			</LabelText>
 		</LabelPrimitive.Root>
 	);
 };
