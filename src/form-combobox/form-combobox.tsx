@@ -2,7 +2,7 @@
 
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import {
@@ -17,9 +17,11 @@ import {
 import { useFieldContext } from '../field';
 import { FieldText, type FieldTextProps } from '../field-text';
 import {
+	type FormControlProps,
 	FormFieldShell,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	type FormStringPath,
 	useFormField
 } from '../form/form-field';
 
@@ -51,10 +53,7 @@ export type FormComboboxRootProps = Omit<
 >;
 
 /** Props `FormCombobox` forwards to its `Combobox.Input`: see `inputProps`. */
-export type FormComboboxInputProps = Omit<
-	ComboboxInputProps,
-	'id' | 'name' | 'value' | 'defaultValue' | 'ref' | 'disabled' | 'readOnly' | 'aria-invalid'
->;
+export type FormComboboxInputProps = FormControlProps<ComboboxInputProps>;
 
 /** Props `FormCombobox` forwards to its `Combobox.Content`: see `contentProps`. */
 export type FormComboboxContentProps = Omit<ComponentProps<typeof Content>, 'children'> & {
@@ -63,15 +62,11 @@ export type FormComboboxContentProps = Omit<ComponentProps<typeof Content>, 'chi
 
 /**
  * The paths of a form's values a `FormCombobox` can bind to: those holding a
- * string, `null` and `undefined` included. A combobox stores the picked
- * item's `value`, and an empty value leaves the input empty. A path to a
- * number or a boolean is rejected at compile time. Untyped forms
- * (`FieldValues`) accept any path.
+ * string, `null` and `undefined` included, nested string-keyed records too. A
+ * combobox stores the picked item's `value`, and an empty value leaves the
+ * input empty. See `FormStringPath`.
  */
-export type FormComboboxPath<TFieldValues extends FieldValues> = FieldPathByValue<
-	TFieldValues,
-	string | null | undefined
->;
+export type FormComboboxPath<TFieldValues extends FieldValues> = FormStringPath<TFieldValues>;
 
 export type FormComboboxProps<
 	TFieldValues extends FieldValues = FieldValues,
@@ -208,6 +203,8 @@ export const FormCombobox = <
 		isItemEqualToValue: isSameItem
 	};
 	const inputControlProps: Partial<ComboboxInputProps> = {
+		// The legacy field drew the chevron, so migrated fields keep it; `inputProps.variant` overrides it.
+		variant: 'select',
 		// A press on the list's padding or on its empty message focuses the list,
 		// which is still the field.
 		onBlur: event => {

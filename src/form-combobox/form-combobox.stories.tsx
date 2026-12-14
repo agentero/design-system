@@ -181,12 +181,15 @@ export const ValidatesOnSubmit: Story = {
 };
 
 /**
- * A value the form starts with shows its label. The clear button stores
- * `''`, which `rules.required` rejects on the next submit.
+ * A value the form starts with shows its label. The clear button, which
+ * `inputProps.showClear` adds, stores `''`, which `rules.required` rejects on
+ * the next submit.
  */
 export const ClearsToEmpty: Story = {
 	tags: testOnly,
-	render: () => <PolicyForm carrier="anchor" />,
+	render: () => (
+		<PolicyForm carrier="anchor" inputProps={{ placeholder: 'Search carriers', showClear: true }} />
+	),
 	play: async ({ canvasElement }) => {
 		onSubmit.mockClear();
 		const canvas = within(canvasElement);
@@ -204,24 +207,28 @@ export const ClearsToEmpty: Story = {
 };
 
 /**
+ * A value in `useForm`'s `defaultValues` shows its label in the input.
  * `reset` (and `setValue`) moves the field: the input shows the new value's
  * label, or empties for an empty value.
+ *
+ * @summary Default value, reset to another value and to empty
  */
-export const ResetShowsTheLabel: Story = {
-	tags: testOnly,
-	render: () => <PolicyForm resettable />,
+export const WithDefaultValue: Story = {
+	render: () => <PolicyForm resettable carrier="acme" />,
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const input = canvas.getByRole('combobox', { name: 'Carrier' });
 
+		await expect(input).toHaveValue('Acme Insurance');
+		await expect(canvas.getByRole('button', { name: 'Show options' })).toBeInTheDocument();
 		await userEvent.click(canvas.getByRole('button', { name: 'Load saved carrier' }));
 		await expect(input).toHaveValue('Cardinal Agency');
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Start over' }));
 		await expect(input).toHaveValue('');
 
-		await pick(input, 'Acme Insurance');
-		await expect(input).toHaveValue('Acme Insurance');
+		await pick(input, 'Beacon Risk');
+		await expect(input).toHaveValue('Beacon Risk');
 	}
 };
 
@@ -236,6 +243,7 @@ export const ValidatesOnLeave: Story = {
 		<PolicyForm
 			mode="onBlur"
 			rules={{ validate: value => value !== 'anchor' || 'Anchor Brokers is not appointed.' }}
+			inputProps={{ placeholder: 'Search carriers', showClear: true }}
 		/>
 	),
 	play: async ({ canvasElement }) => {
@@ -306,11 +314,12 @@ export const KeepsTheQueryWithRebuiltItems: Story = {
 
 /**
  * A `disabled` or `readOnly` field keeps its value in the submitted data and
- * skips its rules. Read-only still opens the list but has no clear button and
- * keeps the value on a pick.
+ * skips its rules. Read-only still opens the list but keeps the value on a
+ * pick.
+ *
+ * @summary Disabled and read-only fields submitting their value
  */
-export const SubmitsDisabledAndReadOnly: Story = {
-	tags: testOnly,
+export const DisabledAndReadOnly: Story = {
 	render: () => (
 		<div className="flex flex-col gap-10">
 			<PolicyForm disabled carrier="beacon" formLabel="Disabled policy" />
