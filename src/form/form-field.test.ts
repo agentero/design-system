@@ -1,6 +1,7 @@
 import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 import { describe, expectTypeOf, it } from 'vitest';
 
+import { type FormComboboxPath } from '../form-combobox';
 import { type FormNumberPath } from '../form-number';
 import { type FormPasswordPath } from '../form-password';
 import { type FormSelectPath } from '../form-select';
@@ -79,5 +80,6 @@ describe('FormStringPath', () => {
 		expectTypeOf<FormNumberPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
 		expectTypeOf<FormPasswordPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
 		expectTypeOf<FormSelectPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
+		expectTypeOf<FormComboboxPath<CarrierValues>>().toEqualTypeOf<FormStringPath<CarrierValues>>();
 	});
 });
