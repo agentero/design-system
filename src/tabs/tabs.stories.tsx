@@ -173,7 +173,7 @@ export const SwitchTabs: Story = {
 	}
 };
 
-const settledOn = async (indicator: HTMLElement, trigger: HTMLElement) =>
+const settledOn = (indicator: HTMLElement, trigger: HTMLElement) =>
 	waitFor(() => {
 		const mark = indicator.getBoundingClientRect();
 		const target = trigger.getBoundingClientRect();
