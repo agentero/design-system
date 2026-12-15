@@ -12,6 +12,9 @@ import { Field } from '../field';
 const meta = {
 	title: 'Components/RadioGroup',
 	component: RadioGroup.Root,
+	subcomponents: {
+		'RadioGroup.Item': RadioGroup.Item
+	},
 	tags: ['autodocs'],
 	argTypes: {
 		disabled: { control: 'boolean' },

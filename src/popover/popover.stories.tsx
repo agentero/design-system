@@ -17,6 +17,13 @@ import { Modal } from '../modal';
 const meta = {
 	title: 'Components/Popover',
 	component: Popover.Root,
+	subcomponents: {
+		'Popover.Trigger': Popover.Trigger,
+		'Popover.Anchor': Popover.Anchor,
+		'Popover.Close': Popover.Close,
+		'Popover.Portal': Popover.Portal,
+		'Popover.Content': Popover.Content
+	},
 	tags: ['autodocs'],
 	decorators: [
 		Story => (

@@ -27,6 +27,17 @@ import { Command } from '../command';
 const meta = {
 	title: 'Components/DropdownMenu',
 	component: DropdownMenu.Root,
+	subcomponents: {
+		'DropdownMenu.Trigger': DropdownMenu.Trigger,
+		'DropdownMenu.Portal': DropdownMenu.Portal,
+		'DropdownMenu.Content': DropdownMenu.Content,
+		'DropdownMenu.Item': DropdownMenu.Item,
+		'DropdownMenu.Separator': DropdownMenu.Separator,
+		'DropdownMenu.Label': DropdownMenu.Label,
+		'DropdownMenu.Sub': DropdownMenu.Sub,
+		'DropdownMenu.SubTrigger': DropdownMenu.SubTrigger,
+		'DropdownMenu.SubContent': DropdownMenu.SubContent
+	},
 	tags: ['autodocs']
 } satisfies Meta<typeof DropdownMenu.Root>;
 

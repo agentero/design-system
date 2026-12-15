@@ -28,6 +28,13 @@ import { Switch, SwitchProps } from '../switch';
 const meta = {
 	title: 'Components/Field',
 	component: Field.Root,
+	subcomponents: {
+		'Field.Group': Field.Group,
+		'Field.Content': Field.Content,
+		'Field.Label': Field.Label,
+		'Field.Description': Field.Description,
+		'Field.Error': Field.Error
+	},
 	tags: ['autodocs'],
 	argTypes: {
 		orientation: {
