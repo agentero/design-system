@@ -1,9 +1,11 @@
 import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Controller, useForm } from 'react-hook-form';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { CheckboxGroup } from '.';
+import { Button } from '../button';
 import { Field } from '../field';
 
 /** `Root` owns the checked values; each `Item` is a `Checkbox` with its label. */
@@ -446,5 +448,73 @@ export const InsideFieldOverridden: Story = {
 		for (const checkbox of canvas.getAllByRole('checkbox')) {
 			await expect(checkbox).toBeEnabled();
 		}
+	}
+};
+
+/**
+ * Wired to react-hook-form through `Controller`. Tab moves the focus from one
+ * checkbox to the next, so a plain `onBlur={field.onBlur}` would validate on
+ * every step: report the blur only when the focus leaves the group, as
+ * `FormCheckboxGroup` does.
+ *
+ * @summary react-hook-form wiring that validates when the focus leaves the group
+ */
+export const WithReactHookForm: Story = {
+	render: () => {
+		const { control, handleSubmit } = useForm<{ lobs: string[] }>({
+			mode: 'onBlur',
+			defaultValues: { lobs: [] }
+		});
+		const [submitted, setSubmitted] = useState<string | null>(null);
+
+		return (
+			<form
+				className="flex flex-col items-start gap-6"
+				onSubmit={handleSubmit(data => setSubmitted(data.lobs.join(', ')))}>
+				<Controller
+					name="lobs"
+					control={control}
+					rules={{ validate: lobs => lobs.length > 0 || 'Select at least one line of business' }}
+					render={({ field, fieldState }) => (
+						<Field.Root invalid={fieldState.invalid} required>
+							<Field.Label>Lines of business</Field.Label>
+							<CheckboxGroup.Root
+								controlRef={field.ref}
+								value={field.value}
+								onValueChange={field.onChange}
+								onBlur={event => {
+									if (event.currentTarget.contains(event.relatedTarget)) return;
+									field.onBlur();
+								}}>
+								{LOBS.map(({ value, label }) => (
+									<CheckboxGroup.Item key={value} value={value}>
+										{label}
+									</CheckboxGroup.Item>
+								))}
+							</CheckboxGroup.Root>
+							<Field.Error errors={[fieldState.error]} />
+						</Field.Root>
+					)}
+				/>
+				<Button type="submit">Submit</Button>
+				{submitted && <output className="text-sm">Submitted: {submitted}</output>}
+			</form>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const group = canvas.getByRole('group', { name: /Lines of business/ });
+
+		await userEvent.tab();
+		await userEvent.tab();
+		await expect(canvas.getByRole('checkbox', { name: 'Auto' })).toHaveFocus();
+		await expect(group).not.toHaveAccessibleDescription();
+		await userEvent.tab();
+		await userEvent.tab();
+		await expect(canvas.getByRole('button', { name: 'Submit' })).toHaveFocus();
+		await expect(group).toHaveAccessibleDescription('Select at least one line of business');
+		await userEvent.click(canvas.getByRole('checkbox', { name: 'Auto' }));
+		await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
+		await expect(await canvas.findByRole('status')).toHaveTextContent('auto');
 	}
 };

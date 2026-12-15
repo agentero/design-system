@@ -3,6 +3,7 @@ import { Item, Root } from './checkbox-group';
 export { checkboxGroupRecipe } from './checkbox-group';
 
 export type {
+	CheckboxGroupControl,
 	CheckboxGroupItemProps,
 	CheckboxGroupRootProps,
 	CheckboxGroupVariants
