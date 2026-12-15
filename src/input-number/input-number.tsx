@@ -109,6 +109,7 @@ export const InputNumber = (props: InputNumberProps) => {
 		maxNumber,
 		thousandSeparator = false,
 		allowLeadingZeros = !thousandSeparator,
+		value,
 		onChange,
 		...rest
 	} = useInputContext(props);
@@ -116,6 +117,7 @@ export const InputNumber = (props: InputNumberProps) => {
 	return (
 		<NumericFormat
 			{...rest}
+			value={value === null ? '' : value}
 			inputMode={rest.inputMode ?? 'decimal'}
 			customInput={BareInput}
 			getInputRef={ref}
