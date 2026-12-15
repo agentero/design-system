@@ -2,20 +2,16 @@
 
 import { useState } from 'react';
 
-import {
-	type FieldError,
-	type FieldPathByValue,
-	type FieldValues,
-	type PathValue
-} from 'react-hook-form';
+import { type FieldError, type FieldValues, type PathValue } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldFileDrop, type FieldFileDropProps } from '../field-file-drop';
 import { FileDrop, type FileDropProps, type FileDropValue } from '../file-drop';
 import {
-	FormFieldShell,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	FormFieldShell,
+	type FormPathByValue,
 	useFormField
 } from '../form/form-field';
 
@@ -33,7 +29,7 @@ export type FormFileDropFileDropProps = Omit<
 	| 'onFileRemove'
 >;
 
-type FileValuePath<TFieldValues extends FieldValues> = FieldPathByValue<
+type FileValuePath<TFieldValues extends FieldValues> = FormPathByValue<
 	TFieldValues,
 	FileDropValue | null | undefined
 >;

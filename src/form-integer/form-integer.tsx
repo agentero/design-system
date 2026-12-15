@@ -1,13 +1,14 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues, type PathValue } from 'react-hook-form';
+import { type FieldValues, type PathValue } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldText, type FieldTextProps } from '../field-text';
 import {
-	FormFieldShell,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	FormFieldShell,
+	type FormPathByValue,
 	useFormField
 } from '../form/form-field';
 import { InputInteger, type InputIntegerProps } from '../input-integer';
@@ -37,7 +38,7 @@ export type FormIntegerInputProps = Omit<
 	| 'aria-invalid'
 >;
 
-type NumberValuePath<TFieldValues extends FieldValues> = FieldPathByValue<
+type NumberValuePath<TFieldValues extends FieldValues> = FormPathByValue<
 	TFieldValues,
 	number | null | undefined
 >;
