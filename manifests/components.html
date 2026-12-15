@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">64 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/64 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/514 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/514 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">64 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/64 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/515 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/515 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.9s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>7.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -19858,7 +19858,7 @@ keeps the menu open.</div>
       <div class="badges">
         <label for="c-58-components-tabs-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-58-components-tabs-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-58-components-tabs-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -20080,6 +20080,29 @@ the button-based ones.</div>
     &lt;/Tabs.List&gt;
     &lt;TabPanels /&gt;
 &lt;/Tabs.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sliding Indicator</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`line` and `enclosed` draw one mark per list, tethered to the active trigger with CSS anchor positioning, so a tab
+change slides it (200ms, strong ease-out). It lands without motion on first render, jumps on keyboard changes and
+under `prefers-reduced-motion`. `button` tabs keep their own fill.</div>
+              <pre><code>const SlidingIndicator = args =&gt; (
+    &lt;div className=&quot;flex flex-col gap-8&quot;&gt;
+        {([&#39;line&#39;, &#39;enclosed&#39;] as const).map(variant =&gt; (
+            &lt;Tabs.Root key={variant} {...args} variant={variant}&gt;
+                &lt;Tabs.List aria-label={`${variant} tabs`}&gt;
+                    &lt;TabItems /&gt;
+                &lt;/Tabs.List&gt;
+                &lt;TabPanels /&gt;
+            &lt;/Tabs.Root&gt;
+        ))}
+    &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
