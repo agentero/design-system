@@ -2460,7 +2460,7 @@
         "displayName": "CheckboxGroup.Root",
         "exportName": "CheckboxGroup",
         "filePath": "/home/runner/work/design-system/design-system/src/checkbox-group/index.ts",
-        "description": "Multi-select list of checkboxes that holds its checked values as a\n`string[]`. Renders `role=\"group\"`: name it with `aria-labelledby` or\n`aria-label`, or put it inside a `Field.Root`, which names, describes,\ninvalidates, disables and makes it read-only (the group's own props win).\n\nNot for options inside a `Command` or `Combobox` list, where a focusable\ncheckbox would nest inside the option: use the Combobox's multiple\nselection. There is no `required`: \"at least one\" belongs to the form layer.\n\nEvery native `<div>` attribute is forwarded to the group except\n`aria-invalid`, which goes to the checkboxes (`role=\"group\"` does not\nsupport it).",
+        "description": "Multi-select list of checkboxes that holds its checked values as a\n`string[]`. Renders `role=\"group\"`: name it with `aria-labelledby` or\n`aria-label`, or put it inside a `Field.Root`, which names, describes,\ninvalidates, disables and makes it read-only (the group's own props win).\n\nNot for options inside a `Command` or `Combobox` list, where a focusable\ncheckbox would nest inside the option: use the Combobox's multiple\nselection. There is no `required`: \"at least one\" belongs to the form layer.\n\nEvery native `<div>` attribute is forwarded to the group except\n`aria-invalid`, which goes to the checkboxes (`role=\"group\"` does not\nsupport it). With react-hook-form, wire it through `Controller` (`value`,\n`onValueChange`, `field.ref` as `controlRef`, and an `onBlur` that calls\n`field.onBlur` only when the focus leaves the group, as the `WithReactHookForm`\nstory does), or use `FormCheckboxGroup`.\nA press on an item's text or box keeps the focus in the group, so a form\nvalidating on blur does not see it left mid-pick.",
         "jsDocTags": {
           "summary": [
             "Multi-select checkbox list holding its checked values as a string array"
@@ -2620,6 +2620,25 @@
                 "fileName": "src/checkbox-group/checkbox-group.tsx"
               }
             ]
+          },
+          "controlRef": {
+            "name": "controlRef",
+            "required": false,
+            "type": {
+              "name": "Ref<CheckboxGroupControl> | undefined"
+            },
+            "description": "Receives `{ focus }`, which moves focus to the first enabled checkbox.\nPass a form library's field ref here (react-hook-form's `field.ref`) so it\ncan focus the group on a failed submit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxGroupRootProps",
+              "fileName": "src/checkbox-group/checkbox-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/checkbox-group/checkbox-group.tsx"
+              }
+            ]
           }
         }
       },
@@ -2721,9 +2740,16 @@
           "snippet": "const InsideFieldOverridden = () => <Field.Root disabled>\n    <Field.Content>\n        <Field.Label>Lines of business</Field.Label>\n        <Field.Description>The lines this agency writes.</Field.Description>\n    </Field.Content>\n    <p id=\"lobs-note\">Ask the principal before changing them.</p>\n    <CheckboxGroup.Root\n        aria-label=\"Lines written\"\n        defaultValue={['home']}\n        aria-describedby=\"lobs-note\"\n        disabled={false}>\n        {LOBS.map(({ value, label }) => (\n            <CheckboxGroup.Item key={value} value={value}>\n                {label}\n            </CheckboxGroup.Item>\n        ))}\n    </CheckboxGroup.Root>\n</Field.Root>;",
           "description": "`aria-label` and `disabled={false}` on the group win over the field. Its own\n`aria-describedby` joins the field's messages instead of replacing them.",
           "summary": "Own props override the Field wiring"
+        },
+        {
+          "id": "components-checkboxgroup--with-react-hook-form",
+          "name": "With React Hook Form",
+          "snippet": "const WithReactHookForm = () => {\n    const { control, handleSubmit } = useForm<{ lobs: string[] }>({\n        mode: 'onBlur',\n        defaultValues: { lobs: [] }\n    });\n    const [submitted, setSubmitted] = useState<string | null>(null);\n\n    return (\n        <form\n            className=\"flex flex-col items-start gap-6\"\n            onSubmit={handleSubmit(data => setSubmitted(data.lobs.join(', ')))}>\n            <Controller\n                name=\"lobs\"\n                control={control}\n                rules={{ validate: lobs => lobs.length > 0 || 'Select at least one line of business' }}\n                render={({ field, fieldState }) => (\n                    <Field.Root invalid={fieldState.invalid} required>\n                        <Field.Label>Lines of business</Field.Label>\n                        <CheckboxGroup.Root\n                            controlRef={field.ref}\n                            value={field.value}\n                            onValueChange={field.onChange}\n                            onBlur={event => {\n                                if (event.currentTarget.contains(event.relatedTarget)) return;\n                                field.onBlur();\n                            }}>\n                            {LOBS.map(({ value, label }) => (\n                                <CheckboxGroup.Item key={value} value={value}>\n                                    {label}\n                                </CheckboxGroup.Item>\n                            ))}\n                        </CheckboxGroup.Root>\n                        <Field.Error errors={[fieldState.error]} />\n                    </Field.Root>\n                )}\n            />\n            <Button type=\"submit\">Submit</Button>\n            {submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n        </form>\n    );\n};",
+          "description": "Wired to react-hook-form through `Controller`. Tab moves the focus from one\ncheckbox to the next, so a plain `onBlur={field.onBlur}` would validate on\nevery step: report the blur only when the focus leaves the group, as\n`FormCheckboxGroup` does.",
+          "summary": "react-hook-form wiring that validates when the focus leaves the group"
         }
       ],
-      "import": "import { CheckboxGroup, Field } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
+      "import": "import { Button, CheckboxGroup, Field } from '@agentero/design-system';\nimport { Controller } from 'react-hook-form';\nimport { fn } from 'storybook/test';"
     },
     "components-checkbox": {
       "id": "components-checkbox",
@@ -3037,14 +3063,14 @@
         {
           "id": "components-checkbox--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = () => {\n    const [accepted, setAccepted] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Checkbox\n                id=\"controlled\"\n                checked={accepted}\n                onCheckedChange={value => setAccepted(value === true)}\n            />\n            <Label htmlFor=\"controlled\">Auto-renew policy {accepted ? '(on)' : '(off)'}</Label>\n        </div>\n    );\n};",
+          "snippet": "const Controlled = () => {\n    const [accepted, setAccepted] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Checkbox\n                id=\"auto-renew\"\n                checked={accepted}\n                onCheckedChange={value => setAccepted(value === true)}\n            />\n            <Label htmlFor=\"auto-renew\">Auto-renew policy {accepted ? '(on)' : '(off)'}</Label>\n        </div>\n    );\n};",
           "description": "",
           "summary": "Controlled checkbox driven by component state"
         },
         {
           "id": "components-checkbox--select-all",
           "name": "Select All",
-          "snippet": "const SelectAll = () => {\n    const carriers = ['Openly', 'Lemonade', 'Bamboo'];\n    const [selected, setSelected] = useState<string[]>(['Openly']);\n    const allSelected = selected.length === carriers.length;\n\n    return (\n        <div className=\"flex flex-col gap-3\">\n            <div className=\"flex items-center gap-2\">\n                <Checkbox\n                    id=\"select-all\"\n                    checked={allSelected ? true : selected.length > 0 ? 'indeterminate' : false}\n                    onCheckedChange={value => setSelected(value === true ? carriers : [])}\n                />\n                <Label htmlFor=\"select-all\">Select all carriers</Label>\n            </div>\n            <div className=\"ms-6 flex flex-col gap-2\">\n                {carriers.map(carrier => (\n                    <div key={carrier} className=\"flex items-center gap-2\">\n                        <Checkbox\n                            id={carrier}\n                            checked={selected.includes(carrier)}\n                            onCheckedChange={value =>\n                                setSelected(prev =>\n                                    value === true ? [...prev, carrier] : prev.filter(name => name !== carrier)\n                                )\n                            }\n                        />\n                        <Label htmlFor={carrier}>{carrier}</Label>\n                    </div>\n                ))}\n            </div>\n        </div>\n    );\n};",
+          "snippet": "const SelectAll = () => {\n    const carriers = ['Openly', 'Lemonade', 'Bamboo'];\n    const [selected, setSelected] = useState<string[]>(['Openly']);\n    const allSelected = selected.length === carriers.length;\n\n    return (\n        <div className=\"flex flex-col gap-3\">\n            <div className=\"flex items-center gap-2\">\n                <Checkbox\n                    id=\"all-carriers\"\n                    checked={allSelected ? true : selected.length > 0 ? 'indeterminate' : false}\n                    onCheckedChange={value => setSelected(value === true ? carriers : [])}\n                />\n                <Label htmlFor=\"all-carriers\">Select all carriers</Label>\n            </div>\n            <div className=\"ms-6 flex flex-col gap-2\">\n                {carriers.map(carrier => (\n                    <div key={carrier} className=\"flex items-center gap-2\">\n                        <Checkbox\n                            id={carrier}\n                            checked={selected.includes(carrier)}\n                            onCheckedChange={value =>\n                                setSelected(prev =>\n                                    value === true ? [...prev, carrier] : prev.filter(name => name !== carrier)\n                                )\n                            }\n                        />\n                        <Label htmlFor={carrier}>{carrier}</Label>\n                    </div>\n                ))}\n            </div>\n        </div>\n    );\n};",
           "description": "",
           "summary": "Parent select-all checkbox governing a group"
         },
@@ -7122,6 +7148,871 @@
       ],
       "import": "import { Button, DropdownMenu, FileDrop, Label } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';"
     },
+    "components-filters": {
+      "id": "components-filters",
+      "name": "Filters.Root",
+      "path": "./src/filters/filters.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Modal of filters for a list page, applied together"
+        ],
+        "example": [
+          "```tsx\nimport { Filters } from '@agentero/design-system/filters';\n\ntype CarrierFilters = { states: string[]; lobs: string[]; searchText: string };\n\n<Filters.Root<CarrierFilters> filters={filters} onFiltersChange={setFilters}>\n  <Filters.MultipleCheckbox<CarrierFilters> name=\"lobs\" label=\"Line of business\" options={lobs} />\n  <Filters.MultipleCheckboxSyncSearch<CarrierFilters> name=\"states\" label=\"State\" options={states} />\n</Filters.Root>\n```"
+        ],
+        "dataAttribute": [
+          "{number} data-count - On the trigger: how many values are applied"
+        ]
+      },
+      "description": "Filters is the \"Filters\" button of a list page and the modal it opens. The\nmodal edits a draft of the page's filters; \"Apply filters\" hands the draft's\nfilters back, and the button counts what is applied in a badge.",
+      "summary": "Modal of filters for a list page, applied together",
+      "reactComponentMeta": {
+        "displayName": "Filters.Root",
+        "exportName": "Filters",
+        "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+        "description": "Filters for a list page: a \"Filters\" button that opens a modal with the\nfilters a page passes as children. The modal edits a draft of `filters`:\n\"Apply filters\" sends the whole draft to `onFiltersChange` and closes it,\n\"Clear all\" empties every filter, and closing it any other way drops the\ndraft. The button shows how many values are applied in a badge.\n\nPass the filters type as the generic, `<Filters.Root<CarrierFilters>>`, and\nthe same type to each filter, so `name` only takes the keys that fit it.",
+        "jsDocTags": {
+          "summary": [
+            "Modal of filters for a list page, applied together"
+          ],
+          "example": [
+            "```tsx\nimport { Filters } from '@agentero/design-system/filters';\n\ntype CarrierFilters = { states: string[]; lobs: string[]; searchText: string };\n\n<Filters.Root<CarrierFilters> filters={filters} onFiltersChange={setFilters}>\n  <Filters.MultipleCheckbox<CarrierFilters> name=\"lobs\" label=\"Line of business\" options={lobs} />\n  <Filters.MultipleCheckboxSyncSearch<CarrierFilters> name=\"states\" label=\"State\" options={states} />\n</Filters.Root>\n```"
+          ],
+          "dataAttribute": [
+            "{number} data-count - On the trigger: how many values are applied"
+          ]
+        },
+        "props": {
+          "filters": {
+            "name": "filters",
+            "required": true,
+            "type": {
+              "name": "Partial<CarrierFilters>"
+            },
+            "description": "The applied values. The modal starts from them each time it opens, and the\ntrigger's badge counts them. The page's own query and paging keys\n(`searchText`, `page`, `limit`…) may stay in: they are not counted, and\n\"Clear all\" keeps them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "onFiltersChange": {
+            "name": "onFiltersChange",
+            "required": true,
+            "type": {
+              "name": "(filters: Partial<CarrierFilters>) => void"
+            },
+            "description": "Receives the draft's filters when \"Apply filters\" is pressed, then the\nmodal closes. The page's query and paging keys are left out, so merge the\nvalues into the page's state instead of replacing it. \"Clear all\" empties\na `string` key to `''` and a list to `[]`, but any other key to `null`,\nwhatever its type says, as nuqs drops a `null` from the URL.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "topSlot": {
+            "name": "topSlot",
+            "required": false,
+            "type": {
+              "name": "(api: FiltersTopSlotApi<CarrierFilters>) => ReactNode"
+            },
+            "description": "Content rendered above the filters, handed the draft to read and write.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The filters: `Filters.MultipleCheckbox`, `Filters.MultipleCheckboxSyncSearch` and `Filters.Select`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FiltersRootProps",
+              "fileName": "src/filters/filters.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/filters/filters.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Filters.MultipleCheckbox": {
+          "name": "Filters.MultipleCheckbox",
+          "path": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+          "description": "One filter of a `Filters.Root`: a heading and a checkbox per option, editing\na `string[]` or `number[]` key of the filters. Each checked option counts once in the\ntrigger's badge.",
+          "summary": "Checkbox filter editing a string array key",
+          "import": "import { Filters } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Checkbox filter editing a string array key"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Filters.MultipleCheckbox",
+            "exportName": "Filters",
+            "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+            "description": "One filter of a `Filters.Root`: a heading and a checkbox per option, editing\na `string[]` or `number[]` key of the filters. Each checked option counts once in the\ntrigger's badge.",
+            "jsDocTags": {
+              "summary": [
+                "Checkbox filter editing a string array key"
+              ]
+            },
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"lobs\" | \"states\"",
+                  "value": [
+                    {
+                      "value": "\"lobs\""
+                    },
+                    {
+                      "value": "\"states\""
+                    }
+                  ]
+                },
+                "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Heading of the filter, and the name of its checkbox group.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "options": {
+                "name": "options",
+                "required": true,
+                "type": {
+                  "name": "FiltersOption[] | Promise<FiltersOption[]>"
+                },
+                "description": "The options, or a promise of them: the filter shows a skeleton until it\nresolves, and a line saying the options could not be loaded if it rejects.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "isClearable": {
+                "name": "isClearable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Adds a \"Clear filter\" link under the options. Defaults to `false`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "Filters.MultipleCheckboxSyncSearch": {
+          "name": "Filters.MultipleCheckboxSyncSearch",
+          "path": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+          "description": "`Filters.MultipleCheckbox` for a long list: a search field above the\noptions, which scroll in a fixed height. The search narrows what is shown\nonly; an option checked and then searched out of view stays checked.",
+          "summary": "Checkbox filter with a search field, for long lists",
+          "import": "import { Filters } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Checkbox filter with a search field, for long lists"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Filters.MultipleCheckboxSyncSearch",
+            "exportName": "Filters",
+            "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+            "description": "`Filters.MultipleCheckbox` for a long list: a search field above the\noptions, which scroll in a fixed height. The search narrows what is shown\nonly; an option checked and then searched out of view stays checked.",
+            "jsDocTags": {
+              "summary": [
+                "Checkbox filter with a search field, for long lists"
+              ]
+            },
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"lobs\" | \"states\"",
+                  "value": [
+                    {
+                      "value": "\"lobs\""
+                    },
+                    {
+                      "value": "\"states\""
+                    }
+                  ]
+                },
+                "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Heading of the filter, and the name of its checkbox group.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "options": {
+                "name": "options",
+                "required": true,
+                "type": {
+                  "name": "FiltersOption[] | Promise<FiltersOption[]>"
+                },
+                "description": "The options, or a promise of them: the filter shows a skeleton until it\nresolves, and a line saying the options could not be loaded if it rejects.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "isClearable": {
+                "name": "isClearable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Adds a \"Clear filter\" link under the options. Defaults to `false`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FiltersMultipleCheckboxProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "onSearch": {
+                "name": "onSearch",
+                "required": false,
+                "type": {
+                  "name": "(query: string) => FiltersOption[]"
+                },
+                "description": "Returns the options to show for the text typed. Defaults to the options\nwhose label contains it, case ignored.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersMultipleCheckboxSyncSearchProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "Filters.Select": {
+          "name": "Filters.Select",
+          "path": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+          "description": "One filter of a `Filters.Root` picking a single option: a heading and a\nselect, editing a `string` key of the filters. Emptied, the key is `''`.\nA picked option counts once in the trigger's badge.",
+          "summary": "Select filter editing a string key",
+          "import": "import { Filters } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Select filter editing a string key"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Filters.Select",
+            "exportName": "Filters",
+            "filePath": "/home/runner/work/design-system/design-system/src/filters/index.ts",
+            "description": "One filter of a `Filters.Root` picking a single option: a heading and a\nselect, editing a `string` key of the filters. Emptied, the key is `''`.\nA picked option counts once in the trigger's badge.",
+            "jsDocTags": {
+              "summary": [
+                "Select filter editing a string key"
+              ]
+            },
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"requested\" | \"searchText\"",
+                  "value": [
+                    {
+                      "value": "\"requested\""
+                    },
+                    {
+                      "value": "\"searchText\""
+                    }
+                  ]
+                },
+                "description": "The key of the filters it edits, one holding a `string`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Heading of the filter, and the name of its select.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "options": {
+                "name": "options",
+                "required": true,
+                "type": {
+                  "name": "FiltersOption[]"
+                },
+                "description": "The options. A `value` cannot be `''`: an empty filter is `emptyOption` or the placeholder.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "emptyOption": {
+                "name": "emptyOption",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Label of a first option that empties the filter, such as \"All carriers\".\nWithout it, an empty filter shows `placeholder` and only \"Clear filter\" or\n\"Clear all\" empty it.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "placeholder": {
+                "name": "placeholder",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Shown while the filter is empty and there is no `emptyOption`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              },
+              "isClearable": {
+                "name": "isClearable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Adds a \"Clear filter\" link under the select. Defaults to `false`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FiltersSelectProps",
+                  "fileName": "src/filters/filters.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/filters/filters.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-filters--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CarrierList />;",
+          "description": "A list page's filters: a checkbox filter, a searchable one for a long list\nand a select. Open the modal, pick some options and apply them.",
+          "summary": "Filters modal with checkbox, searchable and select filters"
+        },
+        {
+          "id": "components-filters--with-applied-filters",
+          "name": "With Applied Filters",
+          "snippet": "const WithAppliedFilters = () => <CarrierList isClearable initial={{ lobs: ['home', 'auto'], states: ['CA'] }} />;",
+          "description": "With values applied, the trigger counts them in a badge and the modal opens\non them. `isClearable` adds a \"Clear filter\" link under a filter."
+        },
+        {
+          "id": "components-filters--loading-options",
+          "name": "Loading Options",
+          "snippet": "const LoadingOptions = () => <CarrierList stateOptions={pendingStates} />;",
+          "description": "Options passed as a promise show rows of skeleton until it resolves."
+        },
+        {
+          "id": "components-filters--with-top-slot",
+          "name": "With Top Slot",
+          "snippet": "const WithTopSlot = () => <CarrierList topSlot={presets} />;",
+          "description": "`topSlot` renders above the filters and reads and writes the draft, here as\ntwo presets: what one sets shows in the filters at once. A preset that\nreplaces the draft calls `clearFilters` and then `setFilters`."
+        }
+      ],
+      "import": "import { Button, Filters } from '@agentero/design-system';\nimport { fn } from 'storybook/test';"
+    },
+    "components-formcheckboxgroup": {
+      "id": "components-formcheckboxgroup",
+      "name": "FormCheckboxGroup",
+      "path": "./src/form-checkbox-group/form-checkbox-group.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Title, CheckboxGroup, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormCheckboxGroup\n  name=\"lines\"\n  label=\"Lines of business\"\n  required\n  rules={{ required: 'Choose at least one line.' }}>\n  <CheckboxGroup.Item value=\"home\">Home</CheckboxGroup.Item>\n  <CheckboxGroup.Item value=\"auto\">Auto</CheckboxGroup.Item>\n</FormCheckboxGroup>"
+        ]
+      },
+      "description": "FormCheckboxGroup is a complete checkbox group field bound to one\nreact-hook-form value: a title, its helper text, the options and the\nvalidation error, wired through `useController`. It renders inside a\n`Form.Root`, needs only a `name`, and takes the options as children\n(`CheckboxGroup.Item`). The form stores the checked options' `value`s.",
+      "summary": "Title, CheckboxGroup, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormCheckboxGroup",
+        "exportName": "FormCheckboxGroup",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-checkbox-group/index.ts",
+        "description": "A complete checkbox group field bound to one react-hook-form value: a\ntitle, its helper text, the options passed as children and the validation\nerror, wired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a list of strings (`FormCheckboxGroupPath`). The `invalid` and error\nstates reach the checkboxes' `aria-*` attributes and the message with no ids\nwritten by hand; `required` marks the title only, since a group of\ncheckboxes has no required state to announce.\n\nThe title names the group through `aria-labelledby`, as in\n[FormRadioGroup](?path=/docs/components-formradiogroup--docs). The options\nstack by default; pass `checkboxGroupProps={{ orientation: 'horizontal' }}`\nfor a few short ones in a row.\n\nThe form stores the checked options' `value`s. An empty value (`undefined`,\n`null`) leaves every option unchecked and becomes a list on the first\ncheck. `rules.required` fails on an empty list, so it is how \"check\nat least one\" is validated; mark the title with `required` as well.\n\nA form validating on blur validates the group when the focus leaves it, not\nwhen it moves from one checkbox to the next.\n\nUse it for several values from a handful of options that should all stay\nvisible. For one value, use a radio group; for a long list, a combobox with\nmultiple selection.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Title, CheckboxGroup, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormCheckboxGroup\n  name=\"lines\"\n  label=\"Lines of business\"\n  required\n  rules={{ required: 'Choose at least one line.' }}>\n  <CheckboxGroup.Item value=\"home\">Home</CheckboxGroup.Item>\n  <CheckboxGroup.Item value=\"auto\">Auto</CheckboxGroup.Item>\n</FormCheckboxGroup>"
+          ]
+        },
+        "props": {
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"lines\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"lines\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options: one `CheckboxGroup.Item` each.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormCheckboxGroupProps",
+              "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+              }
+            ]
+          },
+          "checkboxGroupProps": {
+            "name": "checkboxGroupProps",
+            "required": false,
+            "type": {
+              "name": "FormCheckboxGroupRootProps"
+            },
+            "description": "Everything else the `CheckboxGroup.Root` should receive: `orientation`,\n`onValueChange`, `className`, `aria-*`… `onValueChange` runs after\nreact-hook-form's, with the checked list, and so does `onBlur`, on every\nblur (react-hook-form's only when the focus leaves the group).\n`aria-describedby` ids join the ones the field wires. The field owns\n`name`, `value`, `controlRef`, `aria-invalid` and the group's name, which\nis its `label`; `disabled` and `readOnly` are props of\n`FormCheckboxGroup`, so the title follows them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormCheckboxGroupProps",
+              "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formcheckboxgroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <LinesForm\n    name=\"lines\"\n    label=\"Lines of business\"\n    description=\"The lines the agency writes.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false}>{null}</LinesForm>;",
+          "description": "The field consumers write: a `name`, a title, the options as children and\nthe validation rule. Saving with nothing checked shows the error under the\noptions; the form receives the checked options' `value`s, not their labels.",
+          "summary": "Required group submitting the checked values"
+        },
+        {
+          "id": "components-formcheckboxgroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <LinesForm\n    name=\"lines\"\n    label=\"Lines of business\"\n    description=\"The lines the agency writes.\"\n    required={false}\n    optional\n    disabled={false}\n    readOnly={false}\n    tooltip=\"You can add lines later.\"\n    checkboxGroupProps={{ orientation: 'horizontal' }}\n    rules={{}}>{null}</LinesForm>;",
+          "description": "A few short options side by side, through `checkboxGroupProps.orientation`.",
+          "summary": "Options in a row"
+        }
+      ],
+      "import": "import { Button, CheckboxGroup, Field, Form, FormCheckboxGroup } from '@agentero/design-system';"
+    },
     "components-formcheckbox": {
       "id": "components-formcheckbox",
       "name": "FormCheckbox",
@@ -7270,7 +8161,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7289,7 +8180,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7380,7 +8271,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7644,7 +8535,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7663,7 +8554,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7754,7 +8645,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7966,7 +8857,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -7985,7 +8876,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8076,7 +8967,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8366,7 +9257,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8385,7 +9276,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8476,7 +9367,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8726,7 +9617,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8745,7 +9636,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -8836,7 +9727,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9135,7 +10026,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9154,7 +10045,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9245,7 +10136,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9343,6 +10234,335 @@
         }
       ],
       "import": "import { Button, Field, Form, FormPassword, FormText } from '@agentero/design-system';"
+    },
+    "components-formradiogroup": {
+      "id": "components-formradiogroup",
+      "name": "FormRadioGroup",
+      "path": "./src/form-radio-group/form-radio-group.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Title, RadioGroup, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormRadioGroup\n  name=\"plan\"\n  label=\"Payment plan\"\n  required\n  rules={{ required: 'Choose a payment plan.' }}>\n  <RadioGroup.Item value=\"monthly\">Monthly</RadioGroup.Item>\n  <RadioGroup.Item value=\"annual\">Annual</RadioGroup.Item>\n</FormRadioGroup>"
+        ]
+      },
+      "description": "FormRadioGroup is a complete radio group field bound to one react-hook-form\nvalue: a title, its helper text, the options and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, needs only a\n`name`, and takes the options as children (`RadioGroup.Item`). The form\nstores the picked option's `value`; an empty value leaves every option\nunselected.",
+      "summary": "Title, RadioGroup, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormRadioGroup",
+        "exportName": "FormRadioGroup",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-radio-group/index.ts",
+        "description": "A complete radio group field bound to one react-hook-form value: a title,\nits helper text, the options passed as children and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, which\nprovides the form, and needs only a `name`, which on a typed form must point\nat a string (`FormRadioGroupPath`). The `required`, `invalid` and error\nstates reach the title, the group's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe title names the group through `aria-labelledby`: it is not a `<label>`,\nwhich names a single control. Its description sits under it and the error\nunder the options. The options stack by default; pass\n`radioGroupProps={{ orientation: 'horizontal' }}` for a few short ones side\nby side.\n\nThe form stores the picked option's `value`. An empty value (`undefined`,\n`null`) leaves every option unselected, and `rules.required` fails on it, so\nit is how a pick the user must make is validated. `''` can be an option's\nvalue, for a choice such as \"None\", but `rules.required` reads it as empty\ntoo: a required group with that option validates through `rules.validate`.\nA value the form writes (`defaultValues`, `reset`, `setValue`) that no\noption holds leaves every option unselected and still passes\n`rules.required`, so keep those values among the options.\nA form validating on blur validates the group when the focus leaves it, not\nwhen the arrow keys or a click move it from one option to the next.\n\nUse it for a pick from a handful of options that should all stay visible.\nFor a long list, use a select or a combobox; for several values, a checkbox\ngroup. For another layout, compose the primitives yourself: `useController`\nwith `Field.Root`, a title the group points at, `RadioGroup` (`field.ref` as\nits `controlRef`), `Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Title, RadioGroup, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormRadioGroup\n  name=\"plan\"\n  label=\"Payment plan\"\n  required\n  rules={{ required: 'Choose a payment plan.' }}>\n  <RadioGroup.Item value=\"monthly\">Monthly</RadioGroup.Item>\n  <RadioGroup.Item value=\"annual\">Annual</RadioGroup.Item>\n</FormRadioGroup>"
+          ]
+        },
+        "props": {
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"plan\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options: one `RadioGroup.Item` each.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormRadioGroupProps",
+              "fileName": "src/form-radio-group/form-radio-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-radio-group/form-radio-group.tsx"
+              }
+            ]
+          },
+          "radioGroupProps": {
+            "name": "radioGroupProps",
+            "required": false,
+            "type": {
+              "name": "FormRadioGroupRootProps"
+            },
+            "description": "Everything else the `RadioGroup.Root` should receive: `orientation`,\n`onValueChange`, `className`, `aria-*`… `onValueChange` runs after\nreact-hook-form's, with the picked option's string `value`, and so does\n`onBlur`, on every blur (react-hook-form's only when the focus leaves the\ngroup). `aria-describedby` ids join the ones the field wires. The field\nowns `name`, `value`, `controlRef`, `aria-invalid` and the group's name,\nwhich is its `label`; `disabled`, `required` and `readOnly` are props of\n`FormRadioGroup`, so the title follows them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormRadioGroupProps",
+              "fileName": "src/form-radio-group/form-radio-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-radio-group/form-radio-group.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formradiogroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PlanForm\n    name=\"plan\"\n    label=\"Payment plan\"\n    description=\"Charged on the policy start date.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false}>{null}</PlanForm>;",
+          "description": "The field consumers write: a `name`, a title, the options as children and\nthe validation rule. Saving with nothing picked shows the error under the\noptions; the form receives the picked option's `value`, not its label.",
+          "summary": "Required group submitting the picked value"
+        },
+        {
+          "id": "components-formradiogroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <PlanForm\n    name=\"plan\"\n    label=\"Payment plan\"\n    description=\"Charged on the policy start date.\"\n    required={false}\n    optional\n    disabled={false}\n    readOnly={false}\n    tooltip=\"You can change it at renewal.\"\n    radioGroupProps={{ orientation: 'horizontal' }}\n    rules={{}}>{null}</PlanForm>;",
+          "description": "A few short options side by side, through `radioGroupProps.orientation`.",
+          "summary": "Options in a row"
+        }
+      ],
+      "import": "import { Button, Field, Form, FormRadioGroup, RadioGroup } from '@agentero/design-system';"
     },
     "components-formselect": {
       "id": "components-formselect",
@@ -9504,7 +10724,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9523,7 +10743,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9614,7 +10834,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9939,7 +11159,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -9958,7 +11178,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10049,7 +11269,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10357,7 +11577,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10376,7 +11596,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10467,7 +11687,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10752,7 +11972,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10771,7 +11991,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -10862,7 +12082,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -11137,7 +12357,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The caption, rendered as the field's label. Text in almost every case.",
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -11156,7 +12376,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Helper text shown under the control, above the error when there is one,\nand announced through its `aria-describedby`. Use it for guidance the\nuser needs before typing; put details worth a click in `tooltip` instead.",
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -11247,7 +12467,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Marks the field required: an asterisk on the label and the native\n`required` attribute on the control, which assistive technology\nannounces. It does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
             "defaultValue": null,
             "parent": {
               "name": "FormFieldProps",
@@ -13489,9 +14709,7 @@
               "name": "boolean"
             },
             "description": "Appends a muted \" (optional)\" suffix. Ignored when `required` is set.",
-            "defaultValue": {
-              "value": "false"
-            },
+            "defaultValue": null,
             "parent": {
               "name": "LabelProps",
               "fileName": "src/label/label.tsx"
@@ -13510,9 +14728,7 @@
               "name": "boolean"
             },
             "description": "Appends a decorative asterisk. Mark the control itself `required` too — the asterisk is `aria-hidden`.",
-            "defaultValue": {
-              "value": "false"
-            },
+            "defaultValue": null,
             "parent": {
               "name": "LabelProps",
               "fileName": "src/label/label.tsx"
@@ -15317,19 +16533,19 @@
         {
           "id": "components-switch--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = () => {\n    const [enabled, setEnabled] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Switch id=\"controlled\" checked={enabled} onCheckedChange={setEnabled} />\n            <label htmlFor=\"controlled\" className=\"text-sm text-text-default-base-primary\">\n                Notifications {enabled ? 'on' : 'off'}\n            </label>\n        </div>\n    );\n};",
+          "snippet": "const Controlled = () => {\n    const [enabled, setEnabled] = useState(false);\n\n    return (\n        <div className=\"flex items-center gap-2\">\n            <Switch id=\"notifications\" checked={enabled} onCheckedChange={setEnabled} />\n            <label htmlFor=\"notifications\" className=\"text-sm text-text-default-base-primary\">\n                Notifications {enabled ? 'on' : 'off'}\n            </label>\n        </div>\n    );\n};",
           "description": "Controlled switch wired to component state via `checked` + `onCheckedChange`."
         },
         {
           "id": "components-switch--with-label",
           "name": "With Label",
-          "snippet": "const WithLabel = () => (\n    <div className=\"flex items-center gap-6\">\n        <Switch id=\"with-label\" label=\"Email\" defaultChecked />\n        <Switch id=\"with-label-reverse\" label=\"SMS\" reverse />\n    </div>\n);",
+          "snippet": "const WithLabel = () => (\n    <div className=\"flex items-center gap-6\">\n        <Switch id=\"email-alerts\" label=\"Email\" defaultChecked />\n        <Switch id=\"sms-alerts\" label=\"SMS\" reverse />\n    </div>\n);",
           "description": "The built-in `label` prop renders an associated text label beside the toggle\n(wired via `htmlFor`/`id`); `reverse` places the label before the toggle."
         },
         {
           "id": "components-switch--read-only",
           "name": "Read Only",
-          "snippet": "const ReadOnly = () => <Switch id=\"read-only\" label=\"Instant appointments\" defaultChecked readOnly />;",
+          "snippet": "const ReadOnly = () => (\n    <Switch id=\"instant-appointments\" label=\"Instant appointments\" defaultChecked readOnly />\n);",
           "description": "`readOnly` keeps the toggle focusable and announced as read-only, but\nneither a click nor a key flips it. Use it to show a setting the viewer\ncannot change; `disabled` takes it out of the tab order instead.",
           "summary": "Focusable toggle that does not flip"
         },
@@ -17011,6 +18227,12 @@
           "description": "Without `asChild` the trigger is a `type=\"button\"`, so a tooltip inside a form never submits it."
         },
         {
+          "id": "components-tooltip--two-line-content",
+          "name": "Two Line Content",
+          "snippet": "const TwoLineContent = () => <Tooltip content=\"Merged into a regional carrier network.\" side=\"top\" asChild>\n    <Button variant=\"secondary\">Retired</Button>\n</Tooltip>;",
+          "description": "Content that wraps onto two lines puts every word that fits on the first line, so the gap on its right is narrower than the next word."
+        },
+        {
           "id": "components-tooltip--long-content",
           "name": "Long Content",
           "snippet": "const LongContent = () => <Tooltip\n    content=\"This carrier requires a completed appointment before you can request quotes for this line of business.\"\n    side=\"top\"\n    asChild>\n    <Button variant=\"secondary\">Why is this disabled?</Button>\n</Tooltip>;",
@@ -17118,6 +18340,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 4911
+    "durationMs": 7690
   }
 }
