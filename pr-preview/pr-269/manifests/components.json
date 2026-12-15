@@ -17537,6 +17537,12 @@
           "description": "Selecting a tab reveals its panel and hides the others."
         },
         {
+          "id": "components-tabs--sliding-indicator",
+          "name": "Sliding Indicator",
+          "snippet": "const SlidingIndicator = args => (\n    <div className=\"flex flex-col gap-8\">\n        {(['line', 'enclosed'] as const).map(variant => (\n            <Tabs.Root key={variant} {...args} variant={variant}>\n                <Tabs.List aria-label={`${variant} tabs`}>\n                    <TabItems />\n                </Tabs.List>\n                <TabPanels />\n            </Tabs.Root>\n        ))}\n    </div>\n);",
+          "description": "`line` and `enclosed` draw one mark per list, tethered to the active trigger with CSS anchor positioning, so a tab\nchange slides it (200ms, strong ease-out). It lands without motion on first render, jumps on keyboard changes and\nunder `prefers-reduced-motion`. `button` tabs keep their own fill."
+        },
+        {
           "id": "components-tabs--single-title",
           "name": "Single Title",
           "snippet": "const SingleTitle = () => (\n    <div className=\"flex flex-col items-start gap-6\">\n        {(['line', 'enclosed', 'button'] as const).map(variant => (\n            <h2 key={variant}>\n                <Tabs.Label variant={variant}>Shared coverages ({variant})</Tabs.Label>\n            </h2>\n        ))}\n    </div>\n);",
@@ -18785,6 +18791,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 4598
+    "durationMs": 4123
   }
 }
