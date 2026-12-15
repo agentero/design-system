@@ -60,7 +60,7 @@ Study `src/avatar/avatar.tsx` before adding new components — it's the canonica
 
   `Popover` and `DropdownMenu` hand their border, background, padding and shadow to a `Command` they wrap, so a `Command` inside either one shows only its own `Command.Root` row. A new anchored surface takes the row of the one it resembles instead of picking its own values. `src/elevation.test.ts` checks each row against its recipe: change the table and the test together. Toast and Modal are not on this scale: neither hangs from a trigger, and Modal sits on its own overlay without a border, so their recipes keep their own values.
 
-JSDoc and stories are load-bearing here — `react-docgen-typescript` feeds both the Storybook docs page and the MCP manifests consumers rely on. Use the `/document-component <path>` skill for JSDoc and `/story-component <path>` for `.stories.tsx`; those skills encode the MCP-facing conventions (`@summary` tags, required stories, arg controls). Don't hand-roll either.
+JSDoc and stories are load-bearing here — Storybook's docgen (`react-component-meta`, which Storybook 11 runs on the server) feeds both the Storybook docs page and the MCP manifests consumers rely on. Use the `/document-component <path>` skill for JSDoc and `/story-component <path>` for `.stories.tsx`; those skills encode the MCP-facing conventions (`@summary` tags, required stories, arg controls). Don't hand-roll either.
 
 ### Icons
 
@@ -124,7 +124,7 @@ Components reference tokens either through Tailwind utility classes Tailwind gen
 
 1. **`vite-plugin-dts`** emits `.d.ts` files alongside each entry, excluding `*.stories.*` and `*.test.*`.
 2. **`generatePackageJson`** writes a *different* `package.json` into `dist/`. The shipped exports map points at compiled `.js` + `.d.ts`, not the source TS. It also adds `exports['./theme.css']`, an `./mcp` entry, and a `bin` for `design-system-mcp`.
-3. **`bundleMcpServer`** uses esbuild to bundle `mcp/server.ts` → `dist/mcp/server.mjs` and copies `storybook-static/manifests/*` into `dist/mcp/manifests/`. **Silently skipped** if the manifests don't exist — always run `pnpm build-storybook` before `pnpm build` when preparing a release, or the published package will be missing the MCP server.
+3. **`bundleMcpServer`** uses esbuild to bundle `mcp/server.ts` → `dist/mcp/server.mjs` and copies `storybook-static/manifests/` and `storybook-static/services/` into `dist/mcp/`: since Storybook 11, each manifest entry points with a `$ref` to its docgen and stories under `services/core/`, and the server resolves those paths next to itself. **Silently skipped** if the manifests don't exist — always run `pnpm build-storybook` before `pnpm build` when preparing a release, or the published package will be missing the MCP server.
 4. **`cleanDist`** removes the `dist/_virtual` directory Rollup sometimes leaves behind with `preserveModules: true`, and **fails the build** if `dist/node_modules` exists, naming the packages in it (see below).
 
 Rollup externals include all peer deps and all runtime deps, along with their subpaths (`react/jsx-runtime`, `@base-ui/react/combobox`). Anything else gets bundled under `dist/node_modules`, which npm never publishes, so the import would break in the app; `cleanDist` fails the build when that happens. `preserveModules: true` keeps the output file structure aligned with source paths, so subpath imports resolve correctly.
