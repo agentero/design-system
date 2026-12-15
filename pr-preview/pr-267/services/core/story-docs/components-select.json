@@ -1,0 +1,321 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "name": "Select.Root",
+      "path": "./src/select/select.stories.tsx",
+      "import": "import { Button, Field, Modal, Popover, Select } from '@agentero/design-system';\nimport { Controller } from 'react-hook-form';\nimport { Fragment } from 'react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-select--default": {
+          "id": "components-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Select.Root\n  size=\"md\"\n  placeholder=\"Select a state\"\n  onValueChange={fn()}\n>\n\t<Select.Trigger aria-label=\"State\" size={size} placeholder={placeholder} />\n\t<Select.Content>\n\t\t{STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;",
+          "template": [
+            "const Default = () => <Select.Root",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Select a state\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n  onValueChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "placeholder",
+                "onValueChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<Select.Trigger aria-label=\"State\" size={size} placeholder={placeholder} />\n\t<Select.Content>\n\t\t{STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;"
+          ],
+          "description": "",
+          "summary": "Pick an option from the list"
+        },
+        "components-select--inside-field": {
+          "id": "components-select--inside-field",
+          "name": "Inside Field",
+          "snippet": "const InsideField = () => (\n\t<div className=\"w-full\">\n\t\t<Field.Root invalid required>\n\t\t\t<Field.Label>State</Field.Label>\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger placeholder=\"Select a state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t\t<Field.Description>Where the risk is located.</Field.Description>\n\t\t\t<Field.Error errors={[{ message: 'Choose a state' }]} />\n\t\t</Field.Root>\n\t</div>\n);",
+          "template": [
+            "const InsideField = () => (\n\t<div className=\"w-full\">\n\t\t<Field.Root invalid required>\n\t\t\t<Field.Label>State</Field.Label>\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger placeholder=\"Select a state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t\t<Field.Description>Where the risk is located.</Field.Description>\n\t\t\t<Field.Error errors={[{ message: 'Choose a state' }]} />\n\t\t</Field.Root>\n\t</div>\n);"
+          ],
+          "description": "Inside a `Field.Root`, the label, description, error, `invalid` and\n`required` reach the trigger with nothing wired by hand.",
+          "summary": "Wired to a surrounding Field"
+        },
+        "components-select--inside-field-without-label": {
+          "id": "components-select--inside-field-without-label",
+          "name": "Inside Field Without Label",
+          "snippet": "const InsideFieldWithoutLabel = () => (\n\t<div className=\"w-full\">\n\t\t<Field.Root>\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</Field.Root>\n\t</div>\n);",
+          "template": [
+            "const InsideFieldWithoutLabel = () => (\n\t<div className=\"w-full\">\n\t\t<Field.Root>\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</Field.Root>\n\t</div>\n);"
+          ],
+          "description": "A `Field.Root` without a `Field.Label` still gives the list a name.",
+          "summary": "Inside a Field with no label"
+        },
+        "components-select--disabled-item": {
+          "id": "components-select--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "const DisabledItem = () => <Select.Root\n  size=\"md\"\n  placeholder=\"Select a state\"\n  onValueChange={fn()}\n>\n\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t<Select.Content>\n\t\t{STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value} disabled={value === 'FL'}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;",
+          "template": [
+            "const DisabledItem = () => <Select.Root",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Select a state\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n  onValueChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "placeholder",
+                "onValueChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t<Select.Content>\n\t\t{STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value} disabled={value === 'FL'}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;"
+          ],
+          "description": "`disabled` on one item leaves the rest selectable. It is announced as\ndisabled, a press does not pick it, and the arrow keys skip it.",
+          "summary": "One option disabled"
+        },
+        "components-select--controlled": {
+          "id": "components-select--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [state, setState] = useState('CA');\n\n\treturn (\n\t\t<div className=\"flex w-full flex-col items-start gap-6\">\n\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setState('')}>\n\t\t\t\t\tClear\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setState('NY')}>\n\t\t\t\t\tChoose New York\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t\t<div className=\"w-full\">\n\t\t\t\t<Select.Root value={state} onValueChange={setState}>\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t\t<output className=\"text-sm\">Selected: {state || 'none'}</output>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [state, setState] = useState('CA');\n\n\treturn (\n\t\t<div className=\"flex w-full flex-col items-start gap-6\">\n\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setState('')}>\n\t\t\t\t\tClear\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setState('NY')}>\n\t\t\t\t\tChoose New York\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t\t<div className=\"w-full\">\n\t\t\t\t<Select.Root value={state} onValueChange={setState}>\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t\t<output className=\"text-sm\">Selected: {state || 'none'}</output>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "",
+          "summary": "Controlled select whose value is set from outside"
+        },
+        "components-select--in-form": {
+          "id": "components-select--in-form",
+          "name": "In Form",
+          "snippet": "const InForm = () => {\n\tconst [submitted, setSubmitted] = useState<string | null>(null);\n\n\treturn (\n\t\t<form\n\t\t\tclassName=\"flex w-full flex-col items-start gap-6\"\n\t\t\tonSubmit={event => {\n\t\t\t\tevent.preventDefault();\n\t\t\t\tsetSubmitted(String(new FormData(event.currentTarget).get('state')));\n\t\t\t}}>\n\t\t\t<div className=\"w-full\">\n\t\t\t\t<Select.Root name=\"state\" required>\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t\t<Button type=\"submit\">Submit</Button>\n\t\t\t{submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n\t\t</form>\n\t);\n};",
+          "template": [
+            "const InForm = () => {\n\tconst [submitted, setSubmitted] = useState<string | null>(null);\n\n\treturn (\n\t\t<form\n\t\t\tclassName=\"flex w-full flex-col items-start gap-6\"\n\t\t\tonSubmit={event => {\n\t\t\t\tevent.preventDefault();\n\t\t\t\tsetSubmitted(String(new FormData(event.currentTarget).get('state')));\n\t\t\t}}>\n\t\t\t<div className=\"w-full\">\n\t\t\t\t<Select.Root name=\"state\" required>\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t\t<Button type=\"submit\">Submit</Button>\n\t\t\t{submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n\t\t</form>\n\t);\n};"
+          ],
+          "description": "With `name`, the form submits `name=value`, and `required` blocks the\nsubmission until something is picked.",
+          "summary": "Native form submission"
+        },
+        "components-select--with-react-hook-form": {
+          "id": "components-select--with-react-hook-form",
+          "name": "With React Hook Form",
+          "snippet": "const WithReactHookForm = () => {\n\tconst { control, handleSubmit } = useForm<{ state: string }>({\n\t\tdefaultValues: { state: '' }\n\t});\n\tconst [submitted, setSubmitted] = useState<string | null>(null);\n\n\treturn (\n\t\t<form\n\t\t\tnoValidate\n\t\t\tclassName=\"flex w-full flex-col items-start gap-6\"\n\t\t\tonSubmit={handleSubmit(data => setSubmitted(data.state))}>\n\t\t\t<Controller\n\t\t\t\tname=\"state\"\n\t\t\t\tcontrol={control}\n\t\t\t\trules={{ required: 'Choose a state' }}\n\t\t\t\trender={({ field, fieldState }) => (\n\t\t\t\t\t<Field.Root invalid={fieldState.invalid} required className=\"w-full\">\n\t\t\t\t\t\t<Field.Label>State</Field.Label>\n\t\t\t\t\t\t<Select.Root value={field.value} onValueChange={field.onChange}>\n\t\t\t\t\t\t\t<Select.Trigger\n\t\t\t\t\t\t\t\tref={field.ref}\n\t\t\t\t\t\t\t\tonBlur={field.onBlur}\n\t\t\t\t\t\t\t\tplaceholder=\"Select a state\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</Select.Content>\n\t\t\t\t\t\t</Select.Root>\n\t\t\t\t\t\t<Field.Error errors={[fieldState.error]} />\n\t\t\t\t\t</Field.Root>\n\t\t\t\t)}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Submit</Button>\n\t\t\t{submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n\t\t</form>\n\t);\n};",
+          "template": [
+            "const WithReactHookForm = () => {\n\tconst { control, handleSubmit } = useForm<{ state: string }>({\n\t\tdefaultValues: { state: '' }\n\t});\n\tconst [submitted, setSubmitted] = useState<string | null>(null);\n\n\treturn (\n\t\t<form\n\t\t\tnoValidate\n\t\t\tclassName=\"flex w-full flex-col items-start gap-6\"\n\t\t\tonSubmit={handleSubmit(data => setSubmitted(data.state))}>\n\t\t\t<Controller\n\t\t\t\tname=\"state\"\n\t\t\t\tcontrol={control}\n\t\t\t\trules={{ required: 'Choose a state' }}\n\t\t\t\trender={({ field, fieldState }) => (\n\t\t\t\t\t<Field.Root invalid={fieldState.invalid} required className=\"w-full\">\n\t\t\t\t\t\t<Field.Label>State</Field.Label>\n\t\t\t\t\t\t<Select.Root value={field.value} onValueChange={field.onChange}>\n\t\t\t\t\t\t\t<Select.Trigger\n\t\t\t\t\t\t\t\tref={field.ref}\n\t\t\t\t\t\t\t\tonBlur={field.onBlur}\n\t\t\t\t\t\t\t\tplaceholder=\"Select a state\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</Select.Content>\n\t\t\t\t\t\t</Select.Root>\n\t\t\t\t\t\t<Field.Error errors={[fieldState.error]} />\n\t\t\t\t\t</Field.Root>\n\t\t\t\t)}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Submit</Button>\n\t\t\t{submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n\t\t</form>\n\t);\n};"
+          ],
+          "description": "With react-hook-form, wire the select through `Controller` and put\n`field.ref` on the trigger, so a failed submit focuses it.",
+          "summary": "React Hook Form through Controller"
+        },
+        "components-select--long-label": {
+          "id": "components-select--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n\tconst items = [\n\t\t{ value: 'ho3', label: 'Homeowners HO-3, special form, including dwelling and contents' },\n\t\t{ value: 'ho6', label: 'Condo unit owners HO-6' }\n\t];\n\n\treturn (\n\t\t<div className=\"w-60\">\n\t\t\t<Select.Root defaultValue=\"ho3\">\n\t\t\t\t<Select.Trigger aria-label=\"Policy form\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{items.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const LongLabel = () => {\n\tconst items = [\n\t\t{ value: 'ho3', label: 'Homeowners HO-3, special form, including dwelling and contents' },\n\t\t{ value: 'ho6', label: 'Condo unit owners HO-6' }\n\t];\n\n\treturn (\n\t\t<div className=\"w-60\">\n\t\t\t<Select.Root defaultValue=\"ho3\">\n\t\t\t\t<Select.Trigger aria-label=\"Policy form\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{items.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "A long option label is cut with an ellipsis in the trigger and in its row,\nand the chevron keeps its place.",
+          "summary": "Long labels truncate"
+        },
+        "components-select--many-items": {
+          "id": "components-select--many-items",
+          "name": "Many Items",
+          "snippet": "const ManyItems = () => <Select.Root\n  size=\"md\"\n  placeholder=\"Select a state\"\n  defaultValue=\"Ohio\"\n>\n\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t<Select.Content>\n\t\t{US_STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;",
+          "template": [
+            "const ManyItems = () => <Select.Root",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Select a state\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"Ohio\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "placeholder",
+                "defaultValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<Select.Trigger aria-label=\"State\" placeholder=\"Select a state\" />\n\t<Select.Content>\n\t\t{US_STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;"
+          ],
+          "description": "With more options than fit, the list stops at six rows and scrolls, with an\narrow at each end while there is more to see, and it opens with the picked\noption in view. It matches the trigger's width and opens 8px below it. Past\na few dozen options, or when\npeople know what they are looking for, a Combobox lets them type instead.",
+          "summary": "Long list that scrolls"
+        },
+        "components-select--sections": {
+          "id": "components-select--sections",
+          "name": "Sections",
+          "snippet": "const Sections = () => (\n\t<div className=\"grid w-full grid-cols-2 gap-6\">\n\t\t<Select.Root defaultValue=\"FL\">\n\t\t\t<Select.Trigger aria-label=\"Region\" />\n\t\t\t<Select.Content>\n\t\t\t\t{REGIONS.map((region, index) => (\n\t\t\t\t\t<Fragment key={region.label}>\n\t\t\t\t\t\t{index > 0 && <Select.Separator />}\n\t\t\t\t\t\t<Select.Group>\n\t\t\t\t\t\t\t<Select.GroupLabel>{region.label}</Select.GroupLabel>\n\t\t\t\t\t\t\t{region.options.map(({ value, label }) => (\n\t\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t</Select.Group>\n\t\t\t\t\t</Fragment>\n\t\t\t\t))}\n\t\t\t</Select.Content>\n\t\t</Select.Root>\n\t\t<Select.Root defaultValue=\"CA\">\n\t\t\t<Select.Trigger aria-label=\"Recent state\" />\n\t\t\t<Select.Content>\n\t\t\t\t<Select.Group>\n\t\t\t\t\t<Select.GroupLabel>Recently used</Select.GroupLabel>\n\t\t\t\t\t{STATES.slice(0, 3).map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Group>\n\t\t\t</Select.Content>\n\t\t</Select.Root>\n\t</div>\n);",
+          "template": [
+            "const Sections = () => (\n\t<div className=\"grid w-full grid-cols-2 gap-6\">\n\t\t<Select.Root defaultValue=\"FL\">\n\t\t\t<Select.Trigger aria-label=\"Region\" />\n\t\t\t<Select.Content>\n\t\t\t\t{REGIONS.map((region, index) => (\n\t\t\t\t\t<Fragment key={region.label}>\n\t\t\t\t\t\t{index > 0 && <Select.Separator />}\n\t\t\t\t\t\t<Select.Group>\n\t\t\t\t\t\t\t<Select.GroupLabel>{region.label}</Select.GroupLabel>\n\t\t\t\t\t\t\t{region.options.map(({ value, label }) => (\n\t\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t</Select.Group>\n\t\t\t\t\t</Fragment>\n\t\t\t\t))}\n\t\t\t</Select.Content>\n\t\t</Select.Root>\n\t\t<Select.Root defaultValue=\"CA\">\n\t\t\t<Select.Trigger aria-label=\"Recent state\" />\n\t\t\t<Select.Content>\n\t\t\t\t<Select.Group>\n\t\t\t\t\t<Select.GroupLabel>Recently used</Select.GroupLabel>\n\t\t\t\t\t{STATES.slice(0, 3).map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Group>\n\t\t\t</Select.Content>\n\t\t</Select.Root>\n\t</div>\n);"
+          ],
+          "description": "Options grouped into sections: each `Group` has a `GroupLabel` as heading,\nwith a `Separator` between groups. A single group can carry a heading too.",
+          "summary": "Options in sections"
+        },
+        "components-select--trailing-text": {
+          "id": "components-select--trailing-text",
+          "name": "Trailing Text",
+          "snippet": "const TrailingText = () => (\n\t<Select.Root defaultValue=\"CA\">\n\t\t<Select.Trigger aria-label=\"State\" />\n\t\t<Select.Content>\n\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t<Select.Item key={value} value={value} trailing={value}>\n\t\t\t\t\t{label}\n\t\t\t\t</Select.Item>\n\t\t\t))}\n\t\t</Select.Content>\n\t</Select.Root>\n);",
+          "template": [
+            "const TrailingText = () => (\n\t<Select.Root defaultValue=\"CA\">\n\t\t<Select.Trigger aria-label=\"State\" />\n\t\t<Select.Content>\n\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t<Select.Item key={value} value={value} trailing={value}>\n\t\t\t\t\t{label}\n\t\t\t\t</Select.Item>\n\t\t\t))}\n\t\t</Select.Content>\n\t</Select.Root>\n);"
+          ],
+          "description": "`trailing` puts short text at the end of a row, such as a code. It stays in\nthe list: the trigger shows only the label.",
+          "summary": "Text at the end of a row"
+        },
+        "components-select--opens-on-picked-option": {
+          "id": "components-select--opens-on-picked-option",
+          "name": "Opens On Picked Option",
+          "snippet": "const OpensOnPickedOption = () => (\n\t<div className=\"pt-24\">\n\t\t<Select.Root defaultValue=\"FL\">\n\t\t\t<Select.Trigger aria-label=\"State\" />\n\t\t\t<Select.Content position=\"item-aligned\">\n\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t{label}\n\t\t\t\t\t</Select.Item>\n\t\t\t\t))}\n\t\t\t</Select.Content>\n\t\t</Select.Root>\n\t</div>\n);",
+          "template": [
+            "const OpensOnPickedOption = () => (\n\t<div className=\"pt-24\">\n\t\t<Select.Root defaultValue=\"FL\">\n\t\t\t<Select.Trigger aria-label=\"State\" />\n\t\t\t<Select.Content position=\"item-aligned\">\n\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t{label}\n\t\t\t\t\t</Select.Item>\n\t\t\t\t))}\n\t\t\t</Select.Content>\n\t\t</Select.Root>\n\t</div>\n);"
+          ],
+          "description": "`position=\"item-aligned\"` on `Content` opens the list over the trigger, with\nthe picked option on top of it, instead of below.",
+          "summary": "List opening on the picked option"
+        },
+        "components-select--all-states": {
+          "id": "components-select--all-states",
+          "name": "All States",
+          "snippet": "const AllStates = () => (\n\t<div className=\"grid w-full grid-cols-2 gap-6\">\n\t\t{(\n\t\t\t[\n\t\t\t\t['Placeholder', {}],\n\t\t\t\t['Filled', { defaultValue: 'TX' }],\n\t\t\t\t['Disabled', { defaultValue: 'TX', disabled: true }]\n\t\t\t] as const\n\t\t).map(([title, props]) => (\n\t\t\t<div key={title} className=\"flex flex-col gap-2\">\n\t\t\t\t<span className=\"text-xs text-text-input-placeholder\">{title}</span>\n\t\t\t\t<Select.Root {...props}>\n\t\t\t\t\t<Select.Trigger aria-label={title} placeholder=\"Select a state\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t))}\n\t\t<div className=\"flex flex-col gap-2\">\n\t\t\t<span className=\"text-xs text-text-input-placeholder\">Invalid</span>\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger aria-label=\"Invalid\" aria-invalid placeholder=\"Select a state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</div>\n\t</div>\n);",
+          "template": [
+            "const AllStates = () => (\n\t<div className=\"grid w-full grid-cols-2 gap-6\">\n\t\t{(\n\t\t\t[\n\t\t\t\t['Placeholder', {}],\n\t\t\t\t['Filled', { defaultValue: 'TX' }],\n\t\t\t\t['Disabled', { defaultValue: 'TX', disabled: true }]\n\t\t\t] as const\n\t\t).map(([title, props]) => (\n\t\t\t<div key={title} className=\"flex flex-col gap-2\">\n\t\t\t\t<span className=\"text-xs text-text-input-placeholder\">{title}</span>\n\t\t\t\t<Select.Root {...props}>\n\t\t\t\t\t<Select.Trigger aria-label={title} placeholder=\"Select a state\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t))}\n\t\t<div className=\"flex flex-col gap-2\">\n\t\t\t<span className=\"text-xs text-text-input-placeholder\">Invalid</span>\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger aria-label=\"Invalid\" aria-invalid placeholder=\"Select a state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</div>\n\t</div>\n);"
+          ],
+          "description": "Every state of the trigger side by side, for checking against the design.",
+          "summary": "Visual comparison of the trigger states"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-select": {
+      "components-select--keyboard": {
+        "id": "components-select--keyboard",
+        "name": "Keyboard",
+        "snippet": "const Keyboard = () => <Select.Root\n  size=\"md\"\n  placeholder=\"Select a state\"\n  defaultValue=\"CA\"\n  onValueChange={fn()}\n>\n\t<Select.Trigger aria-label=\"State\" size={size} placeholder={placeholder} />\n\t<Select.Content>\n\t\t{STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;",
+        "template": [
+          "const Keyboard = () => <Select.Root",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n  size=\"md\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "placeholder",
+            "text": "\n  placeholder=\"Select a state\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": "\n  defaultValue=\"CA\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "onValueChange",
+            "text": "\n  onValueChange={fn()}",
+            "space": "\n  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "placeholder",
+              "defaultValue",
+              "onValueChange",
+              "children"
+            ],
+            "separator": "\n  ",
+            "text": "",
+            "space": "\n  "
+          },
+          "\n>\n\t<Select.Trigger aria-label=\"State\" size={size} placeholder={placeholder} />\n\t<Select.Content>\n\t\t{STATES.map(({ value, label }) => (\n\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t{label}\n\t\t\t</Select.Item>\n\t\t))}\n\t</Select.Content>\n</Select.Root>;"
+        ],
+        "description": "Enter, Space or the arrow keys open the list; the arrows move, Enter picks\nand Escape closes it, handing focus back to the trigger. The trigger keeps\nits focus ring while the options hold the focus.",
+        "summary": "Keyboard selection"
+      },
+      "components-select--form-reset": {
+        "id": "components-select--form-reset",
+        "name": "Form Reset",
+        "snippet": "const FormReset = () => {\n\tconst [submitted, setSubmitted] = useState<string | null>(null);\n\n\treturn (\n\t\t<form\n\t\t\tclassName=\"flex w-full flex-col items-start gap-6\"\n\t\t\tonSubmit={event => {\n\t\t\t\tevent.preventDefault();\n\t\t\t\tsetSubmitted(String(new FormData(event.currentTarget).get('state')));\n\t\t\t}}>\n\t\t\t<div className=\"w-full\">\n\t\t\t\t<Select.Root name=\"state\" defaultValue=\"CA\">\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t<Button type=\"reset\" variant=\"secondary\">\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t\t<Button type=\"submit\">Submit</Button>\n\t\t\t</div>\n\t\t\t{submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n\t\t</form>\n\t);\n};",
+        "template": [
+          "const FormReset = () => {\n\tconst [submitted, setSubmitted] = useState<string | null>(null);\n\n\treturn (\n\t\t<form\n\t\t\tclassName=\"flex w-full flex-col items-start gap-6\"\n\t\t\tonSubmit={event => {\n\t\t\t\tevent.preventDefault();\n\t\t\t\tsetSubmitted(String(new FormData(event.currentTarget).get('state')));\n\t\t\t}}>\n\t\t\t<div className=\"w-full\">\n\t\t\t\t<Select.Root name=\"state\" defaultValue=\"CA\">\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</div>\n\t\t\t<div className=\"flex gap-3\">\n\t\t\t\t<Button type=\"reset\" variant=\"secondary\">\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t\t<Button type=\"submit\">Submit</Button>\n\t\t\t</div>\n\t\t\t{submitted && <output className=\"text-sm\">Submitted: {submitted}</output>}\n\t\t</form>\n\t);\n};"
+        ],
+        "description": "A native form reset puts an uncontrolled select back on its `defaultValue`,\non screen and in what the form submits.",
+        "summary": "Native form reset"
+      },
+      "components-select--inside-modal": {
+        "id": "components-select--inside-modal",
+        "name": "Inside Modal",
+        "snippet": "const InsideModal = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Edit address</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Edit address</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<Select.Root>\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</Modal.Body>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+        "template": [
+          "const InsideModal = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Edit address</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Edit address</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<Select.Root>\n\t\t\t\t\t<Select.Trigger aria-label=\"State\" />\n\t\t\t\t\t<Select.Content>\n\t\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t\t))}\n\t\t\t\t\t</Select.Content>\n\t\t\t\t</Select.Root>\n\t\t\t</Modal.Body>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+        ],
+        "description": "Inside a `Modal`, the list sits on top of the dialog in Radix's layer stack,\nso focus moves to it. Escape closes the list first and the modal on the next\npress.",
+        "summary": "Focus and Escape inside a Modal"
+      },
+      "components-select--inside-popover": {
+        "id": "components-select--inside-popover",
+        "name": "Inside Popover",
+        "snippet": "const InsidePopover = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Filter</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content className=\"w-72\">\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Any state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);",
+        "template": [
+          "const InsidePopover = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Filter</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content className=\"w-72\">\n\t\t\t<Select.Root>\n\t\t\t\t<Select.Trigger aria-label=\"State\" placeholder=\"Any state\" />\n\t\t\t\t<Select.Content>\n\t\t\t\t\t{STATES.map(({ value, label }) => (\n\t\t\t\t\t\t<Select.Item key={value} value={value}>\n\t\t\t\t\t\t\t{label}\n\t\t\t\t\t\t</Select.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Select.Content>\n\t\t\t</Select.Root>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);"
+        ],
+        "description": "Inside a `Popover`, Escape on the open list closes the list only; the next\none closes the popover.",
+        "summary": "Escape inside a Popover"
+      }
+    }
+  }
+}
