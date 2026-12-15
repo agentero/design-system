@@ -1,0 +1,1368 @@
+{
+  "components": {
+    "components-datatable": {
+      "id": "components-datatable",
+      "path": "./src/data-table/data-table.stories.tsx",
+      "name": "DataTable.Root",
+      "description": "DataTable is the data-driven table compound built on TanStack Table. This\nstory shows a representative leads table: an `Applicant` column with a name +\naddress, contact info, insurance type with an icon, a sortable `Created`\ncolumn, a status badge, and hover-revealed row actions (open + a kebab menu).\nThe toolbar (search + filters) and the footer pagination are **separate\ncomponents** composed inside `ToolBar` / `Footer`.",
+      "summary": "DataTable root that builds the table instance and shares context",
+      "jsDocTags": {
+        "summary": [
+          "DataTable root that builds the table instance and shares context"
+        ],
+        "see": [
+          "{@link https://tanstack.com/table/latest|TanStack Table}"
+        ],
+        "example": [
+          "```tsx\nimport { createDataTableColumnHelper, DataTable } from '@agentero/design-system/data-table';\n\nconst columnHelper = createDataTableColumnHelper<User>();\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name', enableSorting: true }),\n  columnHelper.accessor('email', { header: 'Email' })\n]);\n\n<DataTable.Root data={users} columns={columns}>\n  <DataTable.ToolBar>\n    <SearchInput />\n  </DataTable.ToolBar>\n  <DataTable.Table />\n  <DataTable.Footer>\n    <DataTable.Pagination\n      currentPage={page}\n      pageSize={10}\n      totalCount={total}\n      onPageChange={setPage}\n    />\n  </DataTable.Footer>\n</DataTable.Root>\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "DataTable.Root",
+        "exportName": "DataTable",
+        "filePath": "src/data-table/index.ts",
+        "props": {
+          "atoms": {
+            "name": "atoms",
+            "required": false,
+            "type": {
+              "name": "Partial<{ sorting: Atom<SortingState>; }>"
+            },
+            "description": "Optionally, provide your own external writable atoms for individual state slices.\nWhen an atom is provided for a given slice, it takes precedence over `options.state[key]`\nand the internal base atom for that slice. Feature state update APIs write through\nthe corresponding atom updater, so external atoms are the preferred v9 ownership\nmodel for app-managed table state slices.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "autoResetAll": {
+            "name": "autoResetAll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set this option to override any of the `autoReset...` feature options.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "readonly Lead[]",
+              "element": {
+                "name": "Lead"
+              }
+            },
+            "description": "The data for the table to display. When the `data` option changes reference, the table will reprocess the data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional key used to identify this table instance.\n\nThis is used by TanStack Table Devtools to register and select tables. It is\nnot required unless the table is passed to devtools.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "initialState": {
+            "name": "initialState",
+            "required": false,
+            "type": {
+              "name": "Partial<TableState_RowSorting>"
+            },
+            "description": "Optionally provide starting values for registered table state slices.\nFeature reset APIs use this value by default, and many reset APIs accept\n`true` to reset to that feature's blank/default state instead. Changing this\nobject later does not reset table state, so it does not need to be stable.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "mergeOptions": {
+            "name": "mergeOptions",
+            "required": false,
+            "type": {
+              "name": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
+            },
+            "description": "This option is used to optionally implement the merging of table options.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
+            },
+            "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.\n\nDeclare its type per-table via the `tableMeta` type-only slot on the\n`features` option, or globally via declaration merging on `TableMeta`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "state": {
+            "name": "state",
+            "required": false,
+            "type": {
+              "name": "Partial<TableState_RowSorting>"
+            },
+            "description": "Optionally provide externally managed values for individual state slices.\n\nPair each slice with its matching `on[State]Change` callback so table state\nupdates can be persisted outside the table. External atoms take precedence\nover this option when both are provided for the same slice.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Table",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Table",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.types.d.ts"
+              }
+            ]
+          },
+          "debugCoreReactivityFeature": {
+            "name": "debugCoreReactivityFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreCellsFeature": {
+            "name": "debugCoreCellsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreColumnsFeature": {
+            "name": "debugCoreColumnsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreHeadersFeature": {
+            "name": "debugCoreHeadersFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreRowModelsFeature": {
+            "name": "debugCoreRowModelsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreRowsFeature": {
+            "name": "debugCoreRowsFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugCoreTablesFeature": {
+            "name": "debugCoreTablesFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "debugRowSortingFeature": {
+            "name": "debugRowSortingFeature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "renderFallbackValue": {
+            "name": "renderFallbackValue",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "Value used when the desired value is not found in the data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Cell",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Cell",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.types.d.ts"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]",
+              "element": {
+                "name": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>"
+              }
+            },
+            "description": "The array of column defs to use for the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Columns",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Columns",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+              }
+            ]
+          },
+          "defaultColumn": {
+            "name": "defaultColumn",
+            "required": false,
+            "type": {
+              "name": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+            },
+            "description": "Default column options to use for all column defs supplied to the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Columns",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Columns",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.types.d.ts"
+              }
+            ]
+          },
+          "getRowId": {
+            "name": "getRowId",
+            "required": false,
+            "type": {
+              "name": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+            },
+            "description": "This optional function is used to derive a unique ID for any given row. If not provided the row's index is used (nested rows join together with `.` using their grandparents' index e.g. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity e.g. a userId, taskId, database ID field, etc.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Rows",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Rows",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+              }
+            ]
+          },
+          "getSubRows": {
+            "name": "getSubRows",
+            "required": false,
+            "type": {
+              "name": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+            },
+            "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_Rows",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_Rows",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.types.d.ts"
+              }
+            ]
+          },
+          "autoResetSorting": {
+            "name": "autoResetSorting",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Resets sorting to its initial state when the `data` option changes.\n\nThis is disabled by default. `autoResetAll` overrides this option when it\nis explicitly set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "enableMultiRemove": {
+            "name": "enableMultiRemove",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Allows multi-sort toggles to remove a column from sorting state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "enableMultiSort": {
+            "name": "enableMultiSort",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables/Disables multi-sorting for the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "enableSorting": {
+            "name": "enableSorting",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables/Disables sorting for the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "enableSortingRemoval": {
+            "name": "enableSortingRemoval",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables/Disables the ability to remove sorting for the table.\n- If `true` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'none' -> ...\n- If `false` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'desc' -> 'asc' -> ...",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "isMultiSortEvent": {
+            "name": "isMultiSortEvent",
+            "required": false,
+            "type": {
+              "name": "(e: unknown) => boolean"
+            },
+            "description": "Pass a custom function that will be used to determine if a multi-sort event should be triggered. It is passed the event from the sort toggle handler and should return `true` if the event should trigger a multi-sort.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "manualSorting": {
+            "name": "manualSorting",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables manual sorting for the table. If this is `true`, you will be expected to sort your data before it is passed to the table. This is useful if you are doing server-side sorting.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "maxMultiSortColCount": {
+            "name": "maxMultiSortColCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Set a maximum number of columns that can be multi-sorted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "onSortingChange": {
+            "name": "onSortingChange",
+            "required": false,
+            "type": {
+              "name": "OnChangeFn<SortingState>"
+            },
+            "description": "Called with an updater when sorting state changes. Pair this with\n`state.sorting` when using external state; external atoms can own the slice\nwithout this callback.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "sortDescFirst": {
+            "name": "sortDescFirst",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, all sorts will default to descending as their first toggle state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOptions_RowSorting",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableOptions_RowSorting",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.types.d.ts"
+              }
+            ]
+          },
+          "debugAll": {
+            "name": "debugAll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "debugCache": {
+            "name": "debugCache",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "debugCells": {
+            "name": "debugCells",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "debugColumns": {
+            "name": "debugColumns",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "debugHeaders": {
+            "name": "debugHeaders",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "debugRows": {
+            "name": "debugRows",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "debugTable": {
+            "name": "debugTable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DebugOptions",
+              "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@tanstack+table-core@9.3.1/node_modules/@tanstack/table-core/dist/types/TableOptions.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Dims the table while data is loading and suppresses the empty state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataTableRootProps",
+              "fileName": "src/data-table/data-table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/data-table/data-table.tsx"
+              }
+            ]
+          },
+          "onRowClick": {
+            "name": "onRowClick",
+            "required": false,
+            "type": {
+              "name": "(row: Lead) => void"
+            },
+            "description": "Called with the row's data when a non-interactive part of the row is clicked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableRootProps",
+              "fileName": "src/data-table/data-table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/data-table/data-table.tsx"
+              }
+            ]
+          },
+          "rowHref": {
+            "name": "rowHref",
+            "required": false,
+            "type": {
+              "name": "(row: Lead) => string"
+            },
+            "description": "Returns an href for a row; the row becomes a link (see `linkComponent`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableRootProps",
+              "fileName": "src/data-table/data-table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/data-table/data-table.tsx"
+              }
+            ]
+          },
+          "linkComponent": {
+            "name": "linkComponent",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "Renders the per-row link when `rowHref` is set. Defaults to `'a'`; pass a\nframework link (e.g. Next.js `Link`) for client-side navigation.",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "DataTableRootProps",
+              "fileName": "src/data-table/data-table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/data-table/data-table.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PropsWithChildren",
+              "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "atoms": {
+          "name": "atoms",
+          "description": "Optionally, provide your own external writable atoms for individual state slices.\nWhen an atom is provided for a given slice, it takes precedence over `options.state[key]`\nand the internal base atom for that slice. Feature state update APIs write through\nthe corresponding atom updater, so external atoms are the preferred v9 ownership\nmodel for app-managed table state slices.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<{ sorting: Atom<SortingState>; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<{ sorting: Atom<SortingState>; }>"
+            }
+          }
+        },
+        "autoResetAll": {
+          "name": "autoResetAll",
+          "description": "Set this option to override any of the `autoReset...` feature options.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "The data for the table to display. When the `data` option changes reference, the table will reprocess the data.",
+          "type": {
+            "required": true,
+            "raw": "readonly Lead[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Lead"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Lead[]"
+            }
+          }
+        },
+        "key": {
+          "name": "key",
+          "description": "Optional key used to identify this table instance.\n\nThis is used by TanStack Table Devtools to register and select tables. It is\nnot required unless the table is passed to devtools.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "initialState": {
+          "name": "initialState",
+          "description": "Optionally provide starting values for registered table state slices.\nFeature reset APIs use this value by default, and many reset APIs accept\n`true` to reset to that feature's blank/default state instead. Changing this\nobject later does not reset table state, so it does not need to be stable.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TableState_RowSorting>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TableState_RowSorting>"
+            }
+          }
+        },
+        "mergeOptions": {
+          "name": "mergeOptions",
+          "description": "This option is used to optionally implement the merging of table options.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
+          },
+          "table": {
+            "type": {
+              "summary": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.\n\nDeclare its type per-table via the `tableMeta` type-only slot on the\n`features` option, or globally via declaration merging on `TableMeta`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
+          },
+          "table": {
+            "type": {
+              "summary": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
+            }
+          }
+        },
+        "state": {
+          "name": "state",
+          "description": "Optionally provide externally managed values for individual state slices.\n\nPair each slice with its matching `on[State]Change` callback so table state\nupdates can be persisted outside the table. External atoms take precedence\nover this option when both are provided for the same slice.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TableState_RowSorting>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TableState_RowSorting>"
+            }
+          }
+        },
+        "debugCoreReactivityFeature": {
+          "name": "debugCoreReactivityFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCoreCellsFeature": {
+          "name": "debugCoreCellsFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCoreColumnsFeature": {
+          "name": "debugCoreColumnsFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCoreHeadersFeature": {
+          "name": "debugCoreHeadersFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCoreRowModelsFeature": {
+          "name": "debugCoreRowModelsFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCoreRowsFeature": {
+          "name": "debugCoreRowsFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCoreTablesFeature": {
+          "name": "debugCoreTablesFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugRowSortingFeature": {
+          "name": "debugRowSortingFeature",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "renderFallbackValue": {
+          "name": "renderFallbackValue",
+          "description": "Value used when the desired value is not found in the data.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "The array of column defs to use for the table.",
+          "type": {
+            "required": true,
+            "raw": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]"
+            }
+          }
+        },
+        "defaultColumn": {
+          "name": "defaultColumn",
+          "description": "Default column options to use for all column defs supplied to the table.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+            }
+          }
+        },
+        "getRowId": {
+          "name": "getRowId",
+          "description": "This optional function is used to derive a unique ID for any given row. If not provided the row's index is used (nested rows join together with `.` using their grandparents' index e.g. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity e.g. a userId, taskId, database ID field, etc.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+            }
+          }
+        },
+        "getSubRows": {
+          "name": "getSubRows",
+          "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+            }
+          }
+        },
+        "autoResetSorting": {
+          "name": "autoResetSorting",
+          "description": "Resets sorting to its initial state when the `data` option changes.\n\nThis is disabled by default. `autoResetAll` overrides this option when it\nis explicitly set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "enableMultiRemove": {
+          "name": "enableMultiRemove",
+          "description": "Allows multi-sort toggles to remove a column from sorting state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "enableMultiSort": {
+          "name": "enableMultiSort",
+          "description": "Enables/Disables multi-sorting for the table.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "enableSorting": {
+          "name": "enableSorting",
+          "description": "Enables/Disables sorting for the table.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "enableSortingRemoval": {
+          "name": "enableSortingRemoval",
+          "description": "Enables/Disables the ability to remove sorting for the table.\n- If `true` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'none' -> ...\n- If `false` then changing sort order will cycle like: 'none' -> 'desc' -> 'asc' -> 'desc' -> 'asc' -> ...",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isMultiSortEvent": {
+          "name": "isMultiSortEvent",
+          "description": "Pass a custom function that will be used to determine if a multi-sort event should be triggered. It is passed the event from the sort toggle handler and should return `true` if the event should trigger a multi-sort.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: unknown) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: unknown) => boolean"
+            }
+          }
+        },
+        "manualSorting": {
+          "name": "manualSorting",
+          "description": "Enables manual sorting for the table. If this is `true`, you will be expected to sort your data before it is passed to the table. This is useful if you are doing server-side sorting.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "maxMultiSortColCount": {
+          "name": "maxMultiSortColCount",
+          "description": "Set a maximum number of columns that can be multi-sorted.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onSortingChange": {
+          "name": "onSortingChange",
+          "description": "Called with an updater when sorting state changes. Pair this with\n`state.sorting` when using external state; external atoms can own the slice\nwithout this callback.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OnChangeFn<SortingState>"
+          },
+          "table": {
+            "type": {
+              "summary": "OnChangeFn<SortingState>"
+            }
+          }
+        },
+        "sortDescFirst": {
+          "name": "sortDescFirst",
+          "description": "If `true`, all sorts will default to descending as their first toggle state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugAll": {
+          "name": "debugAll",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCache": {
+          "name": "debugCache",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugCells": {
+          "name": "debugCells",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugColumns": {
+          "name": "debugColumns",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugHeaders": {
+          "name": "debugHeaders",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugRows": {
+          "name": "debugRows",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "debugTable": {
+          "name": "debugTable",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Dims the table while data is loading and suppresses the empty state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onRowClick": {
+          "name": "onRowClick",
+          "description": "Called with the row's data when a non-interactive part of the row is clicked.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(row: Lead) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: Lead) => void"
+            }
+          }
+        },
+        "rowHref": {
+          "name": "rowHref",
+          "description": "Returns an href for a row; the row becomes a link (see `linkComponent`).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(row: Lead) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: Lead) => string"
+            }
+          }
+        },
+        "linkComponent": {
+          "name": "linkComponent",
+          "description": "Renders the per-row link when `rowHref` is set. Defaults to `'a'`; pass a\nframework link (e.g. Next.js `Link`) for client-side navigation.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}
