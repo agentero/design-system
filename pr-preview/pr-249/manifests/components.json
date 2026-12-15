@@ -8356,6 +8356,451 @@
       ],
       "import": "import { Button, Field, Form, FormCheckbox } from '@agentero/design-system';"
     },
+    "components-formcombobox": {
+      "id": "components-formcombobox",
+      "name": "FormCombobox",
+      "path": "./src/form-combobox/form-combobox.stories.tsx",
+      "jsDocTags": {
+        "summary": [
+          "Label, Combobox, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormCombobox\n  name=\"carrier\"\n  label=\"Carrier\"\n  required\n  rules={{ required: 'Pick a carrier.' }}\n  items={[\n    { value: 'acme', label: 'Acme Insurance' },\n    { value: 'beacon', label: 'Beacon Risk' }\n  ]}\n  inputProps={{ placeholder: 'Search carriers' }}\n/>"
+        ]
+      },
+      "description": "FormCombobox is a complete combobox field bound to one react-hook-form\nvalue: label, `Combobox`, helper text and validation error in the standard\norder, wired through `useController`. It renders inside a `Form.Root`, needs\nonly a `name` and the `items`, and filters them as the user types. The form\nstores the picked item's `value`; the input shows its `label`.",
+      "summary": "Label, Combobox, description and error bound to one react-hook-form field",
+      "reactComponentMeta": {
+        "displayName": "FormCombobox",
+        "exportName": "FormCombobox",
+        "filePath": "/home/runner/work/design-system/design-system/src/form-combobox/index.ts",
+        "description": "A complete combobox field bound to one react-hook-form value: label, a\n`Combobox` filtering the `items` as the user types, helper text and\nvalidation error, laid out in the standard order and wired through\n`useController`. It renders inside a `Form.Root`, which provides the form,\nand needs only a `name`, which on a typed form must point at a string\n(`FormComboboxPath`), and the `items`. The `required`, `invalid` and error\nstates reach the label, the input's `aria-*` attributes and the message with\nno ids written by hand.\n\nThe form stores the picked item's `value`, and the input shows its `label`.\nClearing the field stores `''`, so `rules.required` fails on it and an\noptional string schema still accepts it. An empty value (`''`, `undefined`,\n`null`) leaves the input empty. A value the form writes (`defaultValues`,\n`reset`, `setValue`) that no item holds leaves the input empty too and still\npasses `rules.required`, so keep those values among the items.\n\nText typed without a pick is a query, not a value: closing the list drops\nit. Escape on a closed list clears the value, as the clear button does. A\nform that validates on blur validates when the focus leaves the field, not\nwhen an option, the list, the clear button or the chevron is pressed.\n`readOnly` keeps the value but lets the list open; `disabled` locks the\nwhole field.\n\nUse it for a pick from a list long enough to search. For a short known list,\nuse `FormSelect`. The items are filtered in memory: a search against an API,\nor rows other than the label, need the primitives composed by hand —\n`useController` with `FieldText`, `Field.Label`, `Combobox`,\n`Field.Description` and `Field.Error`.\n\nErrors come from `useController`'s per-field state, never from\n`formState.errors`, so the message stays fresh under the React Compiler.",
+        "jsDocTags": {
+          "summary": [
+            "Label, Combobox, description and error bound to one react-hook-form field"
+          ],
+          "example": [
+            "<FormCombobox\n  name=\"carrier\"\n  label=\"Carrier\"\n  required\n  rules={{ required: 'Pick a carrier.' }}\n  items={[\n    { value: 'acme', label: 'Acme Insurance' },\n    { value: 'beacon', label: 'Beacon Risk' }\n  ]}\n  inputProps={{ placeholder: 'Search carriers' }}\n/>"
+          ]
+        },
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"responsive\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"responsive\""
+                }
+              ]
+            },
+            "description": "Layout of the field. `vertical` (default) stacks label, control and\nmessages. `horizontal` is one row at every width: the first child fills it\nand the rest keep their natural width, aligned to the right, so the\ncontrols of stacked fields line up. `responsive` stacks below `28rem` and\nbehaves like `horizontal` from there, measured on the field itself, so it\nneeds no particular wrapper. In both, `Field.Content` groups a control with\nits messages, or a label with its description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the control. Generated when omitted. Set it here, not on the\ncontrol, so the label and the messages keep pointing at the right element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"carrier\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"carrier\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly FormComboboxItem[]"
+            },
+            "description": "The options, filtered in memory as the user types. Each one's `value` is\nwhat the form stores, and cannot be `''`, which is \"nothing picked\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormComboboxProps",
+              "fileName": "src/form-combobox/form-combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-combobox/form-combobox.tsx"
+              }
+            ]
+          },
+          "emptyMessage": {
+            "name": "emptyMessage",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the list shows when nothing matches the query. Defaults to `'No options found'`.",
+            "defaultValue": {
+              "value": "'No options found'"
+            },
+            "parent": {
+              "name": "FormComboboxProps",
+              "fileName": "src/form-combobox/form-combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-combobox/form-combobox.tsx"
+              }
+            ]
+          },
+          "comboboxProps": {
+            "name": "comboboxProps",
+            "required": false,
+            "type": {
+              "name": "FormComboboxRootProps"
+            },
+            "description": "Everything else the `Combobox.Root` should receive: `onValueChange`,\n`onInputValueChange`, `filter`, `open`, `minInputLength`… `onValueChange`\nruns after react-hook-form's, with the picked item or `null` once\ncleared, so cancelling it does not undo the change. The field owns\n`name`, `value`, `items`, the typed text and the item mapping;\n`disabled` and `readOnly` are props of `FormCombobox`, so the label\nfollows them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormComboboxProps",
+              "fileName": "src/form-combobox/form-combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-combobox/form-combobox.tsx"
+              }
+            ]
+          },
+          "inputProps": {
+            "name": "inputProps",
+            "required": false,
+            "type": {
+              "name": "FormComboboxInputProps"
+            },
+            "description": "Everything else the `Combobox.Input` should receive: `placeholder`,\n`variant`, `size`, `showClear`, `clearLabel`, `className`, `aria-*`…\n`onBlur` runs after react-hook-form's, and `aria-describedby` ids join\nthe ones the field wires. The field owns `id` (choose it with\n`controlId`), `aria-invalid` and the ref, which react-hook-form uses to\nfocus the field on a failed submit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormComboboxProps",
+              "fileName": "src/form-combobox/form-combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-combobox/form-combobox.tsx"
+              }
+            ]
+          },
+          "contentProps": {
+            "name": "contentProps",
+            "required": false,
+            "type": {
+              "name": "FormComboboxContentProps"
+            },
+            "description": "Everything else the `Combobox.Content` should receive: `side`, `align`,\n`className`, data attributes for a surrounding layer… `data-*` keys are\ntyped because an object literal, unlike a JSX attribute, takes only the\nkeys its type declares.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormComboboxProps",
+              "fileName": "src/form-combobox/form-combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-combobox/form-combobox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-formcombobox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PolicyForm\n    name=\"carrier\"\n    label=\"Carrier\"\n    description=\"The carrier that wrote the policy.\"\n    required\n    optional={false}\n    disabled={false}\n    readOnly={false}\n    items={[]} />;",
+          "description": "The field consumers write: a `name`, a label, the `items` and the\nvalidation rule. Typing filters the list; saving with nothing picked shows\nthe error, and the form receives the picked item's `value`, not its label.",
+          "summary": "Required combobox submitting the picked value"
+        },
+        {
+          "id": "components-formcombobox--with-default-value",
+          "name": "With Default Value",
+          "snippet": "const WithDefaultValue = () => <PolicyForm resettable carrier=\"acme\" />;",
+          "description": "A value in `useForm`'s `defaultValues` shows its label in the input.\n`reset` (and `setValue`) moves the field: the input shows the new value's\nlabel, or empties for an empty value.",
+          "summary": "Default value, reset to another value and to empty"
+        },
+        {
+          "id": "components-formcombobox--disabled-and-read-only",
+          "name": "Disabled And Read Only",
+          "snippet": "const DisabledAndReadOnly = () => (\n    <div className=\"flex flex-col gap-10\">\n        <PolicyForm disabled carrier=\"beacon\" formLabel=\"Disabled policy\" />\n        <PolicyForm readOnly carrier=\"acme\" formLabel=\"Read-only policy\" />\n    </div>\n);",
+          "description": "A `disabled` or `readOnly` field keeps its value in the submitted data and\nskips its rules. Read-only still opens the list but keeps the value on a\npick.",
+          "summary": "Disabled and read-only fields submitting their value"
+        }
+      ],
+      "import": "import { Button, Form, FormCombobox } from '@agentero/design-system';"
+    },
     "components-formdate": {
       "id": "components-formdate",
       "name": "FormDate",
@@ -18340,6 +18785,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 6308
+    "durationMs": 4729
   }
 }
