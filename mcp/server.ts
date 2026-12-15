@@ -14,7 +14,6 @@ import { StdioTransport } from '@tmcp/transport-stdio';
 import { McpServer } from 'tmcp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const manifestsDir = path.resolve(__dirname, 'manifests');
 
 const pkg = JSON.parse(await fs.readFile(path.resolve(__dirname, '..', 'package.json'), 'utf-8'));
 
@@ -36,9 +35,14 @@ const server = new McpServer(
 ).withContext<StorybookContext>();
 
 const context: StorybookContext = {
+	// Paths come relative to the Storybook root: `./manifests/components.json`, and the
+	// `./services/core/...` files its `$ref`s point to. Both trees sit next to this file.
 	manifestProvider: async (_request: Request | undefined, manifestPath: string) => {
-		const fileName = path.basename(manifestPath);
-		return await fs.readFile(path.resolve(manifestsDir, fileName), 'utf-8');
+		const file = path.resolve(__dirname, manifestPath);
+		if (!file.startsWith(__dirname + path.sep)) {
+			throw new Error(`Manifest path outside the server: ${manifestPath}`);
+		}
+		return await fs.readFile(file, 'utf-8');
 	},
 };
 
