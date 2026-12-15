@@ -492,3 +492,30 @@ export const WithInputContext: Story = {
 		await expect(inputRef.current).toBe(input);
 	}
 };
+
+/** A controlled field set to `null` from outside shows nothing. */
+export const NullClears: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: function Render(args) {
+		const [premium, setPremium] = useState<number | string | null>(1234);
+
+		return (
+			<div style={{ display: 'grid', gap: '1rem' }}>
+				<InputNumber {...args} value={premium} onChange={event => setPremium(event.target.value)} />
+				<button type="button" onClick={() => setPremium(null)}>
+					Clear
+				</button>
+			</div>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('textbox', { name: 'Premium' });
+
+		await expect(input).toHaveValue('1234');
+
+		await userEvent.click(canvas.getByRole('button', { name: 'Clear' }));
+
+		await expect(input).toHaveValue('');
+	}
+};
