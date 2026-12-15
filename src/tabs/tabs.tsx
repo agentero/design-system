@@ -11,7 +11,8 @@ import { legacyIconFill } from '../icons/legacy-fill';
 export const tabsRecipe = tv({
 	slots: {
 		root: 'flex flex-col',
-		list: 'group/tabs-list relative z-1 flex shrink-0 overflow-x-auto overflow-y-hidden',
+		// `anchor-scope` keeps each list's mark on its own triggers, whatever positioning a consumer gives the list.
+		list: 'group/tabs-list relative z-1 flex shrink-0 overflow-x-auto overflow-y-hidden [anchor-scope:--tabs-active]',
 		// One mark per list, tethered to the active trigger with CSS anchor positioning: when the anchor moves, the
 		// insets transition and the mark slides. No JS measures anything. Browsers without anchor positioning keep
 		// the trigger's own static mark instead.
