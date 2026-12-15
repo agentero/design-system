@@ -296,31 +296,47 @@ export const Label = ({ tooltip, tooltipSide, id: idProp, ...props }: FieldLabel
 	// Inside a Field.Root the label already has an id in LabelContext, which a
 	// group control points its aria-labelledby at; keep it.
 	const labelId = idProp ?? use(LabelContext)?.id ?? `${generatedId}-label`;
-	const tooltipId = `${generatedId}-tooltip`;
 
 	return (
 		<div data-slot="field-label" className={slots.label()}>
 			<BaseLabel id={labelId} {...props} />
 
-			{tooltip && (
-				<Tooltip content={tooltip} side={tooltipSide} asChild>
-					{/* Named "More information" followed by the caption, so a form with several
-					    tooltips does not announce a row of identical buttons. */}
-					<button
-						type="button"
-						id={tooltipId}
-						data-slot="field-label-tooltip"
-						aria-label="More information"
-						aria-labelledby={`${tooltipId} ${labelId}`}
-						className={slots.labelTooltip()}>
-						<InfoIcon />
-					</button>
-				</Tooltip>
-			)}
+			{tooltip && <LabelTooltip tooltip={tooltip} tooltipSide={tooltipSide} labelId={labelId} />}
 		</div>
 	);
 };
 Label.displayName = 'Field.Label';
+
+/**
+ * The info button beside a field's caption. Internal: `Field.Label` renders it,
+ * and so does the title of a group field, which is not a `<label>`.
+ */
+export const LabelTooltip = ({
+	tooltip,
+	tooltipSide,
+	labelId
+}: Pick<FieldLabelProps, 'tooltip' | 'tooltipSide'> & {
+	/** The caption's id: the button is named "More information" followed by it. */
+	labelId?: string;
+}) => {
+	const tooltipId = `${useId()}-tooltip`;
+
+	return (
+		<Tooltip content={tooltip} side={tooltipSide} asChild>
+			{/* Named "More information" followed by the caption, so a form with several
+			    tooltips does not announce a row of identical buttons. */}
+			<button
+				type="button"
+				id={tooltipId}
+				data-slot="field-label-tooltip"
+				aria-label="More information"
+				aria-labelledby={labelId ? `${tooltipId} ${labelId}` : undefined}
+				className={slots.labelTooltip()}>
+				<InfoIcon />
+			</button>
+		</Tooltip>
+	);
+};
 
 /**
  * Helper text explaining what the field expects, announced through the

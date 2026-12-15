@@ -36,7 +36,13 @@ const config: StorybookConfig = {
 	framework: '@storybook/react-vite',
 	features: { experimentalReactComponentMeta: true },
 	typescript: {
-		reactDocgen: 'react-docgen-typescript'
+		reactDocgen: 'react-docgen-typescript',
+		reactDocgenTypescriptOptions: {
+			// In a file whose only other export is a `tv` recipe, the parser names
+			// the recipe after the first `displayName` it finds and drops the real
+			// component as a duplicate, leaving its props table empty.
+			componentNameResolver: exp => (/Recipe$/.test(exp.getName()) ? exp.getName() : undefined)
+		}
 	},
 	viteFinal: config => ({ ...config, plugins: [...(config.plugins ?? []), hideSummaryInDocs()] })
 };
