@@ -13,8 +13,6 @@ allowBuilds:
 
 overrides:
   # Security floors, for advisories with no patched release in the major a dependent asks for.
-  # minimatch 7 to 10 have no release that fixes GHSA-g3hv-75wg-m249, so they move up to 11.
-  'minimatch@>=7 <11': ^11.0.1
-  # Same for glob: nothing below 14.0.2 fixes GHSA-3g3m-2fjr-6pw4. Storybook's docgen plugin asks for
-  # ^13 and only calls globSync, which glob 14 keeps.
+  # Nothing below glob 14.0.2 fixes GHSA-3g3m-2fjr-6pw4. Storybook's docgen plugin asks for ^13 and
+  # only calls globSync, which glob 14 keeps. glob 14 also takes minimatch 11, past GHSA-g3hv-75wg-m249.
   'glob@>=9 <14.0.2': ^14.0.2
