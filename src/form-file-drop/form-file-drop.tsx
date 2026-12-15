@@ -12,7 +12,12 @@ import {
 import { mergeProps } from '../../lib';
 import { FieldFileDrop, type FieldFileDropProps } from '../field-file-drop';
 import { FileDrop, type FileDropProps, type FileDropValue } from '../file-drop';
-import { FormFieldShell, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldShell,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 
 /** Props `FormFileDrop` forwards to its `FileDrop`: see `fileDropProps`. */
 export type FormFileDropFileDropProps = Omit<
@@ -57,7 +62,7 @@ export type FormFileDropProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormFileDropPath<TFieldValues> = FormFileDropPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldFileDropProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldFileDropProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * The message shown when `accept` turns a file down. Defaults to "This

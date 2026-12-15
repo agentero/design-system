@@ -16,15 +16,19 @@ new `Field<X>` is the presentational layer underneath, with no form library in
 it — reach for it only when the layout is not the standard one and you are
 wiring `useController` yourself.
 
-| Legacy                             | Here                                                        |
-| ---------------------------------- | ----------------------------------------------------------- |
-| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`             |
-| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`         |
-| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`           |
-| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`     |
-| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password` |
-| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`     |
-| Other `Field<X>`                   | their `Form<X>`, as each control lands                      |
+| Legacy                             | Here                                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `Form.Root` (wraps `FormProvider`) | `Form.Root` from `@agentero/design-system/form`                        |
+| `FieldText`                        | `FormText` from `@agentero/design-system/form-text`                    |
+| `FieldPhoneNumber`                 | `FormTel` from `@agentero/design-system/form-tel`                      |
+| `FieldNumber`                      | `FormNumber` from `@agentero/design-system/form-number`                |
+| `FieldInteger`                     | `FormInteger` from `@agentero/design-system/form-integer`              |
+| `FieldPassword`                    | `FormPassword` from `@agentero/design-system/form-password`            |
+| `FieldSelect`                      | `FormSelect` from `@agentero/design-system/form-select`                |
+| `FieldRadio`                       | `FormRadioGroup` from `@agentero/design-system/form-radio-group`       |
+| `FieldCheckboxGroup`               | `FormCheckboxGroup` from `@agentero/design-system/form-checkbox-group` |
+| `FieldDate`                        | `FormDate` from `@agentero/design-system/form-date`                    |
+| Other `Field<X>`                   | their `Form<X>`, as each control lands                                 |
 
 ## Prop mapping for `FieldText` → `FormText`
 
@@ -87,7 +91,8 @@ Known blocked call sites, all the same field and all in `producerflow/mono`
 - `producerflow-ui/modules/agencies/ui/shared/FirmFormFields.tsx`
 
 `agentero/mono` has no coercing `FieldText`; its `valueAsNumber` and
-`setValueAs` sit on `FieldInteger`, which migrates with its own `Form<X>`.
+`setValueAs` sit on `FieldInteger`, which migrates to
+[`FormInteger`](#fieldinteger--forminteger) and stores a number.
 
 ## Validation library
 
@@ -195,6 +200,57 @@ amount: z.string()
   `validate: value => Number(value.replaceAll(',', '')) >= 100 || 'Enter at least 100.'`.
   A plain `Number(value)` is `NaN` on `"1,000"` too.
 
+## `FieldInteger` → `FormInteger`
+
+`FormInteger` is `FormText` with an `InputInteger` in place of the `Input`, so
+the `FieldText` mapping above holds for every prop the two share. Unlike the
+other text fields it stores a **number**: `1234`, or `null` once the field is
+emptied.
+
+| Legacy                                 | Here                        | Note                                                                               |
+| -------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| `registerOptions` with `valueAsNumber` | —                           | drop it: the field already stores a number                                         |
+| `registerOptions` with `setValueAs`    | —                           | drop it: an empty field stores `null`; map it in the schema if the form needs more |
+| other `registerOptions`                | `rules`                     | `min` and `max` compare the number                                                 |
+| `maxValue`                             | `inputProps.maxNumber`      | blocks the keystroke, as the legacy key filter did                                 |
+| `minValue`                             | `rules.min`                 | or the schema, with a resolver; drop it when it is `0`                             |
+| `defaultValue`                         | `useForm`'s `defaultValues` | a number or `null`                                                                 |
+| `placeholder`, `autoFocus`             | `inputProps`                |                                                                                    |
+| `size`                                 | `inputProps.size`           | defaults to `md`; `agentero/mono`'s legacy field defaulted to `sm`                 |
+| `type`                                 | —                           | drop it: the input is a text field with a digits-only keypad                       |
+| `displayErrorMessage={false}`          | —                           | not in v1, as for `FormText`                                                       |
+
+**Stored value.** The path must hold a `number | null` (`FormIntegerPath`):
+emptying the field stores `null` even when the form starts it with a number,
+so a path typed `number` alone does not compile. A legacy call site that
+stored the text (no `valueAsNumber`) changes its type and its schema:
+`z.string()` becomes `z.number()`, and the submit stops parsing.
+`rules.required` fails on `null` and passes on `0`.
+
+**With a resolver.** react-hook-form ignores `rules` when the form has a
+resolver, and every `FieldInteger` form in `agentero/mono` validates through
+zod, so the bounds and the required check stay in the schema, which must
+handle `null`:
+
+- An optional field takes `.nullable()`, or `.nullish()` if it may also be
+  missing. A field that used `setValueAs` to store `undefined`
+  (`FieldYearMonth`) now stores `null`, so its `.optional()` becomes
+  `.nullish()`.
+- A required field gives its own message for the type error, which is what an
+  empty field raises: `z.number({ message: 'Enter the loss ratio.' })`. Plain
+  `z.number()` shows zod's "expected number, received null".
+
+**What changes.**
+
+- The input is a text field, not `type="number"`: the mouse wheel and the
+  arrow keys no longer change the value, and the browser's spinner is gone.
+- A minus sign, a decimal point, an exponent and a comma typed are ignored, as
+  the legacy key filter did. A pasted number keeps its whole part: `1,234`
+  stays `1234`, `1.5` becomes `1`.
+- Zeros typed in front go as soon as another digit follows (`007` → `7`).
+- `inputProps.thousandSeparator` groups the digits on screen; the form still
+  stores the number.
+
 ## `FieldPassword` → `FormPassword`
 
 `FormPassword` is `FormText` with an `InputPassword` in place of the `Input`.
@@ -226,12 +282,9 @@ in `agentero/mono` render `isHidden ? FieldPassword : FieldText`. The same
 switch works here, `isHidden ? FormPassword : FormText`: both take the same
 field props, and an `inputProps` with `autoComplete` and without `type` fits
 both. That holds for `CarrierCredentialsFormFields`, whose values are a flat
-`Record<string, string>`. `AgenteroCredentialsStateFields` does not compile
-yet: its values are nested, `Record<string, Record<string, string>>`, and the
-path type every `Form<X>` entry shares rejects any path into a nested record
-with string keys (``name={`${state}.${name}`}`` resolves to `never`), with
-`FormText` as well. Keep that call site on the legacy fields until the path
-type accepts it.
+`Record<string, string>`, and for `AgenteroCredentialsStateFields`, whose
+values are nested, `Record<string, Record<string, string>>`: a typed form
+accepts ``name={`${state}.${name}`}`` there too.
 
 **Password inputs wired by hand.** Besides `FieldPassword`, both monos spread
 `register` into a bare `InputPassword` next to their own `Label` and error
@@ -289,3 +342,107 @@ marked its list with `data-react-aria-top-layer`; pass the same attribute in
 	{stateOptions}
 </FormSelect>
 ```
+
+## `FieldRadio` → `FormRadioGroup`
+
+`FormRadioGroup` takes the field props `FormText` takes, so the `FieldText`
+mapping above holds for every prop the two share: `help` becomes
+`description`, `description` becomes `tooltip`, and `nested` and
+`displayErrorMessage` go. The options are children. What is specific to the
+radio field:
+
+| Legacy                                   | Here                            | Note                                                                              |
+| ---------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| `values` (`{ label, value }[]`)          | `RadioGroup.Item` children      | `<RadioGroup.Item value={value}>{label}</RadioGroup.Item>` for each one           |
+| `defaultValue`                           | `useForm`'s `defaultValues`     | as a string; see below                                                            |
+| `onGroupChange`, `onChange` (per option) | `radioGroupProps.onValueChange` | runs after react-hook-form's with the picked string; one handler for every option |
+| `registerOptions`                        | `rules`                         |                                                                                   |
+| layout of the options                    | `radioGroupProps.orientation`   | `vertical` (default) or `horizontal`                                              |
+| `aria-labelledby`                        | `label`                         | not in v1: every group is titled, so the question moves into `label`              |
+| `children` (nested sub-fields)           | —                               | the dependent sub-fields container is ENG-2170                                    |
+
+**Stored value.** The picked option's `value`, always a string, as the legacy
+field already stored it. An option whose legacy `value` was a boolean or a
+number now declares it as a string (`value="true"`), and the form's
+`defaultValues` holds the same string. A schema reading `true`/`false` parses
+it at the edge, as it already had to: the legacy field turned every value into
+a string before storing it.
+
+**Empty.** `undefined` or `null` leaves every option unselected, and
+`rules.required` fails on it. `''` can be an option's value, for a choice such
+as "None", but `rules.required` reads it as empty too: a required group with
+that option validates through `rules.validate`. A value no option holds, such
+as a boolean left in `defaultValues`, leaves every option unselected and still
+passes `rules.required`.
+
+**Change handlers.** The legacy `onGroupChange` and per-option `onChange` ran
+before the form stored the value and received the option's own `value`, a
+boolean where the option declared one. `radioGroupProps.onValueChange` runs
+after react-hook-form's and receives the stored string, so a handler that
+tested `!value` compares with `'false'` instead.
+
+**The title.** The legacy field rendered a `<fieldset>`; the title here is a
+`<span>` the group points at with `aria-labelledby`, and the description sits
+under it, above the options, as Figma lays it out.
+
+## `FieldCheckboxGroup` → `FormCheckboxGroup`
+
+`FormCheckboxGroup` takes the field props `FormText` takes, so the `FieldText`
+mapping above holds for every prop the two share. The options are children.
+What is specific to the checkbox group field:
+
+| Legacy                           | Here                               | Note                                                                                                                |
+| -------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `options` (`{ label, value }[]`) | `CheckboxGroup.Item` children      | `<CheckboxGroup.Item value={value}>{label}</CheckboxGroup.Item>` for each one                                       |
+| `disabled` (per option)          | `disabled` on its item             |                                                                                                                     |
+| `disabled` (the field)           | `disabled`                         | the legacy field ignored it; here it disables every option                                                          |
+| `defaultValue`                   | `useForm`'s `defaultValues`        | a list of strings                                                                                                   |
+| `onChange` (per option)          | `checkboxGroupProps.onValueChange` | the legacy field declared it but never called it; this one runs after react-hook-form's with the whole checked list |
+| `hasSelectAll`                   | —                                  | not in v1: no consumer uses it                                                                                      |
+| `maxItemsToScroll`               | —                                  | not in v1: no form group has more than the 15 options the legacy list scrolled past                                 |
+| `aria-labelledby`                | `label`                            | every group is titled                                                                                               |
+| `children` (nested sub-fields)   | —                                  | the children are the options; the dependent sub-fields container is ENG-2170                                        |
+
+**Stored value.** The checked options' `value`s, in the order they were
+checked, as the legacy field stored them. An empty value (`undefined`, `null`)
+leaves every option unchecked and becomes a list on the first check.
+
+**Required.** `rules.required` fails on an empty list, so it validates "check
+at least one". Pass `required` too, for the asterisk on the title: a group of
+checkboxes has no required state to announce.
+
+**The title.** As in `FormRadioGroup`: a `<span>` the group points at with
+`aria-labelledby`, with the description under it and the error under the
+options.
+
+## `FieldDate` → `FormDate`
+
+`FormDate` binds an `InputDate` the way `FormText` binds an `Input`: same field
+props, same layout, the same `required`, `invalid` and error wiring. Like the
+legacy field it is typed into, month, day and year, with no calendar.
+
+| Legacy                  | Here                        | Note                                                     |
+| ----------------------- | --------------------------- | -------------------------------------------------------- |
+| `size`                  | `inputProps.size`           | defaults to `md`, as the legacy date input did           |
+| `defaultValue`          | `useForm`'s `defaultValues` | as `YYYY-MM-DD`, see below                               |
+| `help`                  | `description`               | the helper text under the control                        |
+| `description`           | `tooltip`                   | legacy passed it to the label as `info`, an info tooltip |
+| `children` (sub-fields) | —                           | as for `FieldText`                                       |
+
+**Stored value.** `YYYY-MM-DD`, and `''` while the date is unfinished. The
+legacy field in `agentero/mono` stored `MM/DD/YYYY` and also read a proto
+`Date` from the form; here the path must hold a string in `YYYY-MM-DD`
+(`FormDatePath`). Convert at the form's edges: the values going into
+`defaultValues` or `reset`, and the ones `onSubmit` sends on. A value in any
+other format leaves the segments empty.
+
+**Unfinished dates.** The legacy field kept the last full date in the form
+while a segment was cleared, so a form could submit a date the field no
+longer showed. `FormDate` stores `''` as soon as a segment is empty or the
+day does not exist in that month (February 30th), so `rules.required` fails
+on it.
+
+**The year while it is typed.** The year is a date from its first digit, so
+typing `2027` stores `0002-…`, `0020-…` and `0202-…` on the way, as the legacy
+field did. A rule that compares dates should run on blur or on submit, not on
+every change.

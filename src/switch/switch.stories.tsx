@@ -79,8 +79,8 @@ export const Controlled: Story = {
 
 		return (
 			<div className="flex items-center gap-2">
-				<Switch id="controlled" checked={enabled} onCheckedChange={setEnabled} />
-				<label htmlFor="controlled" className="text-sm text-text-default-base-primary">
+				<Switch id="notifications" checked={enabled} onCheckedChange={setEnabled} />
+				<label htmlFor="notifications" className="text-sm text-text-default-base-primary">
 					Notifications {enabled ? 'on' : 'off'}
 				</label>
 			</div>
@@ -95,8 +95,8 @@ export const Controlled: Story = {
 export const WithLabel: Story = {
 	render: () => (
 		<div className="flex items-center gap-6">
-			<Switch id="with-label" label="Email" defaultChecked />
-			<Switch id="with-label-reverse" label="SMS" reverse />
+			<Switch id="email-alerts" label="Email" defaultChecked />
+			<Switch id="sms-alerts" label="SMS" reverse />
 		</div>
 	)
 };
@@ -109,7 +109,9 @@ export const WithLabel: Story = {
  * @summary Focusable toggle that does not flip
  */
 export const ReadOnly: Story = {
-	render: () => <Switch id="read-only" label="Instant appointments" defaultChecked readOnly />,
+	render: () => (
+		<Switch id="instant-appointments" label="Instant appointments" defaultChecked readOnly />
+	),
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 

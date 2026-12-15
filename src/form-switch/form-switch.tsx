@@ -4,7 +4,12 @@ import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldSwitch, type FieldSwitchProps } from '../field-switch';
-import { FormFieldContent, type FormFieldProps, useFormField } from '../form/form-field';
+import {
+	FormFieldContent,
+	type FormFieldProps,
+	type FormFieldRootProps,
+	useFormField
+} from '../form/form-field';
 import { Switch, type SwitchProps } from '../switch';
 
 /** Props `FormSwitch` forwards to its `Switch`: see `switchProps`. */
@@ -39,7 +44,7 @@ export type FormSwitchProps<
 	TFieldValues extends FieldValues = FieldValues,
 	TName extends FormSwitchPath<TFieldValues> = FormSwitchPath<TFieldValues>,
 	TTransformedValues = TFieldValues
-> = Omit<FieldSwitchProps, 'invalid' | 'children'> &
+> = FormFieldRootProps<FieldSwitchProps> &
 	FormFieldProps<TFieldValues, TName, TTransformedValues> & {
 		/**
 		 * Everything else the `Switch` should receive: `size`, `className`,
