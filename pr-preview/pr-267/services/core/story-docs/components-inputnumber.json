@@ -595,6 +595,34 @@
         ],
         "description": "Regression check, kept out of the manifest: a container's `InputContext`\nis merged once, before the formatting, so a context `onChange` runs once\nper keystroke with the formatted value, and the context `ref` reaches the\n`<input>` alongside the field's own.",
         "summary": "Context handlers merged once, before the formatting"
+      },
+      "components-inputnumber--null-clears": {
+        "id": "components-inputnumber--null-clears",
+        "name": "Null Clears",
+        "snippet": "const NullClears = () => {\n\tconst [premium, setPremium] = useState<number | string | null>(1234);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<InputNumber\n\t\t\t  aria-label=\"Premium\"\n\t\t\t  value={premium}\n\t\t\t  onChange={event => setPremium(event.target.value)}\n\t\t\t/>\n\t\t\t<button type=\"button\" onClick={() => setPremium(null)}>\n\t\t\t\tClear\n\t\t\t</button>\n\t\t</div>\n\t);\n};",
+        "template": [
+          "const NullClears = () => {\n\tconst [premium, setPremium] = useState<number | string | null>(1234);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<InputNumber",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t\t\t  aria-label=\"Premium\"",
+            "space": "\n\t\t\t  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "onChange",
+              "aria-label"
+            ],
+            "separator": "\n\t\t\t  ",
+            "text": "",
+            "space": "\n\t\t\t  "
+          },
+          "\n\t\t\t  value={premium}\n\t\t\t  onChange={event => setPremium(event.target.value)}\n\t\t\t/>\n\t\t\t<button type=\"button\" onClick={() => setPremium(null)}>\n\t\t\t\tClear\n\t\t\t</button>\n\t\t</div>\n\t);\n};"
+        ],
+        "description": "A controlled field set to `null` from outside shows nothing."
       }
     }
   }
