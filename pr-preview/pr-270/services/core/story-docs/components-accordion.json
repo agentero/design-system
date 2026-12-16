@@ -1,0 +1,197 @@
+{
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "Accordion.Root",
+      "path": "./src/accordion/accordion.stories.tsx",
+      "import": "import { Accordion } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';",
+      "stories": {
+        "components-accordion--default": {
+          "id": "components-accordion--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Accordion.Root\n  type=\"single\"\n  collapsible\n  enclosed={false}\n  disabled={false}\n>\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;",
+          "template": [
+            "const Default = () => <Accordion.Root",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"single\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsible",
+              "text": "\n  collapsible",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "enclosed",
+              "text": "\n  enclosed={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "collapsible",
+                "enclosed",
+                "disabled",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;"
+          ],
+          "description": "Exclusive accordion: one item open at a time, `collapsible` lets it close."
+        },
+        "components-accordion--multiple": {
+          "id": "components-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n\t<Accordion.Root type=\"multiple\" defaultValue={['covered', 'payment']}>\n\t\t{FAQS.map(({ value, question, answer }) => (\n\t\t\t<Accordion.Item key={value} value={value}>\n\t\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t\t</Accordion.Item>\n\t\t))}\n\t</Accordion.Root>\n);",
+          "template": [
+            "const Multiple = () => (\n\t<Accordion.Root type=\"multiple\" defaultValue={['covered', 'payment']}>\n\t\t{FAQS.map(({ value, question, answer }) => (\n\t\t\t<Accordion.Item key={value} value={value}>\n\t\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t\t</Accordion.Item>\n\t\t))}\n\t</Accordion.Root>\n);"
+          ],
+          "description": "`type=\"multiple\"` lets several sections stay open at once."
+        },
+        "components-accordion--enclosed": {
+          "id": "components-accordion--enclosed",
+          "name": "Enclosed",
+          "snippet": "const Enclosed = () => (\n\t<div className=\"flex flex-col gap-8\">\n\t\t<Accordion.Root type=\"multiple\" defaultValue={['covered']}>\n\t\t\t{FAQS.map(({ value, question, answer }) => (\n\t\t\t\t<Accordion.Item key={value} value={value}>\n\t\t\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t\t\t</Accordion.Item>\n\t\t\t))}\n\t\t</Accordion.Root>\n\t\t<Accordion.Root type=\"multiple\" enclosed defaultValue={['claim']}>\n\t\t\t{FAQS.map(({ value, question, answer }) => (\n\t\t\t\t<Accordion.Item key={value} value={value}>\n\t\t\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t\t\t</Accordion.Item>\n\t\t\t))}\n\t\t</Accordion.Root>\n\t</div>\n);",
+          "template": [
+            "const Enclosed = () => (\n\t<div className=\"flex flex-col gap-8\">\n\t\t<Accordion.Root type=\"multiple\" defaultValue={['covered']}>\n\t\t\t{FAQS.map(({ value, question, answer }) => (\n\t\t\t\t<Accordion.Item key={value} value={value}>\n\t\t\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t\t\t</Accordion.Item>\n\t\t\t))}\n\t\t</Accordion.Root>\n\t\t<Accordion.Root type=\"multiple\" enclosed defaultValue={['claim']}>\n\t\t\t{FAQS.map(({ value, question, answer }) => (\n\t\t\t\t<Accordion.Item key={value} value={value}>\n\t\t\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t\t\t</Accordion.Item>\n\t\t\t))}\n\t\t</Accordion.Root>\n\t</div>\n);"
+          ],
+          "description": "`enclosed` wraps the group in a bordered card (default borderless on top)."
+        },
+        "components-accordion--custom-trigger": {
+          "id": "components-accordion--custom-trigger",
+          "name": "Custom Trigger",
+          "snippet": "const CustomTrigger = () => (\n\t<Accordion.Root type=\"single\" collapsible defaultValue=\"covered\">\n\t\t<Accordion.Item value=\"covered\">\n\t\t\t<Accordion.Trigger asChild>\n\t\t\t\t<button className=\"group flex w-full items-center gap-2 py-4 text-left text-base font-semibold\">\n\t\t\t\t\t<ChevronDownIcon className=\"size-3.5 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180\" />\n\t\t\t\t\tWhat is covered?\n\t\t\t\t</button>\n\t\t\t</Accordion.Trigger>\n\t\t\t<Accordion.Content>{FAQS[0].answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t</Accordion.Root>\n);",
+          "template": [
+            "const CustomTrigger = () => (\n\t<Accordion.Root type=\"single\" collapsible defaultValue=\"covered\">\n\t\t<Accordion.Item value=\"covered\">\n\t\t\t<Accordion.Trigger asChild>\n\t\t\t\t<button className=\"group flex w-full items-center gap-2 py-4 text-left text-base font-semibold\">\n\t\t\t\t\t<ChevronDownIcon className=\"size-3.5 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180\" />\n\t\t\t\t\tWhat is covered?\n\t\t\t\t</button>\n\t\t\t</Accordion.Trigger>\n\t\t\t<Accordion.Content>{FAQS[0].answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t</Accordion.Root>\n);"
+          ],
+          "description": "`asChild` delegates the trigger to a custom element; the built-in chevron is omitted."
+        },
+        "components-accordion--styled-titles": {
+          "id": "components-accordion--styled-titles",
+          "name": "Styled Titles",
+          "snippet": "const StyledTitles = () => <Accordion.Root type=\"single\" collapsible>\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>\n\t\t\t\t<span className=\"text-lg font-bold\">{question}</span>\n\t\t\t</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;",
+          "template": [
+            "const StyledTitles = () => <Accordion.Root",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"single\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsible",
+              "text": " collapsible",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "collapsible",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>\n\t\t\t\t<span className=\"text-lg font-bold\">{question}</span>\n\t\t\t</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;"
+          ],
+          "description": "The consumer controls title weight/size via the children passed to `Trigger`."
+        },
+        "components-accordion--expand-collapse": {
+          "id": "components-accordion--expand-collapse",
+          "name": "Expand Collapse",
+          "snippet": "const ExpandCollapse = () => <Accordion.Root type=\"single\" collapsible>\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;",
+          "template": [
+            "const ExpandCollapse = () => <Accordion.Root",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"single\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsible",
+              "text": " collapsible",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "collapsible",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;"
+          ],
+          "description": "`collapsible` lets clicking the open item close it (reach an all-closed state)."
+        },
+        "components-accordion--non-collapsible": {
+          "id": "components-accordion--non-collapsible",
+          "name": "Non Collapsible",
+          "snippet": "const NonCollapsible = () => <Accordion.Root\n  type=\"single\"\n  collapsible={false}\n  defaultValue=\"covered\"\n>\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;",
+          "template": [
+            "const NonCollapsible = () => <Accordion.Root",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"single\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsible",
+              "text": "\n  collapsible={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"covered\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "collapsible",
+                "defaultValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t{FAQS.map(({ value, question, answer }) => (\n\t\t<Accordion.Item key={value} value={value}>\n\t\t\t<Accordion.Trigger>{question}</Accordion.Trigger>\n\t\t\t<Accordion.Content>{answer}</Accordion.Content>\n\t\t</Accordion.Item>\n\t))}\n</Accordion.Root>;"
+          ],
+          "description": "Without `collapsible`, clicking the already-open item keeps it open."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
