@@ -1,6 +1,6 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { FieldSwitch, type FieldSwitchProps } from '../field-switch';
@@ -8,6 +8,7 @@ import {
 	FormFieldContent,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	type FormPathByValue,
 	useFormField
 } from '../form/form-field';
 import { Switch, type SwitchProps } from '../switch';
@@ -35,7 +36,7 @@ export type FormSwitchSwitchProps = Omit<
  * from either and both read as off. A path to a string, a number or an object
  * is rejected at compile time. Untyped forms (`FieldValues`) accept any path.
  */
-export type FormSwitchPath<TFieldValues extends FieldValues> = FieldPathByValue<
+export type FormSwitchPath<TFieldValues extends FieldValues> = FormPathByValue<
 	TFieldValues,
 	boolean | null | undefined
 >;

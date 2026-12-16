@@ -32,7 +32,7 @@ import { LabelText } from '../label/label';
 // react-hook-form; the `Extract` keeps the result inside `FieldPath<T>`, which
 // also stops a recursive type where react-hook-form does.
 //
-// The three helpers are exported so the declaration emit can name them: left
+// The helpers are exported so the declaration emit can name them: left
 // local, it inlines their expansion into each entry's `.d.ts` and runs out of
 // memory (TS7056).
 export type PrevDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -41,10 +41,26 @@ export type PathsByValueStep<K extends string, TValue, V, D extends number> =
 	IsAny<TValue> extends true
 		? `${K}` | `${K}.${string}`
 		: [TValue] extends [V]
-			? `${K}`
-			: TValue extends Primitive | BrowserNativeObject | OpaqueType
-				? never
-				: `${K}.${PathsByValue<TValue, V, PrevDepth[D]>}`;
+			? // A key holding only `null` or `undefined` has no keys to check: `keyof
+				// never` is every key, so the next line would take it for a record.
+				[NonNullable<TValue>] extends [never]
+				? `${K}`
+				: string extends keyof NonNullable<TValue>
+					? // A record with string keys is walked, never taken as the value: it
+						// passes for any `V` whose keys are all optional (`FileDropValue`),
+						// and its `${K}.${string}` would absorb the paths under it.
+						PathsUnder<K, TValue, V, D>
+					: `${K}` | PathsUnder<K, TValue, V, D>
+			: PathsUnder<K, TValue, V, D>;
+
+// The paths under key `K`, as react-hook-form also walks into an object that
+// is itself a `V`: a `File` inside a `FileDropValue` is one too.
+export type PathsUnder<K extends string, TValue, V, D extends number> = TValue extends
+	| Primitive
+	| BrowserNativeObject
+	| OpaqueType
+	? never
+	: `${K}.${PathsByValue<TValue, V, PrevDepth[D]>}`;
 
 export type PathsByValue<T, V, D extends number = 9> = [D] extends [never]
 	? never
@@ -57,6 +73,19 @@ export type PathsByValue<T, V, D extends number = 9> = [D] extends [never]
 		: { [K in keyof T]-?: PathsByValueStep<K & string, T[K], V, D> }[keyof T];
 
 /**
+ * The paths of a form's values that hold a `TValue`: what a `Form<X>` entry
+ * binds to, given the value it stores. Unlike react-hook-form's
+ * `FieldPathByValue`, a path into a nested record with string keys
+ * (`'CA.user'` on `Record<string, Record<string, TValue>>`) is one of them.
+ * On every other shape it gives the same paths. Untyped forms (`FieldValues`)
+ * accept any path.
+ */
+export type FormPathByValue<TFieldValues extends FieldValues, TValue> = Extract<
+	PathsByValue<TFieldValues, TValue>,
+	FieldPath<TFieldValues>
+>;
+
+/**
  * The paths of a form's values that hold a string, `null` and `undefined`
  * included: what every `Form<X>` entry storing a string binds to. A path into
  * a nested record with string keys (`'CA.user'` on
@@ -64,9 +93,9 @@ export type PathsByValue<T, V, D extends number = 9> = [D] extends [never]
  * number, a boolean or an object is not. Untyped forms (`FieldValues`) accept
  * any path.
  */
-export type FormStringPath<TFieldValues extends FieldValues> = Extract<
-	PathsByValue<TFieldValues, string | null | undefined>,
-	FieldPath<TFieldValues>
+export type FormStringPath<TFieldValues extends FieldValues> = FormPathByValue<
+	TFieldValues,
+	string | null | undefined
 >;
 
 /**

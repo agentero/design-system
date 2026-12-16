@@ -2,7 +2,7 @@
 
 import { type ReactNode } from 'react';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { Field, type FieldRootProps } from '../field';
@@ -10,6 +10,7 @@ import {
 	FormFieldGroupShell,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	type FormPathByValue,
 	useFormField
 } from '../form/form-field';
 import { Root, type RadioGroupRootProps } from '../radio-group/radio-group';
@@ -37,7 +38,7 @@ export type FormRadioGroupRootProps = Omit<
  * option unselected. A path to a number or a boolean is rejected at compile
  * time. Untyped forms (`FieldValues`) accept any path.
  */
-export type FormRadioGroupPath<TFieldValues extends FieldValues> = FieldPathByValue<
+export type FormRadioGroupPath<TFieldValues extends FieldValues> = FormPathByValue<
 	TFieldValues,
 	string | null | undefined
 >;
