@@ -650,7 +650,7 @@
         
         <label for="c-0-components-accordion-stories" class="badge ok as-toggle">7 stories</label>
         
-        
+        <label for="c-0-components-accordion-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/accordion/accordion.stories.tsx">components-accordion · ./src/accordion/accordion.stories.tsx</div>
@@ -676,7 +676,7 @@ import { Accordion } from &#39;@agentero/design-system/accordion&#39;;
   
   <input id="c-0-components-accordion-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-0-components-accordion-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-0-components-accordion-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -900,6 +900,82 @@ import { ChevronDownIcon } from 'lucide-react';</code></pre>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Accordion.Item</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/accordion/index.ts</div>
+      
+      
+      
+      <pre><code>import { Accordion } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/accordion/index.ts::Accordion (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * Whether or not an accordion item is disabled from user interaction.
+ */
+disabled?: boolean = false
+
+/**
+ * A string value for the accordion item. All items within an accordion should use a unique value.
+ */
+value: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Accordion.Trigger</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/accordion/index.ts</div>
+      
+      
+      
+      <pre><code>import { Accordion } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/accordion/index.ts::Accordion (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Accordion.Content</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/accordion/index.ts</div>
+      
+      
+      
+      <pre><code>import { Accordion } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/accordion/index.ts::Accordion (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -1657,7 +1733,7 @@ gets matching buttons without tokens of its own.</div>
         
         <label for="c-2-components-autocomplete-stories" class="badge ok as-toggle">12 stories</label>
         
-        
+        <label for="c-2-components-autocomplete-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/autocomplete/autocomplete.stories.tsx">components-autocomplete · ./src/autocomplete/autocomplete.stories.tsx</div>
@@ -1731,7 +1807,7 @@ import { Autocomplete } from &#39;@agentero/design-system/autocomplete&#39;;
   
   <input id="c-2-components-autocomplete-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-2-components-autocomplete-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-2-components-autocomplete-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -2512,6 +2588,368 @@ the form&#39;s submit.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Autocomplete.Input</span>
+        <span class="badge ok">
+          7 prop types
+        </span>
+      </div>
+      <div class="hint">./src/autocomplete/index.ts</div>
+      <div>Text field inside a frame with optional content before and after</div>
+      <div class="hint">The text field. Typing opens the list, as does ArrowDown; a click opens it
+only under `openOnInputClick`. A click on the field never closes it; Escape
+and a click outside do, and both keep the text.
+
+It wears the same styling as `Input` and takes the same wiring from
+`InputContext`, so inside a `FieldText` the label, the hint and the error
+point at it with nothing passed by hand. Its own props win over the context.
+A `value`, `defaultValue` or `onChange` in the context is ignored: the text
+is the root&#39;s, so bind it through `Root`&#39;s `value` and `onValueChange`.
+Inside a field it also names itself with `aria-labelledby` pointing at the
+label: while the list is open, Base UI hides everything but the input and
+the list from assistive technology, and a `&lt;label for&gt;` alone stops naming
+it. Outside a field, give it `aria-label` or an `aria-labelledby` of your
+own.
+
+It is drawn as an `InputGroup` frame, and the list anchors to that whole
+frame, so it is as wide as the field whatever sits in `before` and `after`.
+
+Every native input attribute is accepted and forwarded to the `&lt;input&gt;`:
+`placeholder`, `readOnly`, `inputMode`. `className` styles the `&lt;input&gt;`.
+Base UI&#39;s `render` swaps the element: pass a function that spreads the props
+it receives onto a masked input, or onto a wrapper&#39;s `&lt;input&gt;` when the
+field needs an overlay of its own.</div>
+      <div class="kv"><span class="chip">summary: Text field inside a frame with optional content before and after</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;autocomplete-input&quot;</span></div>
+      <pre><code>import { Autocomplete } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/autocomplete/index.ts::Autocomplete (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Content after the input, inside the frame: a `Tag`, a unit, a button.
+ * Wrapped in an `InputGroup.Addon`; a tag tucks into the frame&#39;s padding.
+ */
+after?: ReactNode
+
+/**
+ * Content in front of the input, inside the frame: an icon, a spinner while
+ * a request runs. Wrapped in an `InputGroup.Addon`, so an icon takes the
+ * input&#39;s colour and size. Decoration: hide an icon from assistive
+ * technology, and name a spinner.
+ */
+before?: ReactNode
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxInputState) =&gt; string | undefined) | undefined
+
+/**
+ * Whether the component should ignore user interaction.
+ */
+disabled?: boolean = false
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxInputState&gt; | undefined
+
+/**
+ * Control height, matching `Input`. Defaults to `&#39;md&#39;`.
+ */
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot;
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxInputState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Autocomplete.Content</span>
+        <span class="badge ok">
+          11 prop types
+        </span>
+      </div>
+      <div class="hint">./src/autocomplete/index.ts</div>
+      <div>Floating surface under the field, holding the suggestions</div>
+      <div class="hint">The floating surface holding the suggestions. It portals to the body, is as
+wide as the field&#39;s frame, and caps its height to the space available. It
+works inside a `Modal`.
+
+Under a root with `items`, it opens only while the list has a row, unless
+it holds an `Empty` message as a direct child; see `Root`.
+
+Accepts the positioning props `side`, `align`, `sideOffset`, `alignOffset`,
+`anchor` and `collisionPadding`, with the same defaults as Combobox: below
+the field, from its left edge, 12px away.</div>
+      <div class="kv"><span class="chip">summary: Floating surface under the field, holding the suggestions</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;autocomplete-content&quot;</span></div>
+      <pre><code>import { Autocomplete } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/autocomplete/index.ts::Autocomplete (react-component-meta)</code></pre>
+          <pre><code>/**
+ * How to align the popup relative to the specified side.
+ */
+align?: &quot;start&quot; | &quot;center&quot; | &quot;end&quot; = &#39;center&#39;
+
+/**
+ * Additional offset along the alignment axis in pixels.
+ * Also accepts a function that returns the offset to read the dimensions of the anchor
+ * and positioner elements, along with its side and alignment.
+ * 
+ * The function takes a `data` object parameter with the following properties:
+ * - `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.
+ * - `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
+ * - `data.side`: which side of the anchor element the positioner is aligned against.
+ * - `data.align`: how the positioner is aligned relative to the specified side.
+ */
+alignOffset?: number | OffsetFunction | undefined = 0
+
+/**
+ * An element to position the popup against.
+ * By default, the popup will be positioned against the trigger.
+ */
+anchor?: Element | VirtualElement | RefObject&lt;Element | null&gt; | (() =&gt; Element | VirtualElement | null) | null | undefined
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxPopupState) =&gt; string | undefined) | undefined
+
+/**
+ * Additional space to maintain from the edge of the collision boundary.
+ */
+collisionPadding?: Padding | undefined = 5
+
+/**
+ * Determines the element to focus when the popup is closed.
+ * 
+ * - `false`: Do not move focus.
+ * - `true`: Move focus based on the default behavior (trigger or previously focused element).
+ * - `RefObject`: Move focus to the ref element.
+ * - `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).
+ *   Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.
+ */
+finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
+
+/**
+ * Determines the element to focus when the popup is opened.
+ * 
+ * - `false`: Do not move focus.
+ * - `true`: Move focus based on the default behavior (first tabbable element or popup).
+ * - `RefObject`: Move focus to the ref element.
+ * - `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).
+ *   Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.
+ */
+initialFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((openType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxPopupState&gt; | undefined
+
+/**
+ * Which side of the anchor element to align the popup against.
+ * May automatically change to avoid collisions.
+ */
+side?: &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;inline-end&quot; | &quot;inline-start&quot; = &#39;bottom&#39;
+
+/**
+ * Distance between the anchor and the popup in pixels.
+ * Also accepts a function that returns the distance to read the dimensions of the anchor
+ * and positioner elements, along with its side and alignment.
+ * 
+ * The function takes a `data` object parameter with the following properties:
+ * - `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.
+ * - `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
+ * - `data.side`: which side of the anchor element the positioner is aligned against.
+ * - `data.align`: how the positioner is aligned relative to the specified side.
+ */
+sideOffset?: number | OffsetFunction | undefined = 0
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxPopupState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Autocomplete.List</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">./src/autocomplete/index.ts</div>
+      <div>Scrollable list of the suggestions</div>
+      <div class="hint">Scrollable container for the suggestions. Give it a function as its child
+to render one `Item` per entry of the root&#39;s `items`, or render the rows by
+hand.
+
+It carries a generic `aria-label`, &quot;Suggestions&quot;. Name it after the field
+when a page has more than one. It cannot borrow the input&#39;s name: a
+reference to a text field resolves to its value.</div>
+      <div class="kv"><span class="chip">summary: Scrollable list of the suggestions</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;autocomplete-list&quot;</span></div>
+      <pre><code>import { Autocomplete } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/autocomplete/index.ts::Autocomplete (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode | ((item: any, index: number) =&gt; ReactNode)
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxListState) =&gt; string | undefined) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxListState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxListState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Autocomplete.Item</span>
+        <span class="badge ok">
+          9 prop types
+        </span>
+      </div>
+      <div class="hint">./src/autocomplete/index.ts</div>
+      <div>Suggestion row inside the list</div>
+      <div class="hint">A suggestion. `value` is what the root writes into the field when the row is
+picked: a string, an object of shape `{ value, label }`, or anything the
+root&#39;s `itemToStringValue` turns into text.
+
+`onClick` fires on a pick by pointer and on Enter while the row is
+highlighted, before the root&#39;s `onValueChange` reports `&#39;item-press&#39;`. Run
+the suggestion there, or write it to another field and cancel the
+`&#39;item-press&#39;` change to leave the typed text alone.</div>
+      <div class="kv"><span class="chip">summary: Suggestion row inside the list</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;autocomplete-item&quot;</span><span class="chip">dataAttribute: {string} data-highlighted - Present while the row is highlighted</span></div>
+      <pre><code>import { Autocomplete } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/autocomplete/index.ts::Autocomplete (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxItemState) =&gt; string | undefined) | undefined
+
+/**
+ * Whether the component should ignore user interaction.
+ */
+disabled?: boolean = false
+
+/**
+ * The index of the item in the list. Improves performance when specified by avoiding the need to calculate the index automatically from the DOM.
+ */
+index?: number
+
+/**
+ * Whether the component renders a native `&lt;button&gt;` element when replacing it
+ * via the `render` prop.
+ * Set to `true` if the rendered element is a native button.
+ */
+nativeButton?: boolean = false
+
+/**
+ * An optional click handler for the item when selected.
+ * It fires when clicking the item with the pointer, as well as when pressing `Enter` with the keyboard if the item is highlighted when the `Input` or `List` element has focus.
+ */
+onClick?: (event: BaseUIEvent&lt;MouseEvent&lt;HTMLDivElement, MouseEvent&gt;&gt;) =&gt; void
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxItemState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxItemState) =&gt; CSSProperties | undefined) | undefined
+
+/**
+ * A unique value that identifies this item.
+ */
+value?: any = null</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Autocomplete.Empty</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/autocomplete/index.ts</div>
+      <div>Message shown when no suggestion matches the text</div>
+      <div class="hint">Shown in place of the rows when no suggestion matches the text, and
+announced politely. It needs `items` on `Root` to know the list is empty,
+and it must be a direct child of `Content`, which reads it there.
+Leave it out when a field with nothing to suggest should show nothing at
+all.</div>
+      <div class="kv"><span class="chip">summary: Message shown when no suggestion matches the text</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;autocomplete-empty&quot;</span></div>
+      <pre><code>import { Autocomplete } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/autocomplete/index.ts::Autocomplete (react-component-meta)</code></pre>
+          <pre><code>/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxEmptyState) =&gt; string | undefined) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxEmptyState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxEmptyState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -3997,7 +4435,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
         
         <label for="c-7-components-checkboxgroup-stories" class="badge ok as-toggle">15 stories</label>
         
-        
+        <label for="c-7-components-checkboxgroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/checkbox-group/checkbox-group.stories.tsx">components-checkboxgroup · ./src/checkbox-group/checkbox-group.stories.tsx</div>
@@ -4015,7 +4453,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
   
   <input id="c-7-components-checkboxgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-7-components-checkboxgroup-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-7-components-checkboxgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -4476,6 +4914,43 @@ every step: report the blur only when the focus leaves the group, as
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">CheckboxGroup.Item</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/checkbox-group/index.ts</div>
+      <div>Checkbox and label for one value of the group</div>
+      <div class="hint">One option of a [CheckboxGroup](?path=/docs/components-checkboxgroup--docs):
+a `Checkbox` and its `&lt;label&gt;`, inside `CheckboxGroup.Root`. Native `&lt;div&gt;`
+attributes go to the row, except `id`, which goes to the checkbox.</div>
+      <div class="kv"><span class="chip">summary: Checkbox and label for one value of the group</span><span class="chip">dataAttribute: {string} data-state - &quot;checked&quot; | &quot;unchecked&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the item or its group is disabled</span></div>
+      <pre><code>import { CheckboxGroup } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/checkbox-group/index.ts::CheckboxGroup (react-component-meta)</code></pre>
+          <pre><code>/**
+ * The item&#39;s label. Keep it free of interactive elements: it is rendered inside a `&lt;label&gt;`.
+ */
+children: ReactNode
+
+/**
+ * Disables this item only. The group&#39;s `disabled` wins over `false`.
+ */
+disabled?: boolean
+
+/**
+ * Value added to the group&#39;s list when this item is checked.
+ */
+value: string</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -4497,7 +4972,7 @@ every step: report the blur only when the focus leaves the group, as
         
         <label for="c-8-components-checklist-stories" class="badge ok as-toggle">2 stories</label>
         
-        
+        <label for="c-8-components-checklist-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/check-list/check-list.stories.tsx">components-checklist · ./src/check-list/check-list.stories.tsx</div>
@@ -4518,7 +4993,7 @@ import { CheckList } from &#39;@agentero/design-system/check-list&#39;;
   
   <input id="c-8-components-checklist-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-8-components-checklist-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -4581,6 +5056,26 @@ import { CheckList } from &#39;@agentero/design-system/check-list&#39;;
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">CheckList.Item</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/check-list/index.ts</div>
+      <div>List row with a leading check icon</div>
+      
+      <div class="kv"><span class="chip">summary: List row with a leading check icon</span></div>
+      <pre><code>import { CheckList } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -4602,7 +5097,7 @@ import { CheckList } from &#39;@agentero/design-system/check-list&#39;;
         
         <label for="c-9-components-combobox-stories" class="badge err as-toggle">1/17 story errors</label>
         
-        
+        <label for="c-9-components-combobox-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/combobox/combobox.stories.tsx">components-combobox · ./src/combobox/combobox.stories.tsx</div>
@@ -4632,7 +5127,7 @@ import { Combobox } from &#39;@agentero/design-system/combobox&#39;;
   
   <input id="c-9-components-combobox-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-9-components-combobox-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-9-components-combobox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -4931,8 +5426,8 @@ virtualized?: boolean = false</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-src/combobox/combobox.stories.tsx: (1176:9)
-&gt; 1176 | 	render: InsidePopover.render,
+src/combobox/combobox.stories.tsx: (1185:9)
+&gt; 1185 | 	render: InsidePopover.render,
        |          ^</code></pre>
             </div>
           
@@ -5555,6 +6050,523 @@ close, so Base UI lets the first Escape through and it closes the modal.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.Input</span>
+        <span class="badge ok">
+          10 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Search, plain or select field that opens and filters the list</div>
+      <div class="hint">The text field, which doubles as the trigger: focusing or typing opens the
+list. It wears the same styling as `Input` and takes the same wiring from
+`InputContext`, so inside a `FieldText` the label, the hint and the error point
+at it with nothing passed by hand. Its own props win over the context.
+
+Inside a field it also names itself with `aria-labelledby` pointing at the
+label, on top of the label&#39;s own `for`. While the list is open, Base UI hides
+everything but the input and the list from assistive technology, label
+included, and a `&lt;label for&gt;` alone then stops naming the input; a direct
+reference keeps the name. Outside a field, give it `aria-label` or an
+`aria-labelledby` of your own.
+
+It is drawn as an `InputGroup` frame, and the list anchors to that whole
+frame, so it is as wide as the field and starts at its left edge whatever
+sits beside the input. `variant` picks what does:
+
+- `search` (default): a magnifier in front and a clear button. For any field
+  where the user types to look something up.
+- `plain`: the input alone, with no icon and no button. When the field needs
+  no affordance at all.
+- `select`: a chevron that opens and closes the list. For a short known list
+  the user may want to browse before typing.
+
+Only `search` carries a clear button by default; `showClear` adds it to the
+other two or drops it from `search`. It shows once an option is picked, on
+every variant: text typed without a pick is not a value, and closing the
+list drops it, as Escape does. Pressing it empties the text and drops the
+picked option. It is out of the tab order; from the keyboard, selecting the
+text and deleting it drops the option too. A `disabled` or `readOnly` field
+has none, as there is nothing to clear. On a `select`, the clear button
+takes the chevron&#39;s place once an option is picked; the list still opens
+from the input. Name it with `clearLabel`, and the chevron with
+`triggerLabel`, when a page has more than one combobox.
+
+Under a `multiple` root there is neither: the list stays open between picks,
+so a chevron has nothing to toggle, and Base UI&#39;s clear button would drop the
+whole selection while a cross inside a search field reads as &quot;clear what I
+typed&quot;. The selection is rendered outside the field, with its own way to
+remove each entry.
+
+The typed text is a query, never the value, so while the list is open Enter
+does not submit a surrounding form: it picks the highlighted row — the first
+one, unless the user moved the highlight — and with none highlighted, as
+while the list is empty, it does nothing. While `Root` is `loading` it does
+nothing either: the rows on screen answer the previous query, and the top
+match for the one just typed has not arrived. A click still picks any row.
+With the list closed, Enter submits as in any input, and with a modifier
+held — Cmd+Enter — it is always the form&#39;s. `submitOnEnter` restores Base
+UI&#39;s default: with no row highlighted, Enter closes the list and submits
+the form.
+
+Every native input attribute is accepted and forwarded to the `&lt;input&gt;` —
+`placeholder`, `autoComplete` — and so is `className`. Pass `disabled` and
+`readOnly` to `Root` instead; on the input alone, `disabled` still hides the
+clear button and disables the chevron, but `readOnly` leaves the chevron free
+to change the value.</div>
+      <div class="kv"><span class="chip">summary: Search, plain or select field that opens and filters the list</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-input&quot;</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxInputState) =&gt; string | undefined) | undefined
+
+/**
+ * Accessible name for the clear button. Defaults to `&#39;Clear&#39;`; name it after
+ * the field when a page carries several comboboxes.
+ */
+clearLabel?: string = &#39;Clear&#39;
+
+/**
+ * Whether the component should ignore user interaction.
+ */
+disabled?: boolean = false
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxInputState&gt; | undefined
+
+/**
+ * Whether a clear button follows the input once an option is picked.
+ * Defaults to `true` for `search` and `false` for `plain` and `select`; pass
+ * it to override the variant. On a `select` it replaces the chevron while
+ * there is a value. Ignored under a `multiple` root, which never
+ * shows one.
+ */
+showClear?: boolean = variant === &#39;search&#39;
+
+/**
+ * Control height, matching `Input`. Defaults to `&#39;md&#39;`.
+ */
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot;
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxInputState) =&gt; CSSProperties | undefined) | undefined
+
+/**
+ * Whether Enter, pressed while the list is open and no row is highlighted,
+ * closes the list and submits the surrounding form, as in a plain input.
+ * Defaults to `false`: Enter then does nothing, and neither does it while
+ * `Root` is `loading`.
+ */
+submitOnEnter?: boolean = false
+
+/**
+ * Accessible name for the chevron of the `select` variant. Defaults to `&#39;Show options&#39;`.
+ */
+triggerLabel?: string = &#39;Show options&#39;
+
+/**
+ * What surrounds the input. Defaults to `&#39;search&#39;`.
+ * - `search` — magnifier in front, clear button after: a lookup the user types
+ * - `plain` — the input alone
+ * - `select` — a chevron that toggles the list: a short list to browse
+ */
+variant?: &quot;search&quot; | &quot;plain&quot; | &quot;select&quot; = &#39;search&#39;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.Content</span>
+        <span class="badge ok">
+          11 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Floating surface anchored to the input, holding the list</div>
+      <div class="hint">The floating surface holding the list. It portals to the body, matches the
+input&#39;s width and caps its height to the space actually available, so a list
+near the bottom of the viewport scrolls instead of overflowing.
+
+`sideOffset` defaults to 12, the gap the legacy Datalist kept. It is wider than
+the 8 every other surface uses on purpose: those hang off a button, while this
+one sits under a focused input whose ring is already two near-black pixels, and
+at 8 the two borders fight.
+
+Under a root that passes `loading`, the surface is `aria-busy` while `loading`
+is `true`; the root announces the wait. An `aria-busy` passed here wins.</div>
+      <div class="kv"><span class="chip">summary: Floating surface anchored to the input, holding the list</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-content&quot;</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>/**
+ * How to align the popup relative to the specified side.
+ */
+align?: &quot;start&quot; | &quot;center&quot; | &quot;end&quot; = &#39;start&#39;
+
+/**
+ * Additional offset along the alignment axis in pixels.
+ * Also accepts a function that returns the offset to read the dimensions of the anchor
+ * and positioner elements, along with its side and alignment.
+ * 
+ * The function takes a `data` object parameter with the following properties:
+ * - `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.
+ * - `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
+ * - `data.side`: which side of the anchor element the positioner is aligned against.
+ * - `data.align`: how the positioner is aligned relative to the specified side.
+ */
+alignOffset?: number | OffsetFunction | undefined = 0
+
+/**
+ * An element to position the popup against.
+ * By default, the popup will be positioned against the trigger.
+ */
+anchor?: Element | VirtualElement | RefObject&lt;Element | null&gt; | (() =&gt; Element | VirtualElement | null) | null | undefined
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxPopupState) =&gt; string | undefined) | undefined
+
+/**
+ * Additional space to maintain from the edge of the collision boundary.
+ */
+collisionPadding?: Padding | undefined = 8
+
+/**
+ * Determines the element to focus when the popup is closed.
+ * 
+ * - `false`: Do not move focus.
+ * - `true`: Move focus based on the default behavior (trigger or previously focused element).
+ * - `RefObject`: Move focus to the ref element.
+ * - `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).
+ *   Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.
+ */
+finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
+
+/**
+ * Determines the element to focus when the popup is opened.
+ * 
+ * - `false`: Do not move focus.
+ * - `true`: Move focus based on the default behavior (first tabbable element or popup).
+ * - `RefObject`: Move focus to the ref element.
+ * - `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).
+ *   Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.
+ */
+initialFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((openType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxPopupState&gt; | undefined
+
+/**
+ * Which side of the anchor element to align the popup against.
+ * May automatically change to avoid collisions.
+ */
+side?: &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;inline-end&quot; | &quot;inline-start&quot; = &#39;bottom&#39;
+
+/**
+ * Distance between the anchor and the popup in pixels.
+ * Also accepts a function that returns the distance to read the dimensions of the anchor
+ * and positioner elements, along with its side and alignment.
+ * 
+ * The function takes a `data` object parameter with the following properties:
+ * - `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.
+ * - `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.
+ * - `data.side`: which side of the anchor element the positioner is aligned against.
+ * - `data.align`: how the positioner is aligned relative to the specified side.
+ */
+sideOffset?: number | OffsetFunction | undefined = 12
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxPopupState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.List</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Scrollable list of the filtered items</div>
+      <div class="hint">Scrollable container for the items. Give it a function as its child to render
+one `Item` per entry of the root&#39;s `items`.
+
+Base UI ships the listbox unnamed, which axe flags, so it carries a generic
+`aria-label`. Name it after the field when a page has more than one — and note
+it cannot borrow the input&#39;s name: `aria-labelledby` pointing at a text field
+resolves to that field&#39;s *value*, so the list would rename itself on every
+keystroke.</div>
+      <div class="kv"><span class="chip">summary: Scrollable list of the filtered items</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-list&quot;</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode | ((item: any, index: number) =&gt; ReactNode)
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxListState) =&gt; string | undefined) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxListState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxListState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.Item</span>
+        <span class="badge ok">
+          9 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Selectable row inside the list</div>
+      <div class="hint">A selectable row. `value` is what the combobox stores and what
+`itemToStringLabel` turns into the text written back into the input.
+
+Under a `multiple` root it leads with a checkbox-shaped indicator that fills
+while the row is selected, and the row announces `aria-selected` to assistive
+technology. The indicator is decoration, not a control: clicking anywhere on
+the row, or pressing Enter on it, is what toggles the selection.</div>
+      <div class="kv"><span class="chip">summary: Selectable row inside the list</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-item&quot;</span><span class="chip">dataAttribute: {string} data-selected - Present while the row is selected</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxItemState) =&gt; string | undefined) | undefined
+
+/**
+ * Whether the component should ignore user interaction.
+ */
+disabled?: boolean = false
+
+/**
+ * The index of the item in the list. Improves performance when specified by avoiding the need to calculate the index automatically from the DOM.
+ */
+index?: number
+
+/**
+ * Whether the component renders a native `&lt;button&gt;` element when replacing it
+ * via the `render` prop.
+ * Set to `true` if the rendered element is a native button.
+ */
+nativeButton?: boolean = false
+
+/**
+ * An optional click handler for the item when selected.
+ * It fires when clicking the item with the pointer, as well as when pressing `Enter` with the keyboard if the item is highlighted when the `Input` or `List` element has focus.
+ */
+onClick?: (event: BaseUIEvent&lt;MouseEvent&lt;HTMLDivElement, MouseEvent&gt;&gt;) =&gt; void
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxItemState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxItemState) =&gt; CSSProperties | undefined) | undefined
+
+/**
+ * A unique value that identifies this item.
+ */
+value?: any = null</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.Skeleton</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Placeholder rows that hold the list&#39;s place while results load</div>
+      <div class="hint">Placeholder rows for a search against an API, shown while the root is
+`loading` and the list has no rows to show: the wait `Empty` keeps quiet
+through. Rows already on screen stay through a wait, so it shows nothing
+then, nor once the list starts closing; render it inside `Content` as it is,
+before `Empty` and `List`, with no condition of your own. Like `Empty`, it
+needs `items` on `Root` to know whether rows are on screen. The block takes
+the list&#39;s height and padding, and each row is as tall as the item that
+replaces it, so a full list lands without the surface changing size; give it
+children shaped like the rows when they hold more than a line of text. It is
+hidden from assistive technology, since `loadingLabel` on `Root` announces
+the wait. A list filtered in memory never waits and has no use for it. Each
+row carries `data-slot=&quot;combobox-skeleton-row&quot;`. Every native `div`
+attribute is accepted and forwarded to the block, such as `className`, `id`
+or `style`.</div>
+      <div class="kv"><span class="chip">summary: Placeholder rows that hold the list&#39;s place while results load</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-skeleton&quot;</span><span class="chip">example: &lt;Combobox.Content&gt;
+  &lt;Combobox.Skeleton /&gt;
+  &lt;Combobox.Empty&gt;No agencies found&lt;/Combobox.Empty&gt;
+  &lt;Combobox.List&gt;
+    {(agency: Agency) =&gt; &lt;Combobox.Item value={agency}&gt;{agency.name}&lt;/Combobox.Item&gt;}
+  &lt;/Combobox.List&gt;
+&lt;/Combobox.Content&gt;</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>/**
+ * What one placeholder row holds, shaped like the rows that replace it — an
+ * avatar, a name and a secondary line for rows that show those. A function
+ * receives the row&#39;s index, to vary widths from one row to the next. Each row
+ * already has an item&#39;s padding and height, so only its content needs
+ * drawing. Defaults to one line of text, alternating between two widths.
+ */
+children?: ReactNode | ((index: number) =&gt; ReactNode) = (index: number) =&gt; (
+	&lt;SkeletonBlock className={cn(&#39;h-4&#39;, index % 2 === 0 ? &#39;w-2/5&#39; : &#39;w-3/5&#39;)} /&gt;
+)
+
+/**
+ * How many placeholder rows to draw. Defaults to `5`, more than the list
+ * shows before it scrolls, so the block fills the surface as a full list
+ * would.
+ */
+rows?: number = 5</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.Empty</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Message shown when no item matches the query</div>
+      <div class="hint">Shown in place of the list when nothing matches, and announced politely. It
+needs `items` on `Root` to know the list is empty, and it must stay mounted —
+change its children rather than rendering it conditionally. While the root is
+`loading` it shows nothing: the list is empty because the results have not
+arrived yet, not because there are none. With no rows to show either, the
+surface would open as an empty frame, so render `Skeleton` inside `Content`
+for the wait. Once the list starts closing it shows nothing
+either, so a search that clears its rows as the query drops under
+`minInputLength` does not flash its message on the way out.</div>
+      <div class="kv"><span class="chip">summary: Message shown when no item matches the query</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-empty&quot;</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxEmptyState) =&gt; string | undefined) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxEmptyState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxEmptyState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Combobox.Status</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/combobox/index.ts</div>
+      <div>Politely announced status message for an async list</div>
+      <div class="hint">A politely announced message about the list. For the wait on a remote search,
+pass `loading` to `Root` instead: it announces and marks the surface busy with
+nothing else wired. Reach for `Status` for any other message — a count of
+results, an error from the request — and keep it mounted, swapping its
+children: a live region that appears already filled in is often skipped.</div>
+      <div class="kv"><span class="chip">summary: Politely announced status message for an async list</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;combobox-status&quot;</span></div>
+      <pre><code>import { Combobox } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/combobox/index.ts::Combobox (react-component-meta)</code></pre>
+          <pre><code>/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ComboboxStatusState) =&gt; string | undefined) | undefined
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ComboboxStatusState&gt; | undefined
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ComboboxStatusState) =&gt; CSSProperties | undefined) | undefined</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -5576,7 +6588,7 @@ close, so Base UI lets the first Escape through and it closes the modal.</div>
         
         <label for="c-10-components-command-stories" class="badge ok as-toggle">8 stories</label>
         
-        
+        <label for="c-10-components-command-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/command/command.stories.tsx">components-command · ./src/command/command.stories.tsx</div>
@@ -5611,7 +6623,7 @@ import { Command } from &#39;@agentero/design-system/command&#39;;
   
   <input id="c-10-components-command-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-10-components-command-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-10-components-command-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -5867,6 +6879,196 @@ picker draws a single panel. cmdk&#39;s list is always on screen, so Escape clos
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Command.Input</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/command/index.ts</div>
+      <div>Search field that filters the list as you type</div>
+      <div class="hint">Search row: a leading magnifier plus the text field that drives filtering.
+`className` lands on the row wrapper rather than the `&lt;input&gt;`, since the row
+is what reads as the field.
+
+Name it through `Root`&#39;s `label`, **not** `aria-label` here: cmdk applies its
+own `aria-labelledby` after spreading props, so it always wins and an
+`aria-label` here is silently ignored.</div>
+      <div class="kv"><span class="chip">summary: Search field that filters the list as you type</span><span class="chip">example: ```tsx
+&lt;Command.Root label=&quot;Search options&quot;&gt;
+  &lt;Command.Input placeholder=&quot;Search options...&quot; /&gt;
+&lt;/Command.Root&gt;
+```</span></div>
+      <pre><code>import { Command } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/command/index.ts::Command (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * Event handler called when the search value changes.
+ */
+onValueChange?: (search: string) =&gt; void
+
+/**
+ * Optional controlled state for the value of the search input.
+ */
+value?: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Command.List</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/command/index.ts</div>
+      <div>Scroll container for command items</div>
+      <div class="hint">Scrollable region holding the items. Height is capped so a long list scrolls
+instead of growing the surface; to change that cap, pass your own `max-h-*`.</div>
+      <div class="kv"><span class="chip">summary: Scroll container for command items</span></div>
+      <pre><code>import { Command } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/command/index.ts::Command (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+children?: ReactNode
+
+/**
+ * Accessible label for this List of suggestions. Not shown visibly.
+ */
+label?: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Command.Empty</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/command/index.ts</div>
+      <div>Empty-state message shown when no item matches</div>
+      <div class="hint">Message rendered only while the search matches nothing; renders nothing at
+all when there are results, so it can sit in the tree permanently.
+
+Place it as a **sibling** of `List`, not inside it: cmdk hardcodes
+`role=&quot;presentation&quot;` here and `role=&quot;listbox&quot;` on `List`, and a
+presentational child fails `aria-required-children`.</div>
+      <div class="kv"><span class="chip">summary: Empty-state message shown when no item matches</span><span class="chip">example: ```tsx
+&lt;Command.List&gt;{items}&lt;/Command.List&gt;
+&lt;Command.Empty&gt;No options found&lt;/Command.Empty&gt;
+```</span></div>
+      <pre><code>import { Command } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/command/index.ts::Command (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+children?: ReactNode</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Command.Group</span>
+        <span class="badge ok">
+          5 prop types
+        </span>
+      </div>
+      <div class="hint">./src/command/index.ts</div>
+      <div>Unstyled grouping wrapper for related items</div>
+      <div class="hint">Optional section wrapper around related items. Unstyled by design, so
+ungrouped lists carry no extra spacing. cmdk renders the heading itself, so
+style it from here with the descendant variant:
+`**:[[cmdk-group-heading]]:px-3`.</div>
+      <div class="kv"><span class="chip">summary: Unstyled grouping wrapper for related items</span></div>
+      <pre><code>import { Command } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/command/index.ts::Command (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+children?: ReactNode
+
+/**
+ * Whether this group is forcibly rendered regardless of filtering.
+ */
+forceMount?: boolean
+
+/**
+ * Optional heading to render for this group.
+ */
+heading?: ReactNode
+
+/**
+ * If no heading is provided, you must provide a value that is unique for this group.
+ */
+value?: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Command.Item</span>
+        <span class="badge ok">
+          7 prop types
+        </span>
+      </div>
+      <div class="hint">./src/command/index.ts</div>
+      <div>Selectable command row with hover and active styling</div>
+      <div class="hint">Selectable row. cmdk keeps exactly one item active — via pointer or arrow
+keys — and marks it `data-selected=&quot;true&quot;`; Enter fires `onSelect` on that
+row. Use `keywords` to make an item matchable by terms it doesn&#39;t display.</div>
+      <div class="kv"><span class="chip">summary: Selectable command row with hover and active styling</span><span class="chip">example: ```tsx
+&lt;Command.Item value=&quot;ho&quot; keywords={[&#39;Homeowners&#39;]} onSelect={handleSelect}&gt;
+  Homeowners
+&lt;/Command.Item&gt;
+```</span></div>
+      <pre><code>import { Command } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/command/index.ts::Command (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+children?: ReactNode
+
+/**
+ * Whether this item is currently disabled.
+ */
+disabled?: boolean
+
+/**
+ * Whether this item is forcibly rendered regardless of filtering.
+ */
+forceMount?: boolean
+
+/**
+ * Optional keywords to match against when filtering.
+ */
+keywords?: string[]
+
+/**
+ * Event handler for when this item is selected, either via click or keyboard selection.
+ */
+onSelect?: (value: string) =&gt; void
+
+/**
+ * A unique value for this item.
+ * If no value is provided, it will be inferred from `children` or the rendered `textContent`. If your `textContent` changes between renders, you _must_ provide a stable, unique `value`.
+ */
+value?: string</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -5888,7 +7090,7 @@ picker draws a single panel. cmdk&#39;s list is always on screen, so Escape clos
         
         <label for="c-11-components-datatable-stories" class="badge ok as-toggle">4 stories</label>
         
-        
+        <label for="c-11-components-datatable-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/data-table/data-table.stories.tsx">components-datatable · ./src/data-table/data-table.stories.tsx</div>
@@ -5930,7 +7132,7 @@ const columns = columnHelper.columns([
   
   <input id="c-11-components-datatable-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-11-components-datatable-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-11-components-datatable-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -6260,6 +7462,134 @@ in flight.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DataTable.ToolBar</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/data-table/index.ts</div>
+      <div>Toolbar row above the table for filters and actions</div>
+      <div class="hint">Toolbar strip above the table for search, filters, and actions. Its `px-4`
+matches the table&#39;s edge cells so toolbar and column content align.</div>
+      <div class="kv"><span class="chip">summary: Toolbar row above the table for filters and actions</span></div>
+      <pre><code>import { DataTable } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/data-table/index.ts::DataTable (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DataTable.Table</span>
+        <span class="badge ok">
+          7 prop types
+        </span>
+      </div>
+      <div class="hint">./src/data-table/index.ts</div>
+      <div>Renders headers and rows, with sorting and row navigation</div>
+      <div class="hint">Renders the headers and rows from the table instance. Sortable columns toggle
+sorting on click; rows become clickable when `onRowClick` or `rowHref` is set.
+Pass a custom empty state as children. `size`/`sticky`/`embed` and the
+scroll region&#39;s `aria-label`/`aria-labelledby` forward to `Table.Root`.</div>
+      <div class="kv"><span class="chip">summary: Renders headers and rows, with sorting and row navigation</span><span class="chip">example: ```tsx
+&lt;DataTable.Table&gt;
+  &lt;CustomEmptyState /&gt;
+&lt;/DataTable.Table&gt;
+```</span></div>
+      <pre><code>import { DataTable } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/data-table/index.ts::DataTable (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Names the table&#39;s scroll region. Forwards to `Table.Root`.
+ */
+aria-label?: string
+
+/**
+ * Id of a visible heading that names the table&#39;s scroll region. Forwards to `Table.Root`.
+ */
+aria-labelledby?: string
+
+children?: ReactNode = &lt;DataTableEmptyState /&gt;
+
+/**
+ * Embedded-in-page style: drops the row dividers and tightens the edge gutter to 1rem. Defaults to `true`.
+ */
+embed?: boolean = true
+
+/**
+ * Wrap the table in a bordered, rounded container (standalone &quot;card&quot; look). Defaults to `false`.
+ */
+enclosed?: boolean = false
+
+/**
+ * Row density: `sm` (48px), `md` (64px), `lg` (88px). Defaults to `&#39;md&#39;`.
+ */
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; = &#39;md&#39;
+
+/**
+ * Which edges stay sticky on scroll. Defaults to `&#39;header&#39;`.
+ */
+sticky?: &quot;header&quot; | &quot;headerAndFooter&quot; = &#39;header&#39;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DataTable.Footer</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/data-table/index.ts</div>
+      <div>Footer row below the table for pagination</div>
+      <div class="hint">Footer strip below the table, typically holding pagination. Separated from
+the table body by a top border and right-aligns its content.</div>
+      <div class="kv"><span class="chip">summary: Footer row below the table for pagination</span></div>
+      <pre><code>import { DataTable } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/data-table/index.ts::DataTable (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DataTable.Pagination</span>
+        <span class="badge ok">
+          5 prop types
+        </span>
+      </div>
+      <div class="hint">./src/data-table/index.ts</div>
+      <div>Table-aware pagination that scrolls to top on page change</div>
+      <div class="hint">Pagination control wired to the table: scrolls the table viewport back to the
+top whenever the page changes, then forwards to the caller&#39;s `onPageChange`.
+Place it inside `DataTable.Footer`.</div>
+      <div class="kv"><span class="chip">summary: Table-aware pagination that scrolls to top on page change</span></div>
+      <pre><code>import { DataTable } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/data-table/index.ts::DataTable (react-component-meta)</code></pre>
+          <pre><code>className?: string
+
+currentPage: number
+
+onPageChange: (page: number) =&gt; void
+
+pageSize: number
+
+totalCount: number</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -6832,7 +8162,7 @@ related controls or inline links without visual weight.</div>
         
         <label for="c-14-components-dropdownmenu-stories" class="badge ok as-toggle">9 stories</label>
         
-        
+        <label for="c-14-components-dropdownmenu-subcomponents" class="badge ok as-toggle">9 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/dropdown-menu/dropdown-menu.stories.tsx">components-dropdownmenu · ./src/dropdown-menu/dropdown-menu.stories.tsx</div>
@@ -6891,7 +8221,7 @@ import { DropdownMenu } from &#39;@agentero/design-system/dropdown-menu&#39;;
   
   <input id="c-14-components-dropdownmenu-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-14-components-dropdownmenu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-14-components-dropdownmenu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -7386,6 +8716,390 @@ shows, so a keyboard user can see where focus went.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Trigger</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Toggle button that opens the DropdownMenu</div>
+      <div class="hint">Button that toggles the DropdownMenu open/closed. Pass `asChild` to
+delegate rendering to a custom element (e.g. a `Button`) while inheriting
+Radix&#39;s accessibility wiring.</div>
+      <div class="kv"><span class="chip">summary: Toggle button that opens the DropdownMenu</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Trigger asChild&gt;
+  &lt;Button variant=&quot;secondary&quot;&gt;Open&lt;/Button&gt;
+&lt;/DropdownMenu.Trigger&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Portal</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Portals DropdownMenu content to the body to escape stacking contexts</div>
+      <div class="hint">Portals Content out of the DOM subtree to `document.body` (or a custom
+`container`) so the menu escapes ancestor `overflow:hidden` and z-index
+stacking contexts. Always wrap `Content` and `SubContent` in a Portal.</div>
+      <div class="kv"><span class="chip">summary: Portals DropdownMenu content to the body to escape stacking contexts</span><span class="chip">property: {boolean} [forceMount] - Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries.</span><span class="chip">property: {HTMLElement} [container=document.body] - Specify a container element to portal the content into.</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Portal&gt;
+  &lt;DropdownMenu.Content&gt;...&lt;/DropdownMenu.Content&gt;
+&lt;/DropdownMenu.Portal&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode
+
+/**
+ * Specify a container element to portal the content into.
+ */
+container?: Element | DocumentFragment | null | undefined
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Content</span>
+        <span class="badge ok">
+          20 prop types
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Animated popover surface that contains the menu items</div>
+      <div class="hint">Floating surface that holds the menu items. Animates on open/close
+(direction follows `side`), performs collision detection so the menu
+stays within the viewport, and — when `hasTriggerWidth` is `true` —
+matches the trigger&#39;s width. Defaults: `sideOffset` is `8`,
+`hasTriggerWidth` is `false`. When it holds a `Command`, it drops its own
+border, padding, background and shadow so the search list is the only box.</div>
+      <div class="kv"><span class="chip">summary: Animated popover surface that contains the menu items</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Content side=&quot;bottom&quot; align=&quot;end&quot; sideOffset={8}&gt;
+  &lt;DropdownMenu.Item&gt;Edit&lt;/DropdownMenu.Item&gt;
+  &lt;DropdownMenu.Item&gt;Delete&lt;/DropdownMenu.Item&gt;
+&lt;/DropdownMenu.Content&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>align?: &quot;center&quot; | &quot;end&quot; | &quot;start&quot;
+
+alignOffset?: number
+
+arrowPadding?: number
+
+asChild?: boolean
+
+avoidCollisions?: boolean
+
+collisionBoundary?: Boundary | Boundary[] | undefined
+
+collisionPadding?: number | Partial&lt;Record&lt;&quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;, number&gt;&gt; | undefined
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+hasTriggerWidth?: boolean = false
+
+hideWhenDetached?: boolean
+
+/**
+ * Whether keyboard navigation should loop around
+ */
+loop?: boolean = false
+
+/**
+ * Event handler called when auto-focusing on close.
+ * Can be prevented.
+ */
+onCloseAutoFocus?: (event: Event) =&gt; void
+
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+onFocusOutside?: (event: FocusOutsideEvent) =&gt; void
+
+onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) =&gt; void
+
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void
+
+side?: &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;top&quot;
+
+sideOffset?: number = 8
+
+sticky?: &quot;always&quot; | &quot;partial&quot;
+
+updatePositionStrategy?: &quot;always&quot; | &quot;optimized&quot;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Item</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Selectable menu row with hover + disabled styling</div>
+      <div class="hint">Selectable row inside the menu. Fires `onSelect` on click or keyboard
+activation; passing `disabled` greys the row and blocks interaction. Any
+leading `&lt;svg&gt;` is sized to 20px and tinted with the tertiary icon token.</div>
+      <div class="kv"><span class="chip">summary: Selectable menu row with hover + disabled styling</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Item onSelect={() =&gt; handleEdit()}&gt;
+  &lt;IconEdit /&gt;
+  Edit
+&lt;/DropdownMenu.Item&gt;
+
+&lt;DropdownMenu.Item disabled&gt;
+  &lt;IconDelete /&gt;
+  Delete (unavailable)
+&lt;/DropdownMenu.Item&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+disabled?: boolean
+
+onSelect?: (event: Event) =&gt; void
+
+textValue?: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Separator</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Horizontal divider between groups of menu items</div>
+      <div class="hint">Full-width horizontal rule that visually groups menu items — e.g. between
+an edit cluster and a destructive action. Extends past the content
+padding so the line meets the menu&#39;s edges.</div>
+      <div class="kv"><span class="chip">summary: Horizontal divider between groups of menu items</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Item&gt;Edit&lt;/DropdownMenu.Item&gt;
+&lt;DropdownMenu.Separator /&gt;
+&lt;DropdownMenu.Item&gt;Delete&lt;/DropdownMenu.Item&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Label</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Non-interactive section heading for grouped menu items</div>
+      <div class="hint">Non-interactive section heading. Use to label grouped items (e.g.
+&quot;Profile&quot;, &quot;Settings&quot;). Not focusable and not announced as an item — the
+text reads as a group label to assistive tech.</div>
+      <div class="kv"><span class="chip">summary: Non-interactive section heading for grouped menu items</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Label&gt;Account Actions&lt;/DropdownMenu.Label&gt;
+&lt;DropdownMenu.Item&gt;Profile&lt;/DropdownMenu.Item&gt;
+&lt;DropdownMenu.Item&gt;Settings&lt;/DropdownMenu.Item&gt;
+&lt;DropdownMenu.Separator /&gt;
+&lt;DropdownMenu.Label&gt;Danger Zone&lt;/DropdownMenu.Label&gt;
+&lt;DropdownMenu.Item&gt;Delete Account&lt;/DropdownMenu.Item&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.Sub</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Groups a submenu&#39;s trigger and content</div>
+      <div class="hint">Wrapper that groups a `SubTrigger` with its own `Portal` + `SubContent`.
+Lives inside a parent `Content`. Use sparingly — nest only when the extra
+depth meaningfully chunks actions; otherwise prefer a flat menu.</div>
+      <div class="kv"><span class="chip">summary: Groups a submenu&#39;s trigger and content</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Sub&gt;
+  &lt;DropdownMenu.SubTrigger&gt;More Options&lt;/DropdownMenu.SubTrigger&gt;
+  &lt;DropdownMenu.Portal&gt;
+    &lt;DropdownMenu.SubContent&gt;
+      &lt;DropdownMenu.Item&gt;Sub Item 1&lt;/DropdownMenu.Item&gt;
+      &lt;DropdownMenu.Item&gt;Sub Item 2&lt;/DropdownMenu.Item&gt;
+    &lt;/DropdownMenu.SubContent&gt;
+  &lt;/DropdownMenu.Portal&gt;
+&lt;/DropdownMenu.Sub&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode
+
+defaultOpen?: boolean
+
+onOpenChange?: (open: boolean) =&gt; void
+
+open?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.SubTrigger</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Submenu-opening menu row with a trailing arrow affordance</div>
+      <div class="hint">Row inside a parent `Content` that opens its submenu on hover or keyboard
+activation. Renders a trailing right-arrow affordance so the nested
+menu&#39;s existence is visible to users.</div>
+      <div class="kv"><span class="chip">summary: Submenu-opening menu row with a trailing arrow affordance</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Sub&gt;
+  &lt;DropdownMenu.SubTrigger&gt;
+    &lt;IconFolder /&gt;
+    Move to folder
+  &lt;/DropdownMenu.SubTrigger&gt;
+  &lt;DropdownMenu.Portal&gt;
+    &lt;DropdownMenu.SubContent&gt;
+      &lt;DropdownMenu.Item&gt;Folder 1&lt;/DropdownMenu.Item&gt;
+      &lt;DropdownMenu.Item&gt;Folder 2&lt;/DropdownMenu.Item&gt;
+    &lt;/DropdownMenu.SubContent&gt;
+  &lt;/DropdownMenu.Portal&gt;
+&lt;/DropdownMenu.Sub&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+disabled?: boolean
+
+textValue?: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">DropdownMenu.SubContent</span>
+        <span class="badge ok">
+          17 prop types
+        </span>
+      </div>
+      <div class="hint">./src/dropdown-menu/index.ts</div>
+      <div>Popover surface that renders a submenu&#39;s items</div>
+      <div class="hint">Floating surface for a submenu&#39;s items. Positions itself alongside its
+`SubTrigger` with sensible defaults (`sideOffset: 2`, `alignOffset: -5`)
+and animates on open/close just like `Content`. When it holds a `Command`
+(a searchable list of options), it drops its own border, padding,
+background and shadow so the search list is the only box.</div>
+      <div class="kv"><span class="chip">summary: Popover surface that renders a submenu&#39;s items</span><span class="chip">example: ```tsx
+&lt;DropdownMenu.Sub&gt;
+  &lt;DropdownMenu.SubTrigger&gt;Share&lt;/DropdownMenu.SubTrigger&gt;
+  &lt;DropdownMenu.Portal&gt;
+    &lt;DropdownMenu.SubContent sideOffset={2} alignOffset={-5}&gt;
+      &lt;DropdownMenu.Item&gt;Email&lt;/DropdownMenu.Item&gt;
+      &lt;DropdownMenu.Item&gt;Slack&lt;/DropdownMenu.Item&gt;
+      &lt;DropdownMenu.Item&gt;Copy Link&lt;/DropdownMenu.Item&gt;
+    &lt;/DropdownMenu.SubContent&gt;
+  &lt;/DropdownMenu.Portal&gt;
+&lt;/DropdownMenu.Sub&gt;
+```</span></div>
+      <pre><code>import { DropdownMenu } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/dropdown-menu/index.ts::DropdownMenu (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Controls the direction the subcontent appears from its anchor menu item
+ * Default: start
+ */
+align?: &quot;end&quot; | &quot;start&quot;
+
+alignOffset?: number = -5
+
+arrowPadding?: number
+
+asChild?: boolean
+
+avoidCollisions?: boolean
+
+collisionBoundary?: Boundary | Boundary[] | undefined
+
+collisionPadding?: number | Partial&lt;Record&lt;&quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;, number&gt;&gt; | undefined
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+hideWhenDetached?: boolean
+
+/**
+ * Whether keyboard navigation should loop around
+ */
+loop?: boolean = false
+
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+onFocusOutside?: (event: FocusOutsideEvent) =&gt; void
+
+onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) =&gt; void
+
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void
+
+sideOffset?: number = 2
+
+sticky?: &quot;always&quot; | &quot;partial&quot;
+
+updatePositionStrategy?: &quot;always&quot; | &quot;optimized&quot;</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -7407,7 +9121,7 @@ shows, so a keyboard user can see where focus went.</div>
         
         <label for="c-15-components-field-stories" class="badge ok as-toggle">17 stories</label>
         
-        
+        <label for="c-15-components-field-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/field/field.stories.tsx">components-field · ./src/field/field.stories.tsx</div>
@@ -7439,7 +9153,7 @@ absent when there is none.</div>
   
   <input id="c-15-components-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-15-components-field-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-15-components-field-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -7960,6 +9674,151 @@ form library. `InputContext` extends the same way with `value`, `onChange`,
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Field.Group</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/field/index.ts</div>
+      <div>Stacks sibling fields and owns the space between them</div>
+      <div class="hint">Stacks sibling fields and owns the space between them. The gap lives here
+rather than as a margin on each field, so a field never carries spacing it
+cannot control. Nest a `Field.Group` to tighten a sub-set of fields.</div>
+      <div class="kv"><span class="chip">summary: Stacks sibling fields and owns the space between them</span></div>
+      <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Field.Content</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/field/index.ts</div>
+      <div>Stacks control, description and error beside the label</div>
+      <div class="hint">Stacks parts vertically inside a `horizontal` or `responsive` field: a label
+with its description on the left, or a control with its messages on the
+right. Takes its natural width unless it comes first; give it a width, or
+`flex-1` to grow.</div>
+      <div class="kv"><span class="chip">summary: Stacks control, description and error beside the label</span></div>
+      <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Field.Label</span>
+        <span class="badge ok">
+          5 prop types
+        </span>
+      </div>
+      <div class="hint">./src/field/index.ts</div>
+      <div>The field&#39;s caption, with an optional tooltip beside it</div>
+      <div class="hint">The field&#39;s caption row: a `Label` and, when `tooltip` is given, an info
+button beside it. The `Label` associates itself with the control through the
+field&#39;s context, so no `htmlFor` is passed by hand. A bare `Label` inside a
+field works too; use `Field.Label` when you need the tooltip.</div>
+      <div class="kv"><span class="chip">summary: The field&#39;s caption, with an optional tooltip beside it</span><span class="chip">example: &lt;Field.Label required tooltip=&quot;Issued by the IRS&quot;&gt;Tax ID&lt;/Field.Label&gt;</span></div>
+      <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/field/index.ts::Field (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * Appends a muted &quot; (optional)&quot; suffix. Ignored when `required` is set.
+ */
+optional?: boolean
+
+/**
+ * Appends a decorative asterisk. Mark the control itself `required` too — the asterisk is `aria-hidden`.
+ */
+required?: boolean
+
+/**
+ * Hint revealed on hover or focus from an info icon beside the caption. The
+ * icon is a sibling of the `&lt;label&gt;`, never inside it, so it keeps its own
+ * accessible name (&quot;More information&quot; and the caption) and clicking it does
+ * not focus the control.
+ */
+tooltip?: ReactNode
+
+/**
+ * Preferred side of the tooltip. Defaults to `&#39;top&#39;`.
+ */
+tooltipSide?: &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;top&quot;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Field.Description</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/field/index.ts</div>
+      <div>Helper text explaining what the field expects</div>
+      <div class="hint">Helper text explaining what the field expects, announced through the
+control&#39;s `aria-describedby`. One per field: it takes the field&#39;s single
+description id, so put several hints in one `Field.Description`. For
+validation feedback use `Field.Error`.</div>
+      <div class="kv"><span class="chip">summary: Helper text explaining what the field expects</span></div>
+      <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Field.Error</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/field/index.ts</div>
+      <div>Validation feedback for the field, announced as an alert</div>
+      <div class="hint">Validation feedback for the field, announced as an alert when it appears.
+Place it after `Field.Description`: the control&#39;s `aria-describedby` reads
+the description first as well. Renders nothing without a message, so it can
+stay mounted unconditionally;
+set `invalid` on `Field.Root` alongside it. Takes `children` or an `errors`
+array, and a form adapter can supply `errors` through `FieldContext` so a
+bare `&lt;Field.Error /&gt;` renders them. One per field: it takes the field&#39;s
+single error id, and several errors render as one list — several, here,
+meaning either several entries or one entry whose `types` lists every rule
+that failed.</div>
+      <div class="kv"><span class="chip">summary: Validation feedback for the field, announced as an alert</span></div>
+      <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/field/index.ts::Field (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Message to render. Takes precedence over `errors`.
+ */
+children?: ReactNode
+
+/**
+ * Errors to render, de-duplicated by message: one line for a single error, a
+ * bulleted list for several. Shaped to take a form library&#39;s error objects as
+ * they come. Falls back to the `errors` in `FieldContext`.
+ */
+errors?: FieldErrorLike[]</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -14911,7 +16770,7 @@ by hand.</div>
         
         <label for="c-38-components-hovercard-stories" class="badge ok as-toggle">7 stories</label>
         
-        
+        <label for="c-38-components-hovercard-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/hover-card/hover-card.stories.tsx">components-hovercard · ./src/hover-card/hover-card.stories.tsx</div>
@@ -14943,7 +16802,7 @@ import { HoverCard } from &#39;@agentero/design-system/hover-card&#39;;
   
   <input id="c-38-components-hovercard-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-38-components-hovercard-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-38-components-hovercard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -15186,6 +17045,149 @@ trigger-dense UIs where an instant preview reads as more responsive.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">HoverCard.Trigger</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/hover-card/index.ts</div>
+      
+      
+      
+      <pre><code>import { HoverCard } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/hover-card/index.ts::HoverCard (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">HoverCard.Portal</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/hover-card/index.ts</div>
+      
+      
+      
+      <pre><code>import { HoverCard } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/hover-card/index.ts::HoverCard (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode
+
+/**
+ * Specify a container element to portal the content into.
+ */
+container?: Element | DocumentFragment | null | undefined
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">HoverCard.Content</span>
+        <span class="badge ok">
+          17 prop types
+        </span>
+      </div>
+      <div class="hint">./src/hover-card/index.ts</div>
+      
+      
+      
+      <pre><code>import { HoverCard } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/hover-card/index.ts::HoverCard (react-component-meta)</code></pre>
+          <pre><code>align?: &quot;center&quot; | &quot;end&quot; | &quot;start&quot;
+
+alignOffset?: number
+
+arrowPadding?: number
+
+asChild?: boolean
+
+avoidCollisions?: boolean
+
+collisionBoundary?: Boundary | Boundary[] | undefined
+
+collisionPadding?: number | Partial&lt;Record&lt;&quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;, number&gt;&gt; | undefined = 8
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+hideWhenDetached?: boolean
+
+/**
+ * Event handler called when the escape key is down.
+ * Can be prevented.
+ */
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+/**
+ * Event handler called when the focus moves outside of the `HoverCard`.
+ * Can be prevented.
+ */
+onFocusOutside?: (event: FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when an interaction happens outside the `HoverCard`.
+ * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+ * Can be prevented.
+ */
+onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when the a `pointerdown` event happens outside of the `HoverCard`.
+ * Can be prevented.
+ */
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void
+
+side?: &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;top&quot;
+
+sideOffset?: number = 8
+
+sticky?: &quot;always&quot; | &quot;partial&quot;
+
+updatePositionStrategy?: &quot;always&quot; | &quot;optimized&quot;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">HoverCard.Arrow</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/hover-card/index.ts</div>
+      
+      
+      
+      <pre><code>import { HoverCard } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/hover-card/index.ts::HoverCard (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -15704,7 +17706,7 @@ do not change.</div>
         
         <label for="c-41-components-inputgroup-stories" class="badge ok as-toggle">12 stories</label>
         
-        
+        <label for="c-41-components-inputgroup-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/input-group/input-group.stories.tsx">components-inputgroup · ./src/input-group/input-group.stories.tsx</div>
@@ -15727,7 +17729,7 @@ hands its state to the frame through `:has()`, so focus, `disabled`,
   
   <input id="c-41-components-inputgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-41-components-inputgroup-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -16006,6 +18008,66 @@ button&#39;s start corners with the frame.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">InputGroup.Addon</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/input-group/index.ts</div>
+      <div>Icon, tag or button slot inside the input group frame</div>
+      <div class="hint">A slot for an icon, a tag or a button inside the frame. Icons take the input
+colour and size (24px) and follow the disabled state. A press on the addon
+itself focuses the input, so the whole frame reads as the control; a press on
+a button or link inside it is left alone.
+
+For a text affix use `InputGroup.Text`, which sets the type and colour a
+prefix needs.</div>
+      <div class="kv"><span class="chip">summary: Icon, tag or button slot inside the input group frame</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;input-group-addon&quot;</span><span class="chip">example: &lt;InputGroup.Root&gt;
+  &lt;InputGroup.Addon&gt;&lt;IconSearch /&gt;&lt;/InputGroup.Addon&gt;
+  &lt;Input type=&quot;search&quot; placeholder=&quot;Search agencies&quot; /&gt;
+&lt;/InputGroup.Root&gt;</span></div>
+      <pre><code>import { InputGroup } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/input-group/index.ts::InputGroup (react-component-meta)</code></pre>
+          <pre><code>/**
+ * `action` runs a button edge to edge at the frame&#39;s height.
+ */
+variant?: &quot;action&quot; | &quot;default&quot; = &#39;default&#39;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">InputGroup.Text</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/input-group/index.ts</div>
+      <div>Currency, protocol or unit affix set beside the input</div>
+      <div class="hint">A text affix inside the frame: a currency symbol, a protocol, a unit. Set in
+the placeholder colour so the typed value stands out, at the input&#39;s text
+size (`base` when the input is `lg`), and greyed out with a disabled input.
+It is decoration only: a screen reader does not read it as part of the value,
+so say the unit in the label or the description when it matters — and the
+value excludes it too, so a `https://` prefix goes with a `type=&quot;text&quot;`
+input, not `type=&quot;url&quot;`, whose native validation would reject the bare host.</div>
+      <div class="kv"><span class="chip">summary: Currency, protocol or unit affix set beside the input</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;input-group-text&quot;</span><span class="chip">example: &lt;InputGroup.Root&gt;
+  &lt;InputGroup.Text&gt;https://&lt;/InputGroup.Text&gt;
+  &lt;Input type=&quot;text&quot; inputMode=&quot;url&quot; autoCapitalize=&quot;none&quot; placeholder=&quot;www.agentero.com&quot; /&gt;
+&lt;/InputGroup.Root&gt;</span></div>
+      <pre><code>import { InputGroup } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -17676,7 +19738,7 @@ against the dark background.</div>
         
         <label for="c-49-components-modal-stories" class="badge ok as-toggle">6 stories</label>
         
-        
+        <label for="c-49-components-modal-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/modal/modal.stories.tsx">components-modal · ./src/modal/modal.stories.tsx</div>
@@ -17722,7 +19784,7 @@ import { Modal } from &#39;@agentero/design-system/modal&#39;;
   
   <input id="c-49-components-modal-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-49-components-modal-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-49-components-modal-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -17935,6 +19997,220 @@ announced as an `alertdialog`. Only the footer actions close it.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Trigger</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Toggle button that opens the Modal</div>
+      <div class="hint">Button that opens the Modal. Pass `asChild` to delegate rendering to a
+custom element (e.g. a `Button`) while inheriting Radix&#39;s wiring.</div>
+      <div class="kv"><span class="chip">summary: Toggle button that opens the Modal</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/modal/index.ts::Modal (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Content</span>
+        <span class="badge ok">
+          11 prop types
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Centered modal surface over a dimmed overlay</div>
+      <div class="hint">The modal surface, portalled over a dimmed overlay and centered in the
+viewport. Focus is trapped inside, `Escape` and overlay clicks close it,
+and body scroll is locked while open. Labelled by `Modal.Title`
+automatically; pass `aria-label` for the rare titleless modal.
+
+`variant=&quot;alert&quot;` turns off every implicit way out — `Escape`, the overlay
+click, and the X button in `Modal.Title` — leaving only the footer actions.
+
+An Escape pressed in a `Combobox` or `Autocomplete` inside it goes to that
+field first: it closes the open list, then clears the picked value, and only
+the Escape the field has no use for closes the modal. `onEscapeKeyDown` runs
+for that last one only.</div>
+      <div class="kv"><span class="chip">summary: Centered modal surface over a dimmed overlay</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/modal/index.ts::Modal (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * When `true`, a `&#39;pointerdown&#39;` event outside of the layered element will
+ * wait for the interaction&#39;s click event before dispatching, allowing
+ * third-party code to stop propagation of later events and cancel dismissal.
+ */
+deferPointerDownOutside?: boolean
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+/**
+ * Event handler called when auto-focusing on close.
+ * Can be prevented.
+ */
+onCloseAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the escape key is down.
+ * Can be prevented.
+ */
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+/**
+ * Event handler called when the focus moves outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onFocusOutside?: (event: FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when an interaction happens outside the `DismissableLayer`.
+ * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+ * Can be prevented.
+ */
+onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when auto-focusing on open.
+ * Can be prevented.
+ */
+onOpenAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void
+
+/**
+ * Width of the modal. Defaults to `&#39;md&#39;` (540px); `&#39;lg&#39;` is 720px.
+ * Both shrink to the viewport on small screens.
+ */
+size?: &quot;lg&quot; | &quot;md&quot;
+
+/**
+ * `&#39;dialog&#39;` (default) is dismissable: `Escape`, an overlay click, and the
+ * X button in `Modal.Title` all close it. `&#39;alert&#39;` removes all three, so
+ * the only way out is one of the buttons in `Modal.Footer`, and exposes
+ * `role=&quot;alertdialog&quot;` to assistive technology. Use it when dismissing
+ * without choosing would leave the user stuck or lose their work.
+ */
+variant?: &quot;dialog&quot; | &quot;alert&quot; = &#39;dialog&#39;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Title</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Modal heading with built-in close button</div>
+      <div class="hint">Heading row of the modal with a built-in close (X) button. Radix wires it
+as the modal&#39;s accessible name via `aria-labelledby`. The X button is
+omitted inside a `Modal.Content` with `variant=&quot;alert&quot;`.</div>
+      <div class="kv"><span class="chip">summary: Modal heading with built-in close button</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Description</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Supporting text below the Modal title</div>
+      <div class="hint">Supporting text placed directly below `Modal.Title`, spaced 0.5rem beneath
+it. Wired as the modal&#39;s accessible description via `aria-describedby`.</div>
+      <div class="kv"><span class="chip">summary: Supporting text below the Modal title</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/modal/index.ts::Modal (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Body</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Scrollable modal content area</div>
+      <div class="hint">Scrollable content area of the modal. Focusable (`tabIndex 0`) so keyboard
+users can scroll overflowing content with the arrow keys, and a region named
+after `Modal.Title` so that focus stop is announced. In a modal without a
+`Modal.Title` it stays unnamed.</div>
+      <div class="kv"><span class="chip">summary: Scrollable modal content area</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Footer</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Right-aligned modal action row</div>
+      <div class="hint">Right-aligned action row at the bottom of the modal.</div>
+      <div class="kv"><span class="chip">summary: Right-aligned modal action row</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Modal.Close</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/modal/index.ts</div>
+      <div>Closes the Modal when activated</div>
+      <div class="hint">Closes the modal when activated. Pass `asChild` to wrap your own button —
+the idiomatic replacement for the legacy `{({ close }) =&gt; …}` render prop.</div>
+      <div class="kv"><span class="chip">summary: Closes the Modal when activated</span></div>
+      <pre><code>import { Modal } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/modal/index.ts::Modal (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -18183,7 +20459,7 @@ entries summary follow along.</div>
         
         <label for="c-51-components-popover-stories" class="badge ok as-toggle">7 stories</label>
         
-        
+        <label for="c-51-components-popover-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/popover/popover.stories.tsx">components-popover · ./src/popover/popover.stories.tsx</div>
@@ -18212,7 +20488,7 @@ import { Popover } from &#39;@agentero/design-system/popover&#39;;
   
   <input id="c-51-components-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-51-components-popover-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-51-components-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -18461,6 +20737,189 @@ focus returning to its trigger once the modal closes.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Popover.Trigger</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/popover/index.ts</div>
+      
+      
+      
+      <pre><code>import { Popover } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/popover/index.ts::Popover (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Popover.Anchor</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/popover/index.ts</div>
+      
+      
+      
+      <pre><code>import { Popover } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/popover/index.ts::Popover (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+virtualRef?: RefObject&lt;Measurable | null&gt;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Popover.Close</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/popover/index.ts</div>
+      
+      
+      
+      <pre><code>import { Popover } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/popover/index.ts::Popover (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Popover.Portal</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/popover/index.ts</div>
+      
+      
+      
+      <pre><code>import { Popover } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/popover/index.ts::Popover (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode
+
+/**
+ * Specify a container element to portal the content into.
+ */
+container?: Element | DocumentFragment | null | undefined
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Popover.Content</span>
+        <span class="badge ok">
+          20 prop types
+        </span>
+      </div>
+      <div class="hint">./src/popover/index.ts</div>
+      
+      
+      
+      <pre><code>import { Popover } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/popover/index.ts::Popover (react-component-meta)</code></pre>
+          <pre><code>align?: &quot;center&quot; | &quot;end&quot; | &quot;start&quot;
+
+alignOffset?: number
+
+arrowPadding?: number
+
+asChild?: boolean
+
+avoidCollisions?: boolean
+
+collisionBoundary?: Boundary | Boundary[] | undefined
+
+collisionPadding?: number | Partial&lt;Record&lt;&quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;, number&gt;&gt; | undefined
+
+/**
+ * When `true`, a `&#39;pointerdown&#39;` event outside of the layered element will
+ * wait for the interaction&#39;s click event before dispatching, allowing
+ * third-party code to stop propagation of later events and cancel dismissal.
+ */
+deferPointerDownOutside?: boolean
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+hideWhenDetached?: boolean
+
+/**
+ * Event handler called when auto-focusing on close.
+ * Can be prevented.
+ */
+onCloseAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the escape key is down.
+ * Can be prevented.
+ */
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+/**
+ * Event handler called when the focus moves outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onFocusOutside?: (event: FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when an interaction happens outside the `DismissableLayer`.
+ * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+ * Can be prevented.
+ */
+onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when auto-focusing on open.
+ * Can be prevented.
+ */
+onOpenAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void
+
+side?: &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;top&quot;
+
+sideOffset?: number = 8
+
+sticky?: &quot;always&quot; | &quot;partial&quot;
+
+updatePositionStrategy?: &quot;always&quot; | &quot;optimized&quot;</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -18636,7 +21095,7 @@ percentage: number</code></pre>
         
         <label for="c-53-components-radiogroup-stories" class="badge ok as-toggle">12 stories</label>
         
-        
+        <label for="c-53-components-radiogroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/radio-group/radio-group.stories.tsx">components-radiogroup · ./src/radio-group/radio-group.stories.tsx</div>
@@ -18654,7 +21113,7 @@ percentage: number</code></pre>
   
   <input id="c-53-components-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-53-components-radiogroup-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-53-components-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -19055,6 +21514,43 @@ enabled, disabled, invalid and read-only, each with one item selected.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">RadioGroup.Item</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/radio-group/index.ts</div>
+      <div>Radio and label for one value of the group</div>
+      <div class="hint">One option of a [RadioGroup](?path=/docs/components-radiogroup--docs): a
+radio and its `&lt;label&gt;`, inside `RadioGroup.Root`. Native `&lt;div&gt;`
+attributes go to the row, except `id`, which goes to the radio.</div>
+      <div class="kv"><span class="chip">summary: Radio and label for one value of the group</span><span class="chip">dataAttribute: {string} data-disabled - Present when the item or its group is disabled</span></div>
+      <pre><code>import { RadioGroup } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/radio-group/index.ts::RadioGroup (react-component-meta)</code></pre>
+          <pre><code>/**
+ * The item&#39;s label. Keep it free of interactive elements: it is rendered inside a `&lt;label&gt;`.
+ */
+children: ReactNode
+
+/**
+ * Disables this item only. The group&#39;s `disabled` wins over `false`.
+ */
+disabled?: boolean
+
+/**
+ * Value the group takes when this item is selected.
+ */
+value: string</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -19076,7 +21572,7 @@ enabled, disabled, invalid and read-only, each with one item selected.</div>
         
         <label for="c-54-components-select-stories" class="badge ok as-toggle">13 stories</label>
         
-        
+        <label for="c-54-components-select-subcomponents" class="badge ok as-toggle">6 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/select/select.stories.tsx">components-select · ./src/select/select.stories.tsx</div>
@@ -19100,7 +21596,7 @@ value; `Trigger` is the closed field and `Content` the list of `Item`s.</div>
   
   <input id="c-54-components-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-54-components-select-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-54-components-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -19584,6 +22080,219 @@ the picked option on top of it, instead of below.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Select.Trigger</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">./src/select/index.ts</div>
+      <div>Button drawn as an input, showing the picked option and a chevron</div>
+      <div class="hint">The closed field: a button drawn as an `Input`, showing the picked option
+(or `placeholder`) and a chevron. Click, Enter, Space or the arrow keys
+open the list. While the list is open the focus is on the options, and the
+field keeps its focus ring.
+
+Inside a `Field.Root` it takes the field&#39;s `id`, description and `invalid`,
+so the `Field.Label` names it, and its own props win, except
+`aria-describedby`, whose ids join the field&#39;s. Outside one, give it an
+`aria-label` or point a `Label` at its `id`. Its `ref` reaches the button, so
+a form library can focus the field on a failed submit.</div>
+      <div class="kv"><span class="chip">summary: Button drawn as an input, showing the picked option and a chevron</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;select-trigger&quot;</span><span class="chip">dataAttribute: {string} data-state - &quot;open&quot; while the list is open, &quot;closed&quot; otherwise</span><span class="chip">dataAttribute: {string} data-placeholder - Present while nothing is picked</span></div>
+      <pre><code>import { Select } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/select/index.ts::Select (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * Renders the picked value. Defaults to the picked option&#39;s label.
+ */
+children?: ReactNode
+
+/**
+ * Text shown while nothing is picked.
+ */
+placeholder?: ReactNode
+
+/**
+ * Control height, matching `Input`. Defaults to `&#39;md&#39;`.
+ */
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; = &#39;md&#39;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Select.Content</span>
+        <span class="badge ok">
+          17 prop types
+        </span>
+      </div>
+      <div class="hint">./src/select/index.ts</div>
+      <div>Floating surface holding the options</div>
+      <div class="hint">The floating list. By default (`position=&quot;popper&quot;`) it opens below the
+trigger, matches its width and caps its height to six rows or the room
+available, so a long list scrolls, with arrows at the ends while there is
+more to see. `position=&quot;item-aligned&quot;` opens it over the trigger instead,
+with the picked option on top of it.
+
+It renders on Radix&#39;s layer stack, so inside a `Modal` or a `Popover` the
+focus stays on the list and Escape closes the list first.
+
+Inside a `Field.Root` the list is named after the `Field.Label`; otherwise it
+is named &quot;Options&quot;. Pass `aria-label` or `aria-labelledby` to name it.</div>
+      <div class="kv"><span class="chip">summary: Floating surface holding the options</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;select-content&quot;</span></div>
+      <pre><code>import { Select } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/select/index.ts::Select (react-component-meta)</code></pre>
+          <pre><code>align?: &quot;center&quot; | &quot;end&quot; | &quot;start&quot; = &#39;start&#39;
+
+alignOffset?: number
+
+arrowPadding?: number
+
+asChild?: boolean
+
+avoidCollisions?: boolean
+
+collisionBoundary?: Boundary | Boundary[] | undefined
+
+collisionPadding?: number | Partial&lt;Record&lt;&quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;, number&gt;&gt; | undefined = 8
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+hideWhenDetached?: boolean
+
+/**
+ * Event handler called when auto-focusing on close.
+ * Can be prevented.
+ */
+onCloseAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the escape key is down.
+ * Can be prevented.
+ */
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+/**
+ * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void
+
+position?: &quot;item-aligned&quot; | &quot;popper&quot; = &#39;popper&#39;
+
+side?: &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;top&quot; = &#39;bottom&#39;
+
+sideOffset?: number = 8
+
+sticky?: &quot;always&quot; | &quot;partial&quot;
+
+updatePositionStrategy?: &quot;always&quot; | &quot;optimized&quot;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Select.Item</span>
+        <span class="badge ok">
+          5 prop types
+        </span>
+      </div>
+      <div class="hint">./src/select/index.ts</div>
+      <div>Option row inside the list</div>
+      <div class="hint">One option. `value` is what the select stores and submits; the children are
+the label shown in the row and in the trigger. The picked row carries a
+check at its end. A `disabled` row is greyed out and cannot be picked.</div>
+      <div class="kv"><span class="chip">summary: Option row inside the list</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;select-item&quot;</span><span class="chip">dataAttribute: {string} data-state - &quot;checked&quot; on the picked row</span><span class="chip">dataAttribute: {string} data-highlighted - Present on the row under the pointer or the keyboard</span></div>
+      <pre><code>import { Select } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/select/index.ts::Select (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+disabled?: boolean
+
+textValue?: string
+
+/**
+ * Short text at the end of the row, such as a code or a count. It does not show in the trigger.
+ */
+trailing?: ReactNode
+
+value: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Select.Group</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/select/index.ts</div>
+      <div>Section of options under a heading</div>
+      <div class="hint">A section of options. Give it a `GroupLabel` as heading, and put a
+`Separator` between sections. A single section can carry a heading too.</div>
+      <div class="kv"><span class="chip">summary: Section of options under a heading</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;select-group&quot;</span></div>
+      <pre><code>import { Select } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/select/index.ts::Select (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Select.GroupLabel</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/select/index.ts</div>
+      <div>Heading of a section of options</div>
+      <div class="hint">Heading of a `Group`. It names the group and cannot be picked.</div>
+      <div class="kv"><span class="chip">summary: Heading of a section of options</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;select-group-label&quot;</span></div>
+      <pre><code>import { Select } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/select/index.ts::Select (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Select.Separator</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/select/index.ts</div>
+      <div>Divider between sections of options</div>
+      <div class="hint">Line between two `Group`s.</div>
+      <div class="kv"><span class="chip">summary: Divider between sections of options</span><span class="chip">dataAttribute: {string} data-slot - Always set to &quot;select-separator&quot;</span></div>
+      <pre><code>import { Select } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/select/index.ts::Select (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -19967,7 +22676,7 @@ cannot change; `disabled` takes it out of the tab order instead.</div>
         
         <label for="c-57-components-table-stories" class="badge ok as-toggle">12 stories</label>
         
-        
+        <label for="c-57-components-table-subcomponents" class="badge ok as-toggle">8 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/table/table.stories.tsx">components-table · ./src/table/table.stories.tsx</div>
@@ -19998,7 +22707,7 @@ import { Table } from &#39;@agentero/design-system/table&#39;;
   
   <input id="c-57-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-57-components-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-57-components-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -20314,6 +23023,257 @@ keeps the menu open.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.Head</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>`&lt;thead&gt;` wrapper for header rows</div>
+      <div class="hint">`&lt;thead&gt;` wrapper; group your header `Table.Row` here.</div>
+      <div class="kv"><span class="chip">summary: `&lt;thead&gt;` wrapper for header rows</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.Body</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>`&lt;tbody&gt;` wrapper</div>
+      <div class="hint">`&lt;tbody&gt;` wrapper; the per-row treatment lives on `Table.Row`.</div>
+      <div class="kv"><span class="chip">summary: `&lt;tbody&gt;` wrapper</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.Row</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>Table row element</div>
+      <div class="hint">A table row (`&lt;tr&gt;`). In `Table.Body`, rows pick up dividers, hover, and the
+sticky-footer treatment from the `Table.Root` variants automatically. A body
+row keeps its hover look, row actions included, while a menu, popover,
+select or dialog opened from inside it is open.</div>
+      <div class="kv"><span class="chip">summary: Table row element</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.Header</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>Header cell element</div>
+      <div class="hint">A header cell (`&lt;th&gt;`): tertiary, light-weight column label.</div>
+      <div class="kv"><span class="chip">summary: Header cell element</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.Cell</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>Data cell element</div>
+      <div class="hint">A data cell (`&lt;td&gt;`). Row min-height follows the `Table.Root` `size` variant.</div>
+      <div class="kv"><span class="chip">summary: Data cell element</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.ExpandButton</span>
+        <span class="badge ok">
+          14 prop types
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>Expand/collapse toggle button for an expandable row</div>
+      <div class="hint">Ghost icon button toggling an expandable row; the chevron rotates 180° while open.</div>
+      <div class="kv"><span class="chip">summary: Expand/collapse toggle button for an expandable row</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/table/index.ts::Table (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Justifies children along the main axis. Defaults to `&#39;center&#39;`.
+ * Use `&#39;justify&#39;` to push leading and trailing icons to the edges.
+ */
+align?: &quot;center&quot; | &quot;start&quot; | &quot;end&quot; | &quot;justify&quot;
+
+/**
+ * When `true`, Button clones its single child element and merges
+ * Button&#39;s `className`, `ref`, and event handlers onto it rather than
+ * rendering a `&lt;button&gt;`. Use this to style any element (a plain `&lt;a&gt;`,
+ * a framework `Link`, a `React.forwardRef` component) as a Button.
+ * 
+ * When combined with `disabled`, Button emits `aria-disabled` and
+ * `data-disabled` on the child instead of the native `disabled`
+ * attribute (which is ignored by non-form-control elements).
+ */
+asChild?: boolean
+
+/**
+ * Content rendered inside the Button. Accepts a text label, icon elements,
+ * or any mix of both. Icon-only children switch the Button to a square
+ * aspect ratio and trigger the icon-only layout.
+ * 
+ * When `asChild` is set, the single child element is merged with Button&#39;s
+ * props and styles; auto-detection of icon-only children is skipped — use
+ * the `iconOnly` prop to opt into the square icon-only layout.
+ * 
+ * Not supported with `variant=&quot;link&quot;` when children resolve to icons only
+ * — passing both logs a dev-only warning (silent in production).
+ */
+children?: ReactNode
+
+/**
+ * Disables interaction and applies the disabled color treatment. Applied
+ * via className so it still affects anchors rendered via `asChild`, which
+ * ignore the native `disabled` attribute — in that case `aria-disabled`
+ * and `data-disabled` are forwarded to the child element instead.
+ */
+disabled?: boolean
+
+/**
+ * When `true`, removes the per-size `min-width` floor so the button hugs
+ * its content. Useful for inline actions inside tight containers.
+ */
+fitContent?: boolean
+
+/**
+ * Forces the icon-only layout (square aspect ratio, no min-width). Useful
+ * with `asChild` where the single wrapper child prevents auto-detection.
+ * For non-`asChild` usage, prefer passing icon elements as children — the
+ * icon-only layout is applied automatically.
+ */
+iconOnly?: boolean
+
+isExpanded: boolean
+
+/**
+ * When `true`, shows a spinner overlay and forces the button into a disabled
+ * state to block further interaction. Not supported with `variant=&quot;link&quot;` —
+ * passing both logs a dev-only warning (silent in production).
+ */
+loading?: boolean
+
+/**
+ * Ref forwarded to the underlying element. Typed as a union covering both
+ * `&lt;button&gt;` and `&lt;a&gt;` because `asChild` lets consumers render either tag
+ * (or any forwardRef component) through Radix&#39;s `Slot`.
+ */
+ref?: Ref&lt;HTMLButtonElement | HTMLAnchorElement&gt; | undefined
+
+/**
+ * When `true`, renders a fully pill-shaped button (rounded-full). Otherwise
+ * uses the variant&#39;s default corner radius.
+ */
+rounded?: boolean
+
+/**
+ * Control size. Defaults to `&#39;sm&#39;`.
+ * - `xs` (24px) — dense toolbars, compact inline actions.
+ * - `sm` (32px) — standard usage in forms and cards.
+ * - `md` (40px) — prominent actions in modals or feature rows.
+ * - `lg` (48px) — hero CTAs and full-width mobile actions.
+ */
+size?: &quot;xs&quot; | &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+
+/**
+ * Semantic status override. Set to `&#39;danger&#39;` for destructive actions
+ * (delete, remove, disconnect) — applies the destructive color treatment
+ * across all variants.
+ */
+status?: &quot;danger&quot;
+
+toggleExpanded: () =&gt; void
+
+/**
+ * Visual hierarchy. Defaults to `&#39;primary&#39;`.
+ * - `primary` — main call-to-action; use once per view.
+ * - `secondary` — alternative action alongside a primary button.
+ * - `tertiary` — low-emphasis action, subtle background.
+ * - `ghost` — minimal background; low-emphasis action in dense layouts.
+ * - `link` — inline text-style action; no padding or background.
+ */
+variant?: &quot;primary&quot; | &quot;secondary&quot; | &quot;tertiary&quot; | &quot;ghost&quot; | &quot;link&quot;</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.ExpandedRow</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>Detail row shown under an expanded parent row</div>
+      <div class="hint">Full-width detail row revealed under its parent when expanded. Put content in
+a single `Table.Cell` with a matching `colSpan`.</div>
+      <div class="kv"><span class="chip">summary: Detail row shown under an expanded parent row</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Table.RowActions</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/table/index.ts</div>
+      <div>Hover-revealed row action cluster</div>
+      <div class="hint">Inline action cluster pinned to the row&#39;s trailing edge; controls stay hidden
+until row hover or keyboard focus (always visible on coarse-pointer devices)
+and stay visible while an overlay opened from one of them is open.</div>
+      <div class="kv"><span class="chip">summary: Hover-revealed row action cluster</span></div>
+      <pre><code>import { Table } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/table/index.ts::Table (react-component-meta)</code></pre>
+          <pre><code>children?: ReactNode</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -20335,7 +23295,7 @@ keeps the menu open.</div>
         
         <label for="c-58-components-tabs-stories" class="badge ok as-toggle">9 stories</label>
         
-        
+        <label for="c-58-components-tabs-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/tabs/tabs.stories.tsx">components-tabs · ./src/tabs/tabs.stories.tsx</div>
@@ -20366,7 +23326,7 @@ import { Tabs } from &#39;@agentero/design-system/tabs&#39;;
   
   <input id="c-58-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-58-components-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-58-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -20605,6 +23565,112 @@ tablist role is announced.</div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Tabs.List</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/tabs/index.ts</div>
+      <div>Row of tab triggers with a sliding active mark</div>
+      <div class="hint">The row of `Trigger`s. For `line` and `enclosed` it draws one active mark — the underline or the pill — tethered
+to the active trigger with CSS anchor positioning, so switching tabs slides the mark (200ms, strong ease-out). It
+lands without motion on first render, jumps when tabs are changed from the keyboard and under
+`prefers-reduced-motion`, and follows a trigger that resizes. Browsers without anchor positioning draw a static
+mark on the active trigger. `button` tabs keep their own fill. Every native attribute is forwarded.</div>
+      <div class="kv"><span class="chip">summary: Row of tab triggers with a sliding active mark</span><span class="chip">dataAttribute: {string} data-slot - &quot;tabs-list&quot; on the list, &quot;tabs-indicator&quot; on the mark</span></div>
+      <pre><code>import { Tabs } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/tabs/index.ts::Tabs (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+loop?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Tabs.Trigger</span>
+        <span class="badge ok">
+          2 prop types
+        </span>
+      </div>
+      <div class="hint">./src/tabs/index.ts</div>
+      
+      
+      
+      <pre><code>import { Tabs } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/tabs/index.ts::Tabs (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+value: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Tabs.Content</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">./src/tabs/index.ts</div>
+      
+      
+      
+      <pre><code>import { Tabs } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/tabs/index.ts::Tabs (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+value: string</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Tabs.Label</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/tabs/index.ts</div>
+      <div>Text styled as an inactive tab trigger</div>
+      <div class="hint">Non-interactive heading with the exact look of an inactive `Trigger`: it
+renders the trigger styles without the active data-state, and
+`pointer-events-none` keeps the hover styles from firing. Use it when a
+panel keeps the tab row&#39;s visual language but has a single, non-selectable
+title — a lone tab would announce a selectable control that isn&#39;t one.
+Inside a `Root` it picks up the group&#39;s variant; standalone, pass `variant`.
+It renders a plain `span` — wrap it in a heading element when the title
+needs heading semantics.</div>
+      <div class="kv"><span class="chip">summary: Text styled as an inactive tab trigger</span><span class="chip">example: ```tsx
+&lt;h2&gt;
+  &lt;Tabs.Label&gt;Shared coverages&lt;/Tabs.Label&gt;
+&lt;/h2&gt;
+```</span></div>
+      <pre><code>import { Tabs } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/tabs/index.ts::Tabs (react-component-meta)</code></pre>
+          <pre><code>variant?: &quot;button&quot; | &quot;enclosed&quot; | &quot;line&quot;</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -20678,7 +23744,7 @@ pill?: boolean
  * Once the component unmounts, React will set `ref.current` to `null`
  * (or call the ref with `null` if you passed a callback ref).
  */
-ref?: ((((instance: HTMLSpanElement | null) =&gt; void | (() =&gt; VoidOrUndefinedOnly)) | RefObject&lt;HTMLSpanElement | null&gt;) &amp; (((instance: HTMLElement | null) =&gt; void | (() =&gt; VoidOrUndefinedOnly)) | RefObject&lt;...&gt;)) | null | undefined
+ref?: ((((instance: HTMLSpanElement | null) =&gt; void | (() =&gt; VoidOrUndefinedOnly)) | RefObject&lt;HTMLSpanElement | null&gt;) &amp; (RefObject&lt;...&gt; | ((instance: HTMLElement | null) =&gt; void | (() =&gt; VoidOrUndefinedOnly)))) | null | undefined
 
 size?: &quot;md&quot; | &quot;sm&quot; | &quot;xs&quot;
 
