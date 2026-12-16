@@ -18,6 +18,15 @@ import { Button } from '../button';
 const meta = {
 	title: 'Components/Modal',
 	component: Modal.Root,
+	subcomponents: {
+		'Modal.Trigger': Modal.Trigger,
+		'Modal.Content': Modal.Content,
+		'Modal.Title': Modal.Title,
+		'Modal.Description': Modal.Description,
+		'Modal.Body': Modal.Body,
+		'Modal.Footer': Modal.Footer,
+		'Modal.Close': Modal.Close
+	},
 	tags: ['autodocs']
 } satisfies Meta<typeof Modal.Root>;
 

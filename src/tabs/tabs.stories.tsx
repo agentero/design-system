@@ -15,6 +15,12 @@ import { Tabs } from '.';
 const meta = {
 	title: 'Components/Tabs',
 	component: Tabs.Root,
+	subcomponents: {
+		'Tabs.List': Tabs.List,
+		'Tabs.Trigger': Tabs.Trigger,
+		'Tabs.Content': Tabs.Content,
+		'Tabs.Label': Tabs.Label
+	},
 	tags: ['autodocs']
 } satisfies Meta<typeof Tabs.Root>;
 

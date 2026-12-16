@@ -26,6 +26,15 @@ import { Tag } from '../tag';
 const meta: Meta<typeof Combobox.Root> = {
 	title: 'Components/Combobox',
 	component: Combobox.Root,
+	subcomponents: {
+		'Combobox.Input': Combobox.Input,
+		'Combobox.Content': Combobox.Content,
+		'Combobox.List': Combobox.List,
+		'Combobox.Item': Combobox.Item,
+		'Combobox.Skeleton': Combobox.Skeleton,
+		'Combobox.Empty': Combobox.Empty,
+		'Combobox.Status': Combobox.Status
+	},
 	tags: ['autodocs'],
 	parameters: {
 		docs: { story: { height: '320px' } }
