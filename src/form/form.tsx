@@ -1,6 +1,6 @@
 'use client';
 
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, useId } from 'react';
 
 import {
 	type FieldValues,
@@ -8,6 +8,8 @@ import {
 	type SubmitHandler,
 	type UseFormReturn
 } from 'react-hook-form';
+
+import { FormIdContext } from './context';
 
 export type FormRootProps<
 	TFieldValues extends FieldValues = FieldValues,
@@ -76,17 +78,23 @@ export const Root = <
 	methods,
 	onSubmit,
 	...props
-}: FormRootProps<TFieldValues, TTransformedValues>) => (
-	<FormProvider {...methods}>
-		{/* `noValidate` goes after the spread on purpose: the native `required` a
-		    field sets must never raise the browser's validation bubble. */}
-		<form
-			data-slot="form"
-			onSubmit={methods.handleSubmit(onSubmit ?? noop)}
-			{...props}
-			noValidate
-		/>
-	</FormProvider>
-);
+}: FormRootProps<TFieldValues, TTransformedValues>) => {
+	const formId = useId();
+
+	return (
+		<FormProvider {...methods}>
+			<FormIdContext value={formId}>
+				{/* `noValidate` goes after the spread on purpose: the native `required` a
+				    field sets must never raise the browser's validation bubble. */}
+				<form
+					data-slot="form"
+					onSubmit={methods.handleSubmit(onSubmit ?? noop)}
+					{...props}
+					noValidate
+				/>
+			</FormIdContext>
+		</FormProvider>
+	);
+};
 
 Root.displayName = 'Form.Root';

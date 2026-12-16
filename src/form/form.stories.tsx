@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Form } from '.';
 import { Button } from '../button';
 import { Field } from '../field';
+import { FormRadioGroup } from '../form-radio-group';
 import { FormText } from '../form-text';
+import { RadioGroup } from '../radio-group';
 
 /**
  * Form is the react-hook-form binding of the design system. `Form.Root` renders
@@ -22,6 +24,7 @@ import { FormText } from '../form-text';
 const meta = {
 	title: 'Components/Form',
 	component: Form.Root,
+	subcomponents: { 'Form.Dependent': Form.Dependent },
 	tags: ['autodocs'],
 	argTypes: {
 		'aria-label': { control: 'text' }
@@ -155,5 +158,80 @@ export const NoValidate: Story = {
 
 		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ nickname: '' }, expect.anything()));
 		await expect(canvas.queryByRole('alert')).toBeNull();
+	}
+};
+
+type EOReviewValues = {
+	fullPolicyRequired: string;
+	policyType: string;
+};
+
+/**
+ * `Form.Dependent` holds the fields an answer reveals, right after the field
+ * that asks. Given that field's `name`, it takes its label as the group's
+ * name, so a screen reader announces the question on entering it; no id is
+ * passed by hand. The app shows it while the answer calls for it, here with
+ * `useWatch`.
+ *
+ * @summary Form fields revealed by another field's answer
+ */
+export const Dependent: Story = {
+	render: () => {
+		const methods = useForm<EOReviewValues>({
+			defaultValues: { fullPolicyRequired: '', policyType: '' }
+		});
+		const fullPolicyRequired = useWatch({ control: methods.control, name: 'fullPolicyRequired' });
+
+		return (
+			<Form.Root
+				methods={methods}
+				onSubmit={onSubmit}
+				aria-label="E&O review"
+				className="flex flex-col items-start gap-7">
+				<Field.Group>
+					<FormRadioGroup
+						name="fullPolicyRequired"
+						label="Do we require full declaration pages for this E&O policy?"
+						radioGroupProps={{ orientation: 'horizontal' }}>
+						<RadioGroup.Item value="true">Yes</RadioGroup.Item>
+						<RadioGroup.Item value="false">No</RadioGroup.Item>
+					</FormRadioGroup>
+
+					{fullPolicyRequired === 'true' && (
+						<Form.Dependent name="fullPolicyRequired">
+							<FormRadioGroup
+								name="policyType"
+								label="Are the full declaration pages uploaded?"
+								required
+								rules={{ required: 'Pick what was uploaded.' }}>
+								<RadioGroup.Item value="full">Yes, every declaration page</RadioGroup.Item>
+								<RadioGroup.Item value="summary">No, only the summary page</RadioGroup.Item>
+							</FormRadioGroup>
+						</Form.Dependent>
+					)}
+				</Field.Group>
+				<Button type="submit">Save</Button>
+			</Form.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const question = 'Do we require full declaration pages for this E&O policy?';
+
+		await expect(canvas.queryByRole('group', { name: question })).toBeNull();
+
+		await userEvent.click(canvas.getByRole('radio', { name: 'Yes' }));
+
+		const dependent = await canvas.findByRole('group', { name: question });
+
+		await expect(
+			within(dependent).getByRole('radiogroup', { name: /Are the full declaration pages uploaded/ })
+		).toBeVisible();
+		await expect(getComputedStyle(dependent).borderLeftWidth).toBe('2px');
+		await expect(getComputedStyle(dependent).paddingLeft).toBe('16px');
+
+		await userEvent.click(canvas.getByRole('radio', { name: 'No' }));
+
+		await waitFor(() => expect(canvas.queryByRole('group', { name: question })).toBeNull());
 	}
 };

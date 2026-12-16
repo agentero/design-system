@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, use } from 'react';
 
 import {
 	type BrowserNativeObject,
@@ -19,6 +19,7 @@ import { Field, type FieldLabelProps, fieldRecipe, useFieldContext } from '../fi
 import { LabelTooltip } from '../field/field';
 import { labelRecipe } from '../label';
 import { LabelText } from '../label/label';
+import { FormIdContext, formFieldLabelId } from './context';
 
 // The shell every `Form<X>` field shares. Internal: `/form` does not export it,
 // and it imports no control, so an entry built on it bundles only its own.
@@ -250,6 +251,10 @@ export const useFormField = <
 	// here keeps submitting its value. A locked field skips its rules instead,
 	// re-registered without them on every render, so toggling the lock takes
 	// effect on the next validation.
+	// Inside a `Form.Root` the label's id follows from the form and the `name`,
+	// so a `Form.Dependent` given the same `name` can point at it.
+	const formId = use(FormIdContext);
+
 	const { field, fieldState } = useController({
 		name,
 		control,
@@ -261,6 +266,7 @@ export const useFormField = <
 		field,
 		fieldState,
 		rootProps: {
+			labelId: formId ? formFieldLabelId(formId, name) : undefined,
 			...root,
 			readOnly,
 			invalid: fieldState.invalid,
