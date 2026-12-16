@@ -28,7 +28,7 @@ export type FormDependentProps<TFieldValues extends FieldValues = FieldValues> =
  * Fields inside keep their values while hidden, as every `Form<X>` does by
  * default; pass `shouldUnregister` on them to drop the values instead.
  *
- * @summary Block for the form fields another field reveals, named after it
+ * @summary Indented block for the form fields another field reveals
  *
  * @example
  * const hasClaims = useWatch({ control: methods.control, name: 'hasClaims' });

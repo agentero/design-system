@@ -227,7 +227,8 @@ export const Dependent: Story = {
 		await expect(
 			within(dependent).getByRole('radiogroup', { name: /Are the full declaration pages uploaded/ })
 		).toBeVisible();
-		await expect(getComputedStyle(dependent).rowGap).toBe('16px');
+		await expect(getComputedStyle(dependent).borderLeftWidth).toBe('2px');
+		await expect(getComputedStyle(dependent).paddingLeft).toBe('16px');
 
 		await userEvent.click(canvas.getByRole('radio', { name: 'No' }));
 

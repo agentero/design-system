@@ -59,8 +59,8 @@ does not mark the field.
 Legacy fields took the sub-fields an answer reveals as `children`, and marked
 them `nested` for a top margin. Here they are siblings: render a
 `Form.Dependent` right after the field that asks, with that field's `name`,
-and keep the condition in the app. The block keeps the legacy look, with no
-indent, and is named after the question, so a screen reader announces it.
+and keep the condition in the app. The block is indented behind a rule and
+named after the question, so a screen reader announces it.
 
 ```tsx
 const hasClaims = useWatch({ control: methods.control, name: 'hasClaims' });

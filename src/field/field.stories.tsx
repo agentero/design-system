@@ -629,8 +629,8 @@ export const Group: Story = {
 };
 
 /**
- * `Field.Dependent` holds the fields another field reveals, right after it,
- * stacked with the gap of a nested `Field.Group`. Named after that field's label through
+ * `Field.Dependent` holds the fields another field reveals, indented behind a
+ * rule right after it. Named after that field's label through
  * `aria-labelledby` (set the label's id with `labelId` on its root), it is a
  * group a screen reader announces with the question. The app decides when it
  * shows: here, while the switch is on.
@@ -675,7 +675,8 @@ export const Dependent: Story = {
 		const dependent = canvas.getByRole('group', { name: question });
 
 		await expect(within(dependent).getAllByRole('textbox')).toHaveLength(2);
-		await expect(getComputedStyle(dependent).rowGap).toBe('16px');
+		await expect(getComputedStyle(dependent).borderLeftWidth).toBe('2px');
+		await expect(getComputedStyle(dependent).paddingLeft).toBe('16px');
 
 		await userEvent.click(canvas.getByRole('switch', { name: question }));
 
@@ -685,7 +686,7 @@ export const Dependent: Story = {
 
 /**
  * Without `aria-labelledby` or `aria-label`, `Field.Dependent` keeps its
- * layout but is no group: an unnamed group only adds verbosity.
+ * indent but is no group: an unnamed group only adds verbosity.
  *
  * @summary Unnamed Field.Dependent renders no group role
  */
