@@ -10,6 +10,9 @@ import { CheckList } from '.';
 const meta = {
 	title: 'Components/CheckList',
 	component: CheckList.Root,
+	subcomponents: {
+		'CheckList.Item': CheckList.Item
+	},
 	tags: ['autodocs']
 } satisfies Meta<typeof CheckList.Root>;
 
