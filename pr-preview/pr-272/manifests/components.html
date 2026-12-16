@@ -9616,8 +9616,8 @@ its own ids, so several on one page never collide.</div>
                 <span class="badge ok">story ok</span>
               </div>
               <div>Fields revealed by another field, grouped under its label</div>
-              <div class="hint">`Field.Dependent` holds the fields another field reveals, indented behind a
-rule right after it. Named after that field&#39;s label through
+              <div class="hint">`Field.Dependent` holds the fields another field reveals, right after it,
+stacked with the gap of a nested `Field.Group`. Named after that field&#39;s label through
 `aria-labelledby` (set the label&#39;s id with `labelId` on its root), it is a
 group a screen reader announces with the question. The app decides when it
 shows: here, while the switch is on.</div>
@@ -9752,11 +9752,11 @@ cannot control. Nest a `Field.Group` to tighten a sub-set of fields.</div>
         </span>
       </div>
       <div class="hint">./src/field/index.ts</div>
-      <div>Indented block for the fields another field reveals</div>
+      <div>Block for the fields another field reveals, named after it</div>
       <div class="hint">Holds the fields another field reveals, such as the follow-up questions a
-&quot;Yes&quot; opens. It sits right after that field, indented behind a rule, and
-stacks its fields with the tighter gap of a nested `Field.Group`. Every
-native attribute is forwarded.
+&quot;Yes&quot; opens. It sits right after that field and stacks its fields with the
+tighter gap of a nested `Field.Group`, with no indent or rule: the forms
+have none today. Every native attribute is forwarded.
 
 Name it after the field that reveals it, with `aria-labelledby` pointing at
 that field&#39;s label: it then becomes a `role=&quot;group&quot;`, and a screen reader
@@ -9765,7 +9765,7 @@ an unnamed group only adds verbosity. In a react-hook-form form use
 `Form.Dependent`, which finds the label by the field&#39;s `name`.
 
 Showing and hiding it is the app&#39;s: render it only while the answer calls for it.</div>
-      <div class="kv"><span class="chip">summary: Indented block for the fields another field reveals</span><span class="chip">example: {hasClaims &amp;&amp; (
+      <div class="kv"><span class="chip">summary: Block for the fields another field reveals, named after it</span><span class="chip">example: {hasClaims &amp;&amp; (
   &lt;Field.Dependent aria-labelledby={claimsLabelId}&gt;
     &lt;FieldText&gt;…&lt;/FieldText&gt;
   &lt;/Field.Dependent&gt;
@@ -12306,7 +12306,7 @@ passed by hand. The app shows it while the answer calls for it, here with
         </span>
       </div>
       <div class="hint">./src/form/index.ts</div>
-      <div>Indented block for the form fields another field reveals</div>
+      <div>Block for the form fields another field reveals, named after it</div>
       <div class="hint">`Field.Dependent` for a react-hook-form form: the block of fields another
 field reveals, named after that field&#39;s label, found by the field&#39;s `name`.
 Render it inside a `Form.Root`, right after the field, and only while the
@@ -12315,7 +12315,7 @@ reader announces the revealed fields as a group named after the question.
 
 Fields inside keep their values while hidden, as every `Form&lt;X&gt;` does by
 default; pass `shouldUnregister` on them to drop the values instead.</div>
-      <div class="kv"><span class="chip">summary: Indented block for the form fields another field reveals</span><span class="chip">example: const hasClaims = useWatch({ control: methods.control, name: &#39;hasClaims&#39; });
+      <div class="kv"><span class="chip">summary: Block for the form fields another field reveals, named after it</span><span class="chip">example: const hasClaims = useWatch({ control: methods.control, name: &#39;hasClaims&#39; });
 
 &lt;FormRadioGroup name=&quot;hasClaims&quot; label=&quot;Any claims in the last 5 years?&quot;&gt;…&lt;/FormRadioGroup&gt;
 {hasClaims === &#39;yes&#39; &amp;&amp; (
