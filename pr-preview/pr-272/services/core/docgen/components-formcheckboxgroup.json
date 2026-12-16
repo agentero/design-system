@@ -1,0 +1,538 @@
+{
+  "components": {
+    "components-formcheckboxgroup": {
+      "id": "components-formcheckboxgroup",
+      "path": "./src/form-checkbox-group/form-checkbox-group.stories.tsx",
+      "name": "FormCheckboxGroup",
+      "description": "FormCheckboxGroup is a complete checkbox group field bound to one\nreact-hook-form value: a title, its helper text, the options and the\nvalidation error, wired through `useController`. It renders inside a\n`Form.Root`, needs only a `name`, and takes the options as children\n(`CheckboxGroup.Item`). The form stores the checked options' `value`s.",
+      "summary": "Title, CheckboxGroup, description and error bound to one react-hook-form field",
+      "jsDocTags": {
+        "summary": [
+          "Title, CheckboxGroup, description and error bound to one react-hook-form field"
+        ],
+        "example": [
+          "<FormCheckboxGroup\n  name=\"lines\"\n  label=\"Lines of business\"\n  required\n  rules={{ required: 'Choose at least one line.' }}>\n  <CheckboxGroup.Item value=\"home\">Home</CheckboxGroup.Item>\n  <CheckboxGroup.Item value=\"auto\">Auto</CheckboxGroup.Item>\n</FormCheckboxGroup>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "FormCheckboxGroup",
+        "exportName": "FormCheckboxGroup",
+        "filePath": "src/form-checkbox-group/index.ts",
+        "props": {
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "labelId": {
+            "name": "labelId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` for the label. Generated when omitted. A form adapter sets it so a\n`Form.Dependent` can point at the label by the field's `name`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldRootProps",
+              "fileName": "src/field/field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/field/field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"lines\""
+            },
+            "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": false,
+            "type": {
+              "name": "Control<FieldValues, any, unknown>"
+            },
+            "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "Omit<RegisterOptions<FieldValues, \"lines\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            },
+            "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "tooltipSide": {
+            "name": "tooltipSide",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"top\""
+                }
+              ]
+            },
+            "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/form/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form/form-field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options: one `CheckboxGroup.Item` each.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormCheckboxGroupProps",
+              "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+              }
+            ]
+          },
+          "checkboxGroupProps": {
+            "name": "checkboxGroupProps",
+            "required": false,
+            "type": {
+              "name": "FormCheckboxGroupRootProps"
+            },
+            "description": "Everything else the `CheckboxGroup.Root` should receive: `orientation`,\n`onValueChange`, `className`, `aria-*`… `onValueChange` runs after\nreact-hook-form's, with the checked list, and so does `onBlur`, on every\nblur (react-hook-form's only when the focus leaves the group).\n`aria-describedby` ids join the ones the field wires. The field owns\n`name`, `value`, `controlRef`, `aria-invalid` and the group's name, which\nis its `label`; `disabled` and `readOnly` are props of\n`FormCheckboxGroup`, so the title follows them too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormCheckboxGroupProps",
+              "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/form-checkbox-group/form-checkbox-group.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Makes the control read-only through its context (focusable and copyable,\nnot editable, still submitted) and sets `data-readonly` on the root.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "labelId": {
+          "name": "labelId",
+          "description": "`id` for the label. Generated when omitted. A form adapter sets it so a\n`Form.Dependent` can point at the label by the field's `name`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "\"lines\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"lines\""
+            }
+          }
+        },
+        "control": {
+          "name": "control",
+          "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Control<FieldValues, any, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "Control<FieldValues, any, unknown>"
+            }
+          }
+        },
+        "rules": {
+          "name": "rules",
+          "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Omit<RegisterOptions<FieldValues, \"lines\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<RegisterOptions<FieldValues, \"lines\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            }
+          }
+        },
+        "shouldUnregister": {
+          "name": "shouldUnregister",
+          "description": "Drops the value from the form when the field unmounts, react-hook-form's\n`shouldUnregister`. Defaults to `false`: a field revealed by another one\nkeeps its value while hidden.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The caption: the field's label, or the title a group field's options are\nnamed after. Text in almost every case.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Helper text announced through the control's `aria-describedby`: under the\ncontrol and above the error in most fields, under the title in a group\nfield. Use it for guidance the user needs before filling the field; put\ndetails worth a click in `tooltip` instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "description": "Content of an info tooltip rendered beside the label, for details that\nwould clutter the description. The trigger is a sibling of the label, so\nthe field's accessible name stays the label text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tooltipSide": {
+          "name": "tooltipSide",
+          "description": "Preferred side of the tooltip. Defaults to `'top'`.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "left",
+              "right",
+              "top"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"left\" | \"right\" | \"top\""
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "Appends a muted \" (optional)\" to the label. The forms mark optional fields\nrather than required ones; ignored when `required` is set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Marks the field required: an asterisk on the caption, and `required` on\nthe control where it has a required state (`aria-required` on a radio\ngroup; a checkbox group has none), which assistive technology announces.\nIt does not validate — pair it with `rules.required` or a\nresolver — and it never triggers the browser bubble, since `Form.Root`\nrenders `noValidate`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the control and marks the field. Unlike react-hook-form's own\n`disabled` option, the value stays in the submitted data: disabling a\nfield is a presentation decision, not a change to the form's values.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The options: one `CheckboxGroup.Item` each.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "checkboxGroupProps": {
+          "name": "checkboxGroupProps",
+          "description": "Everything else the `CheckboxGroup.Root` should receive: `orientation`,\n`onValueChange`, `className`, `aria-*`… `onValueChange` runs after\nreact-hook-form's, with the checked list, and so does `onBlur`, on every\nblur (react-hook-form's only when the focus leaves the group).\n`aria-describedby` ids join the ones the field wires. The field owns\n`name`, `value`, `controlRef`, `aria-invalid` and the group's name, which\nis its `label`; `disabled` and `readOnly` are props of\n`FormCheckboxGroup`, so the title follows them too.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormCheckboxGroupRootProps"
+          },
+          "table": {
+            "type": {
+              "summary": "FormCheckboxGroupRootProps"
+            }
+          }
+        }
+      }
+    }
+  }
+}
