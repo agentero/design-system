@@ -41,12 +41,16 @@ export type PathsByValueStep<K extends string, TValue, V, D extends number> =
 	IsAny<TValue> extends true
 		? `${K}` | `${K}.${string}`
 		: [TValue] extends [V]
-			? string extends keyof NonNullable<TValue>
-				? // A record with string keys is walked, never taken as the value: it
-					// passes for any `V` whose keys are all optional (`FileDropValue`),
-					// and its `${K}.${string}` would absorb the paths under it.
-					PathsUnder<K, TValue, V, D>
-				: `${K}` | PathsUnder<K, TValue, V, D>
+			? // A key holding only `null` or `undefined` has no keys to check: `keyof
+				// never` is every key, so the next line would take it for a record.
+				[NonNullable<TValue>] extends [never]
+				? `${K}`
+				: string extends keyof NonNullable<TValue>
+					? // A record with string keys is walked, never taken as the value: it
+						// passes for any `V` whose keys are all optional (`FileDropValue`),
+						// and its `${K}.${string}` would absorb the paths under it.
+						PathsUnder<K, TValue, V, D>
+					: `${K}` | PathsUnder<K, TValue, V, D>
 			: PathsUnder<K, TValue, V, D>;
 
 // The paths under key `K`, as react-hook-form also walks into an object that

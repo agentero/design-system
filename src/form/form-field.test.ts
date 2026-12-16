@@ -30,6 +30,8 @@ type AgencyValues = {
 	phones: string[];
 	owners: { name: string; share: number }[];
 	location: [string, number];
+	notes: null;
+	archived?: undefined;
 };
 
 // One state's credentials per key, one value per credential field.
@@ -77,6 +79,8 @@ describe('FormStringPath', () => {
 			| `phones.${number}`
 			| `owners.${number}.name`
 			| 'location.0'
+			| 'notes'
+			| 'archived'
 		>();
 	});
 
