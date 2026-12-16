@@ -10,9 +10,3 @@ autoInstallPeers: false
 # Dependencies allowed to run install scripts. pnpm fails the install on any other.
 allowBuilds:
   esbuild: true
-
-overrides:
-  # Security floors, for advisories with no patched release in the major a dependent asks for.
-  # Nothing below glob 14.0.2 fixes GHSA-3g3m-2fjr-6pw4. Storybook's docgen plugin asks for ^13 and
-  # only calls globSync, which glob 14 keeps. glob 14 also takes minimatch 11, past GHSA-g3hv-75wg-m249.
-  'glob@>=9 <14.0.2': ^14.0.2
