@@ -30,8 +30,7 @@ const config: StorybookConfig = {
 		'@storybook/addon-docs',
 		'@storybook/addon-a11y',
 		'@storybook/addon-vitest',
-		'@storybook/addon-mcp',
-		'@chromatic-com/storybook'
+		'@storybook/addon-mcp'
 	],
 	framework: '@storybook/react-vite',
 	features: { experimentalReactComponentMeta: true },
