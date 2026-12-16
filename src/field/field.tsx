@@ -37,7 +37,7 @@ import {
 export const fieldRecipe = tv({
 	slots: {
 		group: 'flex w-full flex-col gap-7 [&>[data-slot=field-group]]:gap-4',
-		dependent: 'flex w-full flex-col gap-4 border-l-2 border-border-default-base-primary pl-4',
+		dependent: 'flex w-full flex-col gap-4',
 		root: 'group/field flex w-full gap-2',
 		content: [
 			'flex flex-col gap-2 leading-snug',
@@ -127,9 +127,9 @@ export type FieldDependentProps = ComponentPropsWithRef<'div'>;
 
 /**
  * Holds the fields another field reveals, such as the follow-up questions a
- * "Yes" opens. It sits right after that field, indented behind a rule, and
- * stacks its fields with the tighter gap of a nested `Field.Group`. Every
- * native attribute is forwarded.
+ * "Yes" opens. It sits right after that field and stacks its fields with the
+ * tighter gap of a nested `Field.Group`, with no indent or rule: the forms
+ * have none today. Every native attribute is forwarded.
  *
  * Name it after the field that reveals it, with `aria-labelledby` pointing at
  * that field's label: it then becomes a `role="group"`, and a screen reader
@@ -139,7 +139,7 @@ export type FieldDependentProps = ComponentPropsWithRef<'div'>;
  *
  * Showing and hiding it is the app's: render it only while the answer calls for it.
  *
- * @summary Indented block for the fields another field reveals
+ * @summary Block for the fields another field reveals, named after it
  *
  * @example
  * {hasClaims && (
