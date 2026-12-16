@@ -12,6 +12,9 @@ import { Field } from '../field';
 const meta = {
 	title: 'Components/CheckboxGroup',
 	component: CheckboxGroup.Root,
+	subcomponents: {
+		'CheckboxGroup.Item': CheckboxGroup.Item
+	},
 	tags: ['autodocs'],
 	argTypes: {
 		disabled: { control: 'boolean' },

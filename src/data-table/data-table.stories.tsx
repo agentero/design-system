@@ -200,6 +200,12 @@ const columns = columnHelper.columns([
 const meta = {
 	title: 'Components/DataTable',
 	component: DataTable.Root,
+	subcomponents: {
+		'DataTable.ToolBar': DataTable.ToolBar,
+		'DataTable.Table': DataTable.Table,
+		'DataTable.Footer': DataTable.Footer,
+		'DataTable.Pagination': DataTable.Pagination
+	},
 	tags: ['autodocs'],
 	parameters: { layout: 'fullscreen' },
 	decorators: [

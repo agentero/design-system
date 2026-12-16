@@ -50,6 +50,14 @@ type StoryArgs = SelectRootProps & {
 const meta = {
 	title: 'Components/Select',
 	component: Select.Root,
+	subcomponents: {
+		'Select.Trigger': Select.Trigger,
+		'Select.Content': Select.Content,
+		'Select.Item': Select.Item,
+		'Select.Group': Select.Group,
+		'Select.GroupLabel': Select.GroupLabel,
+		'Select.Separator': Select.Separator
+	},
 	tags: ['autodocs'],
 	parameters: {
 		docs: { story: { height: '320px' } }

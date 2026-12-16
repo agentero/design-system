@@ -25,6 +25,10 @@ import { Tag } from '../tag';
 const meta = {
 	title: 'Components/InputGroup',
 	component: InputGroup.Root,
+	subcomponents: {
+		'InputGroup.Addon': InputGroup.Addon,
+		'InputGroup.Text': InputGroup.Text
+	},
 	tags: ['autodocs'],
 	decorators: [
 		Story => (
