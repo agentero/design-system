@@ -65,12 +65,18 @@ named after the question, so a screen reader announces it.
 ```tsx
 const hasClaims = useWatch({ control: methods.control, name: 'hasClaims' });
 
-<FormRadioGroup name="hasClaims" label="Any claims in the last five years?">…</FormRadioGroup>
-{hasClaims === 'yes' && (
-  <Form.Dependent name="hasClaims">
-    <FormInteger name="claimCount" label="How many?" />
-  </Form.Dependent>
-)}
+return (
+	<>
+		<FormRadioGroup name="hasClaims" label="Any claims in the last five years?">
+			…
+		</FormRadioGroup>
+		{hasClaims === 'yes' && (
+			<Form.Dependent name="hasClaims">
+				<FormInteger name="claimCount" label="How many?" />
+			</Form.Dependent>
+		)}
+	</>
+);
 ```
 
 Outside a form, `Field.Dependent` does the same with `aria-labelledby` set to
