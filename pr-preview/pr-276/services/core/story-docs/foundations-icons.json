@@ -1,0 +1,65 @@
+{
+  "components": {
+    "foundations-icons": {
+      "id": "foundations-icons",
+      "name": "Icons",
+      "path": "./src/icons/icons.stories.tsx",
+      "import": "import { Button } from '@agentero/design-system';\nimport { ChevronRightIcon, DownloadIcon, PlusIcon, Trash2Icon } from 'lucide-react';",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "foundations-icons": {
+      "foundations-icons--sizes": {
+        "id": "foundations-icons--sizes",
+        "name": "Sizes",
+        "snippet": "const Sizes = () => (\n\t<div className=\"flex items-end gap-8 text-icon-default-base-primary\">\n\t\t{['size-3.5', 'size-4', 'size-5', 'size-6'].map(size => (\n\t\t\t<div key={size} className=\"flex flex-col items-center gap-2\">\n\t\t\t\t<ChevronRightIcon className={size} />\n\t\t\t\t<span className=\"text-xs text-text-default-base-tertiary\">{size}</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+        "template": [
+          "const Sizes = () => (\n\t<div className=\"flex items-end gap-8 text-icon-default-base-primary\">\n\t\t{['size-3.5', 'size-4', 'size-5', 'size-6'].map(size => (\n\t\t\t<div key={size} className=\"flex flex-col items-center gap-2\">\n\t\t\t\t<ChevronRightIcon className={size} />\n\t\t\t\t<span className=\"text-xs text-text-default-base-tertiary\">{size}</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+        ],
+        "description": "Size comes from a `size-*` class on the icon. The design system imposes no\nscale — components pick the size that fits their own density.",
+        "summary": "Sizing icons with Tailwind classes"
+      },
+      "foundations-icons--colors": {
+        "id": "foundations-icons--colors",
+        "name": "Colors",
+        "snippet": "const Colors = () => (\n\t<div className=\"flex gap-8\">\n\t\t{[\n\t\t\t{ token: 'text-icon-default-base-primary', Icon: BellIcon, label: 'primary' },\n\t\t\t{ token: 'text-icon-default-base-secondary', Icon: BellIcon, label: 'secondary' },\n\t\t\t{ token: 'text-icon-default-base-tertiary', Icon: BellIcon, label: 'tertiary' },\n\t\t\t{ token: 'text-icon-default-danger-primary', Icon: TriangleAlertIcon, label: 'danger' },\n\t\t\t{ token: 'text-icon-default-positive-primary', Icon: CircleCheckIcon, label: 'positive' }\n\t\t].map(({ token, Icon, label }) => (\n\t\t\t<div key={label} className={`flex flex-col items-center gap-2 ${token}`}>\n\t\t\t\t<Icon className=\"size-5\" />\n\t\t\t\t<span className=\"text-xs text-text-default-base-tertiary\">{label}</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+        "template": [
+          "const Colors = () => (\n\t<div className=\"flex gap-8\">\n\t\t{[\n\t\t\t{ token: 'text-icon-default-base-primary', Icon: BellIcon, label: 'primary' },\n\t\t\t{ token: 'text-icon-default-base-secondary', Icon: BellIcon, label: 'secondary' },\n\t\t\t{ token: 'text-icon-default-base-tertiary', Icon: BellIcon, label: 'tertiary' },\n\t\t\t{ token: 'text-icon-default-danger-primary', Icon: TriangleAlertIcon, label: 'danger' },\n\t\t\t{ token: 'text-icon-default-positive-primary', Icon: CircleCheckIcon, label: 'positive' }\n\t\t].map(({ token, Icon, label }) => (\n\t\t\t<div key={label} className={`flex flex-col items-center gap-2 ${token}`}>\n\t\t\t\t<Icon className=\"size-5\" />\n\t\t\t\t<span className=\"text-xs text-text-default-base-tertiary\">{label}</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+        ],
+        "description": "Lucide paints with `stroke=\"currentColor\"` and leaves `fill` empty, so color\ncomes from a `text-*` token — **not** from `fill-*`, which is what the old\ninlined Material glyphs used and which does nothing here.",
+        "summary": "Color through text tokens, not fill"
+      },
+      "foundations-icons--in-components": {
+        "id": "foundations-icons--in-components",
+        "name": "In Components",
+        "snippet": "const InComponents = () => (\n\t<div className=\"grid grid-cols-2 gap-4 text-icon-default-base-primary sm:grid-cols-4\">\n\t\t{[\n\t\t\t{ Icon: ChevronRightIcon, name: 'ChevronRightIcon', where: 'Pagination, DropdownMenu' },\n\t\t\t{ Icon: ChevronLeftIcon, name: 'ChevronLeftIcon', where: 'Pagination' },\n\t\t\t{ Icon: ChevronDownIcon, name: 'ChevronDownIcon', where: 'Accordion, Combobox, Table' },\n\t\t\t{ Icon: CheckIcon, name: 'CheckIcon', where: 'CheckList' },\n\t\t\t{ Icon: XIcon, name: 'XIcon', where: 'Alert, Modal, Toast' },\n\t\t\t{ Icon: SearchIcon, name: 'SearchIcon', where: 'Command, Combobox, InputSearch' },\n\t\t\t{\n\t\t\t\tIcon: custom.CircleXFilledIcon,\n\t\t\t\tname: 'CircleXFilledIcon',\n\t\t\t\twhere: 'Combobox, InputSearch clear'\n\t\t\t},\n\t\t\t{ Icon: EyeIcon, name: 'EyeIcon', where: 'InputPassword' },\n\t\t\t{ Icon: EyeClosedIcon, name: 'EyeClosedIcon', where: 'InputPassword' },\n\t\t\t{ Icon: ArrowUpIcon, name: 'ArrowUpIcon', where: 'DataTable sorted' },\n\t\t\t{ Icon: ArrowUpDownIcon, name: 'ArrowUpDownIcon', where: 'DataTable sortable' },\n\t\t\t{ Icon: EllipsisIcon, name: 'EllipsisIcon', where: 'Pagination ellipsis' },\n\t\t\t{ Icon: CircleCheckIcon, name: 'CircleCheckIcon', where: 'Alert' },\n\t\t\t{ Icon: CircleAlertIcon, name: 'CircleAlertIcon', where: 'Alert' },\n\t\t\t{ Icon: TriangleAlertIcon, name: 'TriangleAlertIcon', where: 'Alert' },\n\t\t\t{ Icon: InfoIcon, name: 'InfoIcon', where: 'Alert, Field' },\n\t\t\t{ Icon: custom.CircleCheckFilledIcon, name: 'CircleCheckFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: custom.CircleAlertFilledIcon, name: 'CircleAlertFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: custom.TriangleAlertFilledIcon, name: 'TriangleAlertFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: custom.InfoFilledIcon, name: 'InfoFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: StarIcon, name: 'StarIcon', where: 'Alert creative' }\n\t\t].map(({ Icon, name, where }) => (\n\t\t\t<div key={name} className=\"flex items-start gap-2\">\n\t\t\t\t<Icon className=\"size-5 shrink-0\" />\n\t\t\t\t<span className=\"flex flex-col text-xs\">\n\t\t\t\t\t<span className=\"text-text-default-base-primary\">{name}</span>\n\t\t\t\t\t<span className=\"text-text-default-base-tertiary\">{where}</span>\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+        "template": [
+          "const InComponents = () => (\n\t<div className=\"grid grid-cols-2 gap-4 text-icon-default-base-primary sm:grid-cols-4\">\n\t\t{[\n\t\t\t{ Icon: ChevronRightIcon, name: 'ChevronRightIcon', where: 'Pagination, DropdownMenu' },\n\t\t\t{ Icon: ChevronLeftIcon, name: 'ChevronLeftIcon', where: 'Pagination' },\n\t\t\t{ Icon: ChevronDownIcon, name: 'ChevronDownIcon', where: 'Accordion, Combobox, Table' },\n\t\t\t{ Icon: CheckIcon, name: 'CheckIcon', where: 'CheckList' },\n\t\t\t{ Icon: XIcon, name: 'XIcon', where: 'Alert, Modal, Toast' },\n\t\t\t{ Icon: SearchIcon, name: 'SearchIcon', where: 'Command, Combobox, InputSearch' },\n\t\t\t{\n\t\t\t\tIcon: custom.CircleXFilledIcon,\n\t\t\t\tname: 'CircleXFilledIcon',\n\t\t\t\twhere: 'Combobox, InputSearch clear'\n\t\t\t},\n\t\t\t{ Icon: EyeIcon, name: 'EyeIcon', where: 'InputPassword' },\n\t\t\t{ Icon: EyeClosedIcon, name: 'EyeClosedIcon', where: 'InputPassword' },\n\t\t\t{ Icon: ArrowUpIcon, name: 'ArrowUpIcon', where: 'DataTable sorted' },\n\t\t\t{ Icon: ArrowUpDownIcon, name: 'ArrowUpDownIcon', where: 'DataTable sortable' },\n\t\t\t{ Icon: EllipsisIcon, name: 'EllipsisIcon', where: 'Pagination ellipsis' },\n\t\t\t{ Icon: CircleCheckIcon, name: 'CircleCheckIcon', where: 'Alert' },\n\t\t\t{ Icon: CircleAlertIcon, name: 'CircleAlertIcon', where: 'Alert' },\n\t\t\t{ Icon: TriangleAlertIcon, name: 'TriangleAlertIcon', where: 'Alert' },\n\t\t\t{ Icon: InfoIcon, name: 'InfoIcon', where: 'Alert, Field' },\n\t\t\t{ Icon: custom.CircleCheckFilledIcon, name: 'CircleCheckFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: custom.CircleAlertFilledIcon, name: 'CircleAlertFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: custom.TriangleAlertFilledIcon, name: 'TriangleAlertFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: custom.InfoFilledIcon, name: 'InfoFilledIcon', where: 'Toast' },\n\t\t\t{ Icon: StarIcon, name: 'StarIcon', where: 'Alert creative' }\n\t\t].map(({ Icon, name, where }) => (\n\t\t\t<div key={name} className=\"flex items-start gap-2\">\n\t\t\t\t<Icon className=\"size-5 shrink-0\" />\n\t\t\t\t<span className=\"flex flex-col text-xs\">\n\t\t\t\t\t<span className=\"text-text-default-base-primary\">{name}</span>\n\t\t\t\t\t<span className=\"text-text-default-base-tertiary\">{where}</span>\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+        ],
+        "description": "The icons the components themselves render, with the name each one replaced.\nThe Checkbox check and minus, and the Combobox row check that mirrors them,\nare not here: they are the Figma Base Checkbox glyphs, kept as local SVGs.\nUse this page to check a swap before reaching for a different lucide glyph.",
+        "summary": "The set the design system renders internally"
+      },
+      "foundations-icons--custom": {
+        "id": "foundations-icons--custom",
+        "name": "Custom",
+        "snippet": "const Custom = () => (\n\t<div className=\"grid grid-cols-2 gap-4 text-icon-default-base-primary sm:grid-cols-4\">\n\t\t{Object.entries(custom).map(([name, Icon]) => (\n\t\t\t<div key={name} className=\"flex items-center gap-2\">\n\t\t\t\t<Icon className=\"size-5 shrink-0\" />\n\t\t\t\t<span className=\"text-xs text-text-default-base-primary\">{name}</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+        "template": [
+          "const Custom = () => (\n\t<div className=\"grid grid-cols-2 gap-4 text-icon-default-base-primary sm:grid-cols-4\">\n\t\t{Object.entries(custom).map(([name, Icon]) => (\n\t\t\t<div key={name} className=\"flex items-center gap-2\">\n\t\t\t\t<Icon className=\"size-5 shrink-0\" />\n\t\t\t\t<span className=\"text-xs text-text-default-base-primary\">{name}</span>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+        ],
+        "description": "Glyphs the Figma library draws and lucide doesn't ship. They come from the same\nsubpath and behave like any lucide icon: `size-*`, a `text-*` token, and the\nfilled ones paint with `currentColor` too.",
+        "summary": "Icons the design system adds to lucide"
+      },
+      "foundations-icons--in-composition": {
+        "id": "foundations-icons--in-composition",
+        "name": "In Composition",
+        "snippet": "const InComposition = () => (\n\t<div className=\"flex items-center gap-4\">\n\t\t<Button>\n\t\t\t<PlusIcon />\n\t\t\tCreate agent\n\t\t</Button>\n\t\t<span className=\"flex items-center gap-2 text-sm text-text-default-base-secondary\">\n\t\t\t<DownloadIcon className=\"size-4 shrink-0\" />\n\t\t\tDownload report\n\t\t</span>\n\t\t<span className=\"flex items-center gap-2 text-sm text-text-default-danger-primary\">\n\t\t\t<Trash2Icon className=\"size-4 shrink-0\" />\n\t\t\tDelete\n\t\t</span>\n\t</div>\n);",
+        "template": [
+          "const InComposition = () => (\n\t<div className=\"flex items-center gap-4\">\n\t\t<Button>\n\t\t\t<PlusIcon />\n\t\t\tCreate agent\n\t\t</Button>\n\t\t<span className=\"flex items-center gap-2 text-sm text-text-default-base-secondary\">\n\t\t\t<DownloadIcon className=\"size-4 shrink-0\" />\n\t\t\tDownload report\n\t\t</span>\n\t\t<span className=\"flex items-center gap-2 text-sm text-text-default-danger-primary\">\n\t\t\t<Trash2Icon className=\"size-4 shrink-0\" />\n\t\t\tDelete\n\t\t</span>\n\t</div>\n);"
+        ],
+        "description": "Next to text: `size-*` to match the line, `shrink-0` so the flex row can't\nsquash it, and no color of its own so it follows the parent's token. Inside a\nButton none of that is needed: the recipe sizes the icon and colors it.",
+        "summary": "Icon composed with text"
+      }
+    }
+  }
+}
