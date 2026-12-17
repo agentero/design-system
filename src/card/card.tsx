@@ -17,20 +17,21 @@ import { cn } from '../../lib';
 export const cardRecipe = tv({
 	slots: {
 		root: [
-			'relative flex flex-col gap-(--card-gap) overflow-clip p-(--card-padding)',
+			'relative flex flex-col gap-(--card-gap) p-(--card-padding)',
 			'rounded-md border border-border-default-base-primary bg-bg-default-base-primary shadow-xs'
 		],
 		actionArea: [
 			'-m-(--card-padding) flex h-[calc(100%+var(--card-padding)*2)] flex-col gap-(--card-gap) p-(--card-padding)',
 			'cursor-pointer rounded-[inherit] text-start text-inherit no-underline',
 			'transition-colors duration-150 hover:bg-bg-button-ghost-hover',
-			// Inset, so the ring is not clipped by the root's overflow-clip.
+			// Inset, so the ring stays inside the card's border.
 			'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring-button-primary focus-visible:outline-solid'
 		]
 	},
 	variants: {
 		spacing: {
-			none: { root: '[--card-gap:0] [--card-padding:0]' },
+			// With a unit: a bare 0 would make the action area's calc() invalid.
+			none: { root: '[--card-gap:0px] [--card-padding:0px]' },
 			sm: { root: '[--card-gap:--spacing(3)] [--card-padding:--spacing(4)]' },
 			md: { root: '[--card-gap:--spacing(4)] [--card-padding:--spacing(6)]' },
 			lg: { root: '[--card-gap:--spacing(6)] [--card-padding:--spacing(10)]' }
@@ -73,6 +74,10 @@ export type CardProps = ComponentPropsWithRef<'div'> & {
  * as an `<article>` for a self-contained item or an `<li>` in a list of cards.
  * To make the whole card clickable, wrap its content in
  * [`Card.ActionArea`](?path=/docs/components-card--docs).
+ *
+ * The card does not clip its content, so focus rings near its edge stay
+ * visible. When content must follow the rounded corners, such as an image at
+ * the edge of a `spacing="none"` card, add `overflow-clip` through `className`.
  *
  * Do not use it for a floating surface anchored to a trigger; that is
  * [Popover](?path=/docs/components-popover--docs) or
@@ -118,6 +123,11 @@ export type CardActionAreaProps = ComponentPropsWithRef<'button'> & {
  * Its accessible name is the text inside it, so keep that text short and
  * lead with what the card is. Keep other interactive elements out of it,
  * since a button or a link cannot contain another one.
+ *
+ * A `<button>` only takes phrasing content: text, `<span>`, icons. A heading,
+ * a `<p>` or a `<div>` inside it is invalid HTML, and the heading is not
+ * exposed as one. When the card holds a heading or blocks of text, pass
+ * `asChild` with a link, which can contain them.
  *
  * @summary Clickable layer that turns the whole card into a button or link
  *

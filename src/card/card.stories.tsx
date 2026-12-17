@@ -167,7 +167,9 @@ export const AsChild: Story = {
 
 /**
  * `Card.ActionArea` makes the whole card a button: it covers the card up to
- * its border and shows the hover and focus states.
+ * its border and shows the hover and focus states. A button only takes
+ * phrasing content, so its text goes in `<span>` elements; for a heading or
+ * blocks of text, use the link below.
  *
  * @summary Whole card as a button through Card.ActionArea
  */
@@ -175,7 +177,10 @@ export const ActionArea: Story = {
 	args: {
 		children: (
 			<Card.ActionArea onClick={fn()}>
-				<CarrierSummary />
+				<span className="text-base font-semibold text-text-default-base-primary">Branch</span>
+				<span className="text-sm text-text-default-base-secondary">
+					Homeowners and Personal Auto in 24 states.
+				</span>
 			</Card.ActionArea>
 		)
 	},
@@ -185,6 +190,8 @@ export const ActionArea: Story = {
 		const button = canvas.getByRole('button', { name: /^Branch/ });
 
 		await expect(button).toHaveAttribute('type', 'button');
+		await expect(getComputedStyle(button).padding).toBe('24px');
+		await expect(getComputedStyle(button).rowGap).toBe('16px');
 		await expect(button.getBoundingClientRect().width).toBe(card.clientWidth);
 		await expect(button.getBoundingClientRect().height).toBe(card.clientHeight);
 
@@ -215,6 +222,63 @@ export const ActionAreaAsLink: Story = {
 		await expect(link).toHaveAttribute('href', '#branch');
 		await expect(link).not.toHaveAttribute('type');
 		await expect(link).toHaveAttribute('data-slot', 'card-action-area');
+	}
+};
+
+/**
+ * In a grid, the cards of a row stretch to the tallest one, and each action
+ * area stretches with its card, so the whole card stays the hit area. The
+ * last card uses `spacing="none"` and pads its own content.
+ *
+ * @summary Action areas filling cards stretched by a grid
+ */
+export const ActionAreaInGrid: Story = {
+	render: args => (
+		<ul aria-label="Carriers" className="grid w-180 grid-cols-3 gap-4">
+			{[
+				{
+					name: 'Branch',
+					text: 'Homeowners and Personal Auto in 24 states, quoted through the rater.'
+				},
+				{ name: 'Openly', text: 'Homeowners in 19 states.' }
+			].map(({ name, text }) => (
+				<Card key={name} {...args} asChild className="w-auto">
+					<li>
+						<Card.ActionArea asChild>
+							<a href={`#${name.toLowerCase()}`}>
+								<h3 className="text-base font-semibold text-text-default-base-primary">{name}</h3>
+								<p className="text-sm text-text-default-base-secondary">{text}</p>
+							</a>
+						</Card.ActionArea>
+					</li>
+				</Card>
+			))}
+			<Card {...args} spacing="none" asChild className="w-auto">
+				<li>
+					<Card.ActionArea asChild>
+						<a href="#lemonade" className="p-4">
+							<h3 className="text-base font-semibold text-text-default-base-primary">Lemonade</h3>
+						</a>
+					</Card.ActionArea>
+				</li>
+			</Card>
+		</ul>
+	),
+	play: async ({ canvasElement }) => {
+		const cards = canvasElement.querySelectorAll<HTMLElement>('[data-slot="card"]');
+		const tallest = Math.max(...[...cards].map(card => card.clientHeight));
+
+		await expect(cards).toHaveLength(3);
+		for (const card of cards) {
+			const area = card.querySelector<HTMLElement>('[data-slot="card-action-area"]')!;
+
+			// The card's rect minus its 1px border on each side, unrounded like the area's.
+			const inner = card.getBoundingClientRect();
+
+			await expect(card.clientHeight).toBe(tallest);
+			await expect(area.getBoundingClientRect().height).toBeCloseTo(inner.height - 2, 1);
+			await expect(area.getBoundingClientRect().width).toBeCloseTo(inner.width - 2, 1);
+		}
 	}
 };
 
