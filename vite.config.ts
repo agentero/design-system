@@ -95,7 +95,7 @@ function bundleMcpServer(): Plugin {
 				bundle: true,
 				platform: 'node',
 				format: 'esm',
-				target: 'node20',
+				target: 'node22',
 				outfile: path.join(distMcp, 'server.mjs'),
 				banner: { js: '#!/usr/bin/env node' }
 			});
