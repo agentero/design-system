@@ -11,6 +11,9 @@ import type { FileDropProps } from './file-drop';
  * `readOnly`) and, from a form adapter, `name`, `value`, `onFileChange`,
  * `onFileReject`, `onFileRemove`, `onBlur` and `ref`. A `FileDrop` with no
  * provider above it reads `null` and uses only its own props.
+ *
+ * `labelId`, the id of the field's label, is not a prop: "Replace file" and
+ * "Remove" add it to their names, so two uploads on one form stay apart.
  */
 export type FileDropContextValue = Pick<
 	FileDropProps,
@@ -27,7 +30,7 @@ export type FileDropContextValue = Pick<
 	| 'onFileRemove'
 	| 'onBlur'
 	| 'ref'
->;
+> & { labelId?: string };
 
 export const FileDropContext = createContext<FileDropContextValue | null>(null);
 
@@ -47,5 +50,8 @@ export const useFileDropContext = (props: FileDropProps): FileDropProps => {
 		);
 	}
 
-	return useMergeProps(context, props);
+	// `labelId` names the buttons, not the input, so it stays out of the props.
+	const { labelId: _labelId, ...wiring } = context ?? {};
+
+	return useMergeProps<FileDropProps>(context && wiring, props);
 };

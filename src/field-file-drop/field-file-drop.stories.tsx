@@ -8,7 +8,9 @@ import { FieldFileDrop } from '.';
 import { Button } from '../button';
 import { DropdownMenu } from '../dropdown-menu';
 import { Field, type FieldErrorLike } from '../field';
+import { FieldText } from '../field-text';
 import { FileDrop, type FileDropValue } from '../file-drop';
+import { Input } from '../input';
 import { Label } from '../label';
 
 /**
@@ -379,5 +381,28 @@ export const NamesButtonsAfterTheField: Story = {
 		).toBeVisible();
 		await expect(canvas.getByRole('button', { name: 'Replace file W-9' })).toBeVisible();
 		await expect(canvas.getByRole('button', { name: 'Remove W-9' })).toBeVisible();
+	}
+};
+
+/**
+ * Another field (here a `FieldText`) labels its own control, so a `FileDrop`
+ * placed inside it keeps the plain "Replace file" and "Remove": only a
+ * `FieldFileDrop` lends its label to the buttons.
+ */
+export const KeepsButtonNamesInAnotherField: Story = {
+	tags: testOnly,
+	render: () => (
+		<FieldText>
+			<Label>Agency name</Label>
+			<Input />
+			<FileDrop aria-label="W-9" value={{ url: storedW9Url }} onFileRemove={() => {}} />
+		</FieldText>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await expect(canvas.getByRole('textbox', { name: 'Agency name' })).toBeVisible();
+		await expect(canvas.getByRole('button', { name: 'Replace file' })).toBeVisible();
+		await expect(canvas.getByRole('button', { name: 'Remove' })).toBeVisible();
 	}
 };
