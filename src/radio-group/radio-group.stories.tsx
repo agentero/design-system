@@ -146,6 +146,25 @@ export const ChipInvalid: Story = {
 			.closest('[data-slot=radio-group-item-label]')!;
 
 		await expect(quarterly).toHaveStyle({ borderColor: 'rgb(217, 38, 38)' });
+
+		const monthly = canvas
+			.getByRole('radio', { name: 'Monthly' })
+			.closest('[data-slot=radio-group-item-label]')!;
+		await expect(canvas.getByRole('radio', { name: 'Monthly' })).toBeChecked();
+		await expect(monthly).toHaveStyle({ borderColor: 'rgb(217, 38, 38)' });
+	}
+};
+
+/** @summary Chip variant, disabled */
+export const ChipDisabled: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', disabled: true },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const chip = (name: string) =>
+			canvas.getByRole('radio', { name }).closest('[data-slot=radio-group-item-label]')!;
+
+		await expect(chip('Quarterly')).toHaveStyle({ backgroundColor: 'rgb(247, 248, 250)' });
+		await expect(chip('Monthly')).toHaveStyle({ backgroundColor: 'rgb(227, 227, 227)' });
 	}
 };
 

@@ -59,12 +59,17 @@ export const checkboxGroupRecipe = tv({
 					'group-data-[state=checked]/checkbox-group-item:border-icon-default-brand-tertiary group-data-[state=checked]/checkbox-group-item:bg-bg-default-brand-tertiary group-data-[state=checked]/checkbox-group-item:text-text-default-brand-tertiary',
 					'group-data-[state=checked]/checkbox-group-item:not-in-data-readonly:group-not-data-disabled/checkbox-group-item:hover:bg-bg-default-brand-tertiary-hover',
 					'outline-solid outline-2 outline-offset-2 outline-transparent has-focus-visible:outline-focus-ring-button-primary',
-					'has-aria-invalid:border-border-input-destructive has-aria-invalid:has-focus-visible:outline-focus-ring-button-destructive'
+					'has-aria-invalid:border-border-input-destructive has-aria-invalid:has-focus-visible:outline-focus-ring-button-destructive',
+					// A disabled chip takes the disabled input fill; a checked one keeps its checked fill.
+					'group-data-[state=unchecked]/checkbox-group-item:group-data-disabled/checkbox-group-item:border-border-checkbox-disabled group-data-[state=unchecked]/checkbox-group-item:group-data-disabled/checkbox-group-item:bg-bg-input-disable',
+					// The chip carries the focus ring and the invalid border, so the check inside keeps neither.
+					// Scoped from the label so it outranks the Checkbox's own aria-invalid and focus classes.
+					'[&_[data-slot=checkbox]]:outline-0 [&_[data-slot=checkbox]]:aria-invalid:border-border-default-neutral-secondary'
 				],
 				control: 'size-3',
 				// The chip carries the focus ring, so the box drops its own.
 				checkbox: [
-					'size-3 rounded-full border border-border-default-neutral-secondary focus-visible:outline-transparent',
+					'size-3 rounded-full border border-border-default-neutral-secondary',
 					'enabled:data-[state=unchecked]:shadow-none',
 					'data-[state=checked]:border-icon-default-brand-tertiary data-[state=checked]:bg-icon-default-brand-tertiary',
 					'*:-inset-px [&_svg]:size-2.5'

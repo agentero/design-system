@@ -396,6 +396,19 @@ export const Chip: Story = {
 };
 
 /** @summary Chips in an invalid group */
+/** @summary Chip variant, disabled */
+export const ChipDisabled: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', disabled: true },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const chip = (name: string) =>
+			canvas.getByRole('checkbox', { name }).closest('[data-slot=checkbox-group-item-label]')!;
+
+		await expect(chip('Renters')).toHaveStyle({ backgroundColor: 'rgb(247, 248, 250)' });
+		await expect(chip('Home')).toHaveStyle({ backgroundColor: 'rgb(234, 250, 245)' });
+	}
+};
+
 export const ChipInvalid: Story = {
 	args: { variant: 'chip', orientation: 'horizontal', 'aria-invalid': true },
 	play: async ({ canvasElement }) => {
@@ -405,6 +418,13 @@ export const ChipInvalid: Story = {
 			.closest('[data-slot=checkbox-group-item-label]')!;
 
 		await expect(auto).toHaveStyle({ borderColor: 'rgb(217, 38, 38)' });
+
+		const check = canvas.getByRole('checkbox', { name: 'Auto' });
+		await expect(check).toHaveStyle({ borderColor: 'rgb(205, 205, 205)' });
+		const [first] = canvas.getAllByRole('checkbox');
+		await userEvent.tab();
+		await expect(first).toHaveFocus();
+		await expect(first).toHaveStyle({ outlineWidth: '0px' });
 	}
 };
 

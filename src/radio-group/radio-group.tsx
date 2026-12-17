@@ -86,7 +86,9 @@ export const radioGroupRecipe = tv({
 					// The selected fill is neutrals-100, which only the hover token carries.
 					'has-data-checked:border-border-default-neutral-tertiary has-data-checked:bg-bg-default-neutral-secondary-hover has-data-checked:text-text-default-neutral-on-neutral-tertiary',
 					'outline-solid outline-2 outline-offset-2 outline-transparent has-focus-visible:outline-focus-ring-button-primary',
-					'in-aria-invalid:border-border-input-destructive in-aria-invalid:has-focus-visible:outline-focus-ring-button-destructive'
+					'in-aria-invalid:border-border-input-destructive in-aria-invalid:has-data-checked:border-border-input-destructive in-aria-invalid:has-focus-visible:outline-focus-ring-button-destructive',
+					// A disabled chip takes the disabled input fill; a selected one keeps its selected fill.
+					'not-has-data-checked:group-data-disabled/radio-group-item:border-border-checkbox-disabled not-has-data-checked:group-data-disabled/radio-group-item:bg-bg-input-disable'
 				],
 				control: 'sr-only'
 			}
