@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/530 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/530 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/536 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/536 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4771,9 +4771,9 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CheckboxGroup.Root</h2>
       <div class="badges">
-        <label for="c-8-components-checkboxgroup-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-8-components-checkboxgroup-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-8-components-checkboxgroup-stories" class="badge ok as-toggle">15 stories</label>
+        <label for="c-8-components-checkboxgroup-stories" class="badge ok as-toggle">18 stories</label>
         
         <label for="c-8-components-checkboxgroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -4785,7 +4785,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
 &lt;CheckboxGroup.Root aria-labelledby=&quot;lobs&quot; defaultValue={[&#39;home&#39;]} onValueChange={setLobs}&gt;
   &lt;CheckboxGroup.Item value=&quot;home&quot;&gt;Home&lt;/CheckboxGroup.Item&gt;
   &lt;CheckboxGroup.Item value=&quot;auto&quot;&gt;Auto&lt;/CheckboxGroup.Item&gt;
-&lt;/CheckboxGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
+&lt;/CheckboxGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-variant - &quot;default&quot; | &quot;chip&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
@@ -4804,7 +4804,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">8 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: src/checkbox-group/index.ts::CheckboxGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -4848,7 +4848,13 @@ readOnly?: boolean
 /**
  * Controlled list of checked item values.
  */
-value?: string[]</code></pre>
+value?: string[]
+
+/**
+ * `default` draws a checkbox beside each label; `chip` draws each item as a pill with a small
+ * round check, for short answers. Pair `chip` with `orientation=&quot;horizontal&quot;`.
+ */
+variant?: &quot;chip&quot; | &quot;default&quot; = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -5119,6 +5125,72 @@ the selection with `FormData.getAll`.</div>
   aria-label=&quot;Lines of business&quot;
   defaultValue={[&#39;home&#39;]}
   orientation=&quot;horizontal&quot;
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Items drawn as chips</div>
+              <div class="hint">Each item drawn as a pill, 8px apart, with a small round check. A checked chip turns brand.</div>
+              <pre><code>const Chip = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  onValueChange={fn()}
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chips in an invalid group</div>
+              
+              <pre><code>const ChipDisabled = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  disabled
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ChipInvalid = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  aria-invalid
 &gt;
 	{LOBS.map(({ value, label }) =&gt; (
 		&lt;CheckboxGroup.Item key={value} value={value}&gt;
@@ -21890,9 +21962,9 @@ percentage: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup.Root</h2>
       <div class="badges">
-        <label for="c-55-components-radiogroup-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-55-components-radiogroup-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-55-components-radiogroup-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-55-components-radiogroup-stories" class="badge ok as-toggle">15 stories</label>
         
         <label for="c-55-components-radiogroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -21904,7 +21976,7 @@ percentage: number</code></pre>
 &lt;RadioGroup.Root aria-labelledby=&quot;payment&quot; defaultValue=&quot;monthly&quot; onValueChange={setPlan}&gt;
   &lt;RadioGroup.Item value=&quot;monthly&quot;&gt;Monthly&lt;/RadioGroup.Item&gt;
   &lt;RadioGroup.Item value=&quot;annual&quot;&gt;Annual&lt;/RadioGroup.Item&gt;
-&lt;/RadioGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
+&lt;/RadioGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-variant - &quot;default&quot; | &quot;chip&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
@@ -21923,7 +21995,7 @@ percentage: number</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">9 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: src/radio-group/index.ts::RadioGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -21975,7 +22047,13 @@ required?: boolean
  * Controlled value of the selected item. `null` leaves every item unselected; `undefined`
  * makes the group uncontrolled.
  */
-value?: string | null | undefined</code></pre>
+value?: string | null | undefined
+
+/**
+ * `default` draws a radio beside each label; `chip` draws each item as a pill that fills when
+ * selected, for short answers such as Yes/No. Pair `chip` with `orientation=&quot;horizontal&quot;`.
+ */
+variant?: &quot;chip&quot; | &quot;default&quot; = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -22024,6 +22102,73 @@ import { fn } from 'storybook/test';</code></pre>
   aria-label=&quot;Payment plan&quot;
   defaultValue=&quot;monthly&quot;
   orientation=&quot;horizontal&quot;
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Items drawn as chips</div>
+              <div class="hint">Each item drawn as a pill, 8px apart, that fills when selected. The radio stays in the pill for
+the keyboard and screen readers, so the arrow keys still move the selection.</div>
+              <pre><code>const Chip = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  onValueChange={fn()}
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chips in an invalid group</div>
+              
+              <pre><code>const ChipInvalid = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  aria-invalid
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chip variant, disabled</div>
+              
+              <pre><code>const ChipDisabled = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  disabled
 &gt;
 	{PLANS.map(({ value, label }) =&gt; (
 		&lt;RadioGroup.Item key={value} value={value}&gt;
