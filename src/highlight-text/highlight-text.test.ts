@@ -29,6 +29,33 @@ describe('getHighlightRanges', () => {
 		]);
 	});
 
+	it('should mark every word even when one starts another', () => {
+		expect(getHighlightRanges('Mainsail', 'main mainsail')).toEqual([{ offset: 0, length: 8 }]);
+		expect(getHighlightRanges('E Evergreen', 'e ev')).toEqual([
+			{ offset: 0, length: 1 },
+			{ offset: 2, length: 3 },
+			{ offset: 8, length: 2 }
+		]);
+	});
+
+	it('should match without regard to accents in the text or the query', () => {
+		expect(getHighlightRanges('San José', 'san jose')).toEqual([
+			{ offset: 0, length: 3 },
+			{ offset: 4, length: 4 }
+		]);
+		expect(getHighlightRanges('San Jose', 'josé')).toEqual([{ offset: 4, length: 4 }]);
+		expect(getHighlightRanges('Jose\u0301 St', 'jose')).toEqual([{ offset: 0, length: 5 }]);
+	});
+
+	it('should merge a given range that falls inside another', () => {
+		expect(
+			getHighlightRanges('Mainstreet 12', undefined, [
+				{ offset: 0, length: 10 },
+				{ offset: 2, length: 3 }
+			])
+		).toEqual([{ offset: 0, length: 10 }]);
+	});
+
 	it('should prefer the given ranges over the query', () => {
 		expect(getHighlightRanges('123 Main St', 'st', [{ offset: 0, length: 3 }])).toEqual([
 			{ offset: 0, length: 3 }

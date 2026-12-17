@@ -31,10 +31,30 @@ const slots = highlightTextRecipe();
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+const foldAccents = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '');
+
+/**
+ * `text` without accents, plus where each of its characters starts in `text`,
+ * so a match found in the folded text maps back to the original.
+ */
+const foldWithOffsets = (text: string) => {
+	let folded = '';
+	const starts: number[] = [];
+
+	for (let index = 0; index < text.length; index++) {
+		const char = foldAccents(text.charAt(index));
+		folded += char;
+		for (let k = 0; k < char.length; k++) starts.push(index);
+	}
+	starts.push(text.length);
+
+	return { folded, starts };
+};
+
 /**
  * The ranges of `text` to mark, sorted and with overlaps merged. Explicit
- * `ranges` win; otherwise every word of `query` is matched without regard to
- * case, anywhere in the text.
+ * `ranges` win; otherwise every word of `query` is matched anywhere in the
+ * text, without regard to case or accents.
  */
 export const getHighlightRanges = (
 	text: string,
@@ -48,12 +68,20 @@ export const getHighlightRanges = (
 			({ offset, length }) => length > 0 && offset >= 0 && offset < text.length
 		);
 	} else {
-		const words = query?.split(/\s+/).filter(Boolean) ?? [];
+		const words = foldAccents(query ?? '')
+			.split(/\s+/)
+			.filter(Boolean);
 		if (words.length === 0) return [];
 
-		const pattern = new RegExp(words.map(escapeRegExp).join('|'), 'gi');
-		for (const match of text.matchAll(pattern)) {
-			found.push({ offset: match.index, length: match[0].length });
+		const { folded, starts } = foldWithOffsets(text);
+		// One search per word, so overlapping words all count: with a single
+		// alternation, `main mainsail` would stop at `Main` in `Mainsail`.
+		for (const word of words) {
+			for (const match of folded.matchAll(new RegExp(escapeRegExp(word), 'gi'))) {
+				const offset = starts[match.index] ?? 0;
+				const end = starts[match.index + word.length] ?? text.length;
+				found.push({ offset, length: end - offset });
+			}
 		}
 	}
 
@@ -77,7 +105,8 @@ export type HighlightTextProps = Omit<ComponentPropsWithRef<'span'>, 'children'>
 	text: string;
 	/**
 	 * What the user typed. Each word is matched on its own and without regard
-	 * to case, so `"main st"` marks both `Main` and `St` in `123 Main St`.
+	 * to case or accents, so `"main st"` marks both `Main` and `St` in
+	 * `123 Main St`, and `"jose"` marks `José`, as the Combobox filter finds it.
 	 * Ignored when `ranges` is set.
 	 */
 	query?: string;
