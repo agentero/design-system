@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Controller, useForm } from 'react-hook-form';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { CheckboxGroup } from '.';
 import { Button } from '../button';
@@ -19,6 +19,7 @@ const meta = {
 	argTypes: {
 		disabled: { control: 'boolean' },
 		orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+		variant: { control: 'inline-radio', options: ['default', 'chip'] },
 		'aria-invalid': { control: 'boolean' },
 		onValueChange: { action: 'valueChange' }
 	},
@@ -353,6 +354,57 @@ export const Horizontal: Story = {
 		await expect(canvas.getByRole('group')).toHaveAttribute('data-orientation', 'horizontal');
 		await expect(auto.top).toBe(home.top);
 		await expect(auto.left - home.right).toBe(24);
+	}
+};
+
+/**
+ * Each item drawn as a pill, 8px apart, with a small round check. A checked chip turns brand.
+ *
+ * @summary Items drawn as chips
+ */
+export const Chip: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', onValueChange: fn() },
+	play: async ({ args, canvasElement }) => {
+		const canvas = within(canvasElement);
+		const chip = (name: string) =>
+			canvas.getByRole('checkbox', { name }).closest('[data-slot=checkbox-group-item-label]')!;
+		const [home, auto] = [chip('Home'), chip('Auto')].map(label =>
+			label.getBoundingClientRect()
+		) as [DOMRect, DOMRect];
+
+		await expect(canvas.getByRole('group')).toHaveAttribute('data-variant', 'chip');
+		await expect(auto.left - home.right).toBe(8);
+		await expect(chip('Home')).toHaveStyle({
+			backgroundColor: 'rgb(234, 250, 245)',
+			borderColor: 'rgb(20, 82, 63)',
+			color: 'rgb(20, 82, 63)'
+		});
+		await expect(canvas.getByRole('checkbox', { name: 'Home' })).toHaveStyle({
+			width: '12px',
+			borderRadius: '9999px'
+		});
+		await expect(chip('Auto')).toHaveStyle({ borderColor: 'rgb(205, 205, 205)' });
+
+		await userEvent.click(canvas.getByText('Auto'));
+		await expect(canvas.getByRole('checkbox', { name: 'Auto' })).toBeChecked();
+		await expect(args.onValueChange).toHaveBeenLastCalledWith(['home', 'auto']);
+		// The fill fades in over 150ms.
+		await waitFor(() =>
+			expect(chip('Auto')).toHaveStyle({ backgroundColor: 'rgb(234, 250, 245)' })
+		);
+	}
+};
+
+/** @summary Chips in an invalid group */
+export const ChipInvalid: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', 'aria-invalid': true },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const auto = canvas
+			.getByRole('checkbox', { name: 'Auto' })
+			.closest('[data-slot=checkbox-group-item-label]')!;
+
+		await expect(auto).toHaveStyle({ borderColor: 'rgb(217, 38, 38)' });
 	}
 };
 
