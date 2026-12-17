@@ -92,7 +92,7 @@
             "name": "name",
             "required": true,
             "type": {
-              "name": "\"plan\""
+              "name": "string"
             },
             "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
             "defaultValue": null,
@@ -111,7 +111,7 @@
             "name": "control",
             "required": false,
             "type": {
-              "name": "Control<FieldValues, any, unknown>"
+              "name": "Control<TFieldValues, any, TTransformedValues>"
             },
             "description": "The form's `control`, from `useForm()`. Defaults to the one the\nsurrounding `Form.Root` provides; pass it explicitly to get `name`\ninference without writing the generic, or when the field renders outside\na `Form.Root`. A `control` whose resolver transforms the values is\naccepted as is.",
             "defaultValue": null,
@@ -130,7 +130,7 @@
             "name": "rules",
             "required": false,
             "type": {
-              "name": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+              "name": "Omit<RegisterOptions<TFieldValues, TName>, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
             },
             "description": "react-hook-form validation rules for this field (`required`, `pattern`,\n`validate`…), same as `register`'s. They only validate: `rules.required`\ndoes not mark the field `required` — that is a separate, visible decision.\nThey are skipped while the field is `disabled` or `readOnly`: the user\ncannot change the value, so a failing rule would block the submit with\nnothing to fix. A resolver's schema is not skipped; it decides on its own.",
             "defaultValue": null,
@@ -441,12 +441,11 @@
           "description": "Path of the value in the form, nested paths included (`'agency.npn'`).\nType it against the form's values by passing their type as the\ncomponent's first generic, or by passing `control`: the path must then\nexist and hold a value of the field's type.",
           "type": {
             "required": true,
-            "name": "other",
-            "value": "\"plan\""
+            "name": "string"
           },
           "table": {
             "type": {
-              "summary": "\"plan\""
+              "summary": "string"
             }
           }
         },
@@ -456,11 +455,11 @@
           "type": {
             "required": false,
             "name": "other",
-            "value": "Control<FieldValues, any, unknown>"
+            "value": "Control<TFieldValues, any, TTransformedValues>"
           },
           "table": {
             "type": {
-              "summary": "Control<FieldValues, any, unknown>"
+              "summary": "Control<TFieldValues, any, TTransformedValues>"
             }
           }
         },
@@ -470,11 +469,11 @@
           "type": {
             "required": false,
             "name": "other",
-            "value": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+            "value": "Omit<RegisterOptions<TFieldValues, TName>, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
           },
           "table": {
             "type": {
-              "summary": "Omit<RegisterOptions<FieldValues, \"plan\">, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
+              "summary": "Omit<RegisterOptions<TFieldValues, TName>, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"setValueAs\">"
             }
           }
         },
