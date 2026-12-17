@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/534 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/534 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/536 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/536 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4773,7 +4773,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
       <div class="badges">
         <label for="c-8-components-checkboxgroup-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-8-components-checkboxgroup-stories" class="badge ok as-toggle">17 stories</label>
+        <label for="c-8-components-checkboxgroup-stories" class="badge ok as-toggle">18 stories</label>
         
         <label for="c-8-components-checkboxgroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -5158,10 +5158,32 @@ the selection with `FormData.getAll`.</div>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Chip Invalid</span>
+                <span class="ex-name">Chip Disabled</span>
                 <span class="badge ok">story ok</span>
               </div>
               <div>Chips in an invalid group</div>
+              
+              <pre><code>const ChipDisabled = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  disabled
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
               
               <pre><code>const ChipInvalid = () =&gt; &lt;CheckboxGroup.Root
   aria-label=&quot;Lines of business&quot;
@@ -21942,7 +21964,7 @@ percentage: number</code></pre>
       <div class="badges">
         <label for="c-55-components-radiogroup-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-55-components-radiogroup-stories" class="badge ok as-toggle">14 stories</label>
+        <label for="c-55-components-radiogroup-stories" class="badge ok as-toggle">15 stories</label>
         
         <label for="c-55-components-radiogroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -22125,6 +22147,28 @@ the keyboard and screen readers, so the arrow keys still move the selection.</di
   variant=&quot;chip&quot;
   orientation=&quot;horizontal&quot;
   aria-invalid
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chip variant, disabled</div>
+              
+              <pre><code>const ChipDisabled = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  disabled
 &gt;
 	{PLANS.map(({ value, label }) =&gt; (
 		&lt;RadioGroup.Item key={value} value={value}&gt;
