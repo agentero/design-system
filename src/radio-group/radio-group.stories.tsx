@@ -21,6 +21,7 @@ const meta = {
 		readOnly: { control: 'boolean' },
 		required: { control: 'boolean' },
 		orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+		variant: { control: 'inline-radio', options: ['default', 'chip'] },
 		'aria-invalid': { control: 'boolean' },
 		onValueChange: { action: 'valueChange' }
 	},
@@ -94,6 +95,76 @@ export const Horizontal: Story = {
 		await expect(canvas.getByRole('radiogroup')).toHaveAttribute('aria-orientation', 'horizontal');
 		await expect(quarterly.top).toBe(monthly.top);
 		await expect(quarterly.left - monthly.right).toBe(24);
+	}
+};
+
+/**
+ * Each item drawn as a pill, 8px apart, that fills when selected. The radio stays in the pill for
+ * the keyboard and screen readers, so the arrow keys still move the selection.
+ *
+ * @summary Items drawn as chips
+ */
+export const Chip: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', onValueChange: fn() },
+	play: async ({ args, canvasElement }) => {
+		const canvas = within(canvasElement);
+		const chip = (name: string) =>
+			canvas.getByRole('radio', { name }).closest('[data-slot=radio-group-item-label]')!;
+		const [monthly, quarterly] = [chip('Monthly'), chip('Quarterly')].map(label =>
+			label.getBoundingClientRect()
+		) as [DOMRect, DOMRect];
+
+		await expect(canvas.getByRole('radiogroup')).toHaveAttribute('data-variant', 'chip');
+		await expect(quarterly.left - monthly.right).toBe(8);
+		await expect(chip('Monthly')).toHaveStyle({ backgroundColor: 'rgb(227, 227, 227)' });
+		await expect(chip('Quarterly')).toHaveStyle({ borderColor: 'rgb(205, 205, 205)' });
+		await expect(
+			canvas.getByRole('radio', { name: 'Monthly' }).closest('[data-slot=radio-group-item-control]')
+		).toHaveClass('sr-only');
+
+		await userEvent.click(canvas.getByText('Quarterly'));
+		await expect(canvas.getByRole('radio', { name: 'Quarterly' })).toBeChecked();
+		await expect(args.onValueChange).toHaveBeenLastCalledWith('quarterly');
+		// The fill fades in over 150ms.
+		await waitFor(() =>
+			expect(chip('Quarterly')).toHaveStyle({ backgroundColor: 'rgb(227, 227, 227)' })
+		);
+
+		await userEvent.keyboard('{ArrowRight}');
+		await expect(canvas.getByRole('radio', { name: 'Annual' })).toBeChecked();
+		await expect(canvas.getByRole('radio', { name: 'Annual' })).toHaveFocus();
+	}
+};
+
+/** @summary Chips in an invalid group */
+export const ChipInvalid: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', 'aria-invalid': true },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const quarterly = canvas
+			.getByRole('radio', { name: 'Quarterly' })
+			.closest('[data-slot=radio-group-item-label]')!;
+
+		await expect(quarterly).toHaveStyle({ borderColor: 'rgb(217, 38, 38)' });
+
+		const monthly = canvas
+			.getByRole('radio', { name: 'Monthly' })
+			.closest('[data-slot=radio-group-item-label]')!;
+		await expect(canvas.getByRole('radio', { name: 'Monthly' })).toBeChecked();
+		await expect(monthly).toHaveStyle({ borderColor: 'rgb(217, 38, 38)' });
+	}
+};
+
+/** @summary Chip variant, disabled */
+export const ChipDisabled: Story = {
+	args: { variant: 'chip', orientation: 'horizontal', disabled: true },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const chip = (name: string) =>
+			canvas.getByRole('radio', { name }).closest('[data-slot=radio-group-item-label]')!;
+
+		await expect(chip('Quarterly')).toHaveStyle({ backgroundColor: 'rgb(247, 248, 250)' });
+		await expect(chip('Monthly')).toHaveStyle({ backgroundColor: 'rgb(227, 227, 227)' });
 	}
 };
 

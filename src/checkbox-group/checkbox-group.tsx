@@ -19,7 +19,11 @@ import { cn, mergeProps, mergeRefs } from '../../lib';
 import { Checkbox } from '../checkbox';
 import { useFieldContext } from '../field';
 
-/** Style recipe for CheckboxGroup. Slots: `root`, `item`, `label` (the clickable row), `control` (24px slot for the box), `text`. */
+/**
+ * Style recipe for CheckboxGroup. Slots: `root`, `item`, `label` (the clickable row), `control` (24px
+ * slot for the box), `checkbox` (classes for the box itself), `text`. The `chip` variant paints the
+ * label as a pill with a small round check.
+ */
 export const checkboxGroupRecipe = tv({
 	slots: {
 		// Figma leaves 16px between the label block and the options, where the field's gap is 8;
@@ -35,6 +39,7 @@ export const checkboxGroupRecipe = tv({
 			'in-data-readonly:cursor-default'
 		],
 		control: 'flex size-6 shrink-0 items-center justify-center',
+		checkbox: '',
 		// The checkbox dims itself when disabled; only the text needs it here.
 		text: 'flex min-h-6 items-center group-data-disabled/checkbox-group-item:opacity-50'
 	},
@@ -42,10 +47,39 @@ export const checkboxGroupRecipe = tv({
 		orientation: {
 			vertical: { root: 'flex-col gap-2' },
 			horizontal: { root: 'flex-row flex-wrap gap-x-6 gap-y-2' }
+		},
+		variant: {
+			default: {},
+			chip: {
+				root: 'items-start gap-2',
+				label: [
+					'min-h-8 min-w-18 items-center justify-center gap-1.5 rounded-2xl border border-border-default-neutral-secondary pr-3 pl-2.5',
+					'transition-colors duration-150',
+					'group-data-[state=unchecked]/checkbox-group-item:not-in-data-readonly:group-not-data-disabled/checkbox-group-item:hover:bg-bg-default-neutral-secondary',
+					'group-data-[state=checked]/checkbox-group-item:border-icon-default-brand-tertiary group-data-[state=checked]/checkbox-group-item:bg-bg-default-brand-tertiary group-data-[state=checked]/checkbox-group-item:text-text-default-brand-tertiary',
+					'group-data-[state=checked]/checkbox-group-item:not-in-data-readonly:group-not-data-disabled/checkbox-group-item:hover:bg-bg-default-brand-tertiary-hover',
+					'outline-solid outline-2 outline-offset-2 outline-transparent has-focus-visible:outline-focus-ring-button-primary',
+					'has-aria-invalid:border-border-input-destructive has-aria-invalid:has-focus-visible:outline-focus-ring-button-destructive',
+					// A disabled chip takes the disabled input fill; a checked one keeps its checked fill.
+					'group-data-[state=unchecked]/checkbox-group-item:group-data-disabled/checkbox-group-item:border-border-checkbox-disabled group-data-[state=unchecked]/checkbox-group-item:group-data-disabled/checkbox-group-item:bg-bg-input-disable',
+					// The chip carries the focus ring and the invalid border, so the check inside keeps neither.
+					// Scoped from the label so it outranks the Checkbox's own aria-invalid and focus classes.
+					'[&_[data-slot=checkbox]]:outline-0 [&_[data-slot=checkbox]]:aria-invalid:border-border-default-neutral-secondary'
+				],
+				control: 'size-3',
+				// The chip carries the focus ring, so the box drops its own.
+				checkbox: [
+					'size-3 rounded-full border border-border-default-neutral-secondary',
+					'enabled:data-[state=unchecked]:shadow-none',
+					'data-[state=checked]:border-icon-default-brand-tertiary data-[state=checked]:bg-icon-default-brand-tertiary',
+					'*:-inset-px [&_svg]:size-2.5'
+				]
+			}
 		}
 	},
 	defaultVariants: {
-		orientation: 'vertical'
+		orientation: 'vertical',
+		variant: 'default'
 	}
 });
 
@@ -82,6 +116,11 @@ export type CheckboxGroupRootProps = Omit<
 	readOnly?: boolean;
 	/** `vertical` (default) stacks the items; `horizontal` lays them in a row that wraps. */
 	orientation?: CheckboxGroupVariants['orientation'];
+	/**
+	 * `default` draws a checkbox beside each label; `chip` draws each item as a pill with a small
+	 * round check, for short answers. Pair `chip` with `orientation="horizontal"`.
+	 */
+	variant?: CheckboxGroupVariants['variant'];
 	/** Form field name shared by every item; each checked item submits `name=value`. */
 	name?: string;
 	/**
@@ -121,6 +160,7 @@ export type CheckboxGroupRootProps = Omit<
  * </CheckboxGroup.Root>
  *
  * @dataAttribute {string} data-orientation - "vertical" | "horizontal"
+ * @dataAttribute {string} data-variant - "default" | "chip"
  * @dataAttribute {string} data-disabled - Present when the whole group is disabled
  * @dataAttribute {string} data-readonly - Present when the group is read-only
  */
@@ -131,6 +171,7 @@ export const Root = ({
 	disabled: disabledProp,
 	readOnly: readOnlyProp,
 	orientation = 'vertical',
+	variant = 'default',
 	name,
 	'aria-invalid': invalidProp,
 	'aria-labelledby': labelledByProp,
@@ -142,7 +183,7 @@ export const Root = ({
 	...props
 }: CheckboxGroupRootProps) => {
 	const field = useFieldContext();
-	const styles = checkboxGroupRecipe({ orientation });
+	const styles = checkboxGroupRecipe({ orientation, variant });
 	const labelledBy =
 		labelledByProp ?? (props['aria-label'] !== undefined ? undefined : field?.labelId);
 	const disabled = disabledProp ?? (field?.disabled || undefined);
@@ -188,6 +229,7 @@ export const Root = ({
 				role="group"
 				data-slot="checkbox-group"
 				data-orientation={orientation}
+				data-variant={variant}
 				data-disabled={disabled || undefined}
 				data-readonly={readOnly || undefined}
 				aria-labelledby={labelledBy}
@@ -271,6 +313,7 @@ export const Item = ({
 						disabled={isDisabled}
 						aria-readonly={context.readOnly}
 						aria-invalid={context.invalid}
+						className={styles.checkbox()}
 					/>
 				</span>
 				<span data-slot="checkbox-group-item-text" className={styles.text()}>

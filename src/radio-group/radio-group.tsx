@@ -26,7 +26,8 @@ import { useFieldContext } from '../field';
 
 /**
  * Style recipe for RadioGroup. Slots: `root`, `item`, `label` (the clickable row), `control` (24px
- * slot for the radio), `radio` (the 16px circle), `indicator` (the dot), `text`.
+ * slot for the radio), `radio` (the 16px circle), `indicator` (the dot), `text`. The `chip` variant
+ * paints the label as a pill and keeps the radio only for the keyboard and screen readers.
  */
 export const radioGroupRecipe = tv({
 	slots: {
@@ -73,10 +74,29 @@ export const radioGroupRecipe = tv({
 		orientation: {
 			vertical: { root: 'flex-col gap-2' },
 			horizontal: { root: 'flex-row flex-wrap gap-x-6 gap-y-2' }
+		},
+		variant: {
+			default: {},
+			chip: {
+				root: 'items-start gap-2',
+				label: [
+					'min-h-8 min-w-18 items-center justify-center gap-0 rounded-2xl border border-border-default-neutral-secondary px-3',
+					'transition-colors duration-150',
+					'not-has-data-checked:not-in-data-readonly:group-not-data-disabled/radio-group-item:hover:bg-bg-default-neutral-secondary',
+					// The selected fill is neutrals-100, which only the hover token carries.
+					'has-data-checked:border-border-default-neutral-tertiary has-data-checked:bg-bg-default-neutral-secondary-hover has-data-checked:text-text-default-neutral-on-neutral-tertiary',
+					'outline-solid outline-2 outline-offset-2 outline-transparent has-focus-visible:outline-focus-ring-button-primary',
+					'in-aria-invalid:border-border-input-destructive in-aria-invalid:has-data-checked:border-border-input-destructive in-aria-invalid:has-focus-visible:outline-focus-ring-button-destructive',
+					// A disabled chip takes the disabled input fill; a selected one keeps its selected fill.
+					'not-has-data-checked:group-data-disabled/radio-group-item:border-border-checkbox-disabled not-has-data-checked:group-data-disabled/radio-group-item:bg-bg-input-disable'
+				],
+				control: 'sr-only'
+			}
 		}
 	},
 	defaultVariants: {
-		orientation: 'vertical'
+		orientation: 'vertical',
+		variant: 'default'
 	}
 });
 
@@ -127,6 +147,11 @@ export type RadioGroupRootProps = Omit<
 	required?: boolean;
 	/** `vertical` (default) stacks the items; `horizontal` lays them in a row that wraps. */
 	orientation?: RadioGroupVariants['orientation'];
+	/**
+	 * `default` draws a radio beside each label; `chip` draws each item as a pill that fills when
+	 * selected, for short answers such as Yes/No. Pair `chip` with `orientation="horizontal"`.
+	 */
+	variant?: RadioGroupVariants['variant'];
 	/** Form field name; the form submits `name=value` for the selected item. */
 	name?: string;
 	/**
@@ -171,6 +196,7 @@ export type RadioGroupRootProps = Omit<
  * </RadioGroup.Root>
  *
  * @dataAttribute {string} data-orientation - "vertical" | "horizontal"
+ * @dataAttribute {string} data-variant - "default" | "chip"
  * @dataAttribute {string} data-disabled - Present when the whole group is disabled
  * @dataAttribute {string} data-readonly - Present when the group is read-only
  */
@@ -182,6 +208,7 @@ export const Root = ({
 	readOnly: readOnlyProp,
 	required: requiredProp,
 	orientation = 'vertical',
+	variant = 'default',
 	name,
 	'aria-invalid': invalidProp,
 	'aria-labelledby': labelledByProp,
@@ -193,7 +220,7 @@ export const Root = ({
 	...props
 }: RadioGroupRootProps) => {
 	const field = useFieldContext();
-	const styles = radioGroupRecipe({ orientation });
+	const styles = radioGroupRecipe({ orientation, variant });
 	const labelledBy =
 		labelledByProp ?? (props['aria-label'] !== undefined ? undefined : field?.labelId);
 	const disabled = disabledProp ?? (field?.disabled || undefined);
@@ -275,6 +302,7 @@ export const Root = ({
 				name={name}
 				data-slot="radio-group"
 				data-orientation={orientation}
+				data-variant={variant}
 				aria-orientation={orientation}
 				aria-invalid={invalid}
 				aria-labelledby={labelledBy}
