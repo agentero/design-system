@@ -30,6 +30,7 @@ const meta = {
 	component: Field.Root,
 	subcomponents: {
 		'Field.Group': Field.Group,
+		'Field.Dependent': Field.Dependent,
 		'Field.Content': Field.Content,
 		'Field.Label': Field.Label,
 		'Field.Description': Field.Description,
@@ -624,6 +625,113 @@ export const Group: Story = {
 
 		await expect(new Set(ids).size).toBe(3);
 		await expect(canvas.getAllByRole('alert')).toHaveLength(1);
+	}
+};
+
+/**
+ * `Field.Dependent` holds the fields another field reveals, indented behind a
+ * rule right after it. Named after that field's label through
+ * `aria-labelledby` (set the label's id with `labelId` on its root), it is a
+ * group a screen reader announces with the question. The app decides when it
+ * shows: here, while the switch is on.
+ *
+ * @summary Fields revealed by another field, grouped under its label
+ */
+export const Dependent: Story = {
+	render: () => {
+		const [hasClaims, setHasClaims] = useState(true);
+
+		return (
+			<Field.Group className="w-120">
+				<Field.Root orientation="horizontal" labelId="claims-question">
+					<Label>Any claims in the last five years?</Label>
+					<DemoSwitch checked={hasClaims} onCheckedChange={setHasClaims} />
+				</Field.Root>
+
+				{hasClaims && (
+					<Field.Dependent aria-labelledby="claims-question">
+						<Field.Root required>
+							<Label>Number of claims</Label>
+							<DemoInput inputMode="numeric" placeholder="2" />
+						</Field.Root>
+						<Field.Root>
+							<Label optional>Largest claim amount</Label>
+							<DemoInput inputMode="decimal" placeholder="$12,500" />
+						</Field.Root>
+					</Field.Dependent>
+				)}
+
+				<Field.Root>
+					<Label optional>Notes for the underwriter</Label>
+					<DemoInput />
+				</Field.Root>
+			</Field.Group>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const question = 'Any claims in the last five years?';
+
+		const dependent = canvas.getByRole('group', { name: question });
+
+		await expect(within(dependent).getAllByRole('textbox')).toHaveLength(2);
+		await expect(getComputedStyle(dependent).borderLeftWidth).toBe('2px');
+		await expect(getComputedStyle(dependent).paddingLeft).toBe('16px');
+
+		await userEvent.click(canvas.getByRole('switch', { name: question }));
+
+		await waitFor(() => expect(canvas.queryByRole('group', { name: question })).toBeNull());
+	}
+};
+
+/**
+ * Without `aria-labelledby` or `aria-label`, `Field.Dependent` keeps its
+ * indent but is no group: an unnamed group only adds verbosity.
+ *
+ * @summary Unnamed Field.Dependent renders no group role
+ */
+export const DependentUnnamed: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: () => (
+		<Field.Dependent>
+			<Field.Root>
+				<Label>Number of claims</Label>
+				<DemoInput />
+			</Field.Root>
+		</Field.Dependent>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await expect(canvas.queryByRole('group')).toBeNull();
+		await expect(canvas.getByRole('textbox', { name: 'Number of claims' })).toBeVisible();
+	}
+};
+
+/**
+ * Named with `aria-label` alone, `Field.Dependent` is a group with that name,
+ * for a block whose question has no label element to point at.
+ *
+ * @summary Field.Dependent named by aria-label
+ */
+export const DependentAriaLabel: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: () => (
+		<Field.Dependent aria-label="Claim details">
+			<Field.Root>
+				<Label>Number of claims</Label>
+				<DemoInput />
+			</Field.Root>
+		</Field.Dependent>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		const dependent = canvas.getByRole('group', { name: 'Claim details' });
+
+		await expect(
+			within(dependent).getByRole('textbox', { name: 'Number of claims' })
+		).toBeVisible();
 	}
 };
 

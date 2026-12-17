@@ -1,10 +1,11 @@
-import { Content, Description, Error, Group, Label, Root } from './field';
+import { Content, Dependent, Description, Error, Group, Label, Root } from './field';
 
 export { fieldRecipe } from './field';
 export { FieldContext, useFieldContext } from './context';
 
 export type {
 	FieldContentProps,
+	FieldDependentProps,
 	FieldGroupProps,
 	FieldLabelProps,
 	FieldRootProps,
@@ -20,4 +21,4 @@ export type {
 
 // Assembled here on purpose: this file must stay free of the 'use client'
 // directive. See AGENTS.md, component authoring conventions.
-export const Field = { Root, Group, Content, Label, Description, Error };
+export const Field = { Root, Group, Dependent, Content, Label, Description, Error };
