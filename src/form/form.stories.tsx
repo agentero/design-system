@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useForm, useWatch } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Form } from '.';
@@ -233,5 +233,74 @@ export const Dependent: Story = {
 		await userEvent.click(canvas.getByRole('radio', { name: 'No' }));
 
 		await waitFor(() => expect(canvas.queryByRole('group', { name: question })).toBeNull());
+	}
+};
+
+type CarrierStatusValues = { 'State Farm': { status: string; notes: string } };
+
+/**
+ * A `name` with whitespace still names the group: the label id swaps the
+ * whitespace for `_`, so `aria-labelledby` keeps a single id.
+ *
+ * @summary Form.Dependent finds a label whose name has a space
+ */
+export const DependentNameWithSpace: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: () => {
+		const methods = useForm<CarrierStatusValues>({
+			defaultValues: { 'State Farm': { status: '', notes: '' } }
+		});
+
+		return (
+			<Form.Root methods={methods} onSubmit={onSubmit} aria-label="Carrier status">
+				<Field.Group>
+					<FormText name="State Farm.status" label="State Farm status" />
+					<Form.Dependent name="State Farm.status">
+						<FormText name="State Farm.notes" label="Notes" />
+					</Form.Dependent>
+				</Field.Group>
+			</Form.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		const dependent = canvas.getByRole('group', { name: 'State Farm status' });
+
+		await expect(dependent.getAttribute('aria-labelledby')).not.toMatch(/\s/);
+		await expect(within(dependent).getByRole('textbox', { name: 'Notes' })).toBeVisible();
+	}
+};
+
+type ClaimsValues = { hasClaims: string; claimCount: string };
+
+/**
+ * Outside a `Form.Root`, with only react-hook-form's `FormProvider`, there is
+ * no form id to find the label by: `Form.Dependent` keeps its indent and
+ * renders no group.
+ *
+ * @summary Form.Dependent outside a Form.Root renders unnamed
+ */
+export const DependentOutsideRoot: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: () => {
+		const methods = useForm<ClaimsValues>({ defaultValues: { hasClaims: '', claimCount: '' } });
+
+		return (
+			<FormProvider {...methods}>
+				<Field.Group>
+					<FormText name="hasClaims" label="Any claims?" />
+					<Form.Dependent name="hasClaims">
+						<FormText name="claimCount" label="How many?" />
+					</Form.Dependent>
+				</Field.Group>
+			</FormProvider>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		await expect(canvas.queryByRole('group')).toBeNull();
+		await expect(canvas.getByRole('textbox', { name: 'How many?' })).toBeVisible();
 	}
 };

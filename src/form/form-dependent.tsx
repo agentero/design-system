@@ -28,6 +28,11 @@ export type FormDependentProps<TFieldValues extends FieldValues = FieldValues> =
  * Fields inside keep their values while hidden, as every `Form<X>` does by
  * default; pass `shouldUnregister` on them to drop the values instead.
  *
+ * The label is found by `name` alone, so it takes one `Form<X>` field per
+ * `name` in a form, as react-hook-form does: two fields bound to the same
+ * `name` share its value and its label id. Outside a `Form.Root` there is no
+ * form id to find the label by, and the block renders unnamed.
+ *
  * @summary Indented block for the form fields another field reveals
  *
  * @example

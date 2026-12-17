@@ -709,6 +709,33 @@ export const DependentUnnamed: Story = {
 };
 
 /**
+ * Named with `aria-label` alone, `Field.Dependent` is a group with that name,
+ * for a block whose question has no label element to point at.
+ *
+ * @summary Field.Dependent named by aria-label
+ */
+export const DependentAriaLabel: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: () => (
+		<Field.Dependent aria-label="Claim details">
+			<Field.Root>
+				<Label>Number of claims</Label>
+				<DemoInput />
+			</Field.Root>
+		</Field.Dependent>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+
+		const dependent = canvas.getByRole('group', { name: 'Claim details' });
+
+		await expect(
+			within(dependent).getByRole('textbox', { name: 'Number of claims' })
+		).toBeVisible();
+	}
+};
+
+/**
  * Outside a `Field.Root` every part reads a `null` context and works on its own
  * props alone: `Label` needs its `htmlFor`, `Field.Error` its own `id`.
  *
