@@ -4,7 +4,7 @@
       "id": "components-form",
       "name": "Form.Root",
       "path": "./src/form/form.stories.tsx",
-      "import": "import { Button, Field, Form, FormRadioGroup, FormText, RadioGroup } from '@agentero/design-system';",
+      "import": "import { Button, Field, Form, FormRadioGroup, FormText, RadioGroup } from '@agentero/design-system';\nimport { FormProvider } from 'react-hook-form';",
       "stories": {
         "components-form--default": {
           "id": "components-form--default",
@@ -39,5 +39,28 @@
       }
     }
   },
-  "nonManifestStories": {}
+  "nonManifestStories": {
+    "components-form": {
+      "components-form--dependent-name-with-space": {
+        "id": "components-form--dependent-name-with-space",
+        "name": "Dependent Name With Space",
+        "snippet": "const DependentNameWithSpace = () => {\n\tconst methods = useForm<CarrierStatusValues>({\n\t\tdefaultValues: { 'State Farm': { status: '', notes: '' } }\n\t});\n\n\treturn (\n\t\t<Form.Root methods={methods} onSubmit={onSubmit} aria-label=\"Carrier status\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"State Farm.status\" label=\"State Farm status\" />\n\t\t\t\t<Form.Dependent name=\"State Farm.status\">\n\t\t\t\t\t<FormText name=\"State Farm.notes\" label=\"Notes\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</Form.Root>\n\t);\n};",
+        "template": [
+          "const DependentNameWithSpace = () => {\n\tconst methods = useForm<CarrierStatusValues>({\n\t\tdefaultValues: { 'State Farm': { status: '', notes: '' } }\n\t});\n\n\treturn (\n\t\t<Form.Root methods={methods} onSubmit={onSubmit} aria-label=\"Carrier status\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"State Farm.status\" label=\"State Farm status\" />\n\t\t\t\t<Form.Dependent name=\"State Farm.status\">\n\t\t\t\t\t<FormText name=\"State Farm.notes\" label=\"Notes\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</Form.Root>\n\t);\n};"
+        ],
+        "description": "A `name` with whitespace still names the group: the label id swaps the\nwhitespace for `_`, so `aria-labelledby` keeps a single id.",
+        "summary": "Form.Dependent finds a label whose name has a space"
+      },
+      "components-form--dependent-outside-root": {
+        "id": "components-form--dependent-outside-root",
+        "name": "Dependent Outside Root",
+        "snippet": "const DependentOutsideRoot = () => {\n\tconst methods = useForm<ClaimsValues>({ defaultValues: { hasClaims: '', claimCount: '' } });\n\n\treturn (\n\t\t<FormProvider {...methods}>\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"hasClaims\" label=\"Any claims?\" />\n\t\t\t\t<Form.Dependent name=\"hasClaims\">\n\t\t\t\t\t<FormText name=\"claimCount\" label=\"How many?\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</FormProvider>\n\t);\n};",
+        "template": [
+          "const DependentOutsideRoot = () => {\n\tconst methods = useForm<ClaimsValues>({ defaultValues: { hasClaims: '', claimCount: '' } });\n\n\treturn (\n\t\t<FormProvider {...methods}>\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"hasClaims\" label=\"Any claims?\" />\n\t\t\t\t<Form.Dependent name=\"hasClaims\">\n\t\t\t\t\t<FormText name=\"claimCount\" label=\"How many?\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</FormProvider>\n\t);\n};"
+        ],
+        "description": "Outside a `Form.Root`, with only react-hook-form's `FormProvider`, there is\nno form id to find the label by: `Form.Dependent` keeps its indent and\nrenders no group.",
+        "summary": "Form.Dependent outside a Form.Root renders unnamed"
+      }
+    }
+  }
 }

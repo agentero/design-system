@@ -12512,7 +12512,8 @@ onSubmit?: SubmitHandler&lt;TTransformedValues&gt;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Field, Form, FormRadioGroup, FormText, RadioGroup } from '@agentero/design-system';</code></pre>
+                <pre><code>import { Button, Field, Form, FormRadioGroup, FormText, RadioGroup } from '@agentero/design-system';
+import { FormProvider } from 'react-hook-form';</code></pre>
               </div>
           
           
@@ -12654,7 +12655,12 @@ answer calls for it: the condition stays in the app (`useWatch`). A screen
 reader announces the revealed fields as a group named after the question.
 
 Fields inside keep their values while hidden, as every `Form&lt;X&gt;` does by
-default; pass `shouldUnregister` on them to drop the values instead.</div>
+default; pass `shouldUnregister` on them to drop the values instead.
+
+The label is found by `name` alone, so it takes one `Form&lt;X&gt;` field per
+`name` in a form, as react-hook-form does: two fields bound to the same
+`name` share its value and its label id. Outside a `Form.Root` there is no
+form id to find the label by, and the block renders unnamed.</div>
       <div class="kv"><span class="chip">summary: Indented block for the form fields another field reveals</span><span class="chip">example: const hasClaims = useWatch({ control: methods.control, name: &#39;hasClaims&#39; });
 
 &lt;FormRadioGroup name=&quot;hasClaims&quot; label=&quot;Any claims in the last 5 years?&quot;&gt;…&lt;/FormRadioGroup&gt;
