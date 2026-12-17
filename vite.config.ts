@@ -100,10 +100,12 @@ function bundleMcpServer(): Plugin {
 				banner: { js: '#!/usr/bin/env node' }
 			});
 
-			const manifestsDest = path.join(distMcp, 'manifests');
-			fs.mkdirSync(manifestsDest, { recursive: true });
-			for (const file of fs.readdirSync(manifestsSrc)) {
-				fs.copyFileSync(path.join(manifestsSrc, file), path.join(manifestsDest, file));
+			// Since Storybook 11 the manifest keeps each component's docgen and stories in
+			// `services/`, through a `$ref`, so both trees ship with the server.
+			for (const dir of ['manifests', 'services']) {
+				fs.cpSync(path.resolve(__dirname, 'storybook-static', dir), path.join(distMcp, dir), {
+					recursive: true
+				});
 			}
 		}
 	};

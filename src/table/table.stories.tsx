@@ -99,6 +99,16 @@ const renderTable = (
 const meta = {
 	title: 'Components/Table',
 	component: Table.Root,
+	subcomponents: {
+		'Table.Head': Table.Head,
+		'Table.Body': Table.Body,
+		'Table.Row': Table.Row,
+		'Table.Header': Table.Header,
+		'Table.Cell': Table.Cell,
+		'Table.ExpandButton': Table.ExpandButton,
+		'Table.ExpandedRow': Table.ExpandedRow,
+		'Table.RowActions': Table.RowActions
+	},
 	tags: ['autodocs'],
 	parameters: { layout: 'fullscreen' },
 	decorators: [

@@ -1,6 +1,6 @@
 'use client';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { Checkbox, type CheckboxProps } from '../checkbox';
@@ -9,6 +9,7 @@ import {
 	FormFieldContent,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	type FormPathByValue,
 	useFormField
 } from '../form/form-field';
 
@@ -34,7 +35,7 @@ export type FormCheckboxCheckboxProps = Omit<
  * object is rejected at compile time. Untyped forms (`FieldValues`) accept any
  * path.
  */
-export type FormCheckboxPath<TFieldValues extends FieldValues> = FieldPathByValue<
+export type FormCheckboxPath<TFieldValues extends FieldValues> = FormPathByValue<
 	TFieldValues,
 	boolean | null | undefined
 >;

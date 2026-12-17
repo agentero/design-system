@@ -15,6 +15,13 @@ import { Popover } from '../popover';
 const meta = {
 	title: 'Components/Command',
 	component: Command.Root,
+	subcomponents: {
+		'Command.Input': Command.Input,
+		'Command.List': Command.List,
+		'Command.Empty': Command.Empty,
+		'Command.Group': Command.Group,
+		'Command.Item': Command.Item
+	},
 	tags: ['autodocs']
 } satisfies Meta<typeof Command.Root>;
 

@@ -37,6 +37,13 @@ type StoryArgs = AutocompleteRootProps<string> & {
 const meta: Meta<StoryArgs> = {
 	title: 'Components/Autocomplete',
 	component: Autocomplete.Root,
+	subcomponents: {
+		'Autocomplete.Input': Autocomplete.Input,
+		'Autocomplete.Content': Autocomplete.Content,
+		'Autocomplete.List': Autocomplete.List,
+		'Autocomplete.Item': Autocomplete.Item,
+		'Autocomplete.Empty': Autocomplete.Empty
+	},
 	tags: ['autodocs'],
 	parameters: {
 		docs: { story: { height: '320px' } }

@@ -2,7 +2,7 @@
 
 import { type ReactNode } from 'react';
 
-import { type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import { type FieldValues } from 'react-hook-form';
 
 import { mergeProps } from '../../lib';
 import { Root, type CheckboxGroupRootProps } from '../checkbox-group/checkbox-group';
@@ -11,6 +11,7 @@ import {
 	FormFieldGroupShell,
 	type FormFieldProps,
 	type FormFieldRootProps,
+	type FormPathByValue,
 	useFormField
 } from '../form/form-field';
 
@@ -36,7 +37,7 @@ export type FormCheckboxGroupRootProps = Omit<
  * value leaves every option unchecked. Any other path is rejected at compile
  * time. Untyped forms (`FieldValues`) accept any path.
  */
-export type FormCheckboxGroupPath<TFieldValues extends FieldValues> = FieldPathByValue<
+export type FormCheckboxGroupPath<TFieldValues extends FieldValues> = FormPathByValue<
 	TFieldValues,
 	string[] | null | undefined
 >;

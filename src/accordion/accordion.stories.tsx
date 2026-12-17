@@ -13,6 +13,11 @@ import { Accordion } from '.';
 const meta = {
 	title: 'Components/Accordion',
 	component: Accordion.Root,
+	subcomponents: {
+		'Accordion.Item': Accordion.Item,
+		'Accordion.Trigger': Accordion.Trigger,
+		'Accordion.Content': Accordion.Content
+	},
 	tags: ['autodocs']
 } satisfies Meta<typeof Accordion.Root>;
 

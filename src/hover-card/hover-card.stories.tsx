@@ -29,6 +29,12 @@ const PreviewCard = () => (
 const meta = {
 	title: 'Components/HoverCard',
 	component: HoverCard.Root,
+	subcomponents: {
+		'HoverCard.Trigger': HoverCard.Trigger,
+		'HoverCard.Portal': HoverCard.Portal,
+		'HoverCard.Content': HoverCard.Content,
+		'HoverCard.Arrow': HoverCard.Arrow
+	},
 	tags: ['autodocs'],
 	argTypes: {
 		openDelay: {

@@ -1,6 +1,6 @@
 ---
 name: document-component
-description: Use when authoring or modifying a component file in `src/**/*.tsx` (excluding stories) — adds or updates JSDoc on the exported component, props, sub-components, and hooks so `react-docgen-typescript` produces rich types for the Storybook docs page and the MCP manifest. Triggers on new component files, prop additions/renames, or explicit requests to document a component.
+description: Use when authoring or modifying a component file in `src/**/*.tsx` (excluding stories) — adds or updates JSDoc on the exported component, props, sub-components, and hooks so Storybook's docgen produces rich types for the Storybook docs page and the MCP manifest. Triggers on new component files, prop additions/renames, or explicit requests to document a component.
 allowed-tools: Read, Edit, Glob, Grep, Agent
 argument-hint: [component-file-path]
 ---
@@ -20,7 +20,7 @@ Add comprehensive JSDoc documentation to the component file at `$ARGUMENTS` so t
    - Cross-references to related components using Storybook markdown links: `[ComponentName](?path=/docs/componentname--docs)`.
    - A `@summary` tag with a concise one-line description (under 80 chars). This is critical — AI agents see this in list views.
    - An `@example` tag showing the most common usage pattern with realistic props.
-   - When the props type extends a native element (`ComponentPropsWithRef<'input'>`), one sentence stating that every native attribute is accepted and forwarded, naming two or three as examples. Put it here, on the component: `react-docgen-typescript` does not read the JSDoc above a type alias, so a note placed there never reaches the manifest.
+   - When the props type extends a native element (`ComponentPropsWithRef<'input'>`), one sentence stating that every native attribute is accepted and forwarded, naming two or three as examples. Put it here, on the component: Storybook's docgen does not read the JSDoc above a type alias, so a note placed there never reaches the manifest.
 
    ```tsx
    /**
@@ -107,6 +107,6 @@ If any check fails, fix the issue and re-verify before reporting completion.
 - **Keep `@summary` tags concise** — under 80 characters. Agents see this in list views and truncated contexts.
 - **Use realistic values** in `@example` tags, not placeholder text like "foo" or "test".
 - **Match the project's code style** — observe the existing formatting, quotes, and indentation.
-- **Do NOT add `@param` tags for props** — `react-docgen-typescript` extracts these from the interface. Use JSDoc on the interface members instead.
+- **Do NOT add `@param` tags for props** — Storybook's docgen extracts these from the interface. Use JSDoc on the interface members instead.
 - **Do NOT add redundant type annotations** in JSDoc (e.g., `@type {string}`) — TypeScript types are already extracted.
 - **Do NOT write migration guidance** in component JSDoc — docs describe what the component does, not how it differs from what it replaced.
