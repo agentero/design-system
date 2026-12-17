@@ -64,9 +64,9 @@
             "name": "data",
             "required": true,
             "type": {
-              "name": "readonly Lead[]",
+              "name": "readonly TData[]",
               "element": {
-                "name": "Lead"
+                "name": "RowData"
               }
             },
             "description": "The data for the table to display. When the `data` option changes reference, the table will reprocess the data.",
@@ -124,7 +124,7 @@
             "name": "mergeOptions",
             "required": false,
             "type": {
-              "name": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
+              "name": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData>, op..."
             },
             "description": "This option is used to optionally implement the merging of table options.",
             "defaultValue": null,
@@ -143,7 +143,7 @@
             "name": "meta",
             "required": false,
             "type": {
-              "name": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
+              "name": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData>"
             },
             "description": "You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.\n\nDeclare its type per-table via the `tableMeta` type-only slot on the\n`features` option, or globally via declaration merging on `TableMeta`.",
             "defaultValue": null,
@@ -272,9 +272,9 @@
             "name": "columns",
             "required": true,
             "type": {
-              "name": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]",
+              "name": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>[]",
               "element": {
-                "name": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>"
+                "name": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>"
               }
             },
             "description": "The array of column defs to use for the table.",
@@ -294,7 +294,7 @@
             "name": "defaultColumn",
             "required": false,
             "type": {
-              "name": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+              "name": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>> | und..."
             },
             "description": "Default column options to use for all column defs supplied to the table.",
             "defaultValue": null,
@@ -313,7 +313,7 @@
             "name": "getRowId",
             "required": false,
             "type": {
-              "name": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+              "name": "(originalRow: TData, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, TData> | undefined) => string"
             },
             "description": "This optional function is used to derive a unique ID for any given row. If not provided the row's index is used (nested rows join together with `.` using their grandparents' index e.g. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it's suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity e.g. a userId, taskId, database ID field, etc.",
             "defaultValue": null,
@@ -332,7 +332,7 @@
             "name": "getSubRows",
             "required": false,
             "type": {
-              "name": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+              "name": "(originalRow: TData, index: number) => readonly TData[] | undefined"
             },
             "description": "This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.",
             "defaultValue": null,
@@ -695,7 +695,7 @@
             "name": "onRowClick",
             "required": false,
             "type": {
-              "name": "(row: Lead) => void"
+              "name": "(row: TData) => void"
             },
             "description": "Called with the row's data when a non-interactive part of the row is clicked.",
             "defaultValue": null,
@@ -714,7 +714,7 @@
             "name": "rowHref",
             "required": false,
             "type": {
-              "name": "(row: Lead) => string"
+              "name": "(row: TData) => string"
             },
             "description": "Returns an href for a row; the row becomes a link (see `linkComponent`).",
             "defaultValue": null,
@@ -760,12 +760,12 @@
             "defaultValue": null,
             "parent": {
               "name": "PropsWithChildren",
-              "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+              "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
               }
             ]
           }
@@ -798,12 +798,12 @@
                 "defaultValue": null,
                 "parent": {
                   "name": "PropsWithChildren",
-                  "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                  "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                    "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
                   }
                 ]
               }
@@ -1000,12 +1000,12 @@
                 },
                 "parent": {
                   "name": "PropsWithChildren",
-                  "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                  "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                    "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
                   }
                 ]
               }
@@ -1158,12 +1158,12 @@
                 "defaultValue": null,
                 "parent": {
                   "name": "PropsWithChildren",
-                  "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                  "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index.d.ts"
+                    "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
                   }
                 ]
               }
@@ -1402,16 +1402,16 @@
           "description": "The data for the table to display. When the `data` option changes reference, the table will reprocess the data.",
           "type": {
             "required": true,
-            "raw": "readonly Lead[]",
+            "raw": "readonly TData[]",
             "name": "array",
             "value": {
               "name": "other",
-              "value": "Lead"
+              "value": "RowData"
             }
           },
           "table": {
             "type": {
-              "summary": "readonly Lead[]"
+              "summary": "readonly TData[]"
             }
           }
         },
@@ -1448,11 +1448,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
+            "value": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData>, op..."
           },
           "table": {
             "type": {
-              "summary": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>, opt..."
+              "summary": "(defaultOptions: TableOptions<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData>, op..."
             }
           }
         },
@@ -1462,11 +1462,11 @@
           "type": {
             "required": false,
             "name": "other",
-            "value": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
+            "value": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData>"
           },
           "table": {
             "type": {
-              "summary": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead>"
+              "summary": "TableMeta<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData>"
             }
           }
         },
@@ -1607,16 +1607,16 @@
           "description": "The array of column defs to use for the table.",
           "type": {
             "required": true,
-            "raw": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]",
+            "raw": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>[]",
             "name": "array",
             "value": {
               "name": "other",
-              "value": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>"
+              "value": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>"
             }
           },
           "table": {
             "type": {
-              "summary": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>[]"
+              "summary": "readonly ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>[]"
             }
           }
         },
@@ -1626,11 +1626,11 @@
           "type": {
             "required": false,
             "name": "other",
-            "value": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+            "value": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>> | und..."
           },
           "table": {
             "type": {
-              "summary": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, Lead, unknown>> | unde..."
+              "summary": "Partial<ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; text: CreatedSortFn<...>; datetime: CreatedSortFn<...>; basic: CreatedSortFn<...>; }; columnMeta: DataTableColumnMeta; }, TData, unknown>> | und..."
             }
           }
         },
@@ -1640,11 +1640,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+            "value": "(originalRow: TData, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, TData> | undefined) => string"
           },
           "table": {
             "type": {
-              "summary": "(originalRow: Lead, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead> | undefined) => string"
+              "summary": "(originalRow: TData, index: number, parent?: Row_Core<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, TData> | undefined) => string"
             }
           }
         },
@@ -1654,11 +1654,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+            "value": "(originalRow: TData, index: number) => readonly TData[] | undefined"
           },
           "table": {
             "type": {
-              "summary": "(originalRow: Lead, index: number) => readonly Lead[] | undefined"
+              "summary": "(originalRow: TData, index: number) => readonly TData[] | undefined"
             }
           }
         },
@@ -1907,11 +1907,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(row: Lead) => void"
+            "value": "(row: TData) => void"
           },
           "table": {
             "type": {
-              "summary": "(row: Lead) => void"
+              "summary": "(row: TData) => void"
             }
           }
         },
@@ -1921,11 +1921,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(row: Lead) => string"
+            "value": "(row: TData) => string"
           },
           "table": {
             "type": {
-              "summary": "(row: Lead) => string"
+              "summary": "(row: TData) => string"
             }
           }
         },

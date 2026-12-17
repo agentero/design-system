@@ -1855,7 +1855,7 @@ disabled?: boolean = false
 /**
  * Filter function used to match items against the input query.
  */
-filter?: ((item: string, query: string, itemToString?: ((item: string) =&gt; string) | undefined) =&gt; boolean) | null | undefined
+filter?: ((item: Item, query: string, itemToString?: ((item: Item) =&gt; string) | undefined) =&gt; boolean) | null | undefined
 
 /**
  * Filtered items to display in the list.
@@ -1864,7 +1864,7 @@ filter?: ((item: string, query: string, itemToString?: ((item: string) =&gt; str
  * Nullish entries are not supported, as in `items`.
  * Use when you want to control filtering logic externally with the `useFilter()` hook.
  */
-filteredItems?: readonly string[] | readonly Group&lt;string&gt;[] | undefined
+filteredItems?: readonly Item[] | readonly Group&lt;Item&gt;[] | undefined
 
 /**
  * Identifies the form that owns the internal input.
@@ -1907,13 +1907,13 @@ inputRef?: Ref&lt;HTMLInputElement&gt; | undefined
  * Can be either a flat array of items or an array of groups with items.
  * Nullish entries are not supported: remove them from the data before passing it.
  */
-items?: readonly string[] | readonly Group&lt;string&gt;[] | undefined
+items?: readonly Item[] | readonly Group&lt;Item&gt;[] | undefined
 
 /**
  * When the item values are objects (`&lt;Autocomplete.Item value={object}&gt;`), this function converts the object value to a string representation for both display in the input and form submission.
  * If the shape of the object is `{ value, label }`, the label will be used automatically without needing to specify this prop.
  */
-itemToStringValue?: (itemValue: string) =&gt; string
+itemToStringValue?: (itemValue: Item) =&gt; string
 
 /**
  * Whether the highlighted item should be preserved when the pointer leaves the list.
@@ -1971,7 +1971,7 @@ name?: string
  * - `&#39;none&#39;`: the highlight changed for another reason, such as typing, `autoHighlight`, the
  *   item list changing, or the popup opening or closing.
  */
-onItemHighlighted?: (highlightedValue: string | undefined, eventDetails: HighlightEventDetails) =&gt; void
+onItemHighlighted?: (highlightedValue: Item | undefined, eventDetails: HighlightEventDetails) =&gt; void
 
 /**
  * Event handler called after any animations complete when the popup is opened or closed.
@@ -5522,7 +5522,7 @@ defaultOpen?: boolean = false
  * 
  * To render a controlled combobox, use the `value` prop instead.
  */
-defaultValue?: unknown
+defaultValue?: ComboboxInputValue&lt;Value, Multiple&gt; | null | undefined
 
 /**
  * Whether the component should ignore user interaction.
@@ -5534,7 +5534,7 @@ disabled?: boolean = false
  * Receives the source item, which is the derived value&#39;s item when `items` is a `createItems()`
  * collection, and the item itself otherwise.
  */
-filter?: ((item: unknown, query: string, itemToString?: ((item: unknown) =&gt; string) | undefined) =&gt; boolean) | null | undefined
+filter?: ((item: Item, query: string, itemToString?: ((item: Item) =&gt; string) | undefined) =&gt; boolean) | null | undefined
 
 /**
  * Filtered items to display in the list.
@@ -5544,7 +5544,7 @@ filter?: ((item: unknown, query: string, itemToString?: ((item: unknown) =&gt; s
  * Nullish entries are not supported, as in `items`.
  * Use when you want to control filtering logic externally with the `useFilter()` hook.
  */
-filteredItems?: readonly unknown[] | readonly Group&lt;unknown&gt;[] | undefined
+filteredItems?: readonly Item[] | readonly Group&lt;Item&gt;[] | undefined
 
 /**
  * Identifies the form that owns the internal input.
@@ -5597,7 +5597,7 @@ inputValue?: string | number | readonly string[] | undefined
  * With a `createItems()` collection, both arguments are derived values.
  * Defaults to `Object.is` comparison.
  */
-isItemEqualToValue?: (itemValue: unknown, value: unknown) =&gt; boolean
+isItemEqualToValue?: (itemValue: Value, value: Value) =&gt; boolean
 
 /**
  * The items to be displayed in the list.
@@ -5605,7 +5605,7 @@ isItemEqualToValue?: (itemValue: unknown, value: unknown) =&gt; boolean
  * the `createItems()` function, which derives each item&#39;s selection value and label.
  * Nullish entries are not supported: remove them from the data before passing it.
  */
-items?: readonly any[] | readonly Group&lt;any&gt;[] | ComboboxItemCollection&lt;unknown, unknown&gt; | undefined
+items?: readonly any[] | readonly Group&lt;any&gt;[] | ComboboxItemCollection&lt;Item, Value&gt; | undefined
 
 /**
  * When the item values are objects (`&lt;Combobox.Item value={object}&gt;`), this function converts the object value to a string representation for display in the input.
@@ -5613,14 +5613,14 @@ items?: readonly any[] | readonly Group&lt;any&gt;[] | ComboboxItemCollection&lt
  * With a `createItems()` collection, this receives the derived value, and the collection&#39;s
  * `getLabel` takes precedence for values it can resolve.
  */
-itemToStringLabel?: (itemValue: unknown) =&gt; string
+itemToStringLabel?: (itemValue: Value) =&gt; string
 
 /**
  * When the item values are objects (`&lt;Combobox.Item value={object}&gt;`), this function converts the object value to a string representation for form submission.
  * If the shape of the object is `{ value, label }`, the value will be used automatically without needing to specify this prop.
  * With a `createItems()` collection, this receives the derived value.
  */
-itemToStringValue?: (itemValue: unknown) =&gt; string
+itemToStringValue?: (itemValue: Value) =&gt; string
 
 /**
  * The maximum number of items to display in the list.
@@ -5682,7 +5682,7 @@ modal?: boolean = false
 /**
  * Whether multiple items can be selected.
  */
-multiple?: false = false
+multiple?: boolean = false
 
 /**
  * Identifies the field when a form is submitted.
@@ -5704,7 +5704,7 @@ onInputValueChange?: (inputValue: string, eventDetails: ChangeEventDetails) =&gt
  * - `&#39;none&#39;`: the highlight changed for another reason, such as typing, `autoHighlight`, the
  *   item list changing, or the popup opening or closing.
  */
-onItemHighlighted?: (highlightedValue: unknown, eventDetails: HighlightEventDetails) =&gt; void
+onItemHighlighted?: (highlightedValue: Value | undefined, eventDetails: HighlightEventDetails) =&gt; void
 
 /**
  * Event handler called when the popup is opened or closed.
@@ -5719,7 +5719,7 @@ onOpenChangeComplete?: (open: boolean) =&gt; void
 /**
  * Event handler called when the selected value of the combobox changes.
  */
-onValueChange?: (value: unknown, eventDetails: ChangeEventDetails) =&gt; void
+onValueChange?: (value: ComboboxOutputValue&lt;Value, Multiple&gt; | (Multiple extends true ? never : null), eventDetails: ChangeEventDetails) =&gt; void
 
 /**
  * Whether the popup is currently open. Use when controlled.
@@ -5744,7 +5744,7 @@ required?: boolean = false
 /**
  * The selected value of the combobox. Use when controlled.
  */
-value?: unknown
+value?: ComboboxInputValue&lt;Value, Multiple&gt; | null | undefined
 
 /**
  * Whether the items are being externally virtualized.
@@ -7514,12 +7514,12 @@ children?: ReactNode
 /**
  * The array of column defs to use for the table.
  */
-columns: readonly ColumnDef&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, Lead, unknown&gt;[]
+columns: readonly ColumnDef&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, TData, unknown&gt;[]
 
 /**
  * The data for the table to display. When the `data` option changes reference, the table will reprocess the data.
  */
-data: readonly Lead[]
+data: readonly TData[]
 
 debugAll?: boolean
 
@@ -7554,7 +7554,7 @@ debugTable?: boolean
 /**
  * Default column options to use for all column defs supplied to the table.
  */
-defaultColumn?: Partial&lt;ColumnDef&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, Lead, unknown&gt;&gt; | unde...
+defaultColumn?: Partial&lt;ColumnDef&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, TData, unknown&gt;&gt; | und...
 
 /**
  * Allows multi-sort toggles to remove a column from sorting state.
@@ -7581,12 +7581,12 @@ enableSortingRemoval?: boolean
 /**
  * This optional function is used to derive a unique ID for any given row. If not provided the row&#39;s index is used (nested rows join together with `.` using their grandparents&#39; index e.g. `index.index.index`). If you need to identify individual rows that are originating from any server-side operations, it&#39;s suggested you use this function to return an ID that makes sense regardless of network IO/ambiguity e.g. a userId, taskId, database ID field, etc.
  */
-getRowId?: (originalRow: Lead, index: number, parent?: Row_Core&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, Lead&gt; | undefined) =&gt; string
+getRowId?: (originalRow: TData, index: number, parent?: Row_Core&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { ...; }; columnMeta: DataTableColumnMeta; }, TData&gt; | undefined) =&gt; string
 
 /**
  * This optional function is used to access the sub rows for any given row. If you are using nested rows, you will need to use this function to return the sub rows object (or undefined) from the row.
  */
-getSubRows?: (originalRow: Lead, index: number) =&gt; readonly Lead[] | undefined
+getSubRows?: (originalRow: TData, index: number) =&gt; readonly TData[] | undefined
 
 /**
  * Optionally provide starting values for registered table state slices.
@@ -7633,7 +7633,7 @@ maxMultiSortColCount?: number
 /**
  * This option is used to optionally implement the merging of table options.
  */
-mergeOptions?: (defaultOptions: TableOptions&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, Lead&gt;, opt...
+mergeOptions?: (defaultOptions: TableOptions&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, TData&gt;, op...
 
 /**
  * You can pass any object to `options.meta` and access it anywhere the `table` is available via `table.options.meta`.
@@ -7641,12 +7641,12 @@ mergeOptions?: (defaultOptions: TableOptions&lt;{ rowSortingFeature: TableFeatur
  * Declare its type per-table via the `tableMeta` type-only slot on the
  * `features` option, or globally via declaration merging on `TableMeta`.
  */
-meta?: TableMeta&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, Lead&gt;
+meta?: TableMeta&lt;{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table&lt;any, any&gt;) =&gt; () =&gt; RowModel&lt;any, any&gt;; sortFns: { alphanumeric: CreatedSortFn&lt;any, any&gt;; text: CreatedSortFn&lt;...&gt;; datetime: CreatedSortFn&lt;...&gt;; basic: CreatedSortFn&lt;...&gt;; }; columnMeta: DataTableColumnMeta; }, TData&gt;
 
 /**
  * Called with the row&#39;s data when a non-interactive part of the row is clicked.
  */
-onRowClick?: (row: Lead) =&gt; void
+onRowClick?: (row: TData) =&gt; void
 
 /**
  * Called with an updater when sorting state changes. Pair this with
@@ -7663,7 +7663,7 @@ renderFallbackValue?: any
 /**
  * Returns an href for a row; the row becomes a link (see `linkComponent`).
  */
-rowHref?: (row: Lead) =&gt; string
+rowHref?: (row: TData) =&gt; string
 
 /**
  * If `true`, all sorts will default to descending as their first toggle state.
@@ -10525,7 +10525,16 @@ required?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, DropdownMenu, Field, FieldFileDrop, FileDrop, Label } from '@agentero/design-system';
+                <pre><code>import {
+  Button,
+  DropdownMenu,
+  Field,
+  FieldFileDrop,
+  FieldText,
+  FileDrop,
+  Input,
+  Label,
+} from '@agentero/design-system';
 import { ChevronDownIcon } from 'lucide-react';</code></pre>
               </div>
           
@@ -12082,7 +12091,7 @@ children: ReactNode
  * (`searchText`, `page`, `limit`…) may stay in: they are not counted, and
  * &quot;Clear all&quot; keeps them.
  */
-filters: Partial&lt;CarrierFilters&gt;
+filters: Partial&lt;Search&gt;
 
 /**
  * Receives the draft&#39;s filters when &quot;Apply filters&quot; is pressed, then the
@@ -12091,12 +12100,12 @@ filters: Partial&lt;CarrierFilters&gt;
  * a `string` key to `&#39;&#39;` and a list to `[]`, but any other key to `null`,
  * whatever its type says, as nuqs drops a `null` from the URL.
  */
-onFiltersChange: (filters: Partial&lt;CarrierFilters&gt;) =&gt; void
+onFiltersChange: (filters: Partial&lt;Search&gt;) =&gt; void
 
 /**
  * Content rendered above the filters, handed the draft to read and write.
  */
-topSlot?: (api: FiltersTopSlotApi&lt;CarrierFilters&gt;) =&gt; ReactNode</code></pre>
+topSlot?: (api: FiltersTopSlotApi&lt;Search&gt;) =&gt; ReactNode</code></pre>
           </div>
         </div>
     
@@ -12193,7 +12202,7 @@ label: string
 /**
  * The key of the filters it edits, one holding a `string[]` or a `number[]`.
  */
-name: &quot;lobs&quot; | &quot;states&quot;
+name: string
 
 /**
  * The options, or a promise of them: the filter shows a skeleton until it
@@ -12233,7 +12242,7 @@ label: string
 /**
  * The key of the filters it edits, one holding a `string[]` or a `number[]`.
  */
-name: &quot;lobs&quot; | &quot;states&quot;
+name: string
 
 /**
  * Returns the options to show for the text typed. Defaults to the options
@@ -12286,7 +12295,7 @@ label: string
 /**
  * The key of the filters it edits, one holding a `string`.
  */
-name: &quot;requested&quot; | &quot;searchText&quot;
+name: string
 
 /**
  * The options. A `value` cannot be `&#39;&#39;`: an empty filter is `emptyOption` or the placeholder.
@@ -12380,7 +12389,7 @@ aria-label: string
  * starts uncontrolled. A form whose resolver transforms the values
  * (`useForm&lt;Input, Context, Output&gt;`) is accepted as is.
  */
-methods: UseFormReturn&lt;AgencyValues, any, AgencyValues&gt;
+methods: UseFormReturn&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * Called with the validated values once validation passes: the resolver&#39;s
@@ -12389,7 +12398,7 @@ methods: UseFormReturn&lt;AgencyValues, any, AgencyValues&gt;
  * first invalid field; when it is omitted the form validates and does nothing
  * else.
  */
-onSubmit?: SubmitHandler&lt;AgencyValues&gt;</code></pre>
+onSubmit?: SubmitHandler&lt;TTransformedValues&gt;</code></pre>
           </div>
         </div>
     
@@ -12557,7 +12566,7 @@ checkboxProps?: FormCheckboxCheckboxProps
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -12592,7 +12601,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;terms&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -12624,7 +12633,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;terms&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -12808,7 +12817,7 @@ children: ReactNode
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * Helper text announced through the control&#39;s `aria-describedby`: under the
@@ -12837,7 +12846,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;lines&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -12869,7 +12878,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;lines&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -13042,7 +13051,7 @@ contentProps?: FormComboboxContentProps
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -13098,7 +13107,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;carrier&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -13141,7 +13150,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;carrier&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -13295,7 +13304,7 @@ unfinished.</div>
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -13340,7 +13349,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;effectiveDate&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -13383,7 +13392,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;effectiveDate&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -13512,7 +13521,7 @@ the `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.</div
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -13561,7 +13570,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;w9&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -13607,7 +13616,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;w9&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -13762,7 +13771,7 @@ same layout, same wiring. `maxNumber` and the formatting go in `inputProps`.</di
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -13805,7 +13814,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;lossRatio&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -13848,7 +13857,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;lossRatio&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -14000,7 +14009,7 @@ same layout, same wiring. The formatting goes in `inputProps`.</div>
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -14044,7 +14053,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;annualPremium&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -14087,7 +14096,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;annualPremium&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -14480,7 +14489,7 @@ because the toggle owns it, and `inputProps.autoComplete` is required.</div>
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -14524,7 +14533,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;password&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -14567,7 +14576,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;password&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -14895,7 +14904,7 @@ children: ReactNode
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * Helper text announced through the control&#39;s `aria-describedby`: under the
@@ -14924,7 +14933,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;plan&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -14968,7 +14977,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;plan&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -15131,7 +15140,7 @@ contentProps?: FormSelectContentProps
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -15166,7 +15175,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;plan&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -15203,7 +15212,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;plan&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Everything else the `Select.Root` should receive.
@@ -15490,7 +15499,7 @@ the `FieldSwitch`, `Label`, `Switch` and `Field.*` primitives directly.</div>
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -15525,7 +15534,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;terms&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -15564,7 +15573,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;terms&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -15807,7 +15816,7 @@ same layout, same wiring.</div>
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -15850,7 +15859,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;phone&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -15893,7 +15902,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;phone&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -16214,7 +16223,7 @@ with the `FieldText`, `Label`, `Input` and `Field.*` primitives directly.</div>
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -16257,7 +16266,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;agencyName&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -16300,7 +16309,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;agencyName&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s
@@ -16723,7 +16732,7 @@ the `FieldTextArea`, `Label`, `TextArea` and `Field.*` primitives directly.</div
  * a `Form.Root`. A `control` whose resolver transforms the values is
  * accepted as is.
  */
-control?: Control&lt;FieldValues, any, unknown&gt;
+control?: Control&lt;TFieldValues, any, TTransformedValues&gt;
 
 /**
  * `id` for the control. Generated when omitted. Set it here, not on the
@@ -16758,7 +16767,7 @@ label: ReactNode
  * component&#39;s first generic, or by passing `control`: the path must then
  * exist and hold a value of the field&#39;s type.
  */
-name: &quot;reason&quot;
+name: string
 
 /**
  * Appends a muted &quot; (optional)&quot; to the label. The forms mark optional fields
@@ -16790,7 +16799,7 @@ required?: boolean
  * cannot change the value, so a failing rule would block the submit with
  * nothing to fix. A resolver&#39;s schema is not skipped; it decides on its own.
  */
-rules?: Omit&lt;RegisterOptions&lt;FieldValues, &quot;reason&quot;&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
+rules?: Omit&lt;RegisterOptions&lt;TFieldValues, TName&gt;, &quot;disabled&quot; | &quot;valueAsNumber&quot; | &quot;valueAsDate&quot; | &quot;setValueAs&quot;&gt;
 
 /**
  * Drops the value from the form when the field unmounts, react-hook-form&#39;s

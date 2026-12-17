@@ -26,7 +26,7 @@
             "name": "filters",
             "required": true,
             "type": {
-              "name": "Partial<CarrierFilters>"
+              "name": "Partial<Search>"
             },
             "description": "The applied values. The modal starts from them each time it opens, and the\ntrigger's badge counts them. The page's own query and paging keys\n(`searchText`, `page`, `limit`…) may stay in: they are not counted, and\n\"Clear all\" keeps them.",
             "defaultValue": null,
@@ -45,7 +45,7 @@
             "name": "onFiltersChange",
             "required": true,
             "type": {
-              "name": "(filters: Partial<CarrierFilters>) => void"
+              "name": "(filters: Partial<Search>) => void"
             },
             "description": "Receives the draft's filters when \"Apply filters\" is pressed, then the\nmodal closes. The page's query and paging keys are left out, so merge the\nvalues into the page's state instead of replacing it. \"Clear all\" empties\na `string` key to `''` and a list to `[]`, but any other key to `null`,\nwhatever its type says, as nuqs drops a `null` from the URL.",
             "defaultValue": null,
@@ -64,7 +64,7 @@
             "name": "topSlot",
             "required": false,
             "type": {
-              "name": "(api: FiltersTopSlotApi<CarrierFilters>) => ReactNode"
+              "name": "(api: FiltersTopSlotApi<Search>) => ReactNode"
             },
             "description": "Content rendered above the filters, handed the draft to read and write.",
             "defaultValue": null,
@@ -121,16 +121,7 @@
                 "name": "name",
                 "required": true,
                 "type": {
-                  "name": "enum",
-                  "raw": "\"lobs\" | \"states\"",
-                  "value": [
-                    {
-                      "value": "\"lobs\""
-                    },
-                    {
-                      "value": "\"states\""
-                    }
-                  ]
+                  "name": "string"
                 },
                 "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
                 "defaultValue": null,
@@ -212,16 +203,11 @@
               "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
               "type": {
                 "required": true,
-                "raw": "\"lobs\" | \"states\"",
-                "name": "enum",
-                "value": [
-                  "lobs",
-                  "states"
-                ]
+                "name": "string"
               },
               "table": {
                 "type": {
-                  "summary": "\"lobs\" | \"states\""
+                  "summary": "string"
                 }
               }
             },
@@ -290,16 +276,7 @@
                 "name": "name",
                 "required": true,
                 "type": {
-                  "name": "enum",
-                  "raw": "\"lobs\" | \"states\"",
-                  "value": [
-                    {
-                      "value": "\"lobs\""
-                    },
-                    {
-                      "value": "\"states\""
-                    }
-                  ]
+                  "name": "string"
                 },
                 "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
                 "defaultValue": null,
@@ -400,16 +377,11 @@
               "description": "The key of the filters it edits, one holding a `string[]` or a `number[]`.",
               "type": {
                 "required": true,
-                "raw": "\"lobs\" | \"states\"",
-                "name": "enum",
-                "value": [
-                  "lobs",
-                  "states"
-                ]
+                "name": "string"
               },
               "table": {
                 "type": {
-                  "summary": "\"lobs\" | \"states\""
+                  "summary": "string"
                 }
               }
             },
@@ -492,16 +464,7 @@
                 "name": "name",
                 "required": true,
                 "type": {
-                  "name": "enum",
-                  "raw": "\"requested\" | \"searchText\"",
-                  "value": [
-                    {
-                      "value": "\"requested\""
-                    },
-                    {
-                      "value": "\"searchText\""
-                    }
-                  ]
+                  "name": "string"
                 },
                 "description": "The key of the filters it edits, one holding a `string`.",
                 "defaultValue": null,
@@ -624,16 +587,11 @@
               "description": "The key of the filters it edits, one holding a `string`.",
               "type": {
                 "required": true,
-                "raw": "\"requested\" | \"searchText\"",
-                "name": "enum",
-                "value": [
-                  "requested",
-                  "searchText"
-                ]
+                "name": "string"
               },
               "table": {
                 "type": {
-                  "summary": "\"requested\" | \"searchText\""
+                  "summary": "string"
                 }
               }
             },
@@ -720,11 +678,11 @@
           "type": {
             "required": true,
             "name": "other",
-            "value": "Partial<CarrierFilters>"
+            "value": "Partial<Search>"
           },
           "table": {
             "type": {
-              "summary": "Partial<CarrierFilters>"
+              "summary": "Partial<Search>"
             }
           }
         },
@@ -734,11 +692,11 @@
           "type": {
             "required": true,
             "name": "function",
-            "value": "(filters: Partial<CarrierFilters>) => void"
+            "value": "(filters: Partial<Search>) => void"
           },
           "table": {
             "type": {
-              "summary": "(filters: Partial<CarrierFilters>) => void"
+              "summary": "(filters: Partial<Search>) => void"
             }
           }
         },
@@ -748,11 +706,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(api: FiltersTopSlotApi<CarrierFilters>) => ReactNode"
+            "value": "(api: FiltersTopSlotApi<Search>) => ReactNode"
           },
           "table": {
             "type": {
-              "summary": "(api: FiltersTopSlotApi<CarrierFilters>) => ReactNode"
+              "summary": "(api: FiltersTopSlotApi<Search>) => ReactNode"
             }
           }
         },
