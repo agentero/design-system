@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">65 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/65 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/523 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/523 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">65 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/65 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/524 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/524 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4086,7 +4086,7 @@ and a disabled or loading trigger keeps its disabled look.</div>
       <div class="badges">
         <label for="c-6-components-card-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-6-components-card-stories" class="badge ok as-toggle">8 stories · 7 incomplete</label>
+        <label for="c-6-components-card-stories" class="badge ok as-toggle">9 stories · 7 incomplete</label>
         
         <label for="c-6-components-card-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -4258,19 +4258,24 @@ of a list, so a screen reader announces how many there are.</div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Action Area</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>Whole card as a button through Card.ActionArea</div>
               <div class="hint">`Card.ActionArea` makes the whole card a button: it covers the card up to
-its border and shows the hover and focus states.</div>
+its border and shows the hover and focus states. A button only takes
+phrasing content, so its text goes in `&lt;span&gt;` elements; for a heading or
+blocks of text, use the link below.</div>
               <pre><code>const ActionArea = () =&gt; (
   &lt;Card spacing=&quot;md&quot; className=&quot;w-100&quot;&gt;
     &lt;Card.ActionArea onClick={fn()}&gt;
-    	&lt;CarrierSummary /&gt;
+    	&lt;span className=&quot;text-base font-semibold text-text-default-base-primary&quot;&gt;Branch&lt;/span&gt;
+    	&lt;span className=&quot;text-sm text-text-default-base-secondary&quot;&gt;
+    		Homeowners and Personal Auto in 24 states.
+    	&lt;/span&gt;
     &lt;/Card.ActionArea&gt;
   &lt;/Card&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `CarrierSummary` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -4289,6 +4294,46 @@ Pass your router&#39;s link the same way.</div>
     &lt;/Card.ActionArea&gt;
   &lt;/Card&gt;
 );</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `CarrierSummary` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Action Area In Grid</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              <div>Action areas filling cards stretched by a grid</div>
+              <div class="hint">In a grid, the cards of a row stretch to the tallest one, and each action
+area stretches with its card, so the whole card stays the hit area. The
+last card uses `spacing=&quot;none&quot;` and pads its own content.</div>
+              <pre><code>const ActionAreaInGrid = (args) =&gt; &lt;ul aria-label=&quot;Carriers&quot; className=&quot;grid w-180 grid-cols-3 gap-4&quot;&gt;
+	{[
+		{
+			name: &#39;Branch&#39;,
+			text: &#39;Homeowners and Personal Auto in 24 states, quoted through the rater.&#39;
+		},
+		{ name: &#39;Openly&#39;, text: &#39;Homeowners in 19 states.&#39; }
+	].map(({ name, text }) =&gt; (
+		&lt;Card key={name} {...args} asChild className=&quot;w-auto&quot;&gt;
+			&lt;li&gt;
+				&lt;Card.ActionArea asChild&gt;
+					&lt;a href={`#${name.toLowerCase()}`}&gt;
+						&lt;h3 className=&quot;text-base font-semibold text-text-default-base-primary&quot;&gt;{name}&lt;/h3&gt;
+						&lt;p className=&quot;text-sm text-text-default-base-secondary&quot;&gt;{text}&lt;/p&gt;
+					&lt;/a&gt;
+				&lt;/Card.ActionArea&gt;
+			&lt;/li&gt;
+		&lt;/Card&gt;
+	))}
+	&lt;Card spacing=&quot;none&quot; asChild className=&quot;w-auto&quot;&gt;
+		&lt;li&gt;
+			&lt;Card.ActionArea asChild&gt;
+				&lt;a href=&quot;#lemonade&quot; className=&quot;p-4&quot;&gt;
+					&lt;h3 className=&quot;text-base font-semibold text-text-default-base-primary&quot;&gt;Lemonade&lt;/h3&gt;
+				&lt;/a&gt;
+			&lt;/Card.ActionArea&gt;
+		&lt;/li&gt;
+	&lt;/Card&gt;
+&lt;/ul&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `CarrierSummary` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -4334,7 +4379,12 @@ navigate instead. Every native attribute is accepted and forwarded.
 
 Its accessible name is the text inside it, so keep that text short and
 lead with what the card is. Keep other interactive elements out of it,
-since a button or a link cannot contain another one.</div>
+since a button or a link cannot contain another one.
+
+A `&lt;button&gt;` only takes phrasing content: text, `&lt;span&gt;`, icons. A heading,
+a `&lt;p&gt;` or a `&lt;div&gt;` inside it is invalid HTML, and the heading is not
+exposed as one. When the card holds a heading or blocks of text, pass
+`asChild` with a link, which can contain them.</div>
       <div class="kv"><span class="chip">summary: Clickable layer that turns the whole card into a button or link</span><span class="chip">example: &lt;Card&gt;
   &lt;Card.ActionArea asChild&gt;
     &lt;a href=&quot;/carriers/branch&quot;&gt;
