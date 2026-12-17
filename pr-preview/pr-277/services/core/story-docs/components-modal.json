@@ -1,0 +1,79 @@
+{
+  "components": {
+    "components-modal": {
+      "id": "components-modal",
+      "name": "Modal.Root",
+      "path": "./src/modal/modal.stories.tsx",
+      "import": "import { Button, Modal } from '@agentero/design-system';",
+      "stories": {
+        "components-modal--default": {
+          "id": "components-modal--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Delete carrier</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Delete carrier</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>This will remove the carrier from your agency. This action cannot be undone.</p>\n\t\t\t</Modal.Body>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t\t<Button variant=\"primary\">Delete</Button>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+          "template": [
+            "const Default = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Delete carrier</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Delete carrier</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>This will remove the carrier from your agency. This action cannot be undone.</p>\n\t\t\t</Modal.Body>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t\t<Button variant=\"primary\">Delete</Button>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+          ],
+          "description": "Trigger-driven modal: open it, then dismiss with the footer's Cancel."
+        },
+        "components-modal--with-description": {
+          "id": "components-modal--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Delete carrier</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Delete carrier</Modal.Title>\n\t\t\t<Modal.Description>This action cannot be undone.</Modal.Description>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t\t<Button variant=\"primary\">Delete</Button>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+          "template": [
+            "const WithDescription = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Delete carrier</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Delete carrier</Modal.Title>\n\t\t\t<Modal.Description>This action cannot be undone.</Modal.Description>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t\t<Button variant=\"primary\">Delete</Button>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+          ],
+          "description": "`Modal.Description` sits 0.5rem below `Modal.Title` and doubles as the accessible description."
+        },
+        "components-modal--controlled": {
+          "id": "components-modal--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [isOpen, setIsOpen] = useState(false);\n\n\treturn (\n\t\t<>\n\t\t\t<Button variant=\"secondary\" onClick={() => setIsOpen(true)}>\n\t\t\t\tOpen controlled\n\t\t\t</Button>\n\t\t\t<Modal.Root open={isOpen} onOpenChange={setIsOpen}>\n\t\t\t\t<Modal.Content>\n\t\t\t\t\t<Modal.Title>Controlled modal</Modal.Title>\n\t\t\t\t\t<Modal.Body>\n\t\t\t\t\t\t<p>The open state lives in the consumer.</p>\n\t\t\t\t\t</Modal.Body>\n\t\t\t\t\t<Modal.Footer>\n\t\t\t\t\t\t<Button variant=\"primary\" onClick={() => setIsOpen(false)}>\n\t\t\t\t\t\t\tDone\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</Modal.Footer>\n\t\t\t\t</Modal.Content>\n\t\t\t</Modal.Root>\n\t\t</>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [isOpen, setIsOpen] = useState(false);\n\n\treturn (\n\t\t<>\n\t\t\t<Button variant=\"secondary\" onClick={() => setIsOpen(true)}>\n\t\t\t\tOpen controlled\n\t\t\t</Button>\n\t\t\t<Modal.Root open={isOpen} onOpenChange={setIsOpen}>\n\t\t\t\t<Modal.Content>\n\t\t\t\t\t<Modal.Title>Controlled modal</Modal.Title>\n\t\t\t\t\t<Modal.Body>\n\t\t\t\t\t\t<p>The open state lives in the consumer.</p>\n\t\t\t\t\t</Modal.Body>\n\t\t\t\t\t<Modal.Footer>\n\t\t\t\t\t\t<Button variant=\"primary\" onClick={() => setIsOpen(false)}>\n\t\t\t\t\t\t\tDone\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</Modal.Footer>\n\t\t\t\t</Modal.Content>\n\t\t\t</Modal.Root>\n\t\t</>\n\t);\n};"
+          ],
+          "description": "Controlled with `open`/`onOpenChange` — the dominant pattern in both apps. Also closes on `Escape`."
+        },
+        "components-modal--large": {
+          "id": "components-modal--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open large</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content size=\"lg\">\n\t\t\t<Modal.Title>Large modal</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>Use `lg` for wide content like tables or side-by-side forms.</p>\n\t\t\t</Modal.Body>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+          "template": [
+            "const Large = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open large</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content size=\"lg\">\n\t\t\t<Modal.Title>Large modal</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>Use `lg` for wide content like tables or side-by-side forms.</p>\n\t\t\t</Modal.Body>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+          ],
+          "description": "`size=\"lg\"` widens the surface to 720px; `md` (default) is 540px."
+        },
+        "components-modal--scrollable-body": {
+          "id": "components-modal--scrollable-body",
+          "name": "Scrollable Body",
+          "snippet": "const ScrollableBody = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open scrollable</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Terms and conditions</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t{Array.from({ length: 24 }, (_, i) => (\n\t\t\t\t\t<p key={i} className=\"mb-4\">\n\t\t\t\t\t\tSection {i + 1}: agents shall maintain active licensure in every state where they\n\t\t\t\t\t\ttransact business, and notify the marketplace of any change in appointment status.\n\t\t\t\t\t</p>\n\t\t\t\t))}\n\t\t\t</Modal.Body>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"primary\">Accept</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+          "template": [
+            "const ScrollableBody = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open scrollable</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content>\n\t\t\t<Modal.Title>Terms and conditions</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t{Array.from({ length: 24 }, (_, i) => (\n\t\t\t\t\t<p key={i} className=\"mb-4\">\n\t\t\t\t\t\tSection {i + 1}: agents shall maintain active licensure in every state where they\n\t\t\t\t\t\ttransact business, and notify the marketplace of any change in appointment status.\n\t\t\t\t\t</p>\n\t\t\t\t))}\n\t\t\t</Modal.Body>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"primary\">Accept</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+          ],
+          "description": "Long content scrolls inside `Body` while title and footer stay pinned."
+        },
+        "components-modal--alert": {
+          "id": "components-modal--alert",
+          "name": "Alert",
+          "snippet": "const Alert = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open alert</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content variant=\"alert\">\n\t\t\t<Modal.Title>Complete your Docusign integration</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>To enable your integration, please authorize access to your Docusign account.</p>\n\t\t\t</Modal.Body>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Not now</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t\t<Button variant=\"primary\">Authorize</Button>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+          "template": [
+            "const Alert = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open alert</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content variant=\"alert\">\n\t\t\t<Modal.Title>Complete your Docusign integration</Modal.Title>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>To enable your integration, please authorize access to your Docusign account.</p>\n\t\t\t</Modal.Body>\n\t\t\t<Modal.Footer>\n\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Not now</Button>\n\t\t\t\t</Modal.Close>\n\t\t\t\t<Button variant=\"primary\">Authorize</Button>\n\t\t\t</Modal.Footer>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+          ],
+          "description": "`variant=\"alert\"` for a decision the user cannot skip: `Escape` and overlay\nclicks are ignored, `Modal.Title` renders no X button, and the surface is\nannounced as an `alertdialog`. Only the footer actions close it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-modal": {
+      "components-modal--without-title": {
+        "id": "components-modal--without-title",
+        "name": "Without Title",
+        "snippet": "const WithoutTitle = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open untitled</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content aria-label=\"Carrier details\" aria-describedby={undefined}>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>Appointed in 12 states.</p>\n\t\t\t</Modal.Body>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);",
+        "template": [
+          "const WithoutTitle = () => (\n\t<Modal.Root>\n\t\t<Modal.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open untitled</Button>\n\t\t</Modal.Trigger>\n\t\t<Modal.Content aria-label=\"Carrier details\" aria-describedby={undefined}>\n\t\t\t<Modal.Body>\n\t\t\t\t<p>Appointed in 12 states.</p>\n\t\t\t</Modal.Body>\n\t\t</Modal.Content>\n\t</Modal.Root>\n);"
+        ],
+        "description": "A modal named by `aria-label` on `Content`, with no `Modal.Title`: the body\nstays an unnamed focus stop instead of pointing at a title that isn't there."
+      }
+    }
+  }
+}
