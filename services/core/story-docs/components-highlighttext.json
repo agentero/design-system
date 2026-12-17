@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-highlighttext": {
+      "id": "components-highlighttext",
+      "name": "HighlightText",
+      "path": "./src/highlight-text/highlight-text.stories.tsx",
+      "import": "import { Combobox, HighlightText } from '@agentero/design-system';",
+      "stories": {
+        "components-highlighttext--default": {
+          "id": "components-highlighttext--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <HighlightText text=\"123 Main Street, Springfield, IL\" query=\"main spring\" />\n);",
+          "template": [
+            "const Default = () => (\n  <HighlightText",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": " text=\"123 Main Street, Springfield, IL\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "query",
+              "text": " query=\"main spring\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text",
+                "query"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Each word of the query is matched on its own and without regard to case,\nanywhere in the text.",
+          "summary": "Words of the query marked in semibold"
+        },
+        "components-highlighttext--with-ranges": {
+          "id": "components-highlighttext--with-ranges",
+          "name": "With Ranges",
+          "snippet": "const WithRanges = () => (\n  <HighlightText\n    text=\"123 Main Street\"\n    query={undefined}\n    ranges={[\n    \t{ offset: 0, length: 3 },\n    \t{ offset: 4, length: 4 }\n    ]}\n  />\n);",
+          "template": [
+            "const WithRanges = () => (\n  <HighlightText",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"123 Main Street\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "query",
+              "text": "\n    query={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "ranges",
+              "text": "\n    ranges={[\n    \t{ offset: 0, length: 3 },\n    \t{ offset: 4, length: 4 }\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text",
+                "query",
+                "ranges"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`ranges` marks the exact stretches a search service reports, such as Google\nPlaces' `main_text_matched_substrings`, and takes precedence over `query`.",
+          "summary": "Exact match ranges from a search service"
+        },
+        "components-highlighttext--no-match": {
+          "id": "components-highlighttext--no-match",
+          "name": "No Match",
+          "snippet": "const NoMatch = () => (\n  <HighlightText text=\"123 Main Street, Springfield, IL\" query=\"ocean\" />\n);",
+          "template": [
+            "const NoMatch = () => (\n  <HighlightText",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": " text=\"123 Main Street, Springfield, IL\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "query",
+              "text": " query=\"ocean\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text",
+                "query"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "With no match, or no query, the text renders as is.",
+          "summary": "Plain text when nothing matches"
+        },
+        "components-highlighttext--in-combobox": {
+          "id": "components-highlighttext--in-combobox",
+          "name": "In Combobox",
+          "snippet": "const InCombobox = function Render() {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<div className=\"w-96\">\n\t\t\t<Combobox.Root items={ADDRESSES} onInputValueChange={setQuery}>\n\t\t\t\t<Combobox.Input placeholder=\"Search an address\" aria-label=\"Address\" />\n\t\t\t\t<Combobox.Content>\n\t\t\t\t\t<Combobox.Empty>No addresses found</Combobox.Empty>\n\t\t\t\t\t<Combobox.List>\n\t\t\t\t\t\t{(address: string) => (\n\t\t\t\t\t\t\t<Combobox.Item key={address} value={address}>\n\t\t\t\t\t\t\t\t<HighlightText text={address} query={query} />\n\t\t\t\t\t\t\t</Combobox.Item>\n\t\t\t\t\t\t)}\n\t\t\t\t\t</Combobox.List>\n\t\t\t\t</Combobox.Content>\n\t\t\t</Combobox.Root>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const InCombobox = function Render() {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<div className=\"w-96\">\n\t\t\t<Combobox.Root items={ADDRESSES} onInputValueChange={setQuery}>\n\t\t\t\t<Combobox.Input placeholder=\"Search an address\" aria-label=\"Address\" />\n\t\t\t\t<Combobox.Content>\n\t\t\t\t\t<Combobox.Empty>No addresses found</Combobox.Empty>\n\t\t\t\t\t<Combobox.List>\n\t\t\t\t\t\t{(address: string) => (\n\t\t\t\t\t\t\t<Combobox.Item key={address} value={address}>\n\t\t\t\t\t\t\t\t<HighlightText text={address} query={query} />\n\t\t\t\t\t\t\t</Combobox.Item>\n\t\t\t\t\t\t)}\n\t\t\t\t\t</Combobox.List>\n\t\t\t\t</Combobox.Content>\n\t\t\t</Combobox.Root>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "Inside the items of a Combobox: each suggestion marks what the user typed.",
+          "summary": "Suggestions in a Combobox with the typed text marked"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
