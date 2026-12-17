@@ -82,6 +82,64 @@
           }
         }
       },
+      "subcomponents": {
+        "Form.Dependent": {
+          "name": "Form.Dependent",
+          "path": "./src/form/index.ts",
+          "description": "`Field.Dependent` for a react-hook-form form: the block of fields another\nfield reveals, named after that field's label, found by the field's `name`.\nRender it inside a `Form.Root`, right after the field, and only while the\nanswer calls for it: the condition stays in the app (`useWatch`). A screen\nreader announces the revealed fields as a group named after the question.\n\nFields inside keep their values while hidden, as every `Form<X>` does by\ndefault; pass `shouldUnregister` on them to drop the values instead.\n\nThe label is found by `name` alone, so it takes one `Form<X>` field per\n`name` in a form, as react-hook-form does: two fields bound to the same\n`name` share its value and its label id. Outside a `Form.Root` there is no\nform id to find the label by, and the block renders unnamed.",
+          "summary": "Indented block for the form fields another field reveals",
+          "import": "import { Form } from '@agentero/design-system';",
+          "jsDocTags": {
+            "summary": [
+              "Indented block for the form fields another field reveals"
+            ],
+            "example": [
+              "const hasClaims = useWatch({ control: methods.control, name: 'hasClaims' });\n\n<FormRadioGroup name=\"hasClaims\" label=\"Any claims in the last 5 years?\">…</FormRadioGroup>\n{hasClaims === 'yes' && (\n  <Form.Dependent name=\"hasClaims\">\n    <FormInteger name=\"claimCount\" label=\"How many?\" />\n  </Form.Dependent>\n)}"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Form.Dependent",
+            "exportName": "Form",
+            "filePath": "src/form/index.ts",
+            "props": {
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Path of the field that reveals these fields, as that field's `name`. The\nblock takes that field's label as its name.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FormDependentProps",
+                  "fileName": "src/form/form-dependent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/form/form-dependent.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "name": {
+              "name": "name",
+              "description": "Path of the field that reveals these fields, as that field's `name`. The\nblock takes that field's label as its name.",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        }
+      },
       "argTypes": {
         "aria-label": {
           "name": "aria-label",

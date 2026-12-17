@@ -646,6 +646,16 @@
           "description": "`Field.Group` stacks fields and owns the space between them. Each field gets\nits own ids, so several on one page never collide.",
           "summary": "Several fields stacked in a group"
         },
+        "components-field--dependent": {
+          "id": "components-field--dependent",
+          "name": "Dependent",
+          "snippet": "const Dependent = () => {\n\tconst [hasClaims, setHasClaims] = useState(true);\n\n\treturn (\n\t\t<Field.Group className=\"w-120\">\n\t\t\t<Field.Root orientation=\"horizontal\" labelId=\"claims-question\">\n\t\t\t\t<Label>Any claims in the last five years?</Label>\n\t\t\t\t<DemoSwitch checked={hasClaims} onCheckedChange={setHasClaims} />\n\t\t\t</Field.Root>\n\n\t\t\t{hasClaims && (\n\t\t\t\t<Field.Dependent aria-labelledby=\"claims-question\">\n\t\t\t\t\t<Field.Root required>\n\t\t\t\t\t\t<Label>Number of claims</Label>\n\t\t\t\t\t\t<DemoInput inputMode=\"numeric\" placeholder=\"2\" />\n\t\t\t\t\t</Field.Root>\n\t\t\t\t\t<Field.Root>\n\t\t\t\t\t\t<Label optional>Largest claim amount</Label>\n\t\t\t\t\t\t<DemoInput inputMode=\"decimal\" placeholder=\"$12,500\" />\n\t\t\t\t\t</Field.Root>\n\t\t\t\t</Field.Dependent>\n\t\t\t)}\n\n\t\t\t<Field.Root>\n\t\t\t\t<Label optional>Notes for the underwriter</Label>\n\t\t\t\t<DemoInput />\n\t\t\t</Field.Root>\n\t\t</Field.Group>\n\t);\n};",
+          "template": [
+            "const Dependent = () => {\n\tconst [hasClaims, setHasClaims] = useState(true);\n\n\treturn (\n\t\t<Field.Group className=\"w-120\">\n\t\t\t<Field.Root orientation=\"horizontal\" labelId=\"claims-question\">\n\t\t\t\t<Label>Any claims in the last five years?</Label>\n\t\t\t\t<DemoSwitch checked={hasClaims} onCheckedChange={setHasClaims} />\n\t\t\t</Field.Root>\n\n\t\t\t{hasClaims && (\n\t\t\t\t<Field.Dependent aria-labelledby=\"claims-question\">\n\t\t\t\t\t<Field.Root required>\n\t\t\t\t\t\t<Label>Number of claims</Label>\n\t\t\t\t\t\t<DemoInput inputMode=\"numeric\" placeholder=\"2\" />\n\t\t\t\t\t</Field.Root>\n\t\t\t\t\t<Field.Root>\n\t\t\t\t\t\t<Label optional>Largest claim amount</Label>\n\t\t\t\t\t\t<DemoInput inputMode=\"decimal\" placeholder=\"$12,500\" />\n\t\t\t\t\t</Field.Root>\n\t\t\t\t</Field.Dependent>\n\t\t\t)}\n\n\t\t\t<Field.Root>\n\t\t\t\t<Label optional>Notes for the underwriter</Label>\n\t\t\t\t<DemoInput />\n\t\t\t</Field.Root>\n\t\t</Field.Group>\n\t);\n};"
+          ],
+          "description": "`Field.Dependent` holds the fields another field reveals, indented behind a\nrule right after it. Named after that field's label through\n`aria-labelledby` (set the label's id with `labelId` on its root), it is a\ngroup a screen reader announces with the question. The app decides when it\nshows: here, while the switch is on.",
+          "summary": "Fields revealed by another field, grouped under its label"
+        },
         "components-field--standalone-outside-field": {
           "id": "components-field--standalone-outside-field",
           "name": "Standalone Outside Field",
@@ -679,5 +689,28 @@
       }
     }
   },
-  "nonManifestStories": {}
+  "nonManifestStories": {
+    "components-field": {
+      "components-field--dependent-unnamed": {
+        "id": "components-field--dependent-unnamed",
+        "name": "Dependent Unnamed",
+        "snippet": "const DependentUnnamed = () => (\n\t<Field.Dependent>\n\t\t<Field.Root>\n\t\t\t<Label>Number of claims</Label>\n\t\t\t<DemoInput />\n\t\t</Field.Root>\n\t</Field.Dependent>\n);",
+        "template": [
+          "const DependentUnnamed = () => (\n\t<Field.Dependent>\n\t\t<Field.Root>\n\t\t\t<Label>Number of claims</Label>\n\t\t\t<DemoInput />\n\t\t</Field.Root>\n\t</Field.Dependent>\n);"
+        ],
+        "description": "Without `aria-labelledby` or `aria-label`, `Field.Dependent` keeps its\nindent but is no group: an unnamed group only adds verbosity.",
+        "summary": "Unnamed Field.Dependent renders no group role"
+      },
+      "components-field--dependent-aria-label": {
+        "id": "components-field--dependent-aria-label",
+        "name": "Dependent Aria Label",
+        "snippet": "const DependentAriaLabel = () => (\n\t<Field.Dependent aria-label=\"Claim details\">\n\t\t<Field.Root>\n\t\t\t<Label>Number of claims</Label>\n\t\t\t<DemoInput />\n\t\t</Field.Root>\n\t</Field.Dependent>\n);",
+        "template": [
+          "const DependentAriaLabel = () => (\n\t<Field.Dependent aria-label=\"Claim details\">\n\t\t<Field.Root>\n\t\t\t<Label>Number of claims</Label>\n\t\t\t<DemoInput />\n\t\t</Field.Root>\n\t</Field.Dependent>\n);"
+        ],
+        "description": "Named with `aria-label` alone, `Field.Dependent` is a group with that name,\nfor a block whose question has no label element to point at.",
+        "summary": "Field.Dependent named by aria-label"
+      }
+    }
+  }
 }
