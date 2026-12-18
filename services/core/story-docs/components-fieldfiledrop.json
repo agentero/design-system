@@ -4,7 +4,7 @@
       "id": "components-fieldfiledrop",
       "name": "FieldFileDrop",
       "path": "./src/field-file-drop/field-file-drop.stories.tsx",
-      "import": "import { Button, DropdownMenu, Field, FieldFileDrop, FileDrop, Label } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';",
+      "import": "import {\n  Button,\n  DropdownMenu,\n  Field,\n  FieldFileDrop,\n  FieldText,\n  FileDrop,\n  Input,\n  Label,\n} from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';",
       "stories": {
         "components-fieldfiledrop--default": {
           "id": "components-fieldfiledrop--default",
@@ -145,6 +145,24 @@
           "const RejectsThenAccepts = () => <W9Field />;"
         ],
         "description": "A rejected file sets the error, and an accepted one clears it and is previewed."
+      },
+      "components-fieldfiledrop--names-buttons-after-the-field": {
+        "id": "components-fieldfiledrop--names-buttons-after-the-field",
+        "name": "Names Buttons After The Field",
+        "snippet": "const NamesButtonsAfterTheField = () => (\n\t<div className=\"flex flex-col gap-6\">\n\t\t{['E&O declarations page', 'W-9'].map(label => (\n\t\t\t<FieldFileDrop key={label}>\n\t\t\t\t<Label>{label}</Label>\n\t\t\t\t<FileDrop value={{ url: storedW9Url }} onFileRemove={() => {}} />\n\t\t\t</FieldFileDrop>\n\t\t))}\n\t</div>\n);",
+        "template": [
+          "const NamesButtonsAfterTheField = () => (\n\t<div className=\"flex flex-col gap-6\">\n\t\t{['E&O declarations page', 'W-9'].map(label => (\n\t\t\t<FieldFileDrop key={label}>\n\t\t\t\t<Label>{label}</Label>\n\t\t\t\t<FileDrop value={{ url: storedW9Url }} onFileRemove={() => {}} />\n\t\t\t</FieldFileDrop>\n\t\t))}\n\t</div>\n);"
+        ],
+        "description": "Two uploads on one form, as in the shared coverages screen: each field's\nlabel follows \"Replace file\" and \"Remove\" in their names, so a screen reader\ntells the E&O's buttons from the W-9's."
+      },
+      "components-fieldfiledrop--keeps-button-names-in-another-field": {
+        "id": "components-fieldfiledrop--keeps-button-names-in-another-field",
+        "name": "Keeps Button Names In Another Field",
+        "snippet": "const KeepsButtonNamesInAnotherField = () => (\n\t<FieldText>\n\t\t<Label>Agency name</Label>\n\t\t<Input />\n\t\t<FileDrop aria-label=\"W-9\" value={{ url: storedW9Url }} onFileRemove={() => {}} />\n\t</FieldText>\n);",
+        "template": [
+          "const KeepsButtonNamesInAnotherField = () => (\n\t<FieldText>\n\t\t<Label>Agency name</Label>\n\t\t<Input />\n\t\t<FileDrop aria-label=\"W-9\" value={{ url: storedW9Url }} onFileRemove={() => {}} />\n\t</FieldText>\n);"
+        ],
+        "description": "Another field (here a `FieldText`) labels its own control, so a `FileDrop`\nplaced inside it keeps the plain \"Replace file\" and \"Remove\": only a\n`FieldFileDrop` lends its label to the buttons."
       }
     }
   }
