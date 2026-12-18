@@ -28,8 +28,8 @@ import {
 } from './context';
 
 /**
- * Style recipe for Field. Slots: `group`, `root`, `content`, `label`,
- * `labelTooltip`, `description`, `error`. The `orientation` variant applies to
+ * Style recipe for Field. Slots: `group`, `dependent`, `root`, `content`,
+ * `label`, `labelTooltip`, `description`, `error`. The `orientation` variant applies to
  * `root`.
  *
  * @summary tailwind-variants recipe backing the Field parts
@@ -37,6 +37,7 @@ import {
 export const fieldRecipe = tv({
 	slots: {
 		group: 'flex w-full flex-col gap-7 [&>[data-slot=field-group]]:gap-4',
+		dependent: 'flex w-full flex-col gap-4 border-l-2 border-border-default-base-primary pl-4',
 		root: 'group/field flex w-full gap-2',
 		content: [
 			'flex flex-col gap-2 leading-snug',
@@ -122,6 +123,45 @@ export const Group = ({ className, ...props }: FieldGroupProps) => (
 );
 Group.displayName = 'Field.Group';
 
+export type FieldDependentProps = ComponentPropsWithRef<'div'>;
+
+/**
+ * Holds the fields another field reveals, such as the follow-up questions a
+ * "Yes" opens. It sits right after that field, indented behind a rule, and
+ * stacks its fields with the tighter gap of a nested `Field.Group`. Every
+ * native attribute is forwarded.
+ *
+ * Name it after the field that reveals it, with `aria-labelledby` pointing at
+ * that field's label: it then becomes a `role="group"`, and a screen reader
+ * announces the question on entering it. Unnamed, it stays a plain `<div>`, since
+ * an unnamed group only adds verbosity. In a react-hook-form form use
+ * `Form.Dependent`, which finds the label by the field's `name`.
+ *
+ * Showing and hiding it is the app's: render it only while the answer calls for it.
+ *
+ * @summary Indented block for the fields another field reveals
+ *
+ * @example
+ * {hasClaims && (
+ *   <Field.Dependent aria-labelledby={claimsLabelId}>
+ *     <FieldText>…</FieldText>
+ *   </Field.Dependent>
+ * )}
+ */
+export const Dependent = ({ className, ...props }: FieldDependentProps) => {
+	const named = props['aria-labelledby'] !== undefined || props['aria-label'] !== undefined;
+
+	return (
+		<div
+			data-slot="field-dependent"
+			role={named ? 'group' : undefined}
+			className={cn(slots.dependent(), className)}
+			{...props}
+		/>
+	);
+};
+Dependent.displayName = 'Field.Dependent';
+
 export type FieldRootProps = ComponentPropsWithRef<'div'> & {
 	/**
 	 * Layout of the field. `vertical` (default) stacks label, control and
@@ -156,6 +196,11 @@ export type FieldRootProps = ComponentPropsWithRef<'div'> & {
 	 * control, so the label and the messages keep pointing at the right element.
 	 */
 	controlId?: string;
+	/**
+	 * `id` for the label. Generated when omitted. A form adapter sets it so a
+	 * `Form.Dependent` can point at the label by the field's `name`.
+	 */
+	labelId?: string;
 };
 
 /**
@@ -192,12 +237,13 @@ export const Root = ({
 	readOnly = false,
 	required = false,
 	controlId: controlIdProp,
+	labelId: labelIdProp,
 	...props
 }: FieldRootProps) => {
 	const generatedId = useId();
 
 	const controlId = controlIdProp ?? `${generatedId}-control`;
-	const labelId = `${generatedId}-label`;
+	const labelId = labelIdProp ?? `${generatedId}-label`;
 	const descriptionId = `${generatedId}-description`;
 	const errorId = `${generatedId}-error`;
 

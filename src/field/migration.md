@@ -46,13 +46,41 @@ wiring `useController` yourself.
 | `aria-label`                                                                                  | —                                   | not in v1: every field is labelled                                                                |
 | `displayErrorMessage={false}`                                                                 | —                                   | not in v1: render the primitives directly for a field whose message lives elsewhere               |
 | `getReadonlyValue`                                                                            | —                                   | the read-only view belongs to dynamic forms, not to this layer                                    |
-| `nested`                                                                                      | —                                   | it only changed the spacing; the surrounding layout owns it here (`Field.Group`)                  |
-| `children` (nested sub-fields)                                                                | —                                   | the dependent sub-fields container is ENG-2170                                                    |
+| `nested`                                                                                      | —                                   | it only changed the spacing; the fields it marked go in a `Form.Dependent` (see below)            |
+| `children` (nested sub-fields)                                                                | `Form.Dependent`, a sibling         | see below                                                                                         |
 | `valueAsNumber`                                                                               | —                                   | see below                                                                                         |
 
 `required` is new and separate: it marks the field visually and natively.
 Validation stays in `rules` or in the form's resolver, and `rules.required`
 does not mark the field.
+
+## Fields another field reveals
+
+Legacy fields took the sub-fields an answer reveals as `children`, and marked
+them `nested` for a top margin. Here they are siblings: render a
+`Form.Dependent` right after the field that asks, with that field's `name`,
+and keep the condition in the app. The block is indented behind a rule and
+named after the question, so a screen reader announces it.
+
+```tsx
+const hasClaims = useWatch({ control: methods.control, name: 'hasClaims' });
+
+return (
+	<>
+		<FormRadioGroup name="hasClaims" label="Any claims in the last five years?">
+			…
+		</FormRadioGroup>
+		{hasClaims === 'yes' && (
+			<Form.Dependent name="hasClaims">
+				<FormInteger name="claimCount" label="How many?" />
+			</Form.Dependent>
+		)}
+	</>
+);
+```
+
+Outside a form, `Field.Dependent` does the same with `aria-labelledby` set to
+the label's id (`labelId` on the asking field's `Field.Root`).
 
 ## Coercion gates the migration
 
