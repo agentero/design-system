@@ -5,6 +5,7 @@ import { contentStyles, subContentStyles } from './dropdown-menu/dropdown-menu';
 import { hoverCardRecipe } from './hover-card/hover-card';
 import { popoverRecipe } from './popover/popover';
 import { selectRecipe } from './select/select';
+import { switchRecipe } from './switch/switch';
 import { tooltipRecipe } from './tooltip/tooltip';
 
 // The motion rule in AGENTS.md ("Anchored surfaces share one motion"): every surface that opens
@@ -45,4 +46,12 @@ it.each(chevrons)('%s turns like every other chevron', (_name, classes) => {
 	expect(tokens).toContain('motion-reduce:transition-none');
 	expect(tokens.some(token => token.endsWith(':rotate-180'))).toBe(true);
 	expect(tokens.some(token => token.includes('-rotate-'))).toBe(false);
+});
+
+it('Switch slides its thumb on the shared curve and not under reduced motion', () => {
+	const tokens = switchRecipe().thumb().split(/\s+/);
+
+	expect(tokens).toContain('transition-transform');
+	expect(tokens).toContain('ease-out-quint');
+	expect(tokens).toContain('motion-reduce:transition-none');
 });
