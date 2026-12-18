@@ -10,6 +10,7 @@ const FileDropProvider = ({ children }: { children: ReactNode }) => {
 
 	const value: FileDropContextValue | null = field && {
 		id: field.controlId,
+		labelId: field.labelId,
 		'aria-describedby': field.describedBy,
 		'aria-invalid': field.invalid || undefined,
 		required: field.required || undefined,

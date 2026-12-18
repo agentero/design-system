@@ -7,6 +7,7 @@ import {
 	FocusEvent,
 	MouseEvent,
 	ReactNode,
+	use,
 	useEffect,
 	useCallback,
 	useId,
@@ -22,7 +23,7 @@ import { cn, mergeRefs } from '../../lib';
 import { Button } from '../button';
 import { Skeleton } from '../skeleton';
 import { getAcceptedFormats, isAccepted } from './accept';
-import { useFileDropContext } from './context';
+import { FileDropContext, useFileDropContext } from './context';
 
 /**
  * Style recipe for FileDrop. `filled` swaps the dashed drop zone for the
@@ -294,7 +295,9 @@ const ignoreDrop = (event: DragEvent<HTMLDivElement>) => {
  * drops, and renders nothing when there is no file. `required` holds only
  * while the zone is empty, since a dropped or stored file never reaches the
  * input. "Replace file" carries the input's `aria-describedby`, so the field's
- * error is read on the control that keeps the focus.
+ * error is read on the control that keeps the focus. Inside a
+ * `FieldFileDrop`, "Replace file" and "Remove" add the field's label to their
+ * names ("Replace file W-9"), so two uploads on one form stay apart.
  *
  * @summary Base single-file upload control: drop zone, picker and preview
  *
@@ -333,6 +336,14 @@ export const FileDrop = (props: FileDropProps) => {
 	const inputRef = useRef<HTMLInputElement>(null);
 	const replaceRef = useRef<HTMLButtonElement>(null);
 	const formatsId = useId();
+	const replaceId = useId();
+	const removeId = useId();
+	// Inside a FieldFileDrop the buttons carry its label after their own text,
+	// so two uploads on one form read "Replace file W-9" and "Replace file E&O",
+	// not two identical buttons. It comes through FileDropContext, so a plain
+	// Field.Root labelling another control does not lend its label.
+	const labelId = use(FileDropContext)?.labelId;
+	const nameAfterLabel = (buttonId: string) => (labelId ? `${buttonId} ${labelId}` : undefined);
 	const focusInput = useRef(false);
 	const mergedRef = useMemo(() => mergeRefs(inputRef, ref), [ref]);
 
@@ -494,6 +505,8 @@ export const FileDrop = (props: FileDropProps) => {
 					<div className={styles.header()}>
 						<Button
 							ref={replaceRef}
+							id={replaceId}
+							aria-labelledby={nameAfterLabel(replaceId)}
 							type="button"
 							variant="secondary"
 							disabled={disabled}
@@ -504,6 +517,8 @@ export const FileDrop = (props: FileDropProps) => {
 						</Button>
 						{onFileRemove && (
 							<Button
+								id={removeId}
+								aria-labelledby={nameAfterLabel(removeId)}
 								type="button"
 								variant="secondary"
 								disabled={disabled}

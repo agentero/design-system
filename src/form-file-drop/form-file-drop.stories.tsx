@@ -196,8 +196,8 @@ export const ValidatesOnSubmit: Story = {
 
 		await expect(await canvas.findByTitle('File preview')).toBeVisible();
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
-		await expect(canvas.getByRole('button', { name: 'Replace file' })).toBeVisible();
-		await expect(canvas.queryByRole('button', { name: 'Remove' })).toBeNull();
+		await expect(canvas.getByRole('button', { name: 'Replace file W-9' })).toBeVisible();
+		await expect(canvas.queryByRole('button', { name: 'Remove W-9' })).toBeNull();
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
 
@@ -247,7 +247,7 @@ export const RejectsThenAccepts: Story = {
 		await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
 		await expect(onFileChange).toHaveBeenCalledWith(file);
 		await expect(await canvas.findByTitle('File preview')).toBeVisible();
-		await expect(canvas.getByRole('button', { name: 'Replace file' })).not.toHaveAttribute(
+		await expect(canvas.getByRole('button', { name: 'Replace file W-9' })).not.toHaveAttribute(
 			'aria-invalid'
 		);
 
@@ -278,14 +278,14 @@ export const RemovesToNull: Story = {
 		// A filled box takes no drop, so the CSV comes through the picker, past its filter.
 		const user = userEvent.setup({ applyAccept: false });
 		await user.upload(
-			canvas.getByLabelText('W-9'),
+			canvas.getByLabelText('W-9', { selector: 'input' }),
 			new File(['agency,state\n'], 'agencies.csv', { type: 'text/csv' })
 		);
 		await expect(await canvas.findByRole('alert')).toHaveTextContent('Upload the W-9 as a PDF.');
 
-		await user.click(canvas.getByRole('button', { name: 'Remove' }));
+		await user.click(canvas.getByRole('button', { name: 'Remove W-9' }));
 
-		await expect(canvas.getByLabelText('W-9')).toHaveFocus();
+		await expect(canvas.getByLabelText('W-9', { selector: 'input' })).toHaveFocus();
 		await expect(canvas.queryByRole('alert')).toBeNull();
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
