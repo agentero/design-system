@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/528 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/528 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/536 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/536 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4771,9 +4771,9 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CheckboxGroup.Root</h2>
       <div class="badges">
-        <label for="c-8-components-checkboxgroup-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-8-components-checkboxgroup-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-8-components-checkboxgroup-stories" class="badge ok as-toggle">15 stories</label>
+        <label for="c-8-components-checkboxgroup-stories" class="badge ok as-toggle">18 stories</label>
         
         <label for="c-8-components-checkboxgroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -4785,7 +4785,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
 &lt;CheckboxGroup.Root aria-labelledby=&quot;lobs&quot; defaultValue={[&#39;home&#39;]} onValueChange={setLobs}&gt;
   &lt;CheckboxGroup.Item value=&quot;home&quot;&gt;Home&lt;/CheckboxGroup.Item&gt;
   &lt;CheckboxGroup.Item value=&quot;auto&quot;&gt;Auto&lt;/CheckboxGroup.Item&gt;
-&lt;/CheckboxGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
+&lt;/CheckboxGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-variant - &quot;default&quot; | &quot;chip&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
@@ -4804,7 +4804,7 @@ library&#39;s Base Checkbox draws them: a 16px box with a 1.5px border.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">8 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: src/checkbox-group/index.ts::CheckboxGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -4848,7 +4848,13 @@ readOnly?: boolean
 /**
  * Controlled list of checked item values.
  */
-value?: string[]</code></pre>
+value?: string[]
+
+/**
+ * `default` draws a checkbox beside each label; `chip` draws each item as a pill with a small
+ * round check, for short answers. Pair `chip` with `orientation=&quot;horizontal&quot;`.
+ */
+variant?: &quot;chip&quot; | &quot;default&quot; = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -5119,6 +5125,72 @@ the selection with `FormData.getAll`.</div>
   aria-label=&quot;Lines of business&quot;
   defaultValue={[&#39;home&#39;]}
   orientation=&quot;horizontal&quot;
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Items drawn as chips</div>
+              <div class="hint">Each item drawn as a pill, 8px apart, with a small round check. A checked chip turns brand.</div>
+              <pre><code>const Chip = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  onValueChange={fn()}
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chips in an invalid group</div>
+              
+              <pre><code>const ChipDisabled = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  disabled
+&gt;
+	{LOBS.map(({ value, label }) =&gt; (
+		&lt;CheckboxGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/CheckboxGroup.Item&gt;
+	))}
+&lt;/CheckboxGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ChipInvalid = () =&gt; &lt;CheckboxGroup.Root
+  aria-label=&quot;Lines of business&quot;
+  defaultValue={[&#39;home&#39;]}
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  aria-invalid
 &gt;
 	{LOBS.map(({ value, label }) =&gt; (
 		&lt;CheckboxGroup.Item key={value} value={value}&gt;
@@ -9457,11 +9529,11 @@ updatePositionStrategy?: &quot;always&quot; | &quot;optimized&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Field.Root</h2>
       <div class="badges">
-        <label for="c-16-components-field-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-16-components-field-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-16-components-field-stories" class="badge ok as-toggle">17 stories</label>
+        <label for="c-16-components-field-stories" class="badge ok as-toggle">18 stories</label>
         
-        <label for="c-16-components-field-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-16-components-field-subcomponents" class="badge ok as-toggle">6 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/field/field.stories.tsx">components-field · ./src/field/field.stories.tsx</div>
@@ -9504,7 +9576,7 @@ absent when there is none.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: src/field/index.ts::Field</code></pre>
             <pre><code>Props:</code></pre>
@@ -9525,6 +9597,12 @@ disabled?: boolean = false
  * control&#39;s destructive border. The label keeps its color by design.
  */
 invalid?: boolean = false
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Layout of the field. `vertical` (default) stacks label, control and
@@ -9946,6 +10024,49 @@ its own ids, so several on one page never collide.</div>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Dependent</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Fields revealed by another field, grouped under its label</div>
+              <div class="hint">`Field.Dependent` holds the fields another field reveals, indented behind a
+rule right after it. Named after that field&#39;s label through
+`aria-labelledby` (set the label&#39;s id with `labelId` on its root), it is a
+group a screen reader announces with the question. The app decides when it
+shows: here, while the switch is on.</div>
+              <pre><code>const Dependent = () =&gt; {
+	const [hasClaims, setHasClaims] = useState(true);
+
+	return (
+		&lt;Field.Group className=&quot;w-120&quot;&gt;
+			&lt;Field.Root orientation=&quot;horizontal&quot; labelId=&quot;claims-question&quot;&gt;
+				&lt;Label&gt;Any claims in the last five years?&lt;/Label&gt;
+				&lt;DemoSwitch checked={hasClaims} onCheckedChange={setHasClaims} /&gt;
+			&lt;/Field.Root&gt;
+
+			{hasClaims &amp;&amp; (
+				&lt;Field.Dependent aria-labelledby=&quot;claims-question&quot;&gt;
+					&lt;Field.Root required&gt;
+						&lt;Label&gt;Number of claims&lt;/Label&gt;
+						&lt;DemoInput inputMode=&quot;numeric&quot; placeholder=&quot;2&quot; /&gt;
+					&lt;/Field.Root&gt;
+					&lt;Field.Root&gt;
+						&lt;Label optional&gt;Largest claim amount&lt;/Label&gt;
+						&lt;DemoInput inputMode=&quot;decimal&quot; placeholder=&quot;$12,500&quot; /&gt;
+					&lt;/Field.Root&gt;
+				&lt;/Field.Dependent&gt;
+			)}
+
+			&lt;Field.Root&gt;
+				&lt;Label optional&gt;Notes for the underwriter&lt;/Label&gt;
+				&lt;DemoInput /&gt;
+			&lt;/Field.Root&gt;
+		&lt;/Field.Group&gt;
+	);
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Standalone Outside Field</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -10029,6 +10150,38 @@ form library. `InputContext` extends the same way with `value`, `onChange`,
 rather than as a margin on each field, so a field never carries spacing it
 cannot control. Nest a `Field.Group` to tighten a sub-set of fields.</div>
       <div class="kv"><span class="chip">summary: Stacks sibling fields and owns the space between them</span></div>
+      <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Field.Dependent</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/field/index.ts</div>
+      <div>Indented block for the fields another field reveals</div>
+      <div class="hint">Holds the fields another field reveals, such as the follow-up questions a
+&quot;Yes&quot; opens. It sits right after that field, indented behind a rule, and
+stacks its fields with the tighter gap of a nested `Field.Group`. Every
+native attribute is forwarded.
+
+Name it after the field that reveals it, with `aria-labelledby` pointing at
+that field&#39;s label: it then becomes a `role=&quot;group&quot;`, and a screen reader
+announces the question on entering it. Unnamed, it stays a plain `&lt;div&gt;`, since
+an unnamed group only adds verbosity. In a react-hook-form form use
+`Form.Dependent`, which finds the label by the field&#39;s `name`.
+
+Showing and hiding it is the app&#39;s: render it only while the answer calls for it.</div>
+      <div class="kv"><span class="chip">summary: Indented block for the fields another field reveals</span><span class="chip">example: {hasClaims &amp;&amp; (
+  &lt;Field.Dependent aria-labelledby={claimsLabelId}&gt;
+    &lt;FieldText&gt;…&lt;/FieldText&gt;
+  &lt;/Field.Dependent&gt;
+)}</span></div>
       <pre><code>import { Field } from &#39;@agentero/design-system&#39;;</code></pre>
       
       
@@ -10176,7 +10329,7 @@ errors?: FieldErrorLike[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FieldCheckbox</h2>
       <div class="badges">
-        <label for="c-17-components-fieldcheckbox-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-17-components-fieldcheckbox-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-17-components-fieldcheckbox-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -10220,7 +10373,7 @@ nested inside it can extend `CheckboxContext` with `checked`,
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: src/field-checkbox/index.ts::FieldCheckbox</code></pre>
             <pre><code>Props:</code></pre>
@@ -10241,6 +10394,12 @@ disabled?: boolean
  * control&#39;s destructive border. The label keeps its color by design.
  */
 invalid?: boolean
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Makes the control read-only through its context (focusable and copyable,
@@ -10434,7 +10593,7 @@ but neither a click on it or its label nor Space toggles it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FieldFileDrop</h2>
       <div class="badges">
-        <label for="c-18-components-fieldfiledrop-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-18-components-fieldfiledrop-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-18-components-fieldfiledrop-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -10481,7 +10640,7 @@ error in state, the way a form would.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: src/field-file-drop/index.ts::FieldFileDrop</code></pre>
             <pre><code>Props:</code></pre>
@@ -10502,6 +10661,12 @@ disabled?: boolean
  * control&#39;s destructive border. The label keeps its color by design.
  */
 invalid?: boolean
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Makes the control read-only through its context (focusable and copyable,
@@ -10684,7 +10849,7 @@ when there is one.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FieldSwitch</h2>
       <div class="badges">
-        <label for="c-19-components-fieldswitch-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-19-components-fieldswitch-props" class="badge ok as-toggle">7 prop types</label>
         
         <label for="c-19-components-fieldswitch-stories" class="badge ok as-toggle">10 stories</label>
         
@@ -10728,7 +10893,7 @@ which is how a form library binds it. For react-hook-form, use `FormSwitch`.</di
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: src/field-switch/index.ts::FieldSwitch</code></pre>
             <pre><code>Props:</code></pre>
@@ -10749,6 +10914,12 @@ disabled?: boolean
  * control&#39;s destructive border. The label keeps its color by design.
  */
 invalid?: boolean
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * `horizontal` (default) puts the label, or a `Field.Content` with the
@@ -11037,7 +11208,7 @@ provider&#39;s.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FieldText</h2>
       <div class="badges">
-        <label for="c-20-components-fieldtext-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-20-components-fieldtext-props" class="badge ok as-toggle">7 prop types</label>
         
         <label for="c-20-components-fieldtext-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -11079,7 +11250,7 @@ and `name`, and `FieldContext` with the errors, as the last story shows.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: src/field-text/index.ts::FieldText</code></pre>
             <pre><code>Props:</code></pre>
@@ -11100,6 +11271,12 @@ disabled?: boolean
  * control&#39;s destructive border. The label keeps its color by design.
  */
 invalid?: boolean
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Layout of the field. `vertical` (default) stacks label, control and
@@ -11324,7 +11501,7 @@ The input&#39;s own `onChange` still runs, chained after the provider&#39;s.</di
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FieldTextArea</h2>
       <div class="badges">
-        <label for="c-21-components-fieldtextarea-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-21-components-fieldtextarea-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-21-components-fieldtextarea-stories" class="badge ok as-toggle">10 stories</label>
         
@@ -11367,7 +11544,7 @@ shows.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: src/field-textarea/index.ts::FieldTextArea</code></pre>
             <pre><code>Props:</code></pre>
@@ -11388,6 +11565,12 @@ disabled?: boolean
  * control&#39;s destructive border. The label keeps its color by design.
  */
 invalid?: boolean
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Makes the control read-only through its context (focusable and copyable,
@@ -12328,9 +12511,9 @@ placeholder?: string</code></pre>
       <div class="badges">
         <label for="c-24-components-form-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-24-components-form-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-24-components-form-stories" class="badge ok as-toggle">3 stories</label>
         
-        
+        <label for="c-24-components-form-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/form/form.stories.tsx">components-form · ./src/form/form.stories.tsx</div>
@@ -12359,7 +12542,7 @@ keep a single copy, since the provider and the fields share one context.</div>
   
   <input id="c-24-components-form-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  
+  <input id="c-24-components-form-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-24-components-form-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -12410,7 +12593,8 @@ onSubmit?: SubmitHandler&lt;TTransformedValues&gt;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Field, Form, FormText } from '@agentero/design-system';</code></pre>
+                <pre><code>import { Button, Field, Form, FormRadioGroup, FormText, RadioGroup } from '@agentero/design-system';
+import { FormProvider } from 'react-hook-form';</code></pre>
               </div>
           
           
@@ -12480,9 +12664,105 @@ Validation is react-hook-form&#39;s alone.</div>
 };</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dependent</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Form fields revealed by another field&#39;s answer</div>
+              <div class="hint">`Form.Dependent` holds the fields an answer reveals, right after the field
+that asks. Given that field&#39;s `name`, it takes its label as the group&#39;s
+name, so a screen reader announces the question on entering it; no id is
+passed by hand. The app shows it while the answer calls for it, here with
+`useWatch`.</div>
+              <pre><code>const Dependent = () =&gt; {
+	const methods = useForm&lt;EOReviewValues&gt;({
+		defaultValues: { fullPolicyRequired: &#39;&#39;, policyType: &#39;&#39; }
+	});
+	const fullPolicyRequired = useWatch({ control: methods.control, name: &#39;fullPolicyRequired&#39; });
+
+	return (
+		&lt;Form.Root
+			methods={methods}
+			onSubmit={onSubmit}
+			aria-label=&quot;E&amp;O review&quot;
+			className=&quot;flex flex-col items-start gap-7&quot;&gt;
+			&lt;Field.Group&gt;
+				&lt;FormRadioGroup
+					name=&quot;fullPolicyRequired&quot;
+					label=&quot;Do we require full declaration pages for this E&amp;O policy?&quot;
+					radioGroupProps={{ orientation: &#39;horizontal&#39; }}&gt;
+					&lt;RadioGroup.Item value=&quot;true&quot;&gt;Yes&lt;/RadioGroup.Item&gt;
+					&lt;RadioGroup.Item value=&quot;false&quot;&gt;No&lt;/RadioGroup.Item&gt;
+				&lt;/FormRadioGroup&gt;
+
+				{fullPolicyRequired === &#39;true&#39; &amp;&amp; (
+					&lt;Form.Dependent name=&quot;fullPolicyRequired&quot;&gt;
+						&lt;FormRadioGroup
+							name=&quot;policyType&quot;
+							label=&quot;Are the full declaration pages uploaded?&quot;
+							required
+							rules={{ required: &#39;Pick what was uploaded.&#39; }}&gt;
+							&lt;RadioGroup.Item value=&quot;full&quot;&gt;Yes, every declaration page&lt;/RadioGroup.Item&gt;
+							&lt;RadioGroup.Item value=&quot;summary&quot;&gt;No, only the summary page&lt;/RadioGroup.Item&gt;
+						&lt;/FormRadioGroup&gt;
+					&lt;/Form.Dependent&gt;
+				)}
+			&lt;/Field.Group&gt;
+			&lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;
+		&lt;/Form.Root&gt;
+	);
+};</code></pre>
+              
+            </div>
         </div>
     
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Form.Dependent</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/form/index.ts</div>
+      <div>Indented block for the form fields another field reveals</div>
+      <div class="hint">`Field.Dependent` for a react-hook-form form: the block of fields another
+field reveals, named after that field&#39;s label, found by the field&#39;s `name`.
+Render it inside a `Form.Root`, right after the field, and only while the
+answer calls for it: the condition stays in the app (`useWatch`). A screen
+reader announces the revealed fields as a group named after the question.
+
+Fields inside keep their values while hidden, as every `Form&lt;X&gt;` does by
+default; pass `shouldUnregister` on them to drop the values instead.
+
+The label is found by `name` alone, so it takes one `Form&lt;X&gt;` field per
+`name` in a form, as react-hook-form does: two fields bound to the same
+`name` share its value and its label id. Outside a `Form.Root` there is no
+form id to find the label by, and the block renders unnamed.</div>
+      <div class="kv"><span class="chip">summary: Indented block for the form fields another field reveals</span><span class="chip">example: const hasClaims = useWatch({ control: methods.control, name: &#39;hasClaims&#39; });
+
+&lt;FormRadioGroup name=&quot;hasClaims&quot; label=&quot;Any claims in the last 5 years?&quot;&gt;…&lt;/FormRadioGroup&gt;
+{hasClaims === &#39;yes&#39; &amp;&amp; (
+  &lt;Form.Dependent name=&quot;hasClaims&quot;&gt;
+    &lt;FormInteger name=&quot;claimCount&quot; label=&quot;How many?&quot; /&gt;
+  &lt;/Form.Dependent&gt;
+)}</span></div>
+      <pre><code>import { Form } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/form/index.ts::Form (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Path of the field that reveals these fields, as that field&#39;s `name`. The
+ * block takes that field&#39;s label as its name.
+ */
+name: string</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
@@ -12500,7 +12780,7 @@ Validation is react-hook-form&#39;s alone.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormCheckbox</h2>
       <div class="badges">
-        <label for="c-25-components-formcheckbox-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-25-components-formcheckbox-props" class="badge ok as-toggle">15 prop types</label>
         
         <label for="c-25-components-formcheckbox-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -12542,7 +12822,7 @@ the `FieldCheckbox`, `Checkbox`, `Label` and `Field.*` primitives directly.</div
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: src/form-checkbox/index.ts::FormCheckbox</code></pre>
             <pre><code>Props:</code></pre>
@@ -12594,6 +12874,12 @@ disabled?: boolean
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -12749,7 +13035,7 @@ fires, `getValues` already returns the new value.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormCheckboxGroup</h2>
       <div class="badges">
-        <label for="c-26-components-formcheckboxgroup-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-26-components-formcheckboxgroup-props" class="badge ok as-toggle">15 prop types</label>
         
         <label for="c-26-components-formcheckboxgroup-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -12789,7 +13075,7 @@ validation error, wired through `useController`. It renders inside a
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: src/form-checkbox-group/index.ts::FormCheckboxGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -12839,6 +13125,12 @@ disabled?: boolean
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -12978,7 +13270,7 @@ options; the form receives the checked options&#39; `value`s, not their labels.<
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormCombobox</h2>
       <div class="badges">
-        <label for="c-27-components-formcombobox-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-27-components-formcombobox-props" class="badge ok as-toggle">20 prop types</label>
         
         <label for="c-27-components-formcombobox-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -13021,7 +13313,7 @@ stores the picked item&#39;s `value`; the input shows its `label`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">19 prop types</span>
+              <span class="badge ok">20 prop types</span>
             </div>
             <pre><code>Component: src/form-combobox/index.ts::FormCombobox</code></pre>
             <pre><code>Props:</code></pre>
@@ -13100,6 +13392,12 @@ items: readonly FormComboboxItem[]
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -13255,7 +13553,7 @@ pick.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormDate</h2>
       <div class="badges">
-        <label for="c-28-components-formdate-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-28-components-formdate-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-28-components-formdate-stories" class="badge ok as-toggle">1 story</label>
         
@@ -13293,7 +13591,7 @@ unfinished.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/form-date/index.ts::FormDate</code></pre>
             <pre><code>Props:</code></pre>
@@ -13342,6 +13640,12 @@ inputProps?: FormDateInputProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -13466,7 +13770,7 @@ with no date shows the error; the form receives the date as `YYYY-MM-DD`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormFileDrop</h2>
       <div class="badges">
-        <label for="c-29-components-formfiledrop-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-29-components-formfiledrop-props" class="badge ok as-toggle">17 prop types</label>
         
         <label for="c-29-components-formfiledrop-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -13510,7 +13814,7 @@ the `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.</div
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">17 prop types</span>
             </div>
             <pre><code>Component: src/form-file-drop/index.ts::FormFileDrop</code></pre>
             <pre><code>Props:</code></pre>
@@ -13563,6 +13867,12 @@ fileDropProps?: FormFileDropFileDropProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -13718,7 +14028,7 @@ next to &quot;Replace file&quot;: it stores `null` and brings the drop zone back
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormInteger</h2>
       <div class="badges">
-        <label for="c-30-components-forminteger-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-30-components-forminteger-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-30-components-forminteger-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -13760,7 +14070,7 @@ same layout, same wiring. `maxNumber` and the formatting go in `inputProps`.</di
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/form-integer/index.ts::FormInteger</code></pre>
             <pre><code>Props:</code></pre>
@@ -13807,6 +14117,12 @@ inputProps?: FormIntegerInputProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -13956,7 +14272,7 @@ saving with the field empty fails `rules.required`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormNumber</h2>
       <div class="badges">
-        <label for="c-31-components-formnumber-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-31-components-formnumber-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-31-components-formnumber-stories" class="badge ok as-toggle">9 stories</label>
         
@@ -13998,7 +14314,7 @@ same layout, same wiring. The formatting goes in `inputProps`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/form-number/index.ts::FormNumber</code></pre>
             <pre><code>Props:</code></pre>
@@ -14046,6 +14362,12 @@ inputProps?: FormNumberInputProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -14435,7 +14757,7 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormPassword</h2>
       <div class="badges">
-        <label for="c-32-components-formpassword-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-32-components-formpassword-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-32-components-formpassword-stories" class="badge ok as-toggle">6 stories</label>
         
@@ -14478,7 +14800,7 @@ because the toggle owns it, and `inputProps.autoComplete` is required.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/form-password/index.ts::FormPassword</code></pre>
             <pre><code>Props:</code></pre>
@@ -14526,6 +14848,12 @@ inputProps: FormPasswordInputProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -14847,7 +15175,7 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormRadioGroup</h2>
       <div class="badges">
-        <label for="c-33-components-formradiogroup-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-33-components-formradiogroup-props" class="badge ok as-toggle">15 prop types</label>
         
         <label for="c-33-components-formradiogroup-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -14888,7 +15216,7 @@ unselected.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: src/form-radio-group/index.ts::FormRadioGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -14926,6 +15254,12 @@ disabled?: boolean
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -15077,7 +15411,7 @@ options; the form receives the picked option&#39;s `value`, not its label.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormSelect</h2>
       <div class="badges">
-        <label for="c-34-components-formselect-props" class="badge ok as-toggle">17 prop types</label>
+        <label for="c-34-components-formselect-props" class="badge ok as-toggle">18 prop types</label>
         
         <label for="c-34-components-formselect-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -15119,7 +15453,7 @@ placeholder.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">17 prop types</span>
+              <span class="badge ok">18 prop types</span>
             </div>
             <pre><code>Component: src/form-select/index.ts::FormSelect</code></pre>
             <pre><code>Props:</code></pre>
@@ -15168,6 +15502,12 @@ disabled?: boolean
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -15447,7 +15787,7 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormSwitch</h2>
       <div class="badges">
-        <label for="c-35-components-formswitch-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-35-components-formswitch-props" class="badge ok as-toggle">17 prop types</label>
         
         <label for="c-35-components-formswitch-stories" class="badge ok as-toggle">6 stories</label>
         
@@ -15488,7 +15828,7 @@ the `FieldSwitch`, `Label`, `Switch` and `Field.*` primitives directly.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">17 prop types</span>
             </div>
             <pre><code>Component: src/form-switch/index.ts::FormSwitch</code></pre>
             <pre><code>Props:</code></pre>
@@ -15527,6 +15867,12 @@ disabled?: boolean
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -15760,7 +16106,7 @@ fires, `getValues` already returns the new value.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormTel</h2>
       <div class="badges">
-        <label for="c-36-components-formtel-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-36-components-formtel-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-36-components-formtel-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -15805,7 +16151,7 @@ same layout, same wiring.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/form-tel/index.ts::FormTel</code></pre>
             <pre><code>Props:</code></pre>
@@ -15852,6 +16198,12 @@ inputProps?: FormTelInputProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -16167,7 +16519,7 @@ drops it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormText</h2>
       <div class="badges">
-        <label for="c-37-components-formtext-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-37-components-formtext-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-37-components-formtext-stories" class="badge ok as-toggle">10 stories</label>
         
@@ -16212,7 +16564,7 @@ with the `FieldText`, `Label`, `Input` and `Field.*` primitives directly.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/form-text/index.ts::FormText</code></pre>
             <pre><code>Props:</code></pre>
@@ -16259,6 +16611,12 @@ inputProps?: FormTextInputProps
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -16677,7 +17035,7 @@ hand.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormTextArea</h2>
       <div class="badges">
-        <label for="c-38-components-formtextarea-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-38-components-formtextarea-props" class="badge ok as-toggle">15 prop types</label>
         
         <label for="c-38-components-formtextarea-stories" class="badge ok as-toggle">8 stories</label>
         
@@ -16721,7 +17079,7 @@ the `FieldTextArea`, `Label`, `TextArea` and `Field.*` primitives directly.</div
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: src/form-textarea/index.ts::FormTextArea</code></pre>
             <pre><code>Props:</code></pre>
@@ -16760,6 +17118,12 @@ disabled?: boolean
  * named after. Text in almost every case.
  */
 label: ReactNode
+
+/**
+ * `id` for the label. Generated when omitted. A form adapter sets it so a
+ * `Form.Dependent` can point at the label by the field&#39;s `name`.
+ */
+labelId?: string
 
 /**
  * Path of the value in the form, nested paths included (`&#39;agency.npn&#39;`).
@@ -21607,9 +21971,9 @@ percentage: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup.Root</h2>
       <div class="badges">
-        <label for="c-55-components-radiogroup-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-55-components-radiogroup-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-55-components-radiogroup-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-55-components-radiogroup-stories" class="badge ok as-toggle">15 stories</label>
         
         <label for="c-55-components-radiogroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -21621,7 +21985,7 @@ percentage: number</code></pre>
 &lt;RadioGroup.Root aria-labelledby=&quot;payment&quot; defaultValue=&quot;monthly&quot; onValueChange={setPlan}&gt;
   &lt;RadioGroup.Item value=&quot;monthly&quot;&gt;Monthly&lt;/RadioGroup.Item&gt;
   &lt;RadioGroup.Item value=&quot;annual&quot;&gt;Annual&lt;/RadioGroup.Item&gt;
-&lt;/RadioGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
+&lt;/RadioGroup.Root&gt;</span><span class="chip">dataAttribute: {string} data-orientation - &quot;vertical&quot; | &quot;horizontal&quot;</span><span class="chip">dataAttribute: {string} data-variant - &quot;default&quot; | &quot;chip&quot;</span><span class="chip">dataAttribute: {string} data-disabled - Present when the whole group is disabled</span><span class="chip">dataAttribute: {string} data-readonly - Present when the group is read-only</span></div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
@@ -21640,7 +22004,7 @@ percentage: number</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">9 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: src/radio-group/index.ts::RadioGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -21692,7 +22056,13 @@ required?: boolean
  * Controlled value of the selected item. `null` leaves every item unselected; `undefined`
  * makes the group uncontrolled.
  */
-value?: string | null | undefined</code></pre>
+value?: string | null | undefined
+
+/**
+ * `default` draws a radio beside each label; `chip` draws each item as a pill that fills when
+ * selected, for short answers such as Yes/No. Pair `chip` with `orientation=&quot;horizontal&quot;`.
+ */
+variant?: &quot;chip&quot; | &quot;default&quot; = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -21741,6 +22111,73 @@ import { fn } from 'storybook/test';</code></pre>
   aria-label=&quot;Payment plan&quot;
   defaultValue=&quot;monthly&quot;
   orientation=&quot;horizontal&quot;
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Items drawn as chips</div>
+              <div class="hint">Each item drawn as a pill, 8px apart, that fills when selected. The radio stays in the pill for
+the keyboard and screen readers, so the arrow keys still move the selection.</div>
+              <pre><code>const Chip = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  onValueChange={fn()}
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chips in an invalid group</div>
+              
+              <pre><code>const ChipInvalid = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  aria-invalid
+&gt;
+	{PLANS.map(({ value, label }) =&gt; (
+		&lt;RadioGroup.Item key={value} value={value}&gt;
+			{label}
+		&lt;/RadioGroup.Item&gt;
+	))}
+&lt;/RadioGroup.Root&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chip Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Chip variant, disabled</div>
+              
+              <pre><code>const ChipDisabled = () =&gt; &lt;RadioGroup.Root
+  aria-label=&quot;Payment plan&quot;
+  defaultValue=&quot;monthly&quot;
+  variant=&quot;chip&quot;
+  orientation=&quot;horizontal&quot;
+  disabled
 &gt;
 	{PLANS.map(({ value, label }) =&gt; (
 		&lt;RadioGroup.Item key={value} value={value}&gt;
