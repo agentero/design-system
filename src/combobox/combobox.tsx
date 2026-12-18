@@ -52,7 +52,11 @@ export const comboboxRecipe = tv({
 			'focus-visible:outline-2 focus-visible:outline-border-input-focus',
 			'disabled:cursor-default disabled:text-icon-input-disable'
 		],
-		trigger: 'data-popup-open:rotate-180',
+		// The chevron turn of `Accordion`, `Table` and `Select`: clockwise, 200ms on the shared curve.
+		trigger: [
+			'transition-transform duration-200 ease-out-quint motion-reduce:transition-none',
+			'data-popup-open:rotate-180'
+		],
 		// With a clear button beside it, the chevron gives way to it once there is a value, as in
 		// Base UI's own example. Base UI marks the frame `data-placeholder` while there is none.
 		// A disabled or read-only input matches `:read-only` whichever part locked it — `Root`, a
@@ -63,6 +67,13 @@ export const comboboxRecipe = tv({
 		content: [
 			'w-(--anchor-width) max-h-(--available-height) overflow-hidden rounded-md',
 			'border border-border-default-base-primary bg-bg-default-base-primary shadow-xl',
+			// The scale and fade of `Popover` and `Select`, as a transition: typing opens and closes the
+			// list in quick succession, and a transition reverses from where it is instead of restarting.
+			// Base UI sets `--transform-origin` on the positioner and waits for the transition to unmount.
+			'origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out-quint',
+			'data-starting-style:scale-95 data-starting-style:opacity-0',
+			'data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100',
+			'motion-reduce:transition-none',
 			// With no row and no `Empty` to show, the border alone would read as a stray line.
 			'[&:not(:has(>:not(:empty)))]:hidden'
 		],

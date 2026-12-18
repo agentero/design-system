@@ -463,6 +463,8 @@ export const SelectsAnOption: Story = {
 
 		await userEvent.click(requested());
 		await userEvent.click(await screen.findByRole('option', { name: 'Last 30 days' }));
+		// The list closes with an animation; until it is gone Radix hides the rest of the page.
+		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 		await expect(requested()).toHaveTextContent('Last 30 days');
 		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters (1)' }));
 		await expect(onFiltersChange).toHaveBeenLastCalledWith({
@@ -475,6 +477,8 @@ export const SelectsAnOption: Story = {
 		dialog = await openFilters(canvasElement);
 		await userEvent.click(requested());
 		await userEvent.click(await screen.findByRole('option', { name: 'Any time' }));
+		// The list closes with an animation; until it is gone Radix hides the rest of the page.
+		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 		await userEvent.click(dialog.getByRole('button', { name: 'Apply filters' }));
 		await expect(onFiltersChange).toHaveBeenLastCalledWith({
 			lobs: [],

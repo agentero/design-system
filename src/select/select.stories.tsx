@@ -116,9 +116,19 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+// Resolves once the list has finished growing in, so a measurement reads its final box.
 const open = async (trigger: HTMLElement) => {
 	await userEvent.click(trigger);
-	return screen.findByRole('listbox');
+	const list = await screen.findByRole('listbox');
+	await Promise.all(list.getAnimations().map(animation => animation.finished));
+	return list;
+};
+
+// Picks an option and waits for the list to finish closing: until then Radix keeps the rest of
+// the page hidden from assistive technology, so the form's buttons have no accessible role yet.
+const pick = async (list: HTMLElement, name: string | RegExp) => {
+	await userEvent.click(within(list).getByRole('option', { name }));
+	await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 };
 
 // Stories end with the list closed: its focus guards fail the accessibility check.
@@ -140,7 +150,7 @@ export const Default: Story = {
 		const viewport = list.querySelector<HTMLElement>('[data-slot=select-list]')!;
 		await expect(list).toHaveAccessibleName('Options');
 		await expect(viewport.scrollHeight).toBe(viewport.clientHeight);
-		await userEvent.click(within(list).getByRole('option', { name: 'Florida' }));
+		await pick(list, 'Florida');
 
 		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 		await expect(trigger).toHaveTextContent('Florida');
@@ -337,7 +347,7 @@ export const InForm: Story = {
 		await expect(form.checkValidity()).toBe(false);
 
 		const list = await open(canvas.getByRole('combobox', { name: 'State' }));
-		await userEvent.click(within(list).getByRole('option', { name: 'Georgia' }));
+		await pick(list, 'Georgia');
 		await expect(form.checkValidity()).toBe(true);
 		await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
 		await expect(await canvas.findByRole('status')).toHaveTextContent('Submitted: GA');
@@ -401,7 +411,7 @@ export const WithReactHookForm: Story = {
 		await waitFor(() => expect(trigger).toHaveAccessibleDescription('Choose a state'));
 
 		const list = await open(trigger);
-		await userEvent.click(within(list).getByRole('option', { name: 'Arizona' }));
+		await pick(list, 'Arizona');
 		await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
 		await expect(await canvas.findByRole('status')).toHaveTextContent('Submitted: AZ');
 	}
@@ -628,7 +638,7 @@ export const TrailingText: Story = {
 		const list = await open(trigger);
 
 		await expect(within(list).getByRole('option', { name: /Texas/ })).toHaveTextContent('TX');
-		await userEvent.click(within(list).getByRole('option', { name: /Texas/ }));
+		await pick(list, /Texas/);
 		await waitFor(() => expect(trigger).toHaveTextContent(/^Texas$/));
 	}
 };
@@ -798,7 +808,7 @@ export const FormReset: Story = {
 		const trigger = canvas.getByRole('combobox', { name: 'State' });
 
 		const list = await open(trigger);
-		await userEvent.click(within(list).getByRole('option', { name: 'Georgia' }));
+		await pick(list, 'Georgia');
 		await expect(trigger).toHaveTextContent('Georgia');
 		await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
 		await waitFor(() => expect(trigger).toHaveTextContent('California'));

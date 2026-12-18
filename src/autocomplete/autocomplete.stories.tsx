@@ -518,7 +518,8 @@ export const WithEmptyMessage: Story = {
 
 		// The first keystroke already matches nothing.
 		await userEvent.type(input, 'Zurich');
-		await expect(await body.findByText(/No known carrier matches/)).toBeVisible();
+		// The surface fades in, so it is visible once its first frame is past.
+		await waitFor(() => expect(body.getByText(/No known carrier matches/)).toBeVisible());
 		await expect(body.queryByRole('option')).not.toBeInTheDocument();
 		await userEvent.keyboard('{Escape}');
 		await waitFor(() => expect(surface()).not.toBeInTheDocument());
@@ -526,7 +527,7 @@ export const WithEmptyMessage: Story = {
 
 		// Typing on after Escape opens it again.
 		await userEvent.type(input, ' Mutual');
-		await expect(await body.findByText(/No known carrier matches/)).toBeVisible();
+		await waitFor(() => expect(body.getByText(/No known carrier matches/)).toBeVisible());
 		await expect(input).toHaveValue('Zurich Mutual');
 	}
 };

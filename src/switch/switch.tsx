@@ -19,8 +19,11 @@ export const switchRecipe = tv({
 			'focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring-button-primary',
 			'disabled:cursor-not-allowed disabled:bg-slate-100'
 		],
-		thumb:
-			'block translate-x-0 rounded-full bg-bg-default-base-primary shadow-sm transition-transform motion-reduce:transition-none',
+		thumb: [
+			'block translate-x-0 rounded-full bg-bg-default-base-primary shadow-sm',
+			// Slides on the curve every other moving part uses, instead of Tailwind's default.
+			'transition-transform duration-150 ease-out-quint motion-reduce:transition-none'
+		],
 		label: [
 			'cursor-pointer text-sm text-text-default-base-primary select-none',
 			'peer-data-readonly:cursor-default',
