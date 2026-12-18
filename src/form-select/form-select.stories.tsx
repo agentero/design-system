@@ -375,6 +375,8 @@ export const PropsChaining: Story = {
 		const list = await open(trigger);
 		await expect(list).toHaveAccessibleName('Plans');
 		await userEvent.click(within(list).getByRole('option', { name: 'Monthly' }));
+		// The list closes with an animation; until it is gone Radix hides the rest of the page.
+		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 
 		await waitFor(() => expect(onPlanChange).toHaveBeenCalledWith('monthly', 'monthly'));
 	}

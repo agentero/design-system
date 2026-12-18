@@ -63,6 +63,13 @@ export const comboboxRecipe = tv({
 		content: [
 			'w-(--anchor-width) max-h-(--available-height) overflow-hidden rounded-md',
 			'border border-border-default-base-primary bg-bg-default-base-primary shadow-xl',
+			// The scale and fade of `Popover` and `Select`, as a transition: typing opens and closes the
+			// list in quick succession, and a transition reverses from where it is instead of restarting.
+			// Base UI sets `--transform-origin` on the positioner and waits for the transition to unmount.
+			'origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out-quint',
+			'data-starting-style:scale-95 data-starting-style:opacity-0',
+			'data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100',
+			'motion-reduce:transition-none',
 			// With no row and no `Empty` to show, the border alone would read as a stray line.
 			'[&:not(:has(>:not(:empty)))]:hidden'
 		],

@@ -37,7 +37,15 @@ export const selectRecipe = tv({
 		],
 		content: [
 			'relative z-(--z-index-top-layer) flex flex-col overflow-hidden outline-none',
-			'rounded-md border border-border-default-base-primary bg-bg-default-base-primary shadow-xl'
+			'rounded-md border border-border-default-base-primary bg-bg-default-base-primary shadow-xl',
+			// The same motion as `Popover` and `DropdownMenu`: it grows from the trigger edge Radix reports.
+			'will-change-[transform,opacity] origin-(--radix-select-content-transform-origin)',
+			'data-[state=open]:data-[side=bottom]:animate-dropdown-slide-in-from-top',
+			'data-[state=open]:data-[side=left]:animate-dropdown-slide-in-from-right',
+			'data-[state=open]:data-[side=right]:animate-dropdown-slide-in-from-left',
+			'data-[state=open]:data-[side=top]:animate-dropdown-slide-in-from-bottom',
+			'data-[state=closed]:animate-dropdown-slide-out',
+			'motion-reduce:animate-none!'
 		],
 		viewport: 'scroll-py-1 py-1',
 		scrollButton: [
@@ -71,7 +79,8 @@ export const selectRecipe = tv({
 					'w-(--radix-select-trigger-width) max-h-[min(18rem,var(--radix-select-content-available-height))]'
 			},
 			// Over the trigger with the picked option on top of it; Radix sizes and places it.
-			'item-aligned': { content: 'max-h-72' }
+			// No side to slide from here, so it only scales in.
+			'item-aligned': { content: 'max-h-72 data-[state=open]:animate-dropdown-slide-in' }
 		}
 	}
 });

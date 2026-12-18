@@ -9,7 +9,16 @@ export const tooltipRecipe = tv({
 	base: [
 		'z-(--z-index-tooltip) max-w-[32ch] px-3 py-2',
 		'rounded-sm border border-border-default-base-primary bg-bg-default-base-primary shadow-sm',
-		'text-xs text-text-default-base-secondary select-none'
+		'text-xs text-text-default-base-secondary select-none',
+		// The motion of `Popover`, on the first tooltip only: once one is open, Radix opens the next
+		// as `instant-open` and it appears at once, so moving along a toolbar never waits on a fade.
+		'will-change-[transform,opacity] origin-(--radix-tooltip-content-transform-origin)',
+		'data-[state=delayed-open]:data-[side=bottom]:animate-dropdown-slide-in-from-top',
+		'data-[state=delayed-open]:data-[side=left]:animate-dropdown-slide-in-from-right',
+		'data-[state=delayed-open]:data-[side=right]:animate-dropdown-slide-in-from-left',
+		'data-[state=delayed-open]:data-[side=top]:animate-dropdown-slide-in-from-bottom',
+		'data-[state=closed]:animate-dropdown-slide-out',
+		'motion-reduce:animate-none!'
 	]
 });
 
