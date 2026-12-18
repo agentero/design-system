@@ -52,7 +52,11 @@ export const comboboxRecipe = tv({
 			'focus-visible:outline-2 focus-visible:outline-border-input-focus',
 			'disabled:cursor-default disabled:text-icon-input-disable'
 		],
-		trigger: 'data-popup-open:rotate-180',
+		// The chevron turn of `Accordion`, `Table` and `Select`: clockwise, 200ms on the shared curve.
+		trigger: [
+			'transition-transform duration-200 ease-out-quint motion-reduce:transition-none',
+			'data-popup-open:rotate-180'
+		],
 		// With a clear button beside it, the chevron gives way to it once there is a value, as in
 		// Base UI's own example. Base UI marks the frame `data-placeholder` while there is none.
 		// A disabled or read-only input matches `:read-only` whichever part locked it — `Root`, a

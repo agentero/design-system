@@ -27,3 +27,22 @@ it.each(surfaces)('%s grows from its trigger and honors reduced motion', (_name,
 	expect(tokens.some(token => /animate-dropdown-slide-in|ease-out-quint/.test(token))).toBe(true);
 	expect(tokens.some(token => token.startsWith('motion-reduce:'))).toBe(true);
 });
+
+// A chevron that flips while its surface is open turns the same way everywhere: clockwise, in
+// 200ms on the shared curve, and not at all under reduced motion. Accordion and Table's expand
+// button keep the same classes inline, outside an exported recipe.
+const chevrons: [name: string, classes: string][] = [
+	['Select chevron', selectRecipe().icon()],
+	['Combobox chevron', comboboxRecipe().trigger()]
+];
+
+it.each(chevrons)('%s turns like every other chevron', (_name, classes) => {
+	const tokens = classes.split(/\s+/);
+
+	expect(tokens).toContain('transition-transform');
+	expect(tokens).toContain('duration-200');
+	expect(tokens).toContain('ease-out-quint');
+	expect(tokens).toContain('motion-reduce:transition-none');
+	expect(tokens.some(token => token.endsWith(':rotate-180'))).toBe(true);
+	expect(tokens.some(token => token.includes('-rotate-'))).toBe(false);
+});

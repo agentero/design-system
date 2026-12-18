@@ -31,8 +31,10 @@ export const selectRecipe = tv({
 		value:
 			'min-w-0 flex-1 truncate group-data-placeholder/select-trigger:text-text-input-placeholder',
 		icon: [
-			'flex size-5 shrink-0 items-center justify-center transition-transform duration-150 motion-reduce:transition-none',
-			'text-icon-input-default group-data-[state=open]/select-trigger:-rotate-180',
+			// The chevron turn of `Accordion` and `Table`: clockwise, 200ms on the shared curve.
+			'flex size-5 shrink-0 items-center justify-center',
+			'transition-transform duration-200 ease-out-quint motion-reduce:transition-none',
+			'text-icon-input-default group-data-[state=open]/select-trigger:rotate-180',
 			'group-disabled/select-trigger:text-icon-input-disable'
 		],
 		content: [
