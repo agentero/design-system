@@ -192,7 +192,8 @@ export const TypingWins: Story = {
  * A page that keeps the query in the URL answers each `onChange` with a
  * navigation, and an earlier one can settle after the user has sent newer text.
  * Its `value` is the echo of an older query: the field keeps the newer text, and
- * still follows a value changed from outside once the echoes are in.
+ * still follows a value changed from outside once the echoes are in, or once a
+ * value from outside has replaced navigations that never settle.
  *
  * @summary A late echo of an earlier query never shows over newer text
  */
@@ -225,7 +226,13 @@ export const LateEcho: Story = {
 					}}>
 					Settle next navigation
 				</Button>
-				<Button variant="secondary" size="sm" onClick={() => setQuery('Travelers')}>
+				<Button variant="secondary" size="sm" onClick={() => setNavigations([])}>
+					Drop pending navigations
+				</Button>
+				<Button variant="secondary" size="sm" onClick={() => setQuery('')}>
+					Reset filters
+				</Button>
+				<Button variant="secondary" size="sm" onClick={() => setQuery('ab')}>
 					Apply saved search
 				</Button>
 			</div>
@@ -235,6 +242,7 @@ export const LateEcho: Story = {
 		const canvas = within(canvasElement);
 		const input = canvas.getByRole('searchbox', { name: 'Search agencies' });
 		const settle = canvas.getByRole('button', { name: 'Settle next navigation' });
+		const applySaved = canvas.getByRole('button', { name: 'Apply saved search' });
 
 		await userEvent.type(input, 'ab{Enter}');
 		await userEvent.type(input, 'c{Enter}');
@@ -246,8 +254,20 @@ export const LateEcho: Story = {
 		await userEvent.click(settle);
 		await expect(input).toHaveValue('abc');
 
-		await userEvent.click(canvas.getByRole('button', { name: 'Apply saved search' }));
-		await expect(input).toHaveValue('Travelers');
+		// The saved search equals a text sent earlier, so it only shows once that echo is answered.
+		await userEvent.click(applySaved);
+		await expect(input).toHaveValue('ab');
+
+		await userEvent.clear(input);
+		await userEvent.type(input, 'ab{Enter}');
+		await userEvent.type(input, 'c{Enter}');
+		await userEvent.click(canvas.getByRole('button', { name: 'Drop pending navigations' }));
+		await userEvent.click(canvas.getByRole('button', { name: 'Reset filters' }));
+		await expect(input).toHaveValue('');
+
+		// Neither navigation settled, and the reset replaced both.
+		await userEvent.click(applySaved);
+		await expect(input).toHaveValue('ab');
 	}
 };
 

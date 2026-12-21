@@ -90,7 +90,12 @@ export const DebouncedInputSearch = ({
 		const echoed = sent.indexOf(value);
 		const isLateEcho = echoed !== -1 && echoed < sent.length - 1;
 		if (echoed !== -1) setSent(sent.slice(echoed + 1));
-		if (!debouncedChange.isPending() && !isLateEcho) setText(value);
+		if (!debouncedChange.isPending() && !isLateEcho) {
+			setText(value);
+			// A value from outside supersedes every text still in flight: a navigation
+			// it replaced never echoes, so a later value equal to it is not one either.
+			if (echoed === -1) setSent([]);
+		}
 	}
 
 	// React does not reuse the event object, and its `target` is the live input,
