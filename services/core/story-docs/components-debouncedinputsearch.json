@@ -127,6 +127,35 @@
         "description": "A `value` that changes from outside while the user is still typing does not\noverwrite the text. The page gets what was typed once the user pauses, and\nthe field keeps showing it.",
         "summary": "Typing in progress wins over a value changed from outside"
       },
+      "components-debouncedinputsearch--late-echo": {
+        "id": "components-debouncedinputsearch--late-echo",
+        "name": "Late Echo",
+        "snippet": "const LateEcho = (args) => {\n\tconst [query, setQuery] = useState('');\n\t// The navigations started by `onChange`, oldest first, settled by hand.\n\tconst [navigations, setNavigations] = useState<string[]>([]);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch\n\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tconst text = event.target.value;\n\t\t\t\t\tsetNavigations(pending => [...pending, text]);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button\n\t\t\t\tvariant=\"secondary\"\n\t\t\t\tsize=\"sm\"\n\t\t\t\tonClick={() => {\n\t\t\t\t\tconst [next, ...rest] = navigations;\n\t\t\t\t\tif (next === undefined) return;\n\t\t\t\t\tsetNavigations(rest);\n\t\t\t\t\tsetQuery(next);\n\t\t\t\t}}>\n\t\t\t\tSettle next navigation\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setNavigations([])}>\n\t\t\t\tDrop pending navigations\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('')}>\n\t\t\t\tReset filters\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('ab')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t</div>\n\t);\n};",
+        "template": [
+          "const LateEcho = (args) => {\n\tconst [query, setQuery] = useState('');\n\t// The navigations started by `onChange`, oldest first, settled by hand.\n\tconst [navigations, setNavigations] = useState<string[]>([]);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t\t\t\taria-label=\"Search agencies\"",
+            "space": "\n\t\t\t\t"
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "onChange",
+              "aria-label"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          "\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tconst text = event.target.value;\n\t\t\t\t\tsetNavigations(pending => [...pending, text]);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button\n\t\t\t\tvariant=\"secondary\"\n\t\t\t\tsize=\"sm\"\n\t\t\t\tonClick={() => {\n\t\t\t\t\tconst [next, ...rest] = navigations;\n\t\t\t\t\tif (next === undefined) return;\n\t\t\t\t\tsetNavigations(rest);\n\t\t\t\t\tsetQuery(next);\n\t\t\t\t}}>\n\t\t\t\tSettle next navigation\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setNavigations([])}>\n\t\t\t\tDrop pending navigations\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('')}>\n\t\t\t\tReset filters\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('ab')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t</div>\n\t);\n};"
+        ],
+        "description": "A page that keeps the query in the URL answers each `onChange` with a\nnavigation, and an earlier one can settle after the user has sent newer text.\nIts `value` is the echo of an older query: the field keeps the newer text, and\nstill follows a value changed from outside once the echoes are in, or once a\nvalue from outside has replaced navigations that never settle.",
+        "summary": "A late echo of an earlier query never shows over newer text"
+      },
       "components-debouncedinputsearch--discard-on-unmount": {
         "id": "components-debouncedinputsearch--discard-on-unmount",
         "name": "Discard On Unmount",
