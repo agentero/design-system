@@ -42,16 +42,16 @@ export const toastRecipe = tv({
 	variants: {
 		layout: {
 			inline: {
-				// The height of a toast with its 40px close button (padding + border + button), so one
+				// The height of a toast with its 32px close button (padding + border + button), so one
 				// without it (`dismissible: false`) is as tall and a toast replaced in place doesn't jump.
-				root: 'min-h-14.5 rounded-lg p-2 gap-2 items-center',
+				root: 'min-h-12.5 rounded-lg p-2 gap-2 items-center',
 				iconWrapper: 'pl-1',
 				contentWrapper: 'flex-row items-center gap-0',
 				leading: 'flex-col items-start gap-0',
 				trailing: 'pl-2'
 			},
 			expanded: {
-				root: 'min-h-18.5 rounded-md p-4 gap-1 [background-size:0.375rem_100%] bg-left bg-no-repeat',
+				root: 'min-h-16.5 rounded-md p-4 gap-1 [background-size:0.375rem_100%] bg-left bg-no-repeat',
 				iconWrapper: '-mt-px',
 				contentWrapper: 'flex-col items-start gap-3',
 				leading: 'flex-col items-start gap-0 px-2',

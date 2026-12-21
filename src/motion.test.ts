@@ -27,6 +27,22 @@ it.each(surfaces)('%s grows from its trigger and honors reduced motion', (_name,
 	expect(tokens.some(token => /^(data-\[side=[a-z]+\]:)?origin-/.test(token))).toBe(true);
 	expect(tokens.some(token => /animate-dropdown-slide-in|ease-out-quint/.test(token))).toBe(true);
 	expect(tokens.some(token => token.startsWith('motion-reduce:'))).toBe(true);
+	// It also plays an exit, so it never vanishes at once.
+	expect(
+		tokens.some(token =>
+			/^data-(\[state=closed\]:(animate-dropdown-slide-out|opacity-0)|ending-style:opacity-0)$/.test(
+				token
+			)
+		)
+	).toBe(true);
+});
+
+it('Tooltip grows only on its first open, so the next one along a toolbar shows at once', () => {
+	const tokens = tooltipRecipe().split(/\s+/);
+	const entrances = tokens.filter(token => token.includes('animate-dropdown-slide-in'));
+
+	expect(entrances.length).toBeGreaterThan(0);
+	expect(entrances.every(token => token.startsWith('data-[state=delayed-open]:'))).toBe(true);
 });
 
 // A chevron that flips while its surface is open turns the same way everywhere: clockwise, in
