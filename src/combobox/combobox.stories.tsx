@@ -621,11 +621,12 @@ export const AsyncSearchWithLoading: Story = {
 
 		await userEvent.type(input, 'n');
 		const placeholder = await waitFor(() => {
-			const row = document.body.querySelector('[data-slot="combobox-skeleton-row"]');
+			const row = document.body.querySelector<HTMLElement>('[data-slot="combobox-skeleton-row"]');
 			expect(row).toBeInTheDocument();
 			return row;
 		});
-		const placeholderHeight = placeholder?.getBoundingClientRect().height;
+		// Layout height, not the box on screen: the list is still scaling in when these are read.
+		const placeholderHeight = placeholder?.offsetHeight;
 
 		// One live region speaks for the wait; the placeholder rows and `Empty` stay silent.
 		await waitFor(() => expect(region).toHaveTextContent(/searching agencies/i));
@@ -638,9 +639,7 @@ export const AsyncSearchWithLoading: Story = {
 		await expect(body.queryByRole('option')).not.toBeInTheDocument();
 		// The placeholder rows are as tall as the rows that replace them.
 		await waitFor(() => expect(body.getAllByRole('option').length).toBeGreaterThan(0));
-		await expect(body.getAllByRole('option')[0]?.getBoundingClientRect().height).toBe(
-			placeholderHeight
-		);
+		await expect(body.getAllByRole('option')[0]?.offsetHeight).toBe(placeholderHeight);
 		await expect(content).not.toHaveAttribute('aria-busy');
 		// Rows that arrive after the query are highlighted too, so Enter picks the first.
 		await waitFor(() => expect(body.getAllByRole('option')[0]).toHaveAttribute('data-highlighted'));
@@ -791,19 +790,22 @@ export const SkeletonShapedLikeTheRows: Story = {
 		// While the first search runs, each placeholder row holds an avatar, a name and a state.
 		await userEvent.type(input, 'an');
 		const rows = await waitFor(() => {
-			const placeholders = document.body.querySelectorAll('[data-slot="combobox-skeleton-row"]');
+			const placeholders = document.body.querySelectorAll<HTMLElement>(
+				'[data-slot="combobox-skeleton-row"]'
+			);
 			expect(placeholders).toHaveLength(5);
 			return placeholders;
 		});
 		await expect(rows[0]?.children).toHaveLength(3);
-		const rowHeight = rows[0]?.getBoundingClientRect().height;
+		// Layout height, not the box on screen: the list is still scaling in when these are read.
+		const rowHeight = rows[0]?.offsetHeight;
 
 		// The agency rows replace them at the same height.
 		const acme = await body.findByRole('option', { name: /acme insurance/i }, { timeout: 2000 });
 		await expect(
 			document.body.querySelector('[data-slot="combobox-skeleton"]')
 		).not.toBeInTheDocument();
-		await expect(acme.getBoundingClientRect().height).toBe(rowHeight);
+		await expect(acme.offsetHeight).toBe(rowHeight);
 
 		await userEvent.keyboard('{Escape}');
 		await waitFor(() => expect(body.queryByRole('listbox')).not.toBeInTheDocument());
