@@ -1,0 +1,801 @@
+{
+  "v": 1,
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "Accordion.Root",
+      "description": "Accordion is a compound built on Radix UI: `Root` holds the `Item`s, each\nwith a `Trigger` and a `Content`. `type=\"single\"` (with optional\n`collapsible`) opens one section at a time; `type=\"multiple\"` opens them\nindependently. `enclosed` renders the group as a bordered card.",
+      "summary": "Root of a group of collapsible sections",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-accordion.json#/components/components-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-accordion.json#/components/components-accordion"
+      }
+    },
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "description": "Alert surfaces feedback about outcomes or state changes — success, danger,\nwarning, or info. Compose it from `Alert.Content`, `Alert.Title`,\n`Alert.Paragraph`, `Alert.Actions`, and `Alert.Button` to build the layout\nyour flow needs. Eight colors and a ghost mode cover most feedback\nscenarios. The icon lines up with the first line of text, and actions and\nthe dismiss button center against the text.",
+      "summary": "Feedback banner with color variants, optional icon, and dismiss",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-alert.json#/components/components-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-alert.json#/components/components-alert"
+      }
+    },
+    "components-autocomplete": {
+      "id": "components-autocomplete",
+      "name": "Autocomplete.Root",
+      "description": "Root of an autocomplete: a text field whose value is the text itself, with a\nlist of suggestions below it. Nothing is selected. Leaving the field, closing\nthe list and pressing Escape all keep what was typed.\n\nUse it for a free-text field that suggests: a prompt with recent queries, a\nnumber field that offers what a lookup found. When the value must be one of\nthe options, use [Combobox](?path=/docs/components-combobox--docs) instead:\nit writes the picked option back and drops text that matches none.\n\nPass the suggestions as `items`. Base UI filters them against the text; set\n`filter={null}` when they are already the ones to show. With `items`, the\nlist opens only while it has a row to show, or always when it holds an\n`Empty` message: a field with nothing to suggest stays shut, and one whose\nsuggestions arrive late (a lookup still running) opens when they do, if the\nuser is still in the field.\n`autoHighlight` highlights the first row as the user types, and `'always'`\nhighlights it as soon as it renders, which suits a single suggestion.\n\nEvery Base UI root prop is accepted and forwarded: `value`, `defaultValue`,\n`onValueChange`, `items`, `filter`, `autoHighlight`, `openOnInputClick`\nand so on, except two. The open state (`open`, `defaultOpen`,\n`onOpenChange`) is left out, since the root decides when the list shows.\n`submitOnItemClick` is left out too: to submit on a pick, run the submit\nfrom the row's `onClick` with the row's value. Base UI empties the field on Escape while the\nlist is shut, as a native search input does; this root keeps the text\ninstead, and does not report that change. Escape while the list waits for\nlate suggestions drops the wait, so they no longer open it. Inside a `Modal`\nor `Popover`, Escape on an open list closes the list only, and the next one\ncloses the layer.\n\nPicking a row and pressing Enter are told apart with Base UI's own events:\n\n- A pick, by pointer or by Enter on the highlighted row, fires the row's\n  `onClick` and then `onValueChange` with `eventDetails.reason` set to\n  `'item-press'`, carrying the row's text. Base UI stops that Enter, so the\n  form is not submitted as well.\n- Enter with no row highlighted closes the list and submits the owning form\n  once, as the browser would: by clicking its default button, so the\n  button's `onClick` runs, and not while that button is disabled. With no submit button the form submits only when\n  this is its one text field.\n- A pick fills the field with the row's text. To keep the typed text, call\n  `eventDetails.cancel()` when the reason is `'item-press'`, or ignore that\n  change on a controlled `value`: the row's `onClick` can then write\n  elsewhere.",
+      "summary": "Free-text field with a list of suggestions below it",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-autocomplete.json#/components/components-autocomplete"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-autocomplete.json#/components/components-autocomplete"
+      }
+    },
+    "components-avatargroup": {
+      "id": "components-avatargroup",
+      "name": "AvatarGroup",
+      "description": "AvatarGroup stacks `<Avatar>` children into an overlapping row and collapses\neverything past `max` into a trailing `+N` bubble. The group owns the layout:\nit forces a uniform `size` (and `variant`, when set) and rings each avatar in\nthe surface color so they read as separate.",
+      "summary": "Overlapping row of avatars, collapsing the rest into `+N`",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatargroup.json#/components/components-avatargroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatargroup.json#/components/components-avatargroup"
+      }
+    },
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "Avatar",
+      "description": "Avatar displays a user's profile image, initials, or a fallback icon.\nUse for user identification in lists, headers, cards, and comment threads.\nSupports multiple shapes (`circle`, `square`, `pillow`, `pentagon`),\ncontent types (`photo`, `initials`, `isotype`), and sizes from `xs` (24px)\nto `4xl` (128px).",
+      "summary": "Displays a user's profile image, initials, or fallback icon",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatar.json#/components/components-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatar.json#/components/components-avatar"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "description": "Button is the design system's primary actionable control. Pick `variant` to\nexpress hierarchy, `size` for prominence, and `status=\"danger\"` for\ndestructive actions. Pass `asChild` to render Button's styles on any nested\nelement — a plain `<a>`, a framework `<Link>`, or a custom component —\nwithout Button binding to any particular framework.",
+      "summary": "Primary actionable control; renders a `<button>` or, with `asChild`, any nested element",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "description": "Card is a bordered surface that groups related content. It draws the\nsurface and spaces its children in a column; the content is the app's.\n`spacing` sets the padding and the gap, `asChild` renders your own element,\nand `Card.ActionArea` makes the whole card a button or a link.",
+      "summary": "Bordered surface that groups related content",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-card.json#/components/components-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-card.json#/components/components-card"
+      }
+    },
+    "components-checklist": {
+      "id": "components-checklist",
+      "name": "CheckList.Root",
+      "description": "CheckList renders a vertical list where every row is marked with a check\nicon. Purely presentational — for interactive selection use a checkbox group.",
+      "summary": "List container for check-marked items",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checklist.json#/components/components-checklist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checklist.json#/components/components-checklist"
+      }
+    },
+    "components-checkboxgroup": {
+      "id": "components-checkboxgroup",
+      "name": "CheckboxGroup.Root",
+      "description": "`Root` owns the checked values; each `Item` is a `Checkbox` with its label.",
+      "summary": "Multi-select checkbox list holding its checked values as a string array",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkboxgroup.json#/components/components-checkboxgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkboxgroup.json#/components/components-checkboxgroup"
+      }
+    },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "description": "Base control for a boolean the user confirms later. Headless: pair it with\na `Label` and `htmlFor`, or give it an `aria-label`. There is no `status`\nprop — set `aria-invalid` and the destructive treatment follows.",
+      "summary": "Base checkbox control, with mixed state, unaware of form libraries",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      }
+    },
+    "components-combobox": {
+      "id": "components-combobox",
+      "name": "Combobox.Root",
+      "description": "Combobox is a text input that filters a list and writes the chosen option back\ninto itself. Focusing the input or typing opens the list; picking a row fills the\ninput and closes it. With `multiple` the rows become checkbox-like toggles and the\nlist stays open between picks. Built on Base UI, whose Combobox primitive owns\nthe filtering, the keyboard navigation and the `role=\"combobox\"` wiring.",
+      "summary": "Root provider for an input-triggered filterable list",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-combobox.json#/components/components-combobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-combobox.json#/components/components-combobox"
+      }
+    },
+    "components-command": {
+      "id": "components-command",
+      "name": "Command.Root",
+      "description": "Command is a filterable list built on `cmdk`. Type to narrow the options,\nnavigate with the arrow keys, select with Enter. It carries its own panel\nchrome, so dropping it inside a `Popover.Content` yields a combobox.\n`useCommandState` reads the search text and results of the surrounding\n`Command.Root` from any component rendered inside it.",
+      "summary": "Filterable command palette container",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-command.json#/components/components-command"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-command.json#/components/components-command"
+      }
+    },
+    "components-datatable": {
+      "id": "components-datatable",
+      "name": "DataTable.Root",
+      "description": "DataTable is the data-driven table compound built on TanStack Table. This\nstory shows a representative leads table: an `Applicant` column with a name +\naddress, contact info, insurance type with an icon, a sortable `Created`\ncolumn, a status badge, and hover-revealed row actions (open + a kebab menu).\nThe toolbar (search + filters) and the footer pagination are **separate\ncomponents** composed inside `ToolBar` / `Footer`.",
+      "summary": "DataTable root that builds the table instance and shares context",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-datatable.json#/components/components-datatable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-datatable.json#/components/components-datatable"
+      }
+    },
+    "components-divider": {
+      "id": "components-divider",
+      "name": "Divider",
+      "description": "Divider separates content visually along either a horizontal or vertical\naxis. Use between page or card sections, between inline items in a toolbar\nor list, or — with the `label` prop — to render an \"or\"-style break between\noptions. Set `decorative={false}` when the separator carries semantic\nmeaning so it's announced to assistive technologies.",
+      "summary": "Visual or semantic separator that optionally renders a centered label",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-divider.json#/components/components-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-divider.json#/components/components-divider"
+      }
+    },
+    "components-dropdownmenu": {
+      "id": "components-dropdownmenu",
+      "name": "DropdownMenu.Root",
+      "description": "DropdownMenu is a compound overlay for secondary actions, bulk operations,\nor navigation shortcuts triggered off a button or icon. Compose it from\n`Root` / `Trigger` / `Portal` / `Content` and fill the menu with `Item`,\n`Separator`, `Label`, and — for nested flows — `Sub` / `SubTrigger` /\n`SubContent`. Built on Radix UI's DropdownMenu primitive, so keyboard\nnavigation, focus trapping, typeahead, and collision detection come for\nfree.",
+      "summary": "Root provider for a DropdownMenu's open state",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-dropdownmenu.json#/components/components-dropdownmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-dropdownmenu.json#/components/components-dropdownmenu"
+      }
+    },
+    "components-fieldcheckbox": {
+      "id": "components-fieldcheckbox",
+      "name": "FieldCheckbox",
+      "description": "FieldCheckbox is a `Field.Root` for a checkbox. It provides\n`CheckboxContext`, so the `Checkbox` inside associates itself with the label\nand the messages and takes `invalid`, `required`, `disabled` and `readOnly`\nfrom the field — no `id`, `htmlFor` or `aria-describedby` written by hand.\nThe box comes first and its label beside it, as in the design.\n\nIt knows nothing about form libraries, and its contexts compose: a provider\nnested inside it can extend `CheckboxContext` with `checked`,\n`onCheckedChange`, `onBlur` and `name`, and `FieldContext` with the errors.",
+      "summary": "Field for a checkbox, wiring the Checkbox inside it",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fieldcheckbox.json#/components/components-fieldcheckbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fieldcheckbox.json#/components/components-fieldcheckbox"
+      }
+    },
+    "components-fieldfiledrop": {
+      "id": "components-fieldfiledrop",
+      "name": "FieldFileDrop",
+      "description": "FieldFileDrop is a `Field.Root` for a one-file upload. It provides\n`FileDropContext`, so the `FileDrop` inside associates its input with the\nlabel and the messages and takes `invalid`, `required`, `disabled` and\n`readOnly` from the field — no `id`, `htmlFor`, `aria-describedby` or\n`aria-invalid` written by hand. The label sits over the box, as in the other\nvertical fields.\n\nIt knows nothing about form libraries: the stories keep the file and the\nerror in state, the way a form would.",
+      "summary": "Field for a one-file upload, wiring the FileDrop inside it",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fieldfiledrop.json#/components/components-fieldfiledrop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fieldfiledrop.json#/components/components-fieldfiledrop"
+      }
+    },
+    "components-fieldswitch": {
+      "id": "components-fieldswitch",
+      "name": "FieldSwitch",
+      "description": "FieldSwitch is a `Field.Root` for an on/off toggle. It provides\n`SwitchContext`, so the `Switch` inside associates itself with the label and\nthe messages and takes `invalid`, `required`, `disabled` and `readOnly` from\nthe field — no `id`, `htmlFor` or `aria-describedby` written by hand. It\ndefaults to one row, with the small toggle next to the text.\n\nIt knows nothing about form libraries, and its contexts compose: a provider\nnested inside it can extend `SwitchContext` with `checked`,\n`onCheckedChange`, `onBlur` and `name`, and `FieldContext` with the errors,\nwhich is how a form library binds it. For react-hook-form, use `FormSwitch`.",
+      "summary": "Field for an on/off toggle, wiring the Switch inside it",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fieldswitch.json#/components/components-fieldswitch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fieldswitch.json#/components/components-fieldswitch"
+      }
+    },
+    "components-fieldtext": {
+      "id": "components-fieldtext",
+      "name": "FieldText",
+      "description": "FieldText is a `Field.Root` for a single-line text control. It provides\n`InputContext`, so the `Input` inside associates itself with the label and\nthe messages and takes `invalid`, `required`, `disabled` and `readOnly` from\nthe field — no `id`, `htmlFor`, `aria-describedby` or `aria-invalid` written\nby hand.\n\nIt knows nothing about form libraries, and its contexts compose: a provider\nnested inside it can extend `InputContext` with `value`, `onChange`, `onBlur`\nand `name`, and `FieldContext` with the errors, as the last story shows.",
+      "summary": "Field for a single-line text control, wiring the Input inside it",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fieldtext.json#/components/components-fieldtext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fieldtext.json#/components/components-fieldtext"
+      }
+    },
+    "components-fieldtextarea": {
+      "id": "components-fieldtextarea",
+      "name": "FieldTextArea",
+      "description": "FieldTextArea is a `Field.Root` for a multi-line text control. It provides\n`TextAreaContext`, so the `TextArea` inside associates itself with the label\nand the messages and takes `invalid`, `required`, `disabled` and `readOnly`\nfrom the field — no `id`, `htmlFor`, `aria-describedby` or `aria-invalid`\nwritten by hand.\n\nIt knows nothing about form libraries, and its contexts compose: a provider\nnested inside it can extend `TextAreaContext` with `value`, `onChange`,\n`onBlur` and `name`, and `FieldContext` with the errors, as the last story\nshows.",
+      "summary": "Field for a multi-line text control, wiring the TextArea inside it",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fieldtextarea.json#/components/components-fieldtextarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fieldtextarea.json#/components/components-fieldtextarea"
+      }
+    },
+    "components-field": {
+      "id": "components-field",
+      "name": "Field.Root",
+      "description": "Field lays out a single form field — label, control, helper text and error —\nand wires the accessibility relationships between them. `Field.Root`\ngenerates the ids and shares them through context: `Label` reads\n`LabelContext`, `Field.Description` and `Field.Error` read `FieldContext`,\nand a `Field<X>` such as `FieldText` provides the control's context. Nobody\npasses an `id` by hand.\n\nPresentational and form-library agnostic: pass `invalid` and the error\nmessages from whatever validates the form. Spacing between fields belongs to\n`Field.Group`, never to a margin on the field itself.\n\n`Field.Description` and `Field.Error` register themselves with the root, so\nthe control's `aria-describedby` lists exactly the messages on screen and is\nabsent when there is none.",
+      "summary": "Wraps a label, control, description and error into one field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-field.json#/components/components-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-field.json#/components/components-field"
+      }
+    },
+    "components-filedrop": {
+      "id": "components-filedrop",
+      "name": "FileDrop",
+      "description": "FileDrop uploads one file: a dashed zone that takes a dropped file or opens\nthe picker, and a preview with \"Replace file\" once there is one. It is\ncontrolled through `value`, `onFileChange` and `onFileReject`, and its real\ncontrol is a hidden `<input type=\"file\">` a `Label` names.",
+      "summary": "Base single-file upload control: drop zone, picker and preview",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-filedrop.json#/components/components-filedrop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-filedrop.json#/components/components-filedrop"
+      }
+    },
+    "components-filters": {
+      "id": "components-filters",
+      "name": "Filters.Root",
+      "description": "Filters is the \"Filters\" button of a list page and the modal it opens. The\nmodal edits a draft of the page's filters; \"Apply filters\" hands the draft's\nfilters back, and the button counts what is applied in a badge.",
+      "summary": "Modal of filters for a list page, applied together",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-filters.json#/components/components-filters"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-filters.json#/components/components-filters"
+      }
+    },
+    "components-formcheckboxgroup": {
+      "id": "components-formcheckboxgroup",
+      "name": "FormCheckboxGroup",
+      "description": "FormCheckboxGroup is a complete checkbox group field bound to one\nreact-hook-form value: a title, its helper text, the options and the\nvalidation error, wired through `useController`. It renders inside a\n`Form.Root`, needs only a `name`, and takes the options as children\n(`CheckboxGroup.Item`). The form stores the checked options' `value`s.",
+      "summary": "Title, CheckboxGroup, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formcheckboxgroup.json#/components/components-formcheckboxgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formcheckboxgroup.json#/components/components-formcheckboxgroup"
+      }
+    },
+    "components-formcheckbox": {
+      "id": "components-formcheckbox",
+      "name": "FormCheckbox",
+      "description": "FormCheckbox is a complete checkbox field bound to one boolean\nreact-hook-form value: the box, its label, helper text and validation error,\nlaid out as in `FieldCheckbox` and wired through `useController`. It renders inside a\n`Form.Root` and needs only a `name`; `required`, `invalid` and the error\nreach the label, the box's `aria-*` attributes and the message with no\nids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldCheckbox`, `Checkbox`, `Label` and `Field.*` primitives directly.",
+      "summary": "Checkbox, label, description and error bound to one boolean react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formcheckbox.json#/components/components-formcheckbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formcheckbox.json#/components/components-formcheckbox"
+      }
+    },
+    "components-formcombobox": {
+      "id": "components-formcombobox",
+      "name": "FormCombobox",
+      "description": "FormCombobox is a complete combobox field bound to one react-hook-form\nvalue: label, `Combobox`, helper text and validation error in the standard\norder, wired through `useController`. It renders inside a `Form.Root`, needs\nonly a `name` and the `items`, and filters them as the user types. The form\nstores the picked item's `value`; the input shows its `label`.",
+      "summary": "Label, Combobox, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formcombobox.json#/components/components-formcombobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formcombobox.json#/components/components-formcombobox"
+      }
+    },
+    "components-formdate": {
+      "id": "components-formdate",
+      "name": "FormDate",
+      "description": "FormDate is a complete date field bound to one react-hook-form value: label,\n`InputDate`, helper text and validation error in the standard order, wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`. The form stores the date as `YYYY-MM-DD`, and `''` while it is\nunfinished.",
+      "summary": "Label, InputDate, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formdate.json#/components/components-formdate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formdate.json#/components/components-formdate"
+      }
+    },
+    "components-formfiledrop": {
+      "id": "components-formfiledrop",
+      "name": "FormFileDrop",
+      "description": "FormFileDrop is a complete one-file upload field bound to one\nreact-hook-form value: the label, the drop zone or the file's preview,\nhelper text and validation error, laid out as in `FieldFileDrop` and wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`; `required`, `invalid` and the error reach the label, the zone and\nthe message with no ids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldFileDrop`, `FileDrop`, `Label` and `Field.*` primitives directly.",
+      "summary": "Upload zone, label, description and error bound to one react-hook-form file value",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formfiledrop.json#/components/components-formfiledrop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formfiledrop.json#/components/components-formfiledrop"
+      }
+    },
+    "components-forminteger": {
+      "id": "components-forminteger",
+      "name": "FormInteger",
+      "description": "FormInteger is a complete whole-number field bound to one react-hook-form\nvalue: label, `InputInteger`, helper text and validation error in the\nstandard order, wired through `useController`. It renders inside a\n`Form.Root` and needs only a `name`. The form stores a number, or `null`\nwhen the field is empty.\n\nIt is `FormText` with an `InputInteger` in place of the `Input`: same props,\nsame layout, same wiring. `maxNumber` and the formatting go in `inputProps`.",
+      "summary": "Label, InputInteger, description and error bound to one react-hook-form number",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-forminteger.json#/components/components-forminteger"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-forminteger.json#/components/components-forminteger"
+      }
+    },
+    "components-formnumber": {
+      "id": "components-formnumber",
+      "name": "FormNumber",
+      "description": "FormNumber is a complete numeric field bound to one react-hook-form value:\nlabel, `InputNumber`, helper text and validation error in the standard\norder, wired through `useController`. It renders inside a `Form.Root` and\nneeds only a `name`. The form stores the text the field shows (`\"1,234\"`),\nnot a number; parse it where the number is used.\n\nIt is `FormText` with an `InputNumber` in place of the `Input`: same props,\nsame layout, same wiring. The formatting goes in `inputProps`.",
+      "summary": "Label, InputNumber, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formnumber.json#/components/components-formnumber"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formnumber.json#/components/components-formnumber"
+      }
+    },
+    "components-formpassword": {
+      "id": "components-formpassword",
+      "name": "FormPassword",
+      "description": "FormPassword is a complete password field bound to one react-hook-form\nvalue: label, `InputPassword` with its show/hide toggle, helper text and\nvalidation error in the standard order, wired through `useController`. It\nrenders inside a `Form.Root` and needs a `name` and an\n`inputProps.autoComplete`.\n\nIt is `FormText` with an `InputPassword` in place of the `Input`: same\nprops, same layout, same wiring. Only `inputProps.type` is left out,\nbecause the toggle owns it, and `inputProps.autoComplete` is required.",
+      "summary": "Label, InputPassword, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formpassword.json#/components/components-formpassword"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formpassword.json#/components/components-formpassword"
+      }
+    },
+    "components-formradiogroup": {
+      "id": "components-formradiogroup",
+      "name": "FormRadioGroup",
+      "description": "FormRadioGroup is a complete radio group field bound to one react-hook-form\nvalue: a title, its helper text, the options and the validation error,\nwired through `useController`. It renders inside a `Form.Root`, needs only a\n`name`, and takes the options as children (`RadioGroup.Item`). The form\nstores the picked option's `value`; an empty value leaves every option\nunselected.",
+      "summary": "Title, RadioGroup, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formradiogroup.json#/components/components-formradiogroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formradiogroup.json#/components/components-formradiogroup"
+      }
+    },
+    "components-formselect": {
+      "id": "components-formselect",
+      "name": "FormSelect",
+      "description": "FormSelect is a complete select field bound to one react-hook-form value:\nlabel, `Select`, helper text and validation error in the standard order,\nwired through `useController`. It renders inside a `Form.Root`, needs only a\n`name`, and takes the options as children (`Select.Item`, `Select.Group`).\nThe form stores the picked option's `value`; an empty value shows the\nplaceholder.",
+      "summary": "Label, Select, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formselect.json#/components/components-formselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formselect.json#/components/components-formselect"
+      }
+    },
+    "components-formswitch": {
+      "id": "components-formswitch",
+      "name": "FormSwitch",
+      "description": "FormSwitch is a complete on/off field bound to one boolean react-hook-form\nvalue: label, `Switch`, helper text and validation error, laid out as in\n`FieldSwitch` and wired through `useController`. It renders inside a\n`Form.Root` and needs only a `name`; `required`, `invalid` and the error\nreach the label, the toggle's `aria-*` attributes and the message with no\nids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldSwitch`, `Label`, `Switch` and `Field.*` primitives directly.",
+      "summary": "Label, Switch, description and error bound to one boolean react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formswitch.json#/components/components-formswitch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formswitch.json#/components/components-formswitch"
+      }
+    },
+    "components-formtel": {
+      "id": "components-formtel",
+      "name": "FormTel",
+      "description": "FormTel is a complete US phone number field bound to one react-hook-form\nvalue: label, `InputTel`, helper text and validation error in the standard\norder, wired through `useController`. It renders inside a `Form.Root` and\nneeds only a `name`. The form stores the number masked, as the user sees\nit: `(555) 123-4567`.\n\nIt is `FormText` with an `InputTel` in place of the `Input`: same props,\nsame layout, same wiring.",
+      "summary": "Label, InputTel, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formtel.json#/components/components-formtel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formtel.json#/components/components-formtel"
+      }
+    },
+    "components-formtext": {
+      "id": "components-formtext",
+      "name": "FormText",
+      "description": "FormText is a complete text field bound to one react-hook-form value: label,\n`Input`, helper text and validation error in the standard order, wired\nthrough `useController`. It renders inside a `Form.Root` and needs only a\n`name`; `required`, `invalid` and the error reach the label, the input's\n`aria-*` attributes and the message with no ids written by hand.\n\nIt covers the common case. For another layout — an input with addons, a\ndifferent control, a message rendered elsewhere — compose `useController`\nwith the `FieldText`, `Label`, `Input` and `Field.*` primitives directly.",
+      "summary": "Label, Input, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formtext.json#/components/components-formtext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formtext.json#/components/components-formtext"
+      }
+    },
+    "components-formtextarea": {
+      "id": "components-formtextarea",
+      "name": "FormTextArea",
+      "description": "FormTextArea is a complete multi-line text field bound to one\nreact-hook-form value: label, `TextArea`, helper text and validation error\nin the standard order, wired through `useController`. It renders inside a\n`Form.Root` and needs only a `name`; `required`, `invalid` and the error\nreach the label, the text area's `aria-*` attributes and the message with no\nids written by hand.\n\nIt covers the common case. For another layout, compose `useController` with\nthe `FieldTextArea`, `Label`, `TextArea` and `Field.*` primitives directly.",
+      "summary": "Label, TextArea, description and error bound to one react-hook-form field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formtextarea.json#/components/components-formtextarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formtextarea.json#/components/components-formtextarea"
+      }
+    },
+    "components-form": {
+      "id": "components-form",
+      "name": "Form.Root",
+      "description": "Form is the react-hook-form binding of the design system. `Form.Root` renders\nthe `<form>` and provides the `useForm()` instance to the form fields inside\nit — `FormText` and the other `Form<X>` components — which bind themselves by\n`name`. The submit goes through `handleSubmit`, so `onSubmit` only runs with\nvalid, typed values, and the element is always `noValidate`: validation is\nreact-hook-form's, and the `required` a field sets is announced without the\nbrowser's own bubble.\n\n`react-hook-form` is an optional peer dependency: install it in the app and\nkeep a single copy, since the provider and the fields share one context.",
+      "summary": "Form element bound to a react-hook-form instance, shared with its fields",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-form.json#/components/components-form"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-form.json#/components/components-form"
+      }
+    },
+    "components-highlighttext": {
+      "id": "components-highlighttext",
+      "name": "HighlightText",
+      "description": "HighlightText renders a string with the parts that match the user's search\nin semibold. Pass the `query` to match its words, or the `ranges` a search\nservice already returned. Use it inside Combobox and Autocomplete items.",
+      "summary": "Text with the parts that match a search in semibold",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-highlighttext.json#/components/components-highlighttext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-highlighttext.json#/components/components-highlighttext"
+      }
+    },
+    "components-hovercard": {
+      "id": "components-hovercard",
+      "name": "HoverCard.Root",
+      "description": "HoverCard reveals rich, sighted-user preview content anchored to a trigger\non pointer hover or keyboard focus. Compose it from `Root` / `Trigger` /\n`Portal` / `Content`.\n\n`Trigger` takes any focusable control through `asChild`; these stories use a\n`secondary` Button throughout. Radix mirrors open state onto whatever you\npass, so the trigger can style itself off `data-state`.",
+      "summary": "Root provider for a rich hover preview of an entity",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-hovercard.json#/components/components-hovercard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-hovercard.json#/components/components-hovercard"
+      }
+    },
+    "components-inputdate": {
+      "id": "components-inputdate",
+      "name": "InputDate",
+      "description": "InputDate is a typed US date field: month, day and year as separate\nsegments in an `Input` frame. Its value is a `YYYY-MM-DD` string, and\n`onValueChange` receives it once the three segments are filled in.",
+      "summary": "Typed US date field with month, day and year segments",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputdate.json#/components/components-inputdate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputdate.json#/components/components-inputdate"
+      }
+    },
+    "components-inputgroup": {
+      "id": "components-inputgroup",
+      "name": "InputGroup.Root",
+      "description": "InputGroup draws an `Input` and what sits beside it — an icon, a currency or\nunit affix, a trailing action — as one bordered control. The frame owns the\nborder, the shadow and the focus ring; the `Input` inside renders bare and\nhands its state to the frame through `:has()`, so focus, `disabled`,\n`aria-invalid` and `size` are never wired by hand. Inside a `FieldText` the\n`Input` keeps taking its label and messages from the field.",
+      "summary": "Bordered frame drawing an Input and its addons as one control",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputgroup.json#/components/components-inputgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputgroup.json#/components/components-inputgroup"
+      }
+    },
+    "components-inputinteger": {
+      "id": "components-inputinteger",
+      "name": "InputInteger",
+      "description": "InputInteger is a text field for a whole number that is zero or more: it\ntakes digits only, drops an edit above `maxNumber`, and `onValueChange`\nreports the number, or `null` when the field is empty. On mobile devices it\nshows a digits-only keypad. It is an `Input` driven by\n`react-number-format`, so it takes its label, messages and states from a\nsurrounding `FieldText`.",
+      "summary": "Whole-number input reporting a number, built on react-number-format",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputinteger.json#/components/components-inputinteger"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputinteger.json#/components/components-inputinteger"
+      }
+    },
+    "components-inputnumber": {
+      "id": "components-inputnumber",
+      "name": "InputNumber",
+      "description": "InputNumber is a text field that only takes digits and a decimal point and\nformats them as the user types: thousands separators on request, leading\nzeros kept unless turned off, no sign. `onChange` fires with the formatted text in\n`event.target.value`. On mobile devices it shows a keypad with a decimal\nkey. It is an `Input` driven by\n`react-number-format`, so it takes its label, messages and states from a surrounding `FieldText`.",
+      "summary": "Numeric input formatting as you type, built on react-number-format",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputnumber.json#/components/components-inputnumber"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputnumber.json#/components/components-inputnumber"
+      }
+    },
+    "components-inputpassword": {
+      "id": "components-inputpassword",
+      "name": "InputPassword",
+      "description": "InputPassword is a password field with a show/hide toggle at the end of its\nframe. It is an `Input` inside an `InputGroup`: `className` styles the\nframe and every other prop reaches the `<input>`, which takes its label,\nmessages and states from a surrounding `FieldText`. The toggle is not\nrendered while the input is disabled.",
+      "summary": "Password input with a show/hide toggle inside the frame",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputpassword.json#/components/components-inputpassword"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputpassword.json#/components/components-inputpassword"
+      }
+    },
+    "components-debouncedinputsearch": {
+      "id": "components-debouncedinputsearch",
+      "name": "DebouncedInputSearch",
+      "description": "DebouncedInputSearch is an `InputSearch` for filters that are expensive to\nrun. Keystrokes show up at once, but `onChange` fires only once the user\npauses for 300ms, with the last change event. It is always controlled:\n`value` and `onChange` are required, and the field follows a `value`\nchanged from outside.",
+      "summary": "Search input that reports the query once the user pauses typing",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-debouncedinputsearch.json#/components/components-debouncedinputsearch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-debouncedinputsearch.json#/components/components-debouncedinputsearch"
+      }
+    },
+    "components-inputsearch": {
+      "id": "components-inputsearch",
+      "name": "InputSearch",
+      "description": "InputSearch is a search field with a magnifier in front and a clear button\nonce there is text. It is an `Input` of `type=\"search\"` inside an\n`InputGroup`: `className` styles the frame and every other prop reaches the\n`<input>`. Clearing reports a real change event with an empty value, and\n`isLoading` swaps the clear button for a spinner.",
+      "summary": "Search input with a leading icon, a clear button and a loading slot",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputsearch.json#/components/components-inputsearch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputsearch.json#/components/components-inputsearch"
+      }
+    },
+    "components-inputtel": {
+      "id": "components-inputtel",
+      "name": "InputTel",
+      "description": "InputTel is a US phone number field that masks as you type: the digits are\nlaid out as `(555) 123-4567`, anything else is dropped and the caret stays\nnext to the digit just edited. It is an `Input` of `type=\"tel\"` inside an\n`InputGroup` frame with a `+1` prefix; `onChange` receives the native event\nwith the masked text already in `event.target.value`.",
+      "summary": "US phone input with a +1 prefix that masks as you type",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inputtel.json#/components/components-inputtel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inputtel.json#/components/components-inputtel"
+      }
+    },
+    "components-input": {
+      "id": "components-input",
+      "name": "Input",
+      "description": "Input is the base single-line text control. When a container such as\n`FieldText` provides `InputContext`, it picks up `id`, `aria-invalid` and\n`aria-describedby` on its own; standalone, as here, they are plain props set\nby hand.\n\nThe invalid state has no prop of its own. Mark the control `aria-invalid`\nand the destructive border follows, so the styling can never disagree with\nwhat assistive technology announces.",
+      "summary": "Base single-line text control that takes its wiring from InputContext",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-input.json#/components/components-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-input.json#/components/components-input"
+      }
+    },
+    "components-label": {
+      "id": "components-label",
+      "name": "Label",
+      "description": "Label is the accessible caption for a form control, built on Radix's Label\nprimitive: it associates with the control through `htmlFor` and does not select\ntext on double-click.\n\n`optional` and `required` are display-only affordances — the control itself\nstill has to carry `required` / `aria-required`.",
+      "summary": "Accessible caption for a form control",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-label.json#/components/components-label"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-label.json#/components/components-label"
+      }
+    },
+    "components-loading": {
+      "id": "components-loading",
+      "name": "Loading",
+      "description": "Loading displays a circular spinner that indicates an in-progress operation.\nUse for inline fetch, form submission, or asynchronous task indicators.\nThe spinner inherits its color from the parent `color` and scales with the\nparent font size via `em`-based size variants (`sm`, `md`, `lg`).",
+      "summary": "Circular spinner for in-progress and loading states",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-loading.json#/components/components-loading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-loading.json#/components/components-loading"
+      }
+    },
+    "components-modal": {
+      "id": "components-modal",
+      "name": "Modal.Root",
+      "description": "Modal is a compound dialog built on Radix UI: `Root` owns the open state,\n`Content` is the centered surface (`size` md/lg), and `Title`/`Body`/`Footer`\nstructure it. Close it with `Escape`, the overlay, the X button, or a\n`Modal.Close asChild` around your own button.\n\n`Content` also takes `variant=\"alert\"` for the modal the user has to answer:\nit drops all three implicit ways out and is announced as an `alertdialog`.",
+      "summary": "Root provider for a Modal's open state",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-modal.json#/components/components-modal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-modal.json#/components/components-modal"
+      }
+    },
+    "components-pagination": {
+      "id": "components-pagination",
+      "name": "Pagination",
+      "description": "Pagination is a 1-indexed paged navigation control with previous/next icon\nbuttons, numeric page buttons, and a leading \"X - Y of Z\" entries summary.\nThe page list collapses long ranges with `…` ellipses so the control stays\ncompact regardless of total page count. Use it for lists, tables, or grids\nthat are split across pages.",
+      "summary": "1-indexed paged navigation control with prev/next, numeric pages, and entries summary",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-pagination.json#/components/components-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-pagination.json#/components/components-pagination"
+      }
+    },
+    "components-popover": {
+      "id": "components-popover",
+      "name": "Popover.Root",
+      "description": "Popover is a non-modal floating surface anchored to a trigger, used for\nrich interactive overlays such as forms, filters, and pickers. Compose it\nfrom `Root` / `Trigger` / `Content`, plus optional `Anchor` and `Close`.\nBuilt on Radix UI's Popover primitive, so focus management, dismissal, and\ncollision detection come for free.",
+      "summary": "Root provider for a floating interactive overlay",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-popover.json#/components/components-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-popover.json#/components/components-popover"
+      }
+    },
+    "components-progress": {
+      "id": "components-progress",
+      "name": "Progress",
+      "description": "Progress shows how far a bounded task has advanced. Pass `percentage`\n(0–100) and optionally a `label` rendered above the bar. The fill paints\nwith `currentColor`, so recolor it with a plain text class — e.g.\n`className=\"text-brand-400\"`.",
+      "summary": "Horizontal progress bar with optional label",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-progress.json#/components/components-progress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-progress.json#/components/components-progress"
+      }
+    },
+    "components-radiogroup": {
+      "id": "components-radiogroup",
+      "name": "RadioGroup.Root",
+      "description": "`Root` owns the selected value; each `Item` is a radio with its label.",
+      "summary": "Single-select radio list holding its selected value as a string",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-radiogroup.json#/components/components-radiogroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-radiogroup.json#/components/components-radiogroup"
+      }
+    },
+    "components-select": {
+      "id": "components-select",
+      "name": "Select.Root",
+      "description": "Select is a button that opens a list of options and shows the one picked.\nUse it for a pick from a short, known list, where typing would add nothing.\nFor a long list or one the user searches, use Combobox; for a handful of\noptions that should all stay visible, use RadioGroup. `Root` owns the picked\nvalue; `Trigger` is the closed field and `Content` the list of `Item`s.",
+      "summary": "Root of a single-select dropdown picking from a short list",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-select.json#/components/components-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-select.json#/components/components-select"
+      }
+    },
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "name": "Skeleton",
+      "description": "Skeleton renders a pulsing placeholder box while content loads. Size and\nshape it with Tailwind classes to mirror the content it stands in for.",
+      "summary": "Pulsing placeholder box for loading content",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-skeleton.json#/components/components-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-skeleton.json#/components/components-skeleton"
+      }
+    },
+    "components-switch": {
+      "id": "components-switch",
+      "name": "Switch",
+      "description": "Two-state toggle for a setting that takes effect immediately. Prefer it over\na Checkbox for a single boolean that applies instantly, and pair it with a\n`<label htmlFor>` to give it an accessible name.",
+      "summary": "Instant-effect on/off toggle built on Radix Switch",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-switch.json#/components/components-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-switch.json#/components/components-switch"
+      }
+    },
+    "components-table": {
+      "id": "components-table",
+      "name": "Table.Root",
+      "description": "Low-level presentational table primitive: native `<table>` markup themed for\nscrolling, sticky rows, cell padding, dividers, hover, and expandable rows.\nFor sorting/toolbar/pagination, prefer `DataTable`.",
+      "summary": "Table root that owns the scroll viewport and `<table>` element",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-table.json#/components/components-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-table.json#/components/components-table"
+      }
+    },
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs.Root",
+      "description": "Tabs is a compound built on Radix UI: `Root` owns the selected tab, `List`\nholds the `Trigger`s, and one `Content` renders per tab. `variant` picks the\nlook — `line` (default) underlines the active tab, `enclosed` renders\nsegmented pills, `button` renders button-like tabs.\n\n`Label` is text styled as an inactive trigger, for a single title sitting in\nthe same row as the tabs.",
+      "summary": "Root provider for a Tabs group",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tabs.json#/components/components-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tabs.json#/components/components-tabs"
+      }
+    },
+    "components-tag": {
+      "id": "components-tag",
+      "name": "Tag",
+      "description": "Tag is a compact semantic label for statuses, categories, counts, and\nattributes. Pick `color` for meaning, `variant` for fill emphasis, and\n`size` for prominence. A plain Tag is a static badge; pass `asChild` to make\nit an interactive link or button, which adds the pointer cursor and hover fill.",
+      "summary": "Compact semantic label; renders a static badge `<span>` or, with `asChild`, an interactive element",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tag.json#/components/components-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tag.json#/components/components-tag"
+      }
+    },
+    "components-textarea": {
+      "id": "components-textarea",
+      "name": "TextArea",
+      "description": "TextArea is the base multi-line text control, with Input's skin, sizes and\nstates. It wires nothing on its own: `id`, `aria-invalid` and\n`aria-describedby` are plain props, set by whoever owns the field.",
+      "summary": "Base multi-line text control sharing Input's skin, states and sizes",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-textarea.json#/components/components-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-textarea.json#/components/components-textarea"
+      }
+    },
+    "components-toast": {
+      "id": "components-toast",
+      "name": "Toast",
+      "description": "Toast renders transient feedback about an outcome — saved, failed, warning,\ninfo — without interrupting the user's flow. Mount `<Toast />` once near\nthe app root to register the provider, then call the imperative `toast()`\nAPI from anywhere in the tree. Five semantic types (`neutral`, `success`,\n`error`, `warning`, `info`) × two layouts (`inline`, `expanded`) cover the\ncommon feedback patterns.",
+      "summary": "Toast provider; mount once near the app root",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-toast.json#/components/components-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-toast.json#/components/components-toast"
+      }
+    },
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "description": "Tooltip reveals a short, non-essential hint anchored to a trigger element\non hover or focus.",
+      "summary": "Hover/focus hint anchored to a trigger element",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tooltip.json#/components/components-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tooltip.json#/components/components-tooltip"
+      }
+    },
+    "components-validationlist": {
+      "id": "components-validationlist",
+      "name": "ValidationList",
+      "description": "ValidationList renders a bulleted checklist of rules that light up as a value\nsatisfies them. Each rule's `pattern` is a `RegExp` or a predicate\n`(value) => boolean`, so character-class checks and arbitrary logic (length,\nmembership, …) live in the same list. It is presentational — pair it with\nyour form validation; it does not own the input or block submission.",
+      "summary": "Checklist of rules that turn active as the value satisfies them",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-validationlist.json#/components/components-validationlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-validationlist.json#/components/components-validationlist"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}
