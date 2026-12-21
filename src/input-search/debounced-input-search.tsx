@@ -16,7 +16,9 @@ export type DebouncedInputSearchProps = Omit<
 	 * The query the page is filtering by. The field shows it, and follows it
 	 * when it changes from outside (a reset button, a saved filter, navigation),
 	 * unless the user is in the middle of typing: then what they typed stays,
-	 * and `onChange` reports it once they pause.
+	 * and `onChange` reports it once they pause. A `value` that echoes a text
+	 * reported before the latest one is skipped too, so a slow navigation for an
+	 * earlier query never shows over newer text.
 	 */
 	value: string;
 	/**
@@ -70,13 +72,25 @@ export const DebouncedInputSearch = ({
 }: DebouncedInputSearchProps) => {
 	const [text, setText] = useState(value);
 	const [prevValue, setPrevValue] = useState(value);
-	const debouncedChange = useDebouncedCallback(onChange, DEBOUNCE_TIME);
+	// The texts sent through `onChange` whose echo has not come back as `value` yet, oldest first.
+	const [sent, setSent] = useState<string[]>([]);
+	const debouncedChange = useDebouncedCallback((event: ChangeEvent<HTMLInputElement>) => {
+		setSent(texts => [...texts, event.target.value]);
+		onChange(event);
+	}, DEBOUNCE_TIME);
 
 	// Follows a `value` changed from outside, but not while a change is pending:
 	// the page is about to receive what the user typed and would overwrite it.
+	// Nor when it is the late echo of a text sent before the latest one, as a page
+	// that keeps the query in the URL sends while an earlier navigation settles.
 	if (value !== prevValue) {
 		setPrevValue(value);
-		if (!debouncedChange.isPending()) setText(value);
+		// Echoes come back in the order the texts were sent, so this one answers the
+		// oldest match, and every text sent before it has been answered or skipped.
+		const echoed = sent.indexOf(value);
+		const isLateEcho = echoed !== -1 && echoed < sent.length - 1;
+		if (echoed !== -1) setSent(sent.slice(echoed + 1));
+		if (!debouncedChange.isPending() && !isLateEcho) setText(value);
 	}
 
 	// React does not reuse the event object, and its `target` is the live input,

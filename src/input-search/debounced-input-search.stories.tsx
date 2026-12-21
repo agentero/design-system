@@ -189,6 +189,69 @@ export const TypingWins: Story = {
 };
 
 /**
+ * A page that keeps the query in the URL answers each `onChange` with a
+ * navigation, and an earlier one can settle after the user has sent newer text.
+ * Its `value` is the echo of an older query: the field keeps the newer text, and
+ * still follows a value changed from outside once the echoes are in.
+ *
+ * @summary A late echo of an earlier query never shows over newer text
+ */
+export const LateEcho: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: function Render(args) {
+		const [query, setQuery] = useState('');
+		// The navigations started by `onChange`, oldest first, settled by hand.
+		const [navigations, setNavigations] = useState<string[]>([]);
+
+		return (
+			<div style={{ display: 'grid', gap: '1rem' }}>
+				<DebouncedInputSearch
+					{...args}
+					value={query}
+					onChange={event => {
+						const text = event.target.value;
+						setNavigations(pending => [...pending, text]);
+						args.onChange(event);
+					}}
+				/>
+				<Button
+					variant="secondary"
+					size="sm"
+					onClick={() => {
+						const [next, ...rest] = navigations;
+						if (next === undefined) return;
+						setNavigations(rest);
+						setQuery(next);
+					}}>
+					Settle next navigation
+				</Button>
+				<Button variant="secondary" size="sm" onClick={() => setQuery('Travelers')}>
+					Apply saved search
+				</Button>
+			</div>
+		);
+	},
+	play: async ({ args, canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('searchbox', { name: 'Search agencies' });
+		const settle = canvas.getByRole('button', { name: 'Settle next navigation' });
+
+		await userEvent.type(input, 'ab{Enter}');
+		await userEvent.type(input, 'c{Enter}');
+		await expect(calls(args.onChange)).toEqual(['ab', 'abc']);
+
+		await userEvent.click(settle);
+		await expect(input).toHaveValue('abc');
+
+		await userEvent.click(settle);
+		await expect(input).toHaveValue('abc');
+
+		await userEvent.click(canvas.getByRole('button', { name: 'Apply saved search' }));
+		await expect(input).toHaveValue('Travelers');
+	}
+};
+
+/**
  * Pressing Enter reports the text at once instead of waiting for the pause.
  *
  * @summary Enter reports the pending query without waiting
