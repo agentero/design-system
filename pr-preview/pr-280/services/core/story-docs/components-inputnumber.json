@@ -1,0 +1,629 @@
+{
+  "components": {
+    "components-inputnumber": {
+      "id": "components-inputnumber",
+      "name": "InputNumber",
+      "path": "./src/input-number/input-number.stories.tsx",
+      "import": "import { Controller } from 'react-hook-form';\nimport { Field, FieldText, InputContext, InputGroup, InputNumber, Label } from '@agentero/design-system';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-inputnumber--default": {
+          "id": "components-inputnumber--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InputNumber\n  aria-label=\"Premium\"\n  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n  ref={inputRef}\n/>;",
+          "template": [
+            "const Default = () => <InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Premium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "ref",
+                "aria-label",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  ref={inputRef}\n/>;"
+          ],
+          "description": "Only digits and a decimal point make it into the field: letters and a minus\nsign are ignored as they are typed. `onChange` reports the text as it is shown, and the `ref`\npoints at the `<input>` element.",
+          "summary": "Numeric field that ignores letters and signs"
+        },
+        "components-inputnumber--type-tel": {
+          "id": "components-inputnumber--type-tel",
+          "name": "Type Tel",
+          "snippet": "const TypeTel = () => (\n  <InputNumber\n    aria-label=\"NPN\"\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n    type=\"tel\"\n  />\n);",
+          "template": [
+            "const TypeTel = () => (\n  <InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"NPN\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"tel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`type=\"tel\"` renders a `tel` input that behaves as a `text` one: the field\nformats and filters the same way, and the keypad on mobile devices still\nfollows `inputMode`.",
+          "summary": "tel input type, same behaviour as text"
+        },
+        "components-inputnumber--thousand-separator": {
+          "id": "components-inputnumber--thousand-separator",
+          "name": "Thousand Separator",
+          "snippet": "const ThousandSeparator = () => (\n  <InputNumber\n    aria-label=\"Premium\"\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n    thousandSeparator\n  />\n);",
+          "template": [
+            "const ThousandSeparator = () => (\n  <InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Premium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": "\n    thousandSeparator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "thousandSeparator"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With `thousandSeparator` the integer part is grouped with commas as the\nuser types, and the commas are part of what `onChange` reports.",
+          "summary": "Thousands grouped with commas as the user types"
+        },
+        "components-inputnumber--keypad": {
+          "id": "components-inputnumber--keypad",
+          "name": "Keypad",
+          "snippet": "const Keypad = () => (\n\t<div style={{ display: 'grid', gap: '1.5rem' }}>\n\t\t<FieldText>\n\t\t\t<Label>Commission rate</Label>\n\t\t\t<InputNumber />\n\t\t\t<Field.Description>Decimal keypad, so the user can type 12.5.</Field.Description>\n\t\t</FieldText>\n\t\t<FieldText>\n\t\t\t<Label>NPN</Label>\n\t\t\t<InputNumber inputMode=\"numeric\" />\n\t\t\t<Field.Description>Numeric keypad, digits only.</Field.Description>\n\t\t</FieldText>\n\t</div>\n);",
+          "template": [
+            "const Keypad = () => (\n\t<div style={{ display: 'grid', gap: '1.5rem' }}>\n\t\t<FieldText>\n\t\t\t<Label>Commission rate</Label>\n\t\t\t<InputNumber />\n\t\t\t<Field.Description>Decimal keypad, so the user can type 12.5.</Field.Description>\n\t\t</FieldText>\n\t\t<FieldText>\n\t\t\t<Label>NPN</Label>\n\t\t\t<InputNumber inputMode=\"numeric\" />\n\t\t\t<Field.Description>Numeric keypad, digits only.</Field.Description>\n\t\t</FieldText>\n\t</div>\n);"
+          ],
+          "description": "The field brings up a keypad with a decimal key on mobile devices, since it\ntakes a decimal point. An identifier passes `inputMode=\"numeric\"` for a\ndigits-only keypad.",
+          "summary": "Decimal keypad by default, numeric keypad when passed"
+        },
+        "components-inputnumber--max-number": {
+          "id": "components-inputnumber--max-number",
+          "name": "Max Number",
+          "snippet": "const MaxNumber = () => (\n  <InputNumber\n    aria-label=\"Commission rate\"\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n    maxNumber={100}\n  />\n);",
+          "template": [
+            "const MaxNumber = () => (\n  <InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Commission rate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxNumber",
+              "text": "\n    maxNumber={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "maxNumber"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`maxNumber` caps the value: a keystroke that would push the number above\nit is dropped, so the field keeps its previous value and `onChange` is not\ncalled for it.",
+          "summary": "Keystrokes that would exceed a maximum are dropped"
+        },
+        "components-inputnumber--leading-zeros": {
+          "id": "components-inputnumber--leading-zeros",
+          "name": "Leading Zeros",
+          "snippet": "const LeadingZeros = () => <div style={{ display: 'grid', gap: '1.5rem' }}>\n\t<FieldText>\n\t\t<Label>ZIP code</Label>\n\t\t<InputNumber onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)} />\n\t\t<Field.Description>Keeps leading zeros: 007 stays 007.</Field.Description>\n\t</FieldText>\n\t<FieldText>\n\t\t<Label>Amount</Label>\n\t\t<InputNumber onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)} thousandSeparator />\n\t\t<Field.Description>Drops leading zeros on blur: 0001234 becomes 1,234.</Field.Description>\n\t</FieldText>\n</div>;",
+          "template": [
+            "const LeadingZeros = () => <div style={{ display: 'grid', gap: '1.5rem' }}>\n\t<FieldText>\n\t\t<Label>ZIP code</Label>\n\t\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": " "
+            },
+            " />\n\t\t<Field.Description>Keeps leading zeros: 007 stays 007.</Field.Description>\n\t</FieldText>\n\t<FieldText>\n\t\t<Label>Amount</Label>\n\t\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": " "
+            },
+            " thousandSeparator />\n\t\t<Field.Description>Drops leading zeros on blur: 0001234 becomes 1,234.</Field.Description>\n\t</FieldText>\n</div>;"
+          ],
+          "description": "Leading zeros are kept by default, as an NPN or a ZIP code needs. With\n`allowLeadingZeros` off they are dropped once the field loses focus, which\nis what an amount wants, and `onChange` reports the trimmed value. A field\nwith `thousandSeparator` is an amount, so it turns them off unless\n`allowLeadingZeros` is passed.",
+          "summary": "Leading zeros kept for identifiers, dropped on blur for amounts"
+        },
+        "components-inputnumber--controlled": {
+          "id": "components-inputnumber--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n\tconst [premium, setPremium] = useState<number | string>(1234);\n\n\treturn (\n\t\t<InputNumber\n\t\t\taria-label=\"Premium\" thousandSeparator\n\t\t\tvalue={premium}\n\t\t\tonChange={event => {\n\t\t\t\tsetPremium(event.target.value);\n\t\t\t\targs.onChange?.(event);\n\t\t\t}}\n\t\t/>\n\t);\n};",
+          "template": [
+            "const Controlled = (args) => {\n\tconst [premium, setPremium] = useState<number | string>(1234);\n\n\treturn (\n\t\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\taria-label=\"Premium\"",
+              "space": "\n\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": " thousandSeparator",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label",
+                "thousandSeparator"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\tvalue={premium}\n\t\t\tonChange={event => {\n\t\t\t\tsetPremium(event.target.value);\n\t\t\t\targs.onChange?.(event);\n\t\t\t}}\n\t\t/>\n\t);\n};"
+          ],
+          "description": "A controlled field takes `value` as a number and shows it formatted. The\nstate keeps what `onChange` reports, so it holds the formatted text.",
+          "summary": "Controlled field showing a numeric value formatted"
+        },
+        "components-inputnumber--inside-input-group": {
+          "id": "components-inputnumber--inside-input-group",
+          "name": "Inside Input Group",
+          "snippet": "const InsideInputGroup = () => <InputGroup.Root>\n\t<InputGroup.Text>$</InputGroup.Text>\n\t<InputNumber\n\t  aria-label=\"Premium\"\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n\t  thousandSeparator\n\t  placeholder=\"0\"\n\t/>\n</InputGroup.Root>;",
+          "template": [
+            "const InsideInputGroup = () => <InputGroup.Root>\n\t<InputGroup.Text>$</InputGroup.Text>\n\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t  aria-label=\"Premium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": "\n\t  thousandSeparator",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n\t  placeholder=\"0\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "thousandSeparator",
+                "placeholder"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</InputGroup.Root>;"
+          ],
+          "description": "Inside an `InputGroup` the field sits behind a currency affix and the\nframe takes its focus, disabled and invalid states from the input.",
+          "summary": "Amount with a currency prefix inside an input group"
+        },
+        "components-inputnumber--inside-field-text": {
+          "id": "components-inputnumber--inside-field-text",
+          "name": "Inside Field Text",
+          "snippet": "const InsideFieldText = () => (\n\t<div style={{ display: 'grid', gap: '1.5rem' }}>\n\t\t<FieldText required>\n\t\t\t<Label>NPN</Label>\n\t\t\t<InputNumber type=\"tel\" />\n\t\t\t<Field.Description>The 7 to 10 digit National Producer Number.</Field.Description>\n\t\t</FieldText>\n\t\t<FieldText invalid>\n\t\t\t<Label>Years in business</Label>\n\t\t\t<InputNumber defaultValue={150} />\n\t\t\t<Field.Error errors={[{ message: 'Enter at most 100 years.' }]} />\n\t\t</FieldText>\n\t\t<FieldText disabled>\n\t\t\t<Label>Agency code</Label>\n\t\t\t<InputNumber defaultValue=\"00412\" />\n\t\t</FieldText>\n\t</div>\n);",
+          "template": [
+            "const InsideFieldText = () => (\n\t<div style={{ display: 'grid', gap: '1.5rem' }}>\n\t\t<FieldText required>\n\t\t\t<Label>NPN</Label>\n\t\t\t<InputNumber type=\"tel\" />\n\t\t\t<Field.Description>The 7 to 10 digit National Producer Number.</Field.Description>\n\t\t</FieldText>\n\t\t<FieldText invalid>\n\t\t\t<Label>Years in business</Label>\n\t\t\t<InputNumber defaultValue={150} />\n\t\t\t<Field.Error errors={[{ message: 'Enter at most 100 years.' }]} />\n\t\t</FieldText>\n\t\t<FieldText disabled>\n\t\t\t<Label>Agency code</Label>\n\t\t\t<InputNumber defaultValue=\"00412\" />\n\t\t</FieldText>\n\t</div>\n);"
+          ],
+          "description": "Inside a `FieldText` the input takes its label, description and states from\nthe field. `invalid` on the field sets `aria-invalid`, which paints the\ndestructive border, and `disabled` reaches the input the same way.",
+          "summary": "Label, messages and states reaching the input from a FieldText"
+        },
+        "components-inputnumber--disabled": {
+          "id": "components-inputnumber--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <InputNumber\n    aria-label=\"Premium\"\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n    disabled\n    thousandSeparator\n    defaultValue={12500}\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Premium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": "\n    thousandSeparator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={12500}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "disabled",
+                "thousandSeparator",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A disabled field keeps its formatted value and takes no input.",
+          "summary": "Disabled field with a formatted value"
+        },
+        "components-inputnumber--invalid": {
+          "id": "components-inputnumber--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <InputNumber\n    aria-label=\"Premium\"\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n    aria-invalid\n    defaultValue={0}\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <InputNumber",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Premium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-invalid",
+              "text": "\n    aria-invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "aria-invalid",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`aria-invalid` paints the destructive border, the same way it does on a\nplain `Input`.",
+          "summary": "Invalid state driven by aria-invalid"
+        },
+        "components-inputnumber--all-sizes": {
+          "id": "components-inputnumber--all-sizes",
+          "name": "All Sizes",
+          "snippet": "const AllSizes = () => <div style={{ display: 'grid', gap: '1rem' }}>\n\t<InputNumber\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n\t  thousandSeparator\n\t  defaultValue={1234}\n\t  size=\"sm\"\n\t  aria-label=\"Small\"\n\t/>\n\t<InputNumber\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n\t  thousandSeparator\n\t  defaultValue={1234}\n\t  size=\"md\"\n\t  aria-label=\"Medium\"\n\t/>\n\t<InputNumber\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n\t  thousandSeparator\n\t  defaultValue={1234}\n\t  size=\"lg\"\n\t  aria-label=\"Large\"\n\t/>\n</div>;",
+          "template": [
+            "const AllSizes = () => <div style={{ display: 'grid', gap: '1rem' }}>\n\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": "\n\t  thousandSeparator",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n\t  defaultValue={1234}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "aria-label",
+                "onChange",
+                "thousandSeparator",
+                "defaultValue"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  size=\"sm\"\n\t  aria-label=\"Small\"\n\t/>\n\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": "\n\t  thousandSeparator",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n\t  defaultValue={1234}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "aria-label",
+                "onChange",
+                "thousandSeparator",
+                "defaultValue"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  size=\"md\"\n\t  aria-label=\"Medium\"\n\t/>\n\t<InputNumber",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "thousandSeparator",
+              "text": "\n\t  thousandSeparator",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n\t  defaultValue={1234}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "aria-label",
+                "onChange",
+                "thousandSeparator",
+                "defaultValue"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  size=\"lg\"\n\t  aria-label=\"Large\"\n\t/>\n</div>;"
+          ],
+          "description": "The three sizes match Input's: 32, 40 or 48px tall.",
+          "summary": "The three sizes side by side"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-inputnumber": {
+      "components-inputnumber--undefined-input-mode": {
+        "id": "components-inputnumber--undefined-input-mode",
+        "name": "Undefined Input Mode",
+        "snippet": "const UndefinedInputMode = () => <InputNumber\n  aria-label=\"Premium\"\n  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n  inputMode={undefined}\n/>;",
+        "template": [
+          "const UndefinedInputMode = () => <InputNumber",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n  aria-label=\"Premium\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "onChange",
+            "text": "\n  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+            "space": "\n  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "inputMode",
+              "aria-label",
+              "onChange"
+            ],
+            "separator": "\n  ",
+            "text": "",
+            "space": "\n  "
+          },
+          "\n  inputMode={undefined}\n/>;"
+        ],
+        "description": "Regression check, kept out of the manifest: a wrapper that forwards an unset\n`inputMode` still gets the decimal keypad.",
+        "summary": "Forwarded undefined inputMode keeps the decimal keypad"
+      },
+      "components-inputnumber--with-react-hook-form": {
+        "id": "components-inputnumber--with-react-hook-form",
+        "name": "With React Hook Form",
+        "snippet": "const WithReactHookForm = function Render(args) {\n\tform = useForm<AgencyValues>({ defaultValues: { npn: '1234' } });\n\n\treturn (\n\t\t<Controller\n\t\t\tcontrol={form.control}\n\t\t\tname=\"npn\"\n\t\t\trender={({ field }) => (\n\t\t\t\t<InputNumber aria-label={args['aria-label']} thousandSeparator {...field} />\n\t\t\t)}\n\t\t/>\n\t);\n};",
+        "template": [
+          "const WithReactHookForm = function Render(args) {\n\tform = useForm<AgencyValues>({ defaultValues: { npn: '1234' } });\n\n\treturn (\n\t\t<Controller\n\t\t\tcontrol={form.control}\n\t\t\tname=\"npn\"\n\t\t\trender={({ field }) => (\n\t\t\t\t<InputNumber aria-label={args['aria-label']} thousandSeparator {...field} />\n\t\t\t)}\n\t\t/>\n\t);\n};"
+        ],
+        "description": "Regression check, kept out of the manifest: bound through react-hook-form's\n`Controller`, the field shows the form's default, stores the formatted text\nthat `onChange` reports and follows `reset`.",
+        "summary": "Controller showing defaults and storing the formatted text"
+      },
+      "components-inputnumber--with-input-context": {
+        "id": "components-inputnumber--with-input-context",
+        "name": "With Input Context",
+        "snippet": "const WithInputContext = () => <InputContext value={{ onChange: contextOnChange, ref: contextRef }}>\n\t<InputNumber\n\t  aria-label=\"Premium\"\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n\t  thousandSeparator\n\t  ref={inputRef}\n\t/>\n</InputContext>;",
+        "template": [
+          "const WithInputContext = () => <InputContext value={{ onChange: contextOnChange, ref: contextRef }}>\n\t<InputNumber",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t  aria-label=\"Premium\"",
+            "space": "\n\t  "
+          },
+          {
+            "kind": "attr",
+            "arg": "onChange",
+            "text": "\n\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+            "space": "\n\t  "
+          },
+          {
+            "kind": "attr",
+            "arg": "thousandSeparator",
+            "text": "\n\t  thousandSeparator",
+            "space": "\n\t  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "ref",
+              "aria-label",
+              "onChange",
+              "thousandSeparator"
+            ],
+            "separator": "\n\t  ",
+            "text": "",
+            "space": "\n\t  "
+          },
+          "\n\t  ref={inputRef}\n\t/>\n</InputContext>;"
+        ],
+        "description": "Regression check, kept out of the manifest: a container's `InputContext`\nis merged once, before the formatting, so a context `onChange` runs once\nper keystroke with the formatted value, and the context `ref` reaches the\n`<input>` alongside the field's own.",
+        "summary": "Context handlers merged once, before the formatting"
+      },
+      "components-inputnumber--null-clears": {
+        "id": "components-inputnumber--null-clears",
+        "name": "Null Clears",
+        "snippet": "const NullClears = () => {\n\tconst [premium, setPremium] = useState<number | string | null>(1234);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<InputNumber\n\t\t\t  aria-label=\"Premium\"\n\t\t\t  value={premium}\n\t\t\t  onChange={event => setPremium(event.target.value)}\n\t\t\t/>\n\t\t\t<button type=\"button\" onClick={() => setPremium(null)}>\n\t\t\t\tClear\n\t\t\t</button>\n\t\t</div>\n\t);\n};",
+        "template": [
+          "const NullClears = () => {\n\tconst [premium, setPremium] = useState<number | string | null>(1234);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<InputNumber",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t\t\t  aria-label=\"Premium\"",
+            "space": "\n\t\t\t  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "onChange",
+              "aria-label"
+            ],
+            "separator": "\n\t\t\t  ",
+            "text": "",
+            "space": "\n\t\t\t  "
+          },
+          "\n\t\t\t  value={premium}\n\t\t\t  onChange={event => setPremium(event.target.value)}\n\t\t\t/>\n\t\t\t<button type=\"button\" onClick={() => setPremium(null)}>\n\t\t\t\tClear\n\t\t\t</button>\n\t\t</div>\n\t);\n};"
+        ],
+        "description": "A controlled field set to `null` from outside shows nothing."
+      }
+    }
+  }
+}
