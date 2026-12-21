@@ -1,0 +1,138 @@
+{
+  "components": {
+    "components-command": {
+      "id": "components-command",
+      "name": "Command.Root",
+      "path": "./src/command/command.stories.tsx",
+      "import": "import { Button, Command, Popover } from '@agentero/design-system';",
+      "stories": {
+        "components-command--default": {
+          "id": "components-command--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n\t<Command.Root label=\"Search commands\">\n\t\t<Command.Input placeholder=\"Type a command or search...\" />\n\t\t<Command.List>\n\t\t\t{OPTIONS.map(option => (\n\t\t\t\t<Command.Item key={option}>{option}</Command.Item>\n\t\t\t))}\n\t\t</Command.List>\n\t\t<Command.Empty>No results found.</Command.Empty>\n\t</Command.Root>\n);",
+          "template": [
+            "const Default = () => (\n\t<Command.Root label=\"Search commands\">\n\t\t<Command.Input placeholder=\"Type a command or search...\" />\n\t\t<Command.List>\n\t\t\t{OPTIONS.map(option => (\n\t\t\t\t<Command.Item key={option}>{option}</Command.Item>\n\t\t\t))}\n\t\t</Command.List>\n\t\t<Command.Empty>No results found.</Command.Empty>\n\t</Command.Root>\n);"
+          ],
+          "description": "Search field over a flat list. Typing filters the rows through cmdk's default scorer."
+        },
+        "components-command--empty-state": {
+          "id": "components-command--empty-state",
+          "name": "Empty State",
+          "snippet": "const EmptyState = () => (\n\t<Command.Root label=\"Search commands\">\n\t\t<Command.Input placeholder=\"Search...\" />\n\t\t<Command.List>\n\t\t\t{OPTIONS.map(option => (\n\t\t\t\t<Command.Item key={option}>{option}</Command.Item>\n\t\t\t))}\n\t\t</Command.List>\n\t\t<Command.Empty>No results found for your search.</Command.Empty>\n\t</Command.Root>\n);",
+          "template": [
+            "const EmptyState = () => (\n\t<Command.Root label=\"Search commands\">\n\t\t<Command.Input placeholder=\"Search...\" />\n\t\t<Command.List>\n\t\t\t{OPTIONS.map(option => (\n\t\t\t\t<Command.Item key={option}>{option}</Command.Item>\n\t\t\t))}\n\t\t</Command.List>\n\t\t<Command.Empty>No results found for your search.</Command.Empty>\n\t</Command.Root>\n);"
+          ],
+          "description": "`Empty` renders only while nothing matches, so it can live permanently in the list."
+        },
+        "components-command--grouped": {
+          "id": "components-command--grouped",
+          "name": "Grouped",
+          "snippet": "const Grouped = () => (\n\t<Command.Root label=\"Search commands\">\n\t\t<Command.Input placeholder=\"Search...\" />\n\t\t<Command.List>\n\t\t\t<Command.Group heading=\"Account\" className={GROUP_HEADING}>\n\t\t\t\t<Command.Item>Profile</Command.Item>\n\t\t\t\t<Command.Item>Billing</Command.Item>\n\t\t\t</Command.Group>\n\t\t\t<Command.Group heading=\"Workspace\" className={GROUP_HEADING}>\n\t\t\t\t<Command.Item>Projects</Command.Item>\n\t\t\t\t<Command.Item>Members</Command.Item>\n\t\t\t</Command.Group>\n\t\t</Command.List>\n\t\t<Command.Empty>No results found.</Command.Empty>\n\t</Command.Root>\n);",
+          "template": [
+            "const Grouped = () => (\n\t<Command.Root label=\"Search commands\">\n\t\t<Command.Input placeholder=\"Search...\" />\n\t\t<Command.List>\n\t\t\t<Command.Group heading=\"Account\" className={GROUP_HEADING}>\n\t\t\t\t<Command.Item>Profile</Command.Item>\n\t\t\t\t<Command.Item>Billing</Command.Item>\n\t\t\t</Command.Group>\n\t\t\t<Command.Group heading=\"Workspace\" className={GROUP_HEADING}>\n\t\t\t\t<Command.Item>Projects</Command.Item>\n\t\t\t\t<Command.Item>Members</Command.Item>\n\t\t\t</Command.Group>\n\t\t</Command.List>\n\t\t<Command.Empty>No results found.</Command.Empty>\n\t</Command.Root>\n);"
+          ],
+          "description": "`Group` sections related options. It ships unstyled, so the heading is styled\nper usage through the `[cmdk-group-heading]` hook."
+        },
+        "components-command--scrolling-list": {
+          "id": "components-command--scrolling-list",
+          "name": "Scrolling List",
+          "snippet": "const ScrollingList = () => (\n\t<Command.Root label=\"Search states\">\n\t\t<Command.Input placeholder=\"Search states...\" />\n\t\t<Command.List>\n\t\t\t{US_STATES.map(state => (\n\t\t\t\t<Command.Item key={state}>{state}</Command.Item>\n\t\t\t))}\n\t\t</Command.List>\n\t\t<Command.Empty>No states found.</Command.Empty>\n\t</Command.Root>\n);",
+          "template": [
+            "const ScrollingList = () => (\n\t<Command.Root label=\"Search states\">\n\t\t<Command.Input placeholder=\"Search states...\" />\n\t\t<Command.List>\n\t\t\t{US_STATES.map(state => (\n\t\t\t\t<Command.Item key={state}>{state}</Command.Item>\n\t\t\t))}\n\t\t</Command.List>\n\t\t<Command.Empty>No states found.</Command.Empty>\n\t</Command.Root>\n);"
+          ],
+          "description": "With more rows than the list cap fits, the list scrolls — by wheel, or by\nkeyboard: cmdk scrolls the active row into view as the arrow keys move it,\nand `scroll-py-2` keeps that row off the container edges."
+        },
+        "components-command--keyboard-navigation": {
+          "id": "components-command--keyboard-navigation",
+          "name": "Keyboard Navigation",
+          "snippet": "const KeyboardNavigation = () => <Command.Root label=\"Search commands\">\n\t<Command.Input placeholder=\"Search...\" />\n\t<Command.List>\n\t\t<Command.Item value=\"home\" keywords={['Homeowners']} onSelect={handleSelect}>\n\t\t\tHomeowners\n\t\t</Command.Item>\n\t\t<Command.Item value=\"auto\" keywords={['Auto']} onSelect={handleSelect}>\n\t\t\tAuto\n\t\t</Command.Item>\n\t</Command.List>\n\t<Command.Empty>No results found.</Command.Empty>\n</Command.Root>;",
+          "template": [
+            "const KeyboardNavigation = () => <Command.Root",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Search commands\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Command.Input placeholder=\"Search...\" />\n\t<Command.List>\n\t\t<Command.Item value=\"home\" keywords={['Homeowners']} onSelect={handleSelect}>\n\t\t\tHomeowners\n\t\t</Command.Item>\n\t\t<Command.Item value=\"auto\" keywords={['Auto']} onSelect={handleSelect}>\n\t\t\tAuto\n\t\t</Command.Item>\n\t</Command.List>\n\t<Command.Empty>No results found.</Command.Empty>\n</Command.Root>;"
+          ]
+        },
+        "components-command--disabled-item": {
+          "id": "components-command--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "const DisabledItem = () => <Command.Root label=\"Search agencies\">\n\t<Command.Input placeholder=\"Search...\" />\n\t<Command.List>\n\t\t<Command.Item value=\"pinnacle\" onSelect={handleDisabledSelect}>\n\t\t\tPinnacle Shield Insurance\n\t\t</Command.Item>\n\t\t<Command.Item value=\"horizon\" disabled onSelect={handleDisabledSelect}>\n\t\t\tHorizon Risk Solutions\n\t\t</Command.Item>\n\t</Command.List>\n\t<Command.Empty>No results found.</Command.Empty>\n</Command.Root>;",
+          "template": [
+            "const DisabledItem = () => <Command.Root",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Search agencies\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Command.Input placeholder=\"Search...\" />\n\t<Command.List>\n\t\t<Command.Item value=\"pinnacle\" onSelect={handleDisabledSelect}>\n\t\t\tPinnacle Shield Insurance\n\t\t</Command.Item>\n\t\t<Command.Item value=\"horizon\" disabled onSelect={handleDisabledSelect}>\n\t\t\tHorizon Risk Solutions\n\t\t</Command.Item>\n\t</Command.List>\n\t<Command.Empty>No results found.</Command.Empty>\n</Command.Root>;"
+          ],
+          "description": "A `disabled` row stays visible and searchable but cannot be chosen. cmdk skips it with the\narrow keys and swallows the click, and the row drops its hover and active styling so the\nlist does not invite the pointer."
+        },
+        "components-command--reading-state": {
+          "id": "components-command--reading-state",
+          "name": "Reading State",
+          "snippet": "const ReadingState = () => <Command.Root label=\"Search agencies\">\n\t<Command.Input placeholder=\"Search agencies...\" />\n\t<Command.List>\n\t\t<Command.Item>Pinnacle Shield Insurance</Command.Item>\n\t\t<Command.Item>Horizon Risk Solutions</Command.Item>\n\t\t<CreateItem />\n\t</Command.List>\n</Command.Root>;",
+          "template": [
+            "const ReadingState = () => <Command.Root",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Search agencies\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Command.Input placeholder=\"Search agencies...\" />\n\t<Command.List>\n\t\t<Command.Item>Pinnacle Shield Insurance</Command.Item>\n\t\t<Command.Item>Horizon Risk Solutions</Command.Item>\n\t\t<CreateItem />\n\t</Command.List>\n</Command.Root>;"
+          ],
+          "description": "`useCommandState` reads the surrounding `Root` from a component inside it. Here the row\noffering to create an agency appears only when the search text matches no existing one."
+        },
+        "components-command--inside-popover": {
+          "id": "components-command--inside-popover",
+          "name": "Inside Popover",
+          "snippet": "const InsidePopover = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open commands</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content aria-label=\"Commands\">\n\t\t\t<Command.Root label=\"Search commands\">\n\t\t\t\t<Command.Input placeholder=\"Search...\" />\n\t\t\t\t<Command.List>\n\t\t\t\t\t{OPTIONS.map(option => (\n\t\t\t\t\t\t<Command.Item key={option}>{option}</Command.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Command.List>\n\t\t\t</Command.Root>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);",
+          "template": [
+            "const InsidePopover = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open commands</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content aria-label=\"Commands\">\n\t\t\t<Command.Root label=\"Search commands\">\n\t\t\t\t<Command.Input placeholder=\"Search...\" />\n\t\t\t\t<Command.List>\n\t\t\t\t\t{OPTIONS.map(option => (\n\t\t\t\t\t\t<Command.Item key={option}>{option}</Command.Item>\n\t\t\t\t\t))}\n\t\t\t\t</Command.List>\n\t\t\t</Command.Root>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);"
+          ],
+          "description": "Inside a `Popover`. The popover hands its border, shadow and padding to the `Command`, so the\npicker draws a single panel. cmdk's list is always on screen, so Escape closes the popover."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
