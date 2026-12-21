@@ -45,7 +45,7 @@ export const checkboxRecipe = tv({
 /**
  * Radix Checkbox root props. Only what differs from a native checkbox is
  * redeclared: the mixed state, its change callback and `readOnly`, which a
- * `<button>` does not have.
+ * native checkbox ignores and which here stops the box from toggling.
  */
 export type CheckboxProps = Omit<
 	ComponentPropsWithRef<typeof CheckboxPrimitive.Root>,
