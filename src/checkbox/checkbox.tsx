@@ -42,7 +42,11 @@ export const checkboxRecipe = tv({
 	}
 });
 
-/** Radix Checkbox root props; the ones redeclared here are the ones docgen would otherwise omit. */
+/**
+ * Radix Checkbox root props. Only what differs from a native checkbox is
+ * redeclared: the mixed state, its change callback and `readOnly`, which a
+ * native checkbox ignores and which here stops the box from toggling.
+ */
 export type CheckboxProps = Omit<
 	ComponentPropsWithRef<typeof CheckboxPrimitive.Root>,
 	'children'
@@ -53,18 +57,8 @@ export type CheckboxProps = Omit<
 	defaultChecked?: CheckboxPrimitive.CheckboxProps['defaultChecked'];
 	/** Fires with the next state (`true`, `false` or `'indeterminate'`) on click and on Space. */
 	onCheckedChange?: CheckboxPrimitive.CheckboxProps['onCheckedChange'];
-	/** Blocks interaction and greys the box out; the value is not submitted. */
-	disabled?: boolean;
-	/** Marks the control required for the browser and assistive technology. */
-	required?: boolean;
 	/** Keeps the box focusable and announced but stops clicks and Space from toggling it. */
 	readOnly?: boolean;
-	/** Form field name. Needed for uncontrolled form usage. */
-	name?: string;
-	/** Value submitted when checked. Defaults to `'on'`. */
-	value?: string;
-	/** Drives the destructive border and fill. Point `aria-describedby` at the error message. */
-	'aria-invalid'?: ComponentPropsWithRef<'button'>['aria-invalid'];
 };
 
 /**
@@ -76,7 +70,12 @@ export type CheckboxProps = Omit<
  *
  * Headless like [Input](?path=/docs/components-input--docs): pair it with
  * [Label](?path=/docs/components-label--docs) and `htmlFor`, or give it an
- * `aria-label`. There is no `status` prop — set `aria-invalid`. Inside a
+ * `aria-label`. Every native attribute is forwarded, as on a checkbox: `name`
+ * and `value` (`'on'` by default) submit it with a form, `required` marks it
+ * for the browser and assistive technology, and `disabled` greys it out and
+ * leaves it out of the submitted form. There is no `status` prop — set
+ * `aria-invalid`, which paints the destructive border and fill, and point
+ * `aria-describedby` at the error message. Inside a
  * container that provides `CheckboxContext`, such as `FieldCheckbox`, it takes
  * its wiring (`id`, `aria-describedby`, `aria-invalid`, `required`,
  * `disabled`, `readOnly`) from it; its own props always win.

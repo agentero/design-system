@@ -281,19 +281,6 @@ export type ButtonSizeType = 'xs' | 'sm' | 'md' | 'lg';
 
 type ButtonBaseProps = {
 	/**
-	 * Content rendered inside the Button. Accepts a text label, icon elements,
-	 * or any mix of both. Icon-only children switch the Button to a square
-	 * aspect ratio and trigger the icon-only layout.
-	 *
-	 * When `asChild` is set, the single child element is merged with Button's
-	 * props and styles; auto-detection of icon-only children is skipped — use
-	 * the `iconOnly` prop to opt into the square icon-only layout.
-	 *
-	 * Not supported with `variant="link"` when children resolve to icons only
-	 * — passing both logs a dev-only warning (silent in production).
-	 */
-	children?: ReactNode;
-	/**
 	 * Visual hierarchy. Defaults to `'primary'`.
 	 * - `primary` — main call-to-action; use once per view.
 	 * - `secondary` — alternative action alongside a primary button.
@@ -322,13 +309,6 @@ type ButtonBaseProps = {
 	 * passing both logs a dev-only warning (silent in production).
 	 */
 	loading?: boolean;
-	/**
-	 * Disables interaction and applies the disabled color treatment. Applied
-	 * via className so it still affects anchors rendered via `asChild`, which
-	 * ignore the native `disabled` attribute — in that case `aria-disabled`
-	 * and `data-disabled` are forwarded to the child element instead.
-	 */
-	disabled?: boolean;
 	/**
 	 * Forces the icon-only layout (square aspect ratio, no min-width). Useful
 	 * with `asChild` where the single wrapper child prevents auto-detection.
@@ -418,6 +398,13 @@ const ButtonLoading = () => (
  * inline actions, `link` for text-only actions). Use `status="danger"` for
  * destructive actions and `loading` to block interaction while async work
  * resolves.
+ *
+ * Every native `<button>` attribute is forwarded. Two of them do more here.
+ * `children` can be a label, icons or both: icons alone switch the Button to
+ * the square icon-only layout, except under `asChild`, where the single child
+ * is a wrapper and `iconOnly` opts in instead. `disabled` also paints the
+ * disabled treatment through the class name, so it reaches an element rendered
+ * with `asChild` too (see `asChild`).
  *
  * Do **not** use Button for toggle states (prefer a Switch or ToggleButton),
  * for passive decorative anchors without action intent (use a plain `<a>`),
