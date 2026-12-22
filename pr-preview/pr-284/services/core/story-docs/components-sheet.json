@@ -1,0 +1,73 @@
+{
+  "components": {
+    "components-sheet": {
+      "id": "components-sheet",
+      "name": "Sheet.Root",
+      "path": "./src/sheet/sheet.stories.tsx",
+      "import": "import { Button, Sheet } from '@agentero/design-system';",
+      "stories": {
+        "components-sheet--default": {
+          "id": "components-sheet--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n\t<Sheet.Root>\n\t\t<Sheet.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">View contracts</Button>\n\t\t</Sheet.Trigger>\n\t\t<Sheet.Content>\n\t\t\t<Sheet.Header>\n\t\t\t\t<Sheet.Title>Contracts</Sheet.Title>\n\t\t\t\t<Sheet.Description>Harbor Insurance Group</Sheet.Description>\n\t\t\t</Sheet.Header>\n\t\t\t<Sheet.Body>\n\t\t\t\t<p>Three contracts are active for this agency. The oldest renews on March 1.</p>\n\t\t\t</Sheet.Body>\n\t\t\t<Sheet.Footer>\n\t\t\t\t<Sheet.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t</Sheet.Close>\n\t\t\t\t<Button variant=\"primary\">Add contract</Button>\n\t\t\t</Sheet.Footer>\n\t\t</Sheet.Content>\n\t</Sheet.Root>\n);",
+          "template": [
+            "const Default = () => (\n\t<Sheet.Root>\n\t\t<Sheet.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">View contracts</Button>\n\t\t</Sheet.Trigger>\n\t\t<Sheet.Content>\n\t\t\t<Sheet.Header>\n\t\t\t\t<Sheet.Title>Contracts</Sheet.Title>\n\t\t\t\t<Sheet.Description>Harbor Insurance Group</Sheet.Description>\n\t\t\t</Sheet.Header>\n\t\t\t<Sheet.Body>\n\t\t\t\t<p>Three contracts are active for this agency. The oldest renews on March 1.</p>\n\t\t\t</Sheet.Body>\n\t\t\t<Sheet.Footer>\n\t\t\t\t<Sheet.Close asChild>\n\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t</Sheet.Close>\n\t\t\t\t<Button variant=\"primary\">Add contract</Button>\n\t\t\t</Sheet.Footer>\n\t\t</Sheet.Content>\n\t</Sheet.Root>\n);"
+          ],
+          "description": "Trigger-driven sheet with a title, a description, content and footer\nactions. Open it, then close it with the X button in the header.",
+          "summary": "Side panel opened from a trigger, with header, body and footer"
+        },
+        "components-sheet--title-only": {
+          "id": "components-sheet--title-only",
+          "name": "Title Only",
+          "snippet": "const TitleOnly = () => (\n\t<Sheet.Root>\n\t\t<Sheet.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open changelog</Button>\n\t\t</Sheet.Trigger>\n\t\t<Sheet.Content>\n\t\t\t<Sheet.Header>\n\t\t\t\t<Sheet.Title>Changelog</Sheet.Title>\n\t\t\t</Sheet.Header>\n\t\t\t<Sheet.Body>\n\t\t\t\t<p>Bulk appointments now support every tier.</p>\n\t\t\t</Sheet.Body>\n\t\t</Sheet.Content>\n\t</Sheet.Root>\n);",
+          "template": [
+            "const TitleOnly = () => (\n\t<Sheet.Root>\n\t\t<Sheet.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open changelog</Button>\n\t\t</Sheet.Trigger>\n\t\t<Sheet.Content>\n\t\t\t<Sheet.Header>\n\t\t\t\t<Sheet.Title>Changelog</Sheet.Title>\n\t\t\t</Sheet.Header>\n\t\t\t<Sheet.Body>\n\t\t\t\t<p>Bulk appointments now support every tier.</p>\n\t\t\t</Sheet.Body>\n\t\t</Sheet.Content>\n\t</Sheet.Root>\n);"
+          ],
+          "description": "Without `Sheet.Description` the title sits alone in the header, and without\n`Sheet.Footer` the body runs to the bottom of the panel.",
+          "summary": "Sheet with only a title and a body"
+        },
+        "components-sheet--controlled": {
+          "id": "components-sheet--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [selected, setSelected] = useState<string | null>(null);\n\n\treturn (\n\t\t<>\n\t\t\t<Button variant=\"secondary\" onClick={() => setSelected('Openly')}>\n\t\t\t\tOpen Openly\n\t\t\t</Button>\n\t\t\t<Sheet.Root open={!!selected} onOpenChange={isOpen => !isOpen && setSelected(null)}>\n\t\t\t\t<Sheet.Content>\n\t\t\t\t\t<Sheet.Header>\n\t\t\t\t\t\t<Sheet.Title>{selected}</Sheet.Title>\n\t\t\t\t\t\t<Sheet.Description>Appointment status</Sheet.Description>\n\t\t\t\t\t</Sheet.Header>\n\t\t\t\t\t<Sheet.Body>\n\t\t\t\t\t\t<p>Appointed in California since June.</p>\n\t\t\t\t\t</Sheet.Body>\n\t\t\t\t</Sheet.Content>\n\t\t\t</Sheet.Root>\n\t\t</>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [selected, setSelected] = useState<string | null>(null);\n\n\treturn (\n\t\t<>\n\t\t\t<Button variant=\"secondary\" onClick={() => setSelected('Openly')}>\n\t\t\t\tOpen Openly\n\t\t\t</Button>\n\t\t\t<Sheet.Root open={!!selected} onOpenChange={isOpen => !isOpen && setSelected(null)}>\n\t\t\t\t<Sheet.Content>\n\t\t\t\t\t<Sheet.Header>\n\t\t\t\t\t\t<Sheet.Title>{selected}</Sheet.Title>\n\t\t\t\t\t\t<Sheet.Description>Appointment status</Sheet.Description>\n\t\t\t\t\t</Sheet.Header>\n\t\t\t\t\t<Sheet.Body>\n\t\t\t\t\t\t<p>Appointed in California since June.</p>\n\t\t\t\t\t</Sheet.Body>\n\t\t\t\t</Sheet.Content>\n\t\t\t</Sheet.Root>\n\t\t</>\n\t);\n};"
+          ],
+          "description": "Controlled with `open`/`onOpenChange`, the usual pattern for a sheet showing\nthe detail of a selected row: the selection opens it and closing it clears\nthe selection.",
+          "summary": "Sheet whose open state lives in the consumer"
+        },
+        "components-sheet--non-modal": {
+          "id": "components-sheet--non-modal",
+          "name": "Non Modal",
+          "snippet": "const NonModal = () => {\n\tconst [count, setCount] = useState(0);\n\n\treturn (\n\t\t<div className=\"flex gap-2\">\n\t\t\t<Sheet.Root modal={false}>\n\t\t\t\t<Sheet.Trigger asChild>\n\t\t\t\t\t<Button variant=\"secondary\">Open detail</Button>\n\t\t\t\t</Sheet.Trigger>\n\t\t\t\t<Sheet.Content>\n\t\t\t\t\t<Sheet.Header>\n\t\t\t\t\t\t<Sheet.Title>Row detail</Sheet.Title>\n\t\t\t\t\t</Sheet.Header>\n\t\t\t\t\t<Sheet.Body>\n\t\t\t\t\t\t<p>The list behind this panel stays usable.</p>\n\t\t\t\t\t</Sheet.Body>\n\t\t\t\t</Sheet.Content>\n\t\t\t</Sheet.Root>\n\t\t\t<Button variant=\"ghost\" onClick={() => setCount(count + 1)}>\n\t\t\t\tNext row ({count})\n\t\t\t</Button>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const NonModal = () => {\n\tconst [count, setCount] = useState(0);\n\n\treturn (\n\t\t<div className=\"flex gap-2\">\n\t\t\t<Sheet.Root modal={false}>\n\t\t\t\t<Sheet.Trigger asChild>\n\t\t\t\t\t<Button variant=\"secondary\">Open detail</Button>\n\t\t\t\t</Sheet.Trigger>\n\t\t\t\t<Sheet.Content>\n\t\t\t\t\t<Sheet.Header>\n\t\t\t\t\t\t<Sheet.Title>Row detail</Sheet.Title>\n\t\t\t\t\t</Sheet.Header>\n\t\t\t\t\t<Sheet.Body>\n\t\t\t\t\t\t<p>The list behind this panel stays usable.</p>\n\t\t\t\t\t</Sheet.Body>\n\t\t\t\t</Sheet.Content>\n\t\t\t</Sheet.Root>\n\t\t\t<Button variant=\"ghost\" onClick={() => setCount(count + 1)}>\n\t\t\t\tNext row ({count})\n\t\t\t</Button>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "With `modal={false}` there is no overlay and the page behind the sheet stays\nusable: a click on it reaches the page and leaves the sheet open. It closes\nfrom its X button, `Escape` or the consumer's state.",
+          "summary": "Non-modal sheet the user works next to"
+        },
+        "components-sheet--long-content": {
+          "id": "components-sheet--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => (\n\t<Sheet.Root>\n\t\t<Sheet.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">View history</Button>\n\t\t</Sheet.Trigger>\n\t\t<Sheet.Content>\n\t\t\t<Sheet.Header>\n\t\t\t\t<Sheet.Title>Status history</Sheet.Title>\n\t\t\t\t<Sheet.Description>Openly · California</Sheet.Description>\n\t\t\t</Sheet.Header>\n\t\t\t<Sheet.Body className=\"flex flex-col gap-4\">\n\t\t\t\t{Array.from({ length: 30 }, (_, index) => (\n\t\t\t\t\t<p key={index}>\n\t\t\t\t\t\tStatus changed to {index % 2 ? 'In review' : 'Submitted'} on day {index + 1}.\n\t\t\t\t\t</p>\n\t\t\t\t))}\n\t\t\t</Sheet.Body>\n\t\t\t<Sheet.Footer>\n\t\t\t\t<Sheet.Close asChild>\n\t\t\t\t\t<Button variant=\"primary\">Done</Button>\n\t\t\t\t</Sheet.Close>\n\t\t\t</Sheet.Footer>\n\t\t</Sheet.Content>\n\t</Sheet.Root>\n);",
+          "template": [
+            "const LongContent = () => (\n\t<Sheet.Root>\n\t\t<Sheet.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">View history</Button>\n\t\t</Sheet.Trigger>\n\t\t<Sheet.Content>\n\t\t\t<Sheet.Header>\n\t\t\t\t<Sheet.Title>Status history</Sheet.Title>\n\t\t\t\t<Sheet.Description>Openly · California</Sheet.Description>\n\t\t\t</Sheet.Header>\n\t\t\t<Sheet.Body className=\"flex flex-col gap-4\">\n\t\t\t\t{Array.from({ length: 30 }, (_, index) => (\n\t\t\t\t\t<p key={index}>\n\t\t\t\t\t\tStatus changed to {index % 2 ? 'In review' : 'Submitted'} on day {index + 1}.\n\t\t\t\t\t</p>\n\t\t\t\t))}\n\t\t\t</Sheet.Body>\n\t\t\t<Sheet.Footer>\n\t\t\t\t<Sheet.Close asChild>\n\t\t\t\t\t<Button variant=\"primary\">Done</Button>\n\t\t\t\t</Sheet.Close>\n\t\t\t</Sheet.Footer>\n\t\t</Sheet.Content>\n\t</Sheet.Root>\n);"
+          ],
+          "description": "Long content scrolls inside `Sheet.Body` while the header and the footer\nactions stay in place.",
+          "summary": "Scrolling body with the header and footer kept in sight"
+        },
+        "components-sheet--escape-cancels-edit": {
+          "id": "components-sheet--escape-cancels-edit",
+          "name": "Escape Cancels Edit",
+          "snippet": "const EscapeCancelsEdit = () => {\n\tconst [isEditing, setIsEditing] = useState(false);\n\n\treturn (\n\t\t<Sheet.Root>\n\t\t\t<Sheet.Trigger asChild>\n\t\t\t\t<Button variant=\"secondary\">Edit status</Button>\n\t\t\t</Sheet.Trigger>\n\t\t\t<Sheet.Content\n\t\t\t\tonEscapeKeyDown={event => {\n\t\t\t\t\tif (!isEditing) return;\n\t\t\t\t\tevent.preventDefault();\n\t\t\t\t\tsetIsEditing(false);\n\t\t\t\t}}>\n\t\t\t\t<Sheet.Header>\n\t\t\t\t\t<Sheet.Title>Appointment status</Sheet.Title>\n\t\t\t\t</Sheet.Header>\n\t\t\t\t<Sheet.Body>\n\t\t\t\t\t{isEditing ? (\n\t\t\t\t\t\t<p>Editing the status.</p>\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<Button variant=\"secondary\" onClick={() => setIsEditing(true)}>\n\t\t\t\t\t\t\tChange status\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t)}\n\t\t\t\t</Sheet.Body>\n\t\t\t</Sheet.Content>\n\t\t</Sheet.Root>\n\t);\n};",
+          "template": [
+            "const EscapeCancelsEdit = () => {\n\tconst [isEditing, setIsEditing] = useState(false);\n\n\treturn (\n\t\t<Sheet.Root>\n\t\t\t<Sheet.Trigger asChild>\n\t\t\t\t<Button variant=\"secondary\">Edit status</Button>\n\t\t\t</Sheet.Trigger>\n\t\t\t<Sheet.Content\n\t\t\t\tonEscapeKeyDown={event => {\n\t\t\t\t\tif (!isEditing) return;\n\t\t\t\t\tevent.preventDefault();\n\t\t\t\t\tsetIsEditing(false);\n\t\t\t\t}}>\n\t\t\t\t<Sheet.Header>\n\t\t\t\t\t<Sheet.Title>Appointment status</Sheet.Title>\n\t\t\t\t</Sheet.Header>\n\t\t\t\t<Sheet.Body>\n\t\t\t\t\t{isEditing ? (\n\t\t\t\t\t\t<p>Editing the status.</p>\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<Button variant=\"secondary\" onClick={() => setIsEditing(true)}>\n\t\t\t\t\t\t\tChange status\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t)}\n\t\t\t\t</Sheet.Body>\n\t\t\t</Sheet.Content>\n\t\t</Sheet.Root>\n\t);\n};"
+          ],
+          "description": "`onEscapeKeyDown` on `Sheet.Content` can keep `Escape` for the content: here\nit cancels an edit in progress, and only the next `Escape` closes the sheet.",
+          "summary": "Escape cancels an edit before it closes the sheet"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

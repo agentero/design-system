@@ -1,0 +1,192 @@
+{
+  "components": {
+    "components-formtext": {
+      "id": "components-formtext",
+      "name": "FormText",
+      "path": "./src/form-text/form-text.stories.tsx",
+      "import": "import { Button, Field, Form, FormText } from '@agentero/design-system';",
+      "stories": {
+        "components-formtext--default": {
+          "id": "components-formtext--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n\tconst methods = useForm<AgencyValues>({ defaultValues: { agencyName: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Agency\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText\n\t\t\t\trules={{ required: 'Enter the agency name.' }}\n\t\t\t\tinputProps={{ placeholder: 'Acme Insurance' }}\n\t\t\t\tlabel=\"Agency name\" orientation=\"vertical\" required optional={false} disabled={false} readOnly={false}\n\t\t\t\tname=\"agencyName\"\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Default = () => {\n\tconst methods = useForm<AgencyValues>({ defaultValues: { agencyName: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Agency\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText",
+            {
+              "kind": "attr",
+              "arg": "rules",
+              "text": "\n\t\t\t\trules={{ required: 'Enter the agency name.' }}",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "inputProps",
+              "text": "\n\t\t\t\tinputProps={{ placeholder: 'Acme Insurance' }}",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n\t\t\t\tlabel=\"Agency name\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": " optional={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": " readOnly={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rules",
+                "inputProps",
+                "name",
+                "label",
+                "orientation",
+                "required",
+                "optional",
+                "disabled",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\tname=\"agencyName\"\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "The field consumers write: a `name`, a `label` and the validation rule.\nSubmitting empty renders the error and marks the input invalid; typing\nclears both and the value reaches `onSubmit`.",
+          "summary": "Required text field validating on submit"
+        },
+        "components-formtext--with-description-and-tooltip": {
+          "id": "components-formtext--with-description-and-tooltip",
+          "name": "With Description And Tooltip",
+          "snippet": "const WithDescriptionAndTooltip = () => {\n\tconst methods = useForm<TaxValues>({ defaultValues: { taxId: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Tax details\">\n\t\t\t<FormText\n\t\t\t\tname=\"taxId\"\n\t\t\t\tlabel=\"Tax ID\"\n\t\t\t\ttooltip=\"The EIN the IRS issued to the agency.\"\n\t\t\t\tdescription=\"Nine digits, with or without the dash.\"\n\t\t\t\tinputProps={{ inputMode: 'numeric', autoComplete: 'off' }}\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const WithDescriptionAndTooltip = () => {\n\tconst methods = useForm<TaxValues>({ defaultValues: { taxId: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Tax details\">\n\t\t\t<FormText\n\t\t\t\tname=\"taxId\"\n\t\t\t\tlabel=\"Tax ID\"\n\t\t\t\ttooltip=\"The EIN the IRS issued to the agency.\"\n\t\t\t\tdescription=\"Nine digits, with or without the dash.\"\n\t\t\t\tinputProps={{ inputMode: 'numeric', autoComplete: 'off' }}\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`description` is helper text under the input, announced through\n`aria-describedby`. `tooltip` is an info button beside the label for details\nworth a click; it is a sibling of the `<label>`, so the field's accessible\nname stays the label text.",
+          "summary": "Helper text under the input and an info tooltip beside the label"
+        },
+        "components-formtext--optional": {
+          "id": "components-formtext--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => {\n\tconst methods = useForm<PhoneValues>({ defaultValues: { phone: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Contact\">\n\t\t\t<FormText name=\"phone\" label=\"Phone number\" optional inputProps={{ type: 'tel' }} />\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Optional = () => {\n\tconst methods = useForm<PhoneValues>({ defaultValues: { phone: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Contact\">\n\t\t\t<FormText name=\"phone\" label=\"Phone number\" optional inputProps={{ type: 'tel' }} />\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "The forms mark optional fields rather than required ones: `optional`\nappends a muted suffix to the label and leaves the input without the\n`required` attribute.",
+          "summary": "Optional field with the \" (optional)\" label suffix"
+        },
+        "components-formtext--with-rules": {
+          "id": "components-formtext--with-rules",
+          "name": "With Rules",
+          "snippet": "const WithRules = () => {\n\tconst methods = useForm<LicenseValues>({ defaultValues: { agency: { npn: '' } } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"License\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText<LicenseValues>\n\t\t\t\tname=\"agency.npn\"\n\t\t\t\tlabel=\"NPN\"\n\t\t\t\trules={{\n\t\t\t\t\trequired: 'Enter your NPN.',\n\t\t\t\t\tpattern: { value: /^\\d{6,10}$/, message: 'An NPN is 6 to 10 digits.' }\n\t\t\t\t}}\n\t\t\t\tinputProps={{ inputMode: 'numeric' }}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const WithRules = () => {\n\tconst methods = useForm<LicenseValues>({ defaultValues: { agency: { npn: '' } } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"License\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText<LicenseValues>\n\t\t\t\tname=\"agency.npn\"\n\t\t\t\tlabel=\"NPN\"\n\t\t\t\trules={{\n\t\t\t\t\trequired: 'Enter your NPN.',\n\t\t\t\t\tpattern: { value: /^\\d{6,10}$/, message: 'An NPN is 6 to 10 digits.' }\n\t\t\t\t}}\n\t\t\t\tinputProps={{ inputMode: 'numeric' }}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`rules` are react-hook-form's, and `name` accepts nested paths typed against\nthe form's values through the generic. `rules.required` validates but does\nnot mark the field required: that stays an explicit `required` prop.",
+          "summary": "Nested path with validation rules, typed through the generic"
+        },
+        "components-formtext--description-and-error": {
+          "id": "components-formtext--description-and-error",
+          "name": "Description And Error",
+          "snippet": "const DescriptionAndError = () => {\n\tconst methods = useForm<TaxValues>({ defaultValues: { taxId: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Tax details\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText\n\t\t\t\tname=\"taxId\"\n\t\t\t\tlabel=\"Tax ID\"\n\t\t\t\tdescription=\"Nine digits, with or without the dash.\"\n\t\t\t\trules={{ required: 'Enter the tax ID.' }}\n\t\t\t\tinputProps={{ inputMode: 'numeric', autoComplete: 'off' }}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const DescriptionAndError = () => {\n\tconst methods = useForm<TaxValues>({ defaultValues: { taxId: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Tax details\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText\n\t\t\t\tname=\"taxId\"\n\t\t\t\tlabel=\"Tax ID\"\n\t\t\t\tdescription=\"Nine digits, with or without the dash.\"\n\t\t\t\trules={{ required: 'Enter the tax ID.' }}\n\t\t\t\tinputProps={{ inputMode: 'numeric', autoComplete: 'off' }}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "The description sits right under the input and the error appears below it.\nScreen readers announce them in the same order.",
+          "summary": "Helper text under the input, above the error"
+        },
+        "components-formtext--all-errors": {
+          "id": "components-formtext--all-errors",
+          "name": "All Errors",
+          "snippet": "const AllErrors = () => {\n\tconst methods = useForm<PasswordValues>({\n\t\tdefaultValues: { password: '' },\n\t\tcriteriaMode: 'all'\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Account security\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText\n\t\t\t\tname=\"password\"\n\t\t\t\tlabel=\"Password\"\n\t\t\t\trequired\n\t\t\t\tinputProps={{ type: 'password' }}\n\t\t\t\trules={{\n\t\t\t\t\trequired: 'Enter a password.',\n\t\t\t\t\tvalidate: {\n\t\t\t\t\t\tuppercase: value => /[A-Z]/.test(value) || 'At least one uppercase letter.',\n\t\t\t\t\t\tnumber: value => /[0-9]/.test(value) || 'At least one number.',\n\t\t\t\t\t\tlength: value => value.length >= 10 || 'At least 10 characters.'\n\t\t\t\t\t}\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const AllErrors = () => {\n\tconst methods = useForm<PasswordValues>({\n\t\tdefaultValues: { password: '' },\n\t\tcriteriaMode: 'all'\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Account security\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText\n\t\t\t\tname=\"password\"\n\t\t\t\tlabel=\"Password\"\n\t\t\t\trequired\n\t\t\t\tinputProps={{ type: 'password' }}\n\t\t\t\trules={{\n\t\t\t\t\trequired: 'Enter a password.',\n\t\t\t\t\tvalidate: {\n\t\t\t\t\t\tuppercase: value => /[A-Z]/.test(value) || 'At least one uppercase letter.',\n\t\t\t\t\t\tnumber: value => /[0-9]/.test(value) || 'At least one number.',\n\t\t\t\t\t\tlength: value => value.length >= 10 || 'At least 10 characters.'\n\t\t\t\t\t}\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "A form set to react-hook-form's `criteriaMode: 'all'` collects every rule\nthat failed instead of stopping at the first, and the field lists them all.\nWith the default `'firstError'` a single message is rendered, as in the other\nstories.",
+          "summary": "Every failed rule listed under criteriaMode 'all'"
+        },
+        "components-formtext--input-props-chaining": {
+          "id": "components-formtext--input-props-chaining",
+          "name": "Input Props Chaining",
+          "snippet": "const InputPropsChaining = () => {\n\tconst methods = useForm<PhoneValues>({ defaultValues: { phone: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Mobile\">\n\t\t\t<FormText\n\t\t\t\tname=\"phone\"\n\t\t\t\tlabel=\"Mobile\"\n\t\t\t\tinputProps={{\n\t\t\t\t\ttype: 'tel',\n\t\t\t\t\tplaceholder: '5550000000',\n\t\t\t\t\tmaxLength: 10,\n\t\t\t\t\tsize: 'lg',\n\t\t\t\t\tonChange: event => onOwnChange(methods.getValues('phone'), event.target.value)\n\t\t\t\t}}\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const InputPropsChaining = () => {\n\tconst methods = useForm<PhoneValues>({ defaultValues: { phone: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Mobile\">\n\t\t\t<FormText\n\t\t\t\tname=\"phone\"\n\t\t\t\tlabel=\"Mobile\"\n\t\t\t\tinputProps={{\n\t\t\t\t\ttype: 'tel',\n\t\t\t\t\tplaceholder: '5550000000',\n\t\t\t\t\tmaxLength: 10,\n\t\t\t\t\tsize: 'lg',\n\t\t\t\t\tonChange: event => onOwnChange(methods.getValues('phone'), event.target.value)\n\t\t\t\t}}\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`inputProps` carries the input's own attributes — `type`, `placeholder`,\n`maxLength`, `size`… — and its handlers. A consumer `onChange` runs after\nreact-hook-form's: by the time it fires, `getValues` already returns the new\nvalue.",
+          "summary": "Input attributes and a consumer onChange chained after the form's"
+        },
+        "components-formtext--horizontal": {
+          "id": "components-formtext--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n\tconst methods = useForm<ProfileValues>({\n\t\tdefaultValues: { fullName: 'Rafa Moro', title: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Profile\" className=\"w-[40rem]\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"fullName\"\n\t\t\t\t\tlabel=\"Full name\"\n\t\t\t\t\torientation=\"horizontal\"\n\t\t\t\t\tinputProps={{ className: 'w-72' }}\n\t\t\t\t\tdata-testid=\"short\"\n\t\t\t\t/>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"title\"\n\t\t\t\t\tlabel=\"Title\"\n\t\t\t\t\tdescription=\"Shown on your public profile.\"\n\t\t\t\t\torientation=\"horizontal\"\n\t\t\t\t\tinputProps={{ className: 'w-72', placeholder: 'Software engineer' }}\n\t\t\t\t\tdata-testid=\"long\"\n\t\t\t\t/>\n\t\t\t</Field.Group>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Horizontal = () => {\n\tconst methods = useForm<ProfileValues>({\n\t\tdefaultValues: { fullName: 'Rafa Moro', title: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Profile\" className=\"w-[40rem]\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"fullName\"\n\t\t\t\t\tlabel=\"Full name\"\n\t\t\t\t\torientation=\"horizontal\"\n\t\t\t\t\tinputProps={{ className: 'w-72' }}\n\t\t\t\t\tdata-testid=\"short\"\n\t\t\t\t/>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"title\"\n\t\t\t\t\tlabel=\"Title\"\n\t\t\t\t\tdescription=\"Shown on your public profile.\"\n\t\t\t\t\torientation=\"horizontal\"\n\t\t\t\t\tinputProps={{ className: 'w-72', placeholder: 'Software engineer' }}\n\t\t\t\t\tdata-testid=\"long\"\n\t\t\t\t/>\n\t\t\t</Field.Group>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "Root props pass through: `orientation=\"horizontal\"` lays the label and the\ncontrol in a row, and `className` on the root or in `inputProps` sizes them.\nThe `Input` is full-width by default, so a settings row gives it a width.\n`responsive` stacks the field below 28rem and rows it from there.",
+          "summary": "Horizontal orientation and class names through the root props"
+        },
+        "components-formtext--disabled": {
+          "id": "components-formtext--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n\tconst methods = useForm<AccountValues>({\n\t\tdefaultValues: { agencyId: 'AG-48213', email: 'ops@acme-insurance.com' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Account\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"agencyId\" label=\"Agency ID\" disabled />\n\t\t\t\t<FormText name=\"email\" label=\"Email\" inputProps={{ type: 'email' }} />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Disabled = () => {\n\tconst methods = useForm<AccountValues>({\n\t\tdefaultValues: { agencyId: 'AG-48213', email: 'ops@acme-insurance.com' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Account\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"agencyId\" label=\"Agency ID\" disabled />\n\t\t\t\t<FormText name=\"email\" label=\"Email\" inputProps={{ type: 'email' }} />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`disabled` disables the input and marks the field, and the value still\nreaches `onSubmit` — unlike react-hook-form's own `disabled` option, which\ndrops it. Use `readOnly` for a value the user can copy but not edit.",
+          "summary": "Disabled field whose value is still submitted"
+        },
+        "components-formtext--set-focus": {
+          "id": "components-formtext--set-focus",
+          "name": "Set Focus",
+          "snippet": "const SetFocus = () => {\n\tconst methods = useForm<AgencyValues & PhoneValues>({\n\t\tdefaultValues: { agencyName: '', phone: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\taria-label=\"Agency contact\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"agencyName\" label=\"Agency name\" />\n\t\t\t\t<FormText name=\"phone\" label=\"Phone number\" inputProps={{ type: 'tel' }} />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.setFocus('phone')}>\n\t\t\t\tFocus phone\n\t\t\t</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const SetFocus = () => {\n\tconst methods = useForm<AgencyValues & PhoneValues>({\n\t\tdefaultValues: { agencyName: '', phone: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\taria-label=\"Agency contact\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"agencyName\" label=\"Agency name\" />\n\t\t\t\t<FormText name=\"phone\" label=\"Phone number\" inputProps={{ type: 'tel' }} />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.setFocus('phone')}>\n\t\t\t\tFocus phone\n\t\t\t</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "react-hook-form's `ref` reaches the `<input>`, so `setFocus` and the focus\non the first invalid field after submit both work with no ref written by\nhand.",
+          "summary": "setFocus reaches the input through the merged ref"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-formtext": {
+      "components-formtext--locked-field-skips-rules": {
+        "id": "components-formtext--locked-field-skips-rules",
+        "name": "Locked Field Skips Rules",
+        "snippet": "const LockedFieldSkipsRules = () => {\n\tconst [locked, setLocked] = useState(true);\n\tconst methods = useForm<{ agencyName: string; npn: string }>({\n\t\tdefaultValues: { agencyName: '', npn: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Agency\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"agencyName\"\n\t\t\t\t\tlabel=\"Agency name\"\n\t\t\t\t\tdisabled={locked}\n\t\t\t\t\trules={{ required: 'Enter the agency name.' }}\n\t\t\t\t/>\n\t\t\t\t<FormText name=\"npn\" label=\"NPN\" readOnly rules={{ required: 'Enter the NPN.' }} />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => setLocked(!locked)}>\n\t\t\t\t{locked ? 'Unlock' : 'Lock'}\n\t\t\t</Button>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+        "template": [
+          "const LockedFieldSkipsRules = () => {\n\tconst [locked, setLocked] = useState(true);\n\tconst methods = useForm<{ agencyName: string; npn: string }>({\n\t\tdefaultValues: { agencyName: '', npn: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Agency\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"agencyName\"\n\t\t\t\t\tlabel=\"Agency name\"\n\t\t\t\t\tdisabled={locked}\n\t\t\t\t\trules={{ required: 'Enter the agency name.' }}\n\t\t\t\t/>\n\t\t\t\t<FormText name=\"npn\" label=\"NPN\" readOnly rules={{ required: 'Enter the NPN.' }} />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => setLocked(!locked)}>\n\t\t\t\t{locked ? 'Unlock' : 'Lock'}\n\t\t\t</Button>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+        ],
+        "description": "A `disabled` or `readOnly` field skips its `rules`: the user cannot change\nthe value, so a failing rule would block the submit with nothing to fix.\nUnlocking the field brings the rules back on the next validation."
+      }
+    }
+  }
+}
