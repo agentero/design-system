@@ -40,6 +40,7 @@ export const tagRecipe = tv({
 			secondary: '',
 			tertiary: 'border-transparent',
 			ghost: 'border-transparent bg-transparent',
+			dashed: 'border-dashed bg-transparent',
 			invisible: 'border-transparent bg-transparent opacity-0'
 		},
 		size: {
@@ -128,10 +129,10 @@ export type TagColor = NonNullable<VariantProps<typeof tagRecipe>['color']>;
 
 /**
  * Fill treatments: `secondary` (tinted fill + border), `tertiary` (tinted fill,
- * no border — default), `ghost` (text only), and `invisible` (transparent until
- * hovered).
+ * no border — default), `ghost` (text only), `dashed` (dashed border, no fill:
+ * an assumed or unconfirmed value), and `invisible` (transparent until hovered).
  *
- * @summary Tag variant union (`secondary`, `tertiary`, `ghost`, `invisible`)
+ * @summary Tag variant union (`secondary`, `tertiary`, `ghost`, `dashed`, `invisible`)
  */
 export type TagVariant = NonNullable<VariantProps<typeof tagRecipe>['variant']>;
 
@@ -146,7 +147,13 @@ export type TagSize = NonNullable<VariantProps<typeof tagRecipe>['size']>;
  * @summary Props accepted by Tag; use `asChild` to render a different element
  */
 export type TagProps = Omit<ComponentPropsWithRef<'span'>, 'color'> &
-	Omit<VariantProps<typeof tagRecipe>, 'interactive' | 'hasOnlyIcon'> & {
+	Omit<VariantProps<typeof tagRecipe>, 'variant' | 'interactive' | 'hasOnlyIcon'> & {
+		/**
+		 * Fill treatment, `tertiary` by default. Use `dashed` for a value that was
+		 * assumed rather than confirmed, and say so in text too (e.g. a visually
+		 * hidden "assumed"): a border is not announced and is low contrast.
+		 */
+		variant?: TagVariant;
 		/**
 		 * Render the single child element instead of a `<span>` (via Radix `Slot`),
 		 * keeping Tag framework-agnostic. Marks the Tag interactive: adds the pointer
