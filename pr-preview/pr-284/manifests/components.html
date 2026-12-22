@@ -23406,7 +23406,8 @@ the selection.</div>
               <div>Non-modal sheet the user works next to</div>
               <div class="hint">With `modal={false}` there is no overlay and the page behind the sheet stays
 usable: a click on it reaches the page and leaves the sheet open. It closes
-from its X button, `Escape` or the consumer&#39;s state.</div>
+from its X button, `Escape` or the consumer&#39;s state, and closing it leaves
+focus on the page where the user was working.</div>
               <pre><code>const NonModal = () =&gt; {
 	const [count, setCount] = useState(0);
 
@@ -23543,14 +23544,16 @@ custom element (e.g. a `Button`) while inheriting Radix&#39;s wiring.</div>
       <div class="hint">./src/sheet/index.ts</div>
       <div>Side panel surface pinned to the right edge</div>
       <div class="hint">The panel, portalled to the right edge of the viewport. It slides in from the
-right and back out, and only fades the overlay when the user prefers reduced
-motion. Labelled by `Sheet.Title` automatically; pass `aria-label` for the
+right and back out, and appears and leaves at once when the user prefers
+reduced motion. Labelled by `Sheet.Title` automatically; pass `aria-label` for the
 rare titleless sheet. Every Radix `Dialog.Content` prop is forwarded, such as
 `onCloseAutoFocus` to send focus elsewhere on close.
 
 A click on a toast never closes it, so the confirmation of an action taken in
 the sheet can be dismissed without losing the sheet. Inside a sheet with
-`modal={false}`, no click outside closes it.
+`modal={false}`, no click outside closes it, and closing it while the user
+works on the page leaves focus where it is instead of moving it to the
+`Trigger`.
 
 An Escape pressed in a `Combobox` or `Autocomplete` inside it goes to that
 field first, and only the Escape the field has no use for closes the sheet.
