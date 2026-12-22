@@ -810,6 +810,8 @@
 	--animate-modal-overlay-out: modalOverlayOut 150ms var(--ease-out-quint) forwards;
 	--animate-modal-content-in: modalContentIn 200ms var(--ease-out-quint);
 	--animate-modal-content-out: modalContentOut 150ms var(--ease-out-quint) forwards;
+	--animate-sheet-in: sheetIn 250ms var(--ease-out-quint);
+	--animate-sheet-out: sheetOut 200ms var(--ease-out-quint) forwards;
 	--animate-accordion-down: accordionDown 200ms var(--ease-out-quint);
 	--animate-accordion-up: accordionUp 200ms var(--ease-out-quint);
 
@@ -1008,6 +1010,26 @@
 		100% {
 			opacity: 0;
 			transform: scale(0.95);
+		}
+	}
+
+	/* The sheet sits 1rem from the right edge, so it slides by its own width plus that gutter to
+	   leave the screen entirely. */
+	@keyframes sheetIn {
+		0% {
+			transform: translateX(calc(100% + 1rem));
+		}
+		100% {
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes sheetOut {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(calc(100% + 1rem));
 		}
 	}
 
