@@ -19,6 +19,7 @@ const VARIANTS = [
 	'secondary',
 	'tertiary',
 	'ghost',
+	'dashed',
 	'invisible'
 ] as const satisfies readonly TagVariant[];
 
@@ -37,6 +38,8 @@ const Stack = ({ gap = '1rem', children }: { gap?: string; children: React.React
  * attributes. Pick `color` for meaning, `variant` for fill emphasis, and
  * `size` for prominence. A plain Tag is a static badge; pass `asChild` to make
  * it an interactive link or button, which adds the pointer cursor and hover fill.
+ * Use `variant="dashed"` for a value the system assumed rather than one that
+ * was confirmed, so it reads apart from the solid Tags around it.
  */
 const meta = {
 	title: 'Components/Tag',
@@ -260,6 +263,68 @@ export const Ghost: Story = {
 					{color}
 				</Tag>
 			))}
+		</Row>
+	)
+};
+
+/**
+ * `dashed` draws a dashed border in the color's own border token over a
+ * transparent background, keeping the color's text. The top row renders plain
+ * `<span>` Tags; the bottom row renders interactive Tags via `asChild`, which
+ * take the color's hover fill like any other variant.
+ *
+ * @summary `dashed` variant across all colors, as span and as button
+ */
+export const Dashed: Story = {
+	render: () => (
+		<Stack gap="0.5rem">
+			<Row>
+				{COLORS.map(color => (
+					<Tag key={color} variant="dashed" color={color}>
+						{color}
+					</Tag>
+				))}
+			</Row>
+			<Row>
+				{COLORS.map(color => (
+					<Tag key={color} variant="dashed" color={color} asChild>
+						<button type="button">{color}</button>
+					</Tag>
+				))}
+			</Row>
+		</Stack>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		// The first `neutral` is the static badge; the second is its button twin.
+		const badge = getComputedStyle(canvas.getAllByText('neutral')[0]!);
+		expect(badge.borderStyle).toBe('dashed');
+		expect(badge.borderTopWidth).toBe('1px');
+		expect(badge.borderColor).toBe(resolveColor('--color-border-tag-neutral'));
+		expect(badge.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+
+		const button = canvas.getByRole('button', { name: 'informative' });
+		expect(button.className).toContain('hover:bg-bg-tag-informative-hover');
+		await userEvent.hover(button);
+		await expect(getComputedStyle(button).borderStyle).toBe('dashed');
+	}
+};
+
+/**
+ * Use `dashed` for a value the system assumed and nobody confirmed, next to
+ * solid Tags holding confirmed ones — here, details read from property records
+ * beside two that were filled in by default. The stroke is the only cue, so
+ * keep the color the same on both.
+ *
+ * @summary Assumed (dashed) vs confirmed (solid) values side by side
+ */
+export const AssumedVsConfirmed: Story = {
+	render: () => (
+		<Row>
+			<Tag variant="secondary">Built 1998</Tag>
+			<Tag variant="secondary">2,140 sq ft</Tag>
+			<Tag variant="dashed">Composite shingle roof</Tag>
+			<Tag variant="dashed">1 story</Tag>
 		</Row>
 	)
 };

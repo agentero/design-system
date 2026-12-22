@@ -40,6 +40,9 @@ export const tagRecipe = tv({
 			secondary: '',
 			tertiary: 'border-transparent',
 			ghost: 'border-transparent bg-transparent',
+			// Keeps the color's border and text tokens: only the stroke style and the
+			// fill change, so it reads as the same Tag with an unconfirmed value.
+			dashed: 'border-dashed bg-transparent',
 			invisible: 'border-transparent bg-transparent opacity-0'
 		},
 		size: {
@@ -128,10 +131,10 @@ export type TagColor = NonNullable<VariantProps<typeof tagRecipe>['color']>;
 
 /**
  * Fill treatments: `secondary` (tinted fill + border), `tertiary` (tinted fill,
- * no border — default), `ghost` (text only), and `invisible` (transparent until
- * hovered).
+ * no border — default), `ghost` (text only), `dashed` (dashed border, no fill:
+ * an assumed or unconfirmed value), and `invisible` (transparent until hovered).
  *
- * @summary Tag variant union (`secondary`, `tertiary`, `ghost`, `invisible`)
+ * @summary Tag variant union (`secondary`, `tertiary`, `ghost`, `dashed`, `invisible`)
  */
 export type TagVariant = NonNullable<VariantProps<typeof tagRecipe>['variant']>;
 
@@ -146,7 +149,19 @@ export type TagSize = NonNullable<VariantProps<typeof tagRecipe>['size']>;
  * @summary Props accepted by Tag; use `asChild` to render a different element
  */
 export type TagProps = Omit<ComponentPropsWithRef<'span'>, 'color'> &
-	Omit<VariantProps<typeof tagRecipe>, 'interactive' | 'hasOnlyIcon'> & {
+	Omit<VariantProps<typeof tagRecipe>, 'variant' | 'interactive' | 'hasOnlyIcon'> & {
+		/**
+		 * Fill treatment. Defaults to `'tertiary'`.
+		 * - `secondary` — tinted fill plus a matching border.
+		 * - `tertiary` — tinted fill, no border; the everyday label.
+		 * - `ghost` — colored text alone, no fill or border.
+		 * - `dashed` — dashed border in the color's border token, no fill. Marks a
+		 *   value the system assumed and nobody confirmed, next to the solid Tags
+		 *   holding confirmed ones (e.g. a detail inferred by default versus one
+		 *   read from property records).
+		 * - `invisible` — transparent until hovered; only useful with `asChild`.
+		 */
+		variant?: TagVariant;
 		/**
 		 * Render the single child element instead of a `<span>` (via Radix `Slot`),
 		 * keeping Tag framework-agnostic. Marks the Tag interactive: adds the pointer
@@ -177,12 +192,17 @@ const ellipsizeTextRuns = (children: ReactNode) =>
  * Tag is a compact label for statuses, categories, counts, and attributes. As a
  * plain `<span>` it reads as a static badge with no hover. Pass `asChild` to
  * render an interactive link or button instead — that adds the pointer cursor
- * and the hover fill. Pick `color` for meaning and `variant` for fill emphasis.
+ * and the hover fill. Pick `color` for meaning and `variant` for fill emphasis;
+ * use `variant="dashed"` for a value that is assumed rather than confirmed, so it
+ * reads apart from the solid Tags around it at a glance.
  *
  * @summary Compact semantic label; renders a static badge `<span>` or, with `asChild`, an interactive element
  *
  * @example
  * <Tag color="positive">Active</Tag>
+ *
+ * @example
+ * <Tag variant="dashed">Built 1998</Tag>
  *
  * @example
  * <Tag asChild color="informative">
