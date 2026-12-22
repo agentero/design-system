@@ -62,7 +62,7 @@ Add comprehensive JSDoc documentation to the component file at `$ARGUMENTS` so t
    }
    ```
 
-   **Native attributes** are inherited from `ComponentPropsWithRef<'element'>` and dropped from the manifest by docgen, because they are declared in `node_modules`. Do not redeclare one to make it appear. Redeclare it only when **its type differs here** (`size` on Input is `'sm' | 'md' | 'lg'`, not the native column count, so it is redeclared behind an `Omit`). What the design system does with an attribute goes in the component JSDoc, next to the forwarding sentence from step 3. See `src/input/input.tsx`.
+   **Native attributes** are inherited from `ComponentPropsWithRef<'element'>` and dropped from the manifest by docgen, because they are declared in `node_modules`. Do not redeclare one to make it appear. Redeclare it only when **its type differs here** (`size` on Input is `'sm' | 'md' | 'lg'`, not the native column count, so it is redeclared behind an `Omit`). The baseline is the HTML element even when the control is built on a library: Checkbox redeclares Radix's `checked`, `defaultChecked` and `onCheckedChange`, which a native checkbox lacks or types differently, and inherits `disabled`, `name` and the rest. What the design system does with an attribute goes in the component JSDoc, next to the forwarding sentence from step 3. See `src/input/input.tsx`.
 
 5. **Add JSDoc to sub-components** (compound component parts like Root, Image, Fallback, Trigger, Content, etc.) if they are exported:
    - Describe their role within the compound component pattern.
