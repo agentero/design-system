@@ -131,14 +131,16 @@ type ContentProps = ComponentProps<typeof DialogPrimitive.Content>;
 
 /**
  * The panel, portalled to the right edge of the viewport. It slides in from the
- * right and back out, and only fades the overlay when the user prefers reduced
- * motion. Labelled by `Sheet.Title` automatically; pass `aria-label` for the
+ * right and back out, and appears and leaves at once when the user prefers
+ * reduced motion. Labelled by `Sheet.Title` automatically; pass `aria-label` for the
  * rare titleless sheet. Every Radix `Dialog.Content` prop is forwarded, such as
  * `onCloseAutoFocus` to send focus elsewhere on close.
  *
  * A click on a toast never closes it, so the confirmation of an action taken in
  * the sheet can be dismissed without losing the sheet. Inside a sheet with
- * `modal={false}`, no click outside closes it.
+ * `modal={false}`, no click outside closes it, and closing it while the user
+ * works on the page leaves focus where it is instead of moving it to the
+ * `Trigger`.
  *
  * An Escape pressed in a `Combobox` or `Autocomplete` inside it goes to that
  * field first, and only the Escape the field has no use for closes the sheet.
@@ -152,6 +154,7 @@ export const Content = ({
 	children,
 	onEscapeKeyDown,
 	onInteractOutside,
+	onCloseAutoFocus,
 	...props
 }: ContentProps) => {
 	const { modal } = useContext(SheetContext);
@@ -172,6 +175,13 @@ export const Content = ({
 					onInteractOutside={event => {
 						onInteractOutside?.(event);
 						if (!modal || isToastInteraction(event)) event.preventDefault();
+					}}
+					onCloseAutoFocus={event => {
+						onCloseAutoFocus?.(event);
+						// The panel is gone by now, so focus that is not on the body was on the page behind a
+						// non-modal sheet, and Radix would pull it back to the trigger.
+						const focused = document.activeElement;
+						if (!modal && focused && focused !== document.body) event.preventDefault();
 					}}
 					{...props}>
 					{children}

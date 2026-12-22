@@ -161,7 +161,8 @@ export const Controlled: Story = {
 /**
  * With `modal={false}` there is no overlay and the page behind the sheet stays
  * usable: a click on it reaches the page and leaves the sheet open. It closes
- * from its X button, `Escape` or the consumer's state.
+ * from its X button, `Escape` or the consumer's state, and closing it leaves
+ * focus on the page where the user was working.
  *
  * @summary Non-modal sheet the user works next to
  */
@@ -199,11 +200,13 @@ export const NonModal: Story = {
 		await waitFor(() => expect(sheet).toBeVisible());
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Next row (0)' }));
-		await expect(canvas.getByRole('button', { name: 'Next row (1)' })).toBeVisible();
+		const nextRow = canvas.getByRole('button', { name: 'Next row (1)' });
+		await expect(nextRow).toBeVisible();
 		await expect(sheet).toBeVisible();
 
-		await userEvent.click(body.getByRole('button', { name: 'Close' }));
+		await userEvent.keyboard('{Escape}');
 		await waitFor(() => expect(body.queryByRole('dialog')).not.toBeInTheDocument());
+		await expect(nextRow).toHaveFocus();
 	}
 };
 

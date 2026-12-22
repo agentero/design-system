@@ -86,6 +86,7 @@ There is no wrapper component and no size scale. A lucide icon is a plain SVG th
 | Pagination arrows | 20 · ellipsis 16 (not drawn in Figma; kept from master) |
 | Tabs | 16 |
 | Modal close | 20, overridden on its icon-only Button `sm` (which would draw 16) |
+| Sheet close | 16, the icon-only Button `sm` default (kept from the producerflow-ui sheet it replaces) |
 | InputPassword toggle | `sm` 16 · `md`/`lg` 20 |
 | InputGroup addon | 20, at `-mx-0.5` (the 16px footprint the 24px glyph had at `-mx-1`, so the text does not move) |
 | Combobox / InputSearch clear and chevron | 20 inside the 24px icon button |
