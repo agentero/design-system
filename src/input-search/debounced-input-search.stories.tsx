@@ -6,6 +6,7 @@ import { expect, fireEvent, fn, userEvent, waitFor, within } from 'storybook/tes
 import { Button } from '../button';
 import { DEBOUNCE_TIME } from './constants';
 import { DebouncedInputSearch } from './debounced-input-search';
+import { PendingSearchProvider, useDiscardPendingSearch } from './pending-search';
 
 /**
  * DebouncedInputSearch is an `InputSearch` for filters that are expensive to
@@ -17,6 +18,7 @@ import { DebouncedInputSearch } from './debounced-input-search';
 const meta = {
 	title: 'Components/DebouncedInputSearch',
 	component: DebouncedInputSearch,
+	subcomponents: { PendingSearchProvider },
 	tags: ['autodocs'],
 	argTypes: {
 		// Each story keeps the query in its own state, as a page would.
@@ -185,6 +187,121 @@ export const TypingWins: Story = {
 		await waitFor(() => expect(args.onChange).toHaveBeenCalledTimes(1));
 		await expect(calls(args.onChange)).toEqual(['Acme']);
 		await expect(input).toHaveValue('Acme');
+	}
+};
+
+const ApplyViewButton = ({ onApply }: { onApply: () => void }) => {
+	const discardPendingSearch = useDiscardPendingSearch();
+
+	return (
+		<Button
+			variant="secondary"
+			size="sm"
+			onClick={() => {
+				discardPendingSearch();
+				onApply();
+			}}>
+			Apply saved view
+		</Button>
+	);
+};
+
+/**
+ * A saved view replaces the whole filter, so the button that applies it calls
+ * `useDiscardPendingSearch` first. A query typed right before the click is
+ * dropped: `onChange` never fires for it and the field shows the view's search.
+ * The button and the field share a `PendingSearchProvider`, which a
+ * `DataTable.ToolBar` already includes.
+ *
+ * @summary Saved view that discards the query still being typed
+ */
+export const DiscardPendingSearch: Story = {
+	render: function Render(args) {
+		const [query, setQuery] = useState('');
+
+		return (
+			<PendingSearchProvider>
+				<div style={{ display: 'grid', gap: '1rem' }}>
+					<DebouncedInputSearch
+						{...args}
+						value={query}
+						onChange={event => {
+							setQuery(event.target.value);
+							args.onChange(event);
+						}}
+					/>
+					<ApplyViewButton onApply={() => setQuery('Travelers')} />
+					<output>Filtering by: {query}</output>
+				</div>
+			</PendingSearchProvider>
+		);
+	},
+	play: async ({ args, canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('searchbox', { name: 'Search agencies' });
+		const applyView = canvas.getByRole('button', { name: 'Apply saved view' });
+
+		// Typing and the click run in the same task, so the delay cannot run out
+		// between them however slow the runner is.
+		fireEvent.change(input, { target: { value: 'Acme' } });
+		applyView.click();
+		await waitFor(() => expect(input).toHaveValue('Travelers'));
+
+		// The view's search is already the query, so `value` does not change.
+		fireEvent.change(input, { target: { value: 'Acme' } });
+		applyView.click();
+		await waitFor(() => expect(input).toHaveValue('Travelers'));
+
+		await new Promise(resolve => setTimeout(resolve, DEBOUNCE_TIME * 2));
+		await expect(args.onChange).not.toHaveBeenCalled();
+		await expect(canvas.getByRole('status')).toHaveTextContent('Filtering by: Travelers');
+	}
+};
+
+/**
+ * Discarding while the page has not caught up with earlier queries. With
+ * nothing pending the field keeps the text it already sent; with a query
+ * pending it goes back to `value`, and a view that searches for one of the
+ * texts in flight still shows.
+ *
+ * @summary Discarding while earlier queries are in flight
+ */
+export const DiscardWithQueriesInFlight: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: function Render(args) {
+		const [query, setQuery] = useState('');
+
+		return (
+			<PendingSearchProvider>
+				<div style={{ display: 'grid', gap: '1rem' }}>
+					<DebouncedInputSearch {...args} value={query} />
+					<ApplyViewButton onApply={() => {}} />
+					<Button variant="secondary" size="sm" onClick={() => setQuery('ab')}>
+						Settle on the view
+					</Button>
+				</div>
+			</PendingSearchProvider>
+		);
+	},
+	play: async ({ args, canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('searchbox', { name: 'Search agencies' });
+		const applyView = canvas.getByRole('button', { name: 'Apply saved view' });
+
+		await userEvent.type(input, 'ab{Enter}');
+		await userEvent.type(input, 'c{Enter}');
+		await userEvent.click(applyView);
+		await expect(input).toHaveValue('abc');
+
+		fireEvent.change(input, { target: { value: 'abcd' } });
+		applyView.click();
+		await waitFor(() => expect(input).toHaveValue(''));
+
+		await userEvent.click(canvas.getByRole('button', { name: 'Settle on the view' }));
+		await expect(input).toHaveValue('ab');
+
+		await new Promise(resolve => setTimeout(resolve, DEBOUNCE_TIME * 2));
+		await expect(calls(args.onChange)).toEqual(['ab', 'abc']);
 	}
 };
 

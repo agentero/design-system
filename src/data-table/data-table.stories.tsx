@@ -3,11 +3,12 @@ import { ComponentProps, useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { SortingState } from '@tanstack/react-table';
 import { ArrowRightIcon, EllipsisVerticalIcon, HomeIcon } from 'lucide-react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, within } from 'storybook/test';
 
 import { createDataTableColumnHelper, DataTable } from '.';
 import { Button } from '../button';
 import { DropdownMenu } from '../dropdown-menu';
+import { DEBOUNCE_TIME, DebouncedInputSearch, useDiscardPendingSearch } from '../input-search';
 import { Pagination } from '../pagination';
 import { Table } from '../table';
 
@@ -320,6 +321,65 @@ export const Leads: Story = {
 		await userEvent.click(canvas.getByText('Created'));
 		await expect(created).toHaveAttribute('aria-sort', 'ascending');
 		await expect(firstRow()).toContain('Jun 2, 2026');
+	}
+};
+
+const SavedViewButton = ({ onApply }: { onApply: () => void }) => {
+	const discardPendingSearch = useDiscardPendingSearch();
+
+	return (
+		<Button
+			variant="secondary"
+			size="sm"
+			onClick={() => {
+				discardPendingSearch();
+				onApply();
+			}}>
+			Alice's leads
+		</Button>
+	);
+};
+
+/**
+ * A saved view and a debounced search in the same toolbar. The view discards
+ * what the user was still typing, so it never overwrites the view's search.
+ *
+ * @summary Saved view that discards the search still being typed
+ */
+export const SavedViewOverPendingSearch: Story = {
+	tags: ['!dev', '!autodocs', '!manifest'],
+	render: function Render() {
+		const [search, setSearch] = useState('');
+		const data = useMemo(
+			() => LEADS.filter(l => l.contact.toLowerCase().includes(search.toLowerCase())),
+			[search]
+		);
+
+		return (
+			<DataTable.Root data={data} columns={columns}>
+				<DataTable.ToolBar>
+					<DebouncedInputSearch
+						aria-label="Search leads"
+						value={search}
+						onChange={event => setSearch(event.target.value)}
+					/>
+					<SavedViewButton onApply={() => setSearch('Alice')} />
+				</DataTable.ToolBar>
+				<DataTable.Table aria-label="Leads" />
+			</DataTable.Root>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('searchbox', { name: 'Search leads' });
+
+		// Typing and the click run in the same task, so the delay cannot run out between them.
+		fireEvent.change(input, { target: { value: 'Nobody' } });
+		canvas.getByRole('button', { name: "Alice's leads" }).click();
+
+		await new Promise(resolve => setTimeout(resolve, DEBOUNCE_TIME * 2));
+		await expect(input).toHaveValue('Alice');
+		await expect(canvas.getByText('Alice Williams')).toBeInTheDocument();
 	}
 };
 

@@ -23,6 +23,7 @@ import { ArrowUpDownIcon, ArrowUpIcon } from 'lucide-react';
 import { tv } from 'tailwind-variants';
 
 import { cn } from '../../lib';
+import { PendingSearchProvider } from '../input-search/pending-search';
 import { Pagination, type PaginationProps } from '../pagination';
 import { Table, type TableRootProps } from '../table';
 import { dataTableFeatures, type DataTableFeatures } from './features';
@@ -163,15 +164,22 @@ Root.displayName = 'DataTable.Root';
  * Toolbar strip above the table for search, filters, and actions. Its `px-4`
  * matches the table's edge cells so toolbar and column content align.
  *
+ * It is also a `PendingSearchProvider`: a control inside it that replaces the
+ * filters, such as a saved views menu, drops what the user was still typing in
+ * a `DebouncedInputSearch` of the same toolbar with `useDiscardPendingSearch`,
+ * both from `@agentero/design-system/input-search`.
+ *
  * @summary Toolbar row above the table for filters and actions
  */
 export const ToolBar = ({ children }: PropsWithChildren) => (
-	<div
-		data-slot="data-table-toolbar"
-		role="toolbar"
-		className="flex gap-2 border-b border-border-default-base-primary px-4 py-3">
-		{children}
-	</div>
+	<PendingSearchProvider>
+		<div
+			data-slot="data-table-toolbar"
+			role="toolbar"
+			className="flex gap-2 border-b border-border-default-base-primary px-4 py-3">
+			{children}
+		</div>
+	</PendingSearchProvider>
 );
 ToolBar.displayName = 'DataTable.ToolBar';
 

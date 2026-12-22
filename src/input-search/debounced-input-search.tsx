@@ -1,12 +1,21 @@
 'use client';
 
-import { ChangeEvent, ChangeEventHandler, KeyboardEvent, useState } from 'react';
+import {
+	ChangeEvent,
+	ChangeEventHandler,
+	KeyboardEvent,
+	use,
+	useEffect,
+	useEffectEvent,
+	useState
+} from 'react';
 
 import { useDebouncedCallback } from 'use-debounce';
 
 import { chain } from '../../lib';
 import { DEBOUNCE_TIME } from './constants';
 import { InputSearch, InputSearchProps } from './input-search';
+import { PendingSearchContext } from './pending-search';
 
 export type DebouncedInputSearchProps = Omit<
 	InputSearchProps,
@@ -43,6 +52,11 @@ export type DebouncedInputSearchProps = Omit<
  * query, and the field follows a `value` changed from outside while the user
  * is not typing.
  *
+ * A control that replaces the search, such as a saved views menu, calls
+ * `useDiscardPendingSearch` first: a query still pending is dropped and the
+ * field goes back to `value`, instead of overwriting the view a moment later.
+ * The two have to share a `DataTable.ToolBar` or a `PendingSearchProvider`.
+ *
  * Every other prop goes to the InputSearch and from there to the `<input>`:
  * the `ref`, `size`, `isLoading`, `placeholder`, `aria-*` and every other
  * standard attribute. Only `type` is not accepted. `className` styles the
@@ -78,6 +92,18 @@ export const DebouncedInputSearch = ({
 		setSent(texts => [...texts, event.target.value]);
 		onChange(event);
 	}, DEBOUNCE_TIME);
+	const pendingSearch = use(PendingSearchContext);
+
+	const discard = useEffectEvent(() => {
+		if (!debouncedChange.isPending()) return;
+		debouncedChange.cancel();
+		setText(value);
+		// The field follows `value` again, so none of the texts still in flight is
+		// newer than it: a view that searches for one of them has to show.
+		setSent([]);
+	});
+
+	useEffect(() => pendingSearch?.register(() => discard()), [pendingSearch]);
 
 	// Follows a `value` changed from outside, but not while a change is pending:
 	// the page is about to receive what the user typed and would overwrite it.
