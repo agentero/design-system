@@ -40,8 +40,6 @@ export const tagRecipe = tv({
 			secondary: '',
 			tertiary: 'border-transparent',
 			ghost: 'border-transparent bg-transparent',
-			// Keeps the color's border and text tokens: only the stroke style and the
-			// fill change, so it reads as the same Tag with an unconfirmed value.
 			dashed: 'border-dashed bg-transparent',
 			invisible: 'border-transparent bg-transparent opacity-0'
 		},
@@ -151,15 +149,9 @@ export type TagSize = NonNullable<VariantProps<typeof tagRecipe>['size']>;
 export type TagProps = Omit<ComponentPropsWithRef<'span'>, 'color'> &
 	Omit<VariantProps<typeof tagRecipe>, 'variant' | 'interactive' | 'hasOnlyIcon'> & {
 		/**
-		 * Fill treatment. Defaults to `'tertiary'`.
-		 * - `secondary` — tinted fill plus a matching border.
-		 * - `tertiary` — tinted fill, no border; the everyday label.
-		 * - `ghost` — colored text alone, no fill or border.
-		 * - `dashed` — dashed border in the color's border token, no fill. Marks a
-		 *   value the system assumed and nobody confirmed, next to the solid Tags
-		 *   holding confirmed ones (e.g. a detail inferred by default versus one
-		 *   read from property records).
-		 * - `invisible` — transparent until hovered; only useful with `asChild`.
+		 * Fill treatment, `tertiary` by default. Use `dashed` for a value that was
+		 * assumed rather than confirmed, and say so in text too (e.g. a visually
+		 * hidden "assumed"): a border is not announced and is low contrast.
 		 */
 		variant?: TagVariant;
 		/**
@@ -192,17 +184,12 @@ const ellipsizeTextRuns = (children: ReactNode) =>
  * Tag is a compact label for statuses, categories, counts, and attributes. As a
  * plain `<span>` it reads as a static badge with no hover. Pass `asChild` to
  * render an interactive link or button instead — that adds the pointer cursor
- * and the hover fill. Pick `color` for meaning and `variant` for fill emphasis;
- * use `variant="dashed"` for a value that is assumed rather than confirmed, so it
- * reads apart from the solid Tags around it at a glance.
+ * and the hover fill. Pick `color` for meaning and `variant` for fill emphasis.
  *
  * @summary Compact semantic label; renders a static badge `<span>` or, with `asChild`, an interactive element
  *
  * @example
  * <Tag color="positive">Active</Tag>
- *
- * @example
- * <Tag variant="dashed">Built 1998</Tag>
  *
  * @example
  * <Tag asChild color="informative">

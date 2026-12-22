@@ -38,8 +38,6 @@ const Stack = ({ gap = '1rem', children }: { gap?: string; children: React.React
  * attributes. Pick `color` for meaning, `variant` for fill emphasis, and
  * `size` for prominence. A plain Tag is a static badge; pass `asChild` to make
  * it an interactive link or button, which adds the pointer cursor and hover fill.
- * Use `variant="dashed"` for a value the system assumed rather than one that
- * was confirmed, so it reads apart from the solid Tags around it.
  */
 const meta = {
 	title: 'Components/Tag',
@@ -268,10 +266,7 @@ export const Ghost: Story = {
 };
 
 /**
- * `dashed` draws a dashed border in the color's own border token over a
- * transparent background, keeping the color's text. The top row renders plain
- * `<span>` Tags; the bottom row renders interactive Tags via `asChild`, which
- * take the color's hover fill like any other variant.
+ * `dashed` across every color, as a badge (top) and with `asChild` (bottom).
  *
  * @summary `dashed` variant across all colors, as span and as button
  */
@@ -296,7 +291,6 @@ export const Dashed: Story = {
 	),
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		// The first `neutral` is the static badge; the second is its button twin.
 		const badge = getComputedStyle(canvas.getAllByText('neutral')[0]!);
 		expect(badge.borderStyle).toBe('dashed');
 		expect(badge.borderTopWidth).toBe('1px');
@@ -311,10 +305,8 @@ export const Dashed: Story = {
 };
 
 /**
- * Use `dashed` for a value the system assumed and nobody confirmed, next to
- * solid Tags holding confirmed ones — here, details read from property records
- * beside two that were filled in by default. The stroke is the only cue, so
- * keep the color the same on both.
+ * Assumed values (`dashed`, with a visually hidden "assumed") next to confirmed
+ * ones (`secondary`).
  *
  * @summary Assumed (dashed) vs confirmed (solid) values side by side
  */
@@ -323,8 +315,12 @@ export const AssumedVsConfirmed: Story = {
 		<Row>
 			<Tag variant="secondary">Built 1998</Tag>
 			<Tag variant="secondary">2,140 sq ft</Tag>
-			<Tag variant="dashed">Composite shingle roof</Tag>
-			<Tag variant="dashed">1 story</Tag>
+			<Tag variant="dashed">
+				Composite shingle roof<span className="sr-only">, assumed</span>
+			</Tag>
+			<Tag variant="dashed">
+				1 story<span className="sr-only">, assumed</span>
+			</Tag>
 		</Row>
 	)
 };
