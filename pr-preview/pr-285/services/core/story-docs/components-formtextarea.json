@@ -1,0 +1,153 @@
+{
+  "components": {
+    "components-formtextarea": {
+      "id": "components-formtextarea",
+      "name": "FormTextArea",
+      "path": "./src/form-textarea/form-textarea.stories.tsx",
+      "import": "import { Button, Field, Form, FormTextArea } from '@agentero/design-system';",
+      "stories": {
+        "components-formtextarea--default": {
+          "id": "components-formtextarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n\tconst methods = useForm<CancellationValues>({ defaultValues: { reason: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Cancellation\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea\n\t\t\t\trules={{ required: 'Tell us why you are cancelling.' }}\n\t\t\t\ttextAreaProps={{ placeholder: 'Tell us in your own words' }}\n\t\t\t\tlabel=\"Reason\" required optional={false} disabled={false} readOnly={false}\n\t\t\t\tname=\"reason\"\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Default = () => {\n\tconst methods = useForm<CancellationValues>({ defaultValues: { reason: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Cancellation\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea",
+            {
+              "kind": "attr",
+              "arg": "rules",
+              "text": "\n\t\t\t\trules={{ required: 'Tell us why you are cancelling.' }}",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "textAreaProps",
+              "text": "\n\t\t\t\ttextAreaProps={{ placeholder: 'Tell us in your own words' }}",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n\t\t\t\tlabel=\"Reason\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": " optional={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": " readOnly={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rules",
+                "textAreaProps",
+                "name",
+                "label",
+                "required",
+                "optional",
+                "disabled",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\tname=\"reason\"\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "The field consumers write: a `name`, a `label` and the validation rule.\nSubmitting empty renders the error and marks the text area invalid; typing\nclears both and the value reaches `onSubmit`.",
+          "summary": "Required text area validating on submit"
+        },
+        "components-formtextarea--with-description-and-tooltip": {
+          "id": "components-formtextarea--with-description-and-tooltip",
+          "name": "With Description And Tooltip",
+          "snippet": "const WithDescriptionAndTooltip = () => {\n\tconst methods = useForm<NotesValues>({ defaultValues: { notes: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Submission\" className=\"max-w-120\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"notes\"\n\t\t\t\tlabel=\"Notes for the underwriter\"\n\t\t\t\ttooltip=\"The carrier reads these before quoting.\"\n\t\t\t\tdescription=\"Shared with the carrier along with the request.\"\n\t\t\t\toptional\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const WithDescriptionAndTooltip = () => {\n\tconst methods = useForm<NotesValues>({ defaultValues: { notes: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Submission\" className=\"max-w-120\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"notes\"\n\t\t\t\tlabel=\"Notes for the underwriter\"\n\t\t\t\ttooltip=\"The carrier reads these before quoting.\"\n\t\t\t\tdescription=\"Shared with the carrier along with the request.\"\n\t\t\t\toptional\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`description` is helper text under the text area, announced through\n`aria-describedby`. `tooltip` is an info button beside the label for details\nworth a click; it is a sibling of the `<label>`, so the field's accessible\nname stays the label text. The forms mark optional fields rather than\nrequired ones: `optional` appends a muted suffix to the label.",
+          "summary": "Optional field with helper text and an info tooltip"
+        },
+        "components-formtextarea--with-limit": {
+          "id": "components-formtextarea--with-limit",
+          "name": "With Limit",
+          "snippet": "const WithLimit = () => {\n\tconst methods = useForm<NotesValues>({\n\t\tdefaultValues: { notes: 'Roof replaced in 2024.' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Submission\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"notes\"\n\t\t\t\tlabel=\"Notes\"\n\t\t\t\trules={{ maxLength: { value: 40, message: 'Keep it under 40 characters.' } }}\n\t\t\t\ttextAreaProps={{ limit: 40 }}\n\t\t\t/>\n\t\t\t<div className=\"flex gap-2\">\n\t\t\t\t<Button type=\"submit\">Save</Button>\n\t\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.reset()}>\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.setValue('notes', '')}>\n\t\t\t\t\tClear\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const WithLimit = () => {\n\tconst methods = useForm<NotesValues>({\n\t\tdefaultValues: { notes: 'Roof replaced in 2024.' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Submission\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"notes\"\n\t\t\t\tlabel=\"Notes\"\n\t\t\t\trules={{ maxLength: { value: 40, message: 'Keep it under 40 characters.' } }}\n\t\t\t\ttextAreaProps={{ limit: 40 }}\n\t\t\t/>\n\t\t\t<div className=\"flex gap-2\">\n\t\t\t\t<Button type=\"submit\">Save</Button>\n\t\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.reset()}>\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.setValue('notes', '')}>\n\t\t\t\t\tClear\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`limit` in `textAreaProps` shows the count inside the box. The value is\ncontrolled, so the count follows the form: a `setValue` or a `reset` moves it\nwith the text. The limit is soft, so pair it with `rules.maxLength`, which is what\nkeeps a longer text from being submitted.",
+          "summary": "Count inside the box, following the form's value and its rule"
+        },
+        "components-formtextarea--with-rules": {
+          "id": "components-formtextarea--with-rules",
+          "name": "With Rules",
+          "snippet": "const WithRules = () => {\n\tconst methods = useForm<AppetiteValues>({ defaultValues: { appetite: { notes: '' } } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Appetite\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea<AppetiteValues>\n\t\t\t\tname=\"appetite.notes\"\n\t\t\t\tlabel=\"Appetite notes\"\n\t\t\t\trules={{\n\t\t\t\t\trequired: 'Describe the appetite.',\n\t\t\t\t\tminLength: { value: 20, message: 'Write at least 20 characters.' }\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const WithRules = () => {\n\tconst methods = useForm<AppetiteValues>({ defaultValues: { appetite: { notes: '' } } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Appetite\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea<AppetiteValues>\n\t\t\t\tname=\"appetite.notes\"\n\t\t\t\tlabel=\"Appetite notes\"\n\t\t\t\trules={{\n\t\t\t\t\trequired: 'Describe the appetite.',\n\t\t\t\t\tminLength: { value: 20, message: 'Write at least 20 characters.' }\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`rules` are react-hook-form's, and `name` accepts nested paths typed against\nthe form's values through the generic. `rules.required` validates but does\nnot mark the field required: that stays an explicit `required` prop.",
+          "summary": "Nested path with validation rules, typed through the generic"
+        },
+        "components-formtextarea--description-and-error": {
+          "id": "components-formtextarea--description-and-error",
+          "name": "Description And Error",
+          "snippet": "const DescriptionAndError = () => {\n\tconst methods = useForm<CancellationValues>({ defaultValues: { reason: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Cancellation\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"reason\"\n\t\t\t\tlabel=\"Reason\"\n\t\t\t\tdescription=\"Shared with the carrier.\"\n\t\t\t\trules={{ required: 'Tell us why you are cancelling.' }}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const DescriptionAndError = () => {\n\tconst methods = useForm<CancellationValues>({ defaultValues: { reason: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Cancellation\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"reason\"\n\t\t\t\tlabel=\"Reason\"\n\t\t\t\tdescription=\"Shared with the carrier.\"\n\t\t\t\trules={{ required: 'Tell us why you are cancelling.' }}\n\t\t\t/>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "The description sits right under the text area and the error appears below\nit. Screen readers announce them in the same order.",
+          "summary": "Helper text under the text area, above the error"
+        },
+        "components-formtextarea--text-area-props-chaining": {
+          "id": "components-formtextarea--text-area-props-chaining",
+          "name": "Text Area Props Chaining",
+          "snippet": "const TextAreaPropsChaining = () => {\n\tconst methods = useForm<NotesValues>({ defaultValues: { notes: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Submission\" className=\"max-w-120\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"notes\"\n\t\t\t\tlabel=\"Notes\"\n\t\t\t\ttextAreaProps={{\n\t\t\t\t\tplaceholder: 'Anything the underwriter should know',\n\t\t\t\t\trows: 5,\n\t\t\t\t\tsize: 'sm',\n\t\t\t\t\tonChange: event => onOwnChange(methods.getValues('notes'), event.target.value)\n\t\t\t\t}}\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const TextAreaPropsChaining = () => {\n\tconst methods = useForm<NotesValues>({ defaultValues: { notes: '' } });\n\n\treturn (\n\t\t<Form.Root methods={methods} aria-label=\"Submission\" className=\"max-w-120\">\n\t\t\t<FormTextArea\n\t\t\t\tname=\"notes\"\n\t\t\t\tlabel=\"Notes\"\n\t\t\t\ttextAreaProps={{\n\t\t\t\t\tplaceholder: 'Anything the underwriter should know',\n\t\t\t\t\trows: 5,\n\t\t\t\t\tsize: 'sm',\n\t\t\t\t\tonChange: event => onOwnChange(methods.getValues('notes'), event.target.value)\n\t\t\t\t}}\n\t\t\t/>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`textAreaProps` carries the text area's own attributes — `placeholder`,\n`rows`, `size`… — and its handlers. A consumer `onChange` runs after\nreact-hook-form's: by the time it fires, `getValues` already returns the new\nvalue.",
+          "summary": "Text area attributes and a consumer onChange chained after the form's"
+        },
+        "components-formtextarea--disabled-and-read-only": {
+          "id": "components-formtextarea--disabled-and-read-only",
+          "name": "Disabled And Read Only",
+          "snippet": "const DisabledAndReadOnly = () => {\n\tconst methods = useForm<ReviewValues>({\n\t\tdefaultValues: {\n\t\t\tunderwriterNotes: 'Needs a wind mitigation report.',\n\t\t\treply: 'Report attached.'\n\t\t}\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Review\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormTextArea name=\"underwriterNotes\" label=\"Underwriter notes\" readOnly />\n\t\t\t\t<FormTextArea name=\"reply\" label=\"Reply\" disabled />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const DisabledAndReadOnly = () => {\n\tconst methods = useForm<ReviewValues>({\n\t\tdefaultValues: {\n\t\t\tunderwriterNotes: 'Needs a wind mitigation report.',\n\t\t\treply: 'Report attached.'\n\t\t}\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Review\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormTextArea name=\"underwriterNotes\" label=\"Underwriter notes\" readOnly />\n\t\t\t\t<FormTextArea name=\"reply\" label=\"Reply\" disabled />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`disabled` disables the text area and marks the field, and the value still\nreaches `onSubmit` — unlike react-hook-form's own `disabled` option, which\ndrops it. `readOnly` keeps a value the user can read and copy but not edit.",
+          "summary": "Disabled and read-only fields whose values are still submitted"
+        },
+        "components-formtextarea--set-focus": {
+          "id": "components-formtextarea--set-focus",
+          "name": "Set Focus",
+          "snippet": "const SetFocus = () => {\n\tconst methods = useForm<CancellationValues & NotesValues>({\n\t\tdefaultValues: { reason: '', notes: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\taria-label=\"Cancellation\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormTextArea name=\"reason\" label=\"Reason\" />\n\t\t\t\t<FormTextArea name=\"notes\" label=\"Notes\" />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.setFocus('notes')}>\n\t\t\t\tFocus notes\n\t\t\t</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const SetFocus = () => {\n\tconst methods = useForm<CancellationValues & NotesValues>({\n\t\tdefaultValues: { reason: '', notes: '' }\n\t});\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\taria-label=\"Cancellation\"\n\t\t\tclassName=\"flex max-w-120 flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormTextArea name=\"reason\" label=\"Reason\" />\n\t\t\t\t<FormTextArea name=\"notes\" label=\"Notes\" />\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"button\" variant=\"secondary\" onClick={() => methods.setFocus('notes')}>\n\t\t\t\tFocus notes\n\t\t\t</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "react-hook-form's `ref` reaches the `<textarea>`, so `setFocus` and the\nfocus on the first invalid field after submit both work with no ref written\nby hand.",
+          "summary": "setFocus reaches the text area through the merged ref"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
