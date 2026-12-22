@@ -1,0 +1,83 @@
+{
+  "components": {
+    "components-popover": {
+      "id": "components-popover",
+      "name": "Popover.Root",
+      "path": "./src/popover/popover.stories.tsx",
+      "import": "import { Button, Modal, Popover } from '@agentero/design-system';",
+      "stories": {
+        "components-popover--default": {
+          "id": "components-popover--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open popover</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content>\n\t\t\t<p className=\"text-sm text-text-default-base-primary\">\n\t\t\t\tThis carrier is appointed for 3 lines of business.\n\t\t\t</p>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);",
+          "template": [
+            "const Default = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Open popover</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content>\n\t\t\t<p className=\"text-sm text-text-default-base-primary\">\n\t\t\t\tThis carrier is appointed for 3 lines of business.\n\t\t\t</p>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);"
+          ],
+          "description": "A minimal Popover: a trigger button that reveals a short text surface on\nclick and dismisses on outside click or Escape.",
+          "summary": "Basic click-to-open popover surface"
+        },
+        "components-popover--focus-return": {
+          "id": "components-popover--focus-return",
+          "name": "Focus Return",
+          "snippet": "const FocusReturn = () => (\n\t<div className=\"flex gap-4\">\n\t\t<Popover.Root>\n\t\t\t<Popover.Trigger asChild>\n\t\t\t\t<Button variant=\"secondary\">Carrier details</Button>\n\t\t\t</Popover.Trigger>\n\t\t\t<Popover.Content>\n\t\t\t\t<div className=\"flex flex-col items-start gap-2\">\n\t\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">Appointed in 12 states.</p>\n\t\t\t\t\t<Popover.Close asChild>\n\t\t\t\t\t\t<Button size=\"xs\" variant=\"tertiary\">\n\t\t\t\t\t\t\tDone\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</Popover.Close>\n\t\t\t\t</div>\n\t\t\t</Popover.Content>\n\t\t</Popover.Root>\n\t</div>\n);",
+          "template": [
+            "const FocusReturn = () => (\n\t<div className=\"flex gap-4\">\n\t\t<Popover.Root>\n\t\t\t<Popover.Trigger asChild>\n\t\t\t\t<Button variant=\"secondary\">Carrier details</Button>\n\t\t\t</Popover.Trigger>\n\t\t\t<Popover.Content>\n\t\t\t\t<div className=\"flex flex-col items-start gap-2\">\n\t\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">Appointed in 12 states.</p>\n\t\t\t\t\t<Popover.Close asChild>\n\t\t\t\t\t\t<Button size=\"xs\" variant=\"tertiary\">\n\t\t\t\t\t\t\tDone\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</Popover.Close>\n\t\t\t\t</div>\n\t\t\t</Popover.Content>\n\t\t</Popover.Root>\n\t</div>\n);"
+          ],
+          "description": "Closing the popover from inside hands focus back to its trigger. After a\npointer close the trigger takes focus without a focus ring; after Escape the\nring shows, so a keyboard user can see where focus went.",
+          "summary": "Focus returns to the trigger, with a ring only after a keyboard close"
+        },
+        "components-popover--close-into-field": {
+          "id": "components-popover--close-into-field",
+          "name": "Close Into Field",
+          "snippet": "const CloseIntoField = () => {\n\tconst [blurCount, setBlurCount] = useState(0);\n\treturn (\n\t\t<div className=\"flex items-center gap-4\">\n\t\t\t<Popover.Root>\n\t\t\t\t<Popover.Trigger asChild>\n\t\t\t\t\t<Button variant=\"secondary\">Carrier details</Button>\n\t\t\t\t</Popover.Trigger>\n\t\t\t\t<Popover.Content>\n\t\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">Appointed in 12 states.</p>\n\t\t\t\t</Popover.Content>\n\t\t\t</Popover.Root>\n\t\t\t<input aria-label=\"Agency name\" onBlur={() => setBlurCount(count => count + 1)} />\n\t\t\t<span>Blurred {blurCount} times</span>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const CloseIntoField = () => {\n\tconst [blurCount, setBlurCount] = useState(0);\n\treturn (\n\t\t<div className=\"flex items-center gap-4\">\n\t\t\t<Popover.Root>\n\t\t\t\t<Popover.Trigger asChild>\n\t\t\t\t\t<Button variant=\"secondary\">Carrier details</Button>\n\t\t\t\t</Popover.Trigger>\n\t\t\t\t<Popover.Content>\n\t\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">Appointed in 12 states.</p>\n\t\t\t\t</Popover.Content>\n\t\t\t</Popover.Root>\n\t\t\t<input aria-label=\"Agency name\" onBlur={() => setBlurCount(count => count + 1)} />\n\t\t\t<span>Blurred {blurCount} times</span>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "Clicking a field outside closes the popover and leaves focus in that field:\nRadix does not move focus back to the trigger, and the field gets no extra\nblur.",
+          "summary": "Clicking a field outside keeps focus in that field"
+        },
+        "components-popover--sides": {
+          "id": "components-popover--sides",
+          "name": "Sides",
+          "snippet": "const Sides = () => (\n\t<div className=\"grid grid-cols-2 gap-6\">\n\t\t{(['top', 'right', 'bottom', 'left'] as const).map(side => (\n\t\t\t<Popover.Root key={side}>\n\t\t\t\t<Popover.Trigger asChild>\n\t\t\t\t\t<Button variant=\"secondary\">{side}</Button>\n\t\t\t\t</Popover.Trigger>\n\t\t\t\t<Popover.Content side={side}>\n\t\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">Opens on {side}</p>\n\t\t\t\t</Popover.Content>\n\t\t\t</Popover.Root>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Sides = () => (\n\t<div className=\"grid grid-cols-2 gap-6\">\n\t\t{(['top', 'right', 'bottom', 'left'] as const).map(side => (\n\t\t\t<Popover.Root key={side}>\n\t\t\t\t<Popover.Trigger asChild>\n\t\t\t\t\t<Button variant=\"secondary\">{side}</Button>\n\t\t\t\t</Popover.Trigger>\n\t\t\t\t<Popover.Content side={side}>\n\t\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">Opens on {side}</p>\n\t\t\t\t</Popover.Content>\n\t\t\t</Popover.Root>\n\t\t))}\n\t</div>\n);"
+          ],
+          "description": "`side` sets the preferred placement; Radix flips it on viewport collision.",
+          "summary": "Popover placement on each of the four sides"
+        },
+        "components-popover--with-form": {
+          "id": "components-popover--with-form",
+          "name": "With Form",
+          "snippet": "const WithForm = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Rename</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content align=\"start\">\n\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t<label className=\"flex flex-col gap-1 text-sm text-text-default-base-primary\">\n\t\t\t\t\tNew name\n\t\t\t\t\t<input\n\t\t\t\t\t\ttype=\"text\"\n\t\t\t\t\t\tdefaultValue=\"Untitled\"\n\t\t\t\t\t\tclassName=\"rounded-md border border-border-default-base-primary px-2 py-1 text-sm\"\n\t\t\t\t\t/>\n\t\t\t\t</label>\n\t\t\t\t<Popover.Close asChild>\n\t\t\t\t\t<Button variant=\"primary\" size=\"sm\">\n\t\t\t\t\t\tSave\n\t\t\t\t\t</Button>\n\t\t\t\t</Popover.Close>\n\t\t\t</div>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);",
+          "template": [
+            "const WithForm = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Rename</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content align=\"start\">\n\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t<label className=\"flex flex-col gap-1 text-sm text-text-default-base-primary\">\n\t\t\t\t\tNew name\n\t\t\t\t\t<input\n\t\t\t\t\t\ttype=\"text\"\n\t\t\t\t\t\tdefaultValue=\"Untitled\"\n\t\t\t\t\t\tclassName=\"rounded-md border border-border-default-base-primary px-2 py-1 text-sm\"\n\t\t\t\t\t/>\n\t\t\t\t</label>\n\t\t\t\t<Popover.Close asChild>\n\t\t\t\t\t<Button variant=\"primary\" size=\"sm\">\n\t\t\t\t\t\tSave\n\t\t\t\t\t</Button>\n\t\t\t\t</Popover.Close>\n\t\t\t</div>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);"
+          ],
+          "description": "Rich interactive content — the primary reason to reach for a Popover over a\nTooltip. A `Close` inside the surface dismisses it after submitting.",
+          "summary": "Popover holding an interactive form with a `Close` action"
+        },
+        "components-popover--with-anchor": {
+          "id": "components-popover--with-anchor",
+          "name": "With Anchor",
+          "snippet": "const WithAnchor = () => (\n\t<Popover.Root>\n\t\t<div className=\"flex flex-col items-center gap-4\">\n\t\t\t<Popover.Anchor className=\"rounded-md border border-border-default-base-primary px-4 py-2 text-sm text-text-default-base-secondary\">\n\t\t\t\tAnchored here\n\t\t\t</Popover.Anchor>\n\t\t\t<Popover.Trigger asChild>\n\t\t\t\t<Button variant=\"secondary\">Toggle from below</Button>\n\t\t\t</Popover.Trigger>\n\t\t</div>\n\t\t<Popover.Content side=\"top\">\n\t\t\t<p className=\"text-sm text-text-default-base-primary\">Positioned against the anchor</p>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);",
+          "template": [
+            "const WithAnchor = () => (\n\t<Popover.Root>\n\t\t<div className=\"flex flex-col items-center gap-4\">\n\t\t\t<Popover.Anchor className=\"rounded-md border border-border-default-base-primary px-4 py-2 text-sm text-text-default-base-secondary\">\n\t\t\t\tAnchored here\n\t\t\t</Popover.Anchor>\n\t\t\t<Popover.Trigger asChild>\n\t\t\t\t<Button variant=\"secondary\">Toggle from below</Button>\n\t\t\t</Popover.Trigger>\n\t\t</div>\n\t\t<Popover.Content side=\"top\">\n\t\t\t<p className=\"text-sm text-text-default-base-primary\">Positioned against the anchor</p>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);"
+          ],
+          "description": "`Anchor` positions the Content against an element other than the Trigger —\nuseful when the visual anchor differs from the toggle button.",
+          "summary": "Popover positioned against a separate `Anchor` element"
+        },
+        "components-popover--modal-from-inside-popover": {
+          "id": "components-popover--modal-from-inside-popover",
+          "name": "Modal From Inside Popover",
+          "snippet": "const ModalFromInsidePopover = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Renewal 2026</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content align=\"start\">\n\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">\n\t\t\t\t\tApplied to 12 contracts across 3 carriers.\n\t\t\t\t</p>\n\t\t\t\t<Modal.Root>\n\t\t\t\t\t<Modal.Trigger asChild>\n\t\t\t\t\t\t<Button variant=\"secondary\" size=\"sm\">\n\t\t\t\t\t\t\tDelete tag\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</Modal.Trigger>\n\t\t\t\t\t<Modal.Content>\n\t\t\t\t\t\t<Modal.Title>Delete this tag?</Modal.Title>\n\t\t\t\t\t\t<Modal.Description>\n\t\t\t\t\t\t\tIt will be removed from the 12 contracts that carry it.\n\t\t\t\t\t\t</Modal.Description>\n\t\t\t\t\t\t<Modal.Footer>\n\t\t\t\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t\t\t\t</Modal.Close>\n\t\t\t\t\t\t\t<Button variant=\"primary\">Delete</Button>\n\t\t\t\t\t\t</Modal.Footer>\n\t\t\t\t\t</Modal.Content>\n\t\t\t\t</Modal.Root>\n\t\t\t</div>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);",
+          "template": [
+            "const ModalFromInsidePopover = () => (\n\t<Popover.Root>\n\t\t<Popover.Trigger asChild>\n\t\t\t<Button variant=\"secondary\">Renewal 2026</Button>\n\t\t</Popover.Trigger>\n\t\t<Popover.Content align=\"start\">\n\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t<p className=\"text-sm text-text-default-base-primary\">\n\t\t\t\t\tApplied to 12 contracts across 3 carriers.\n\t\t\t\t</p>\n\t\t\t\t<Modal.Root>\n\t\t\t\t\t<Modal.Trigger asChild>\n\t\t\t\t\t\t<Button variant=\"secondary\" size=\"sm\">\n\t\t\t\t\t\t\tDelete tag\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</Modal.Trigger>\n\t\t\t\t\t<Modal.Content>\n\t\t\t\t\t\t<Modal.Title>Delete this tag?</Modal.Title>\n\t\t\t\t\t\t<Modal.Description>\n\t\t\t\t\t\t\tIt will be removed from the 12 contracts that carry it.\n\t\t\t\t\t\t</Modal.Description>\n\t\t\t\t\t\t<Modal.Footer>\n\t\t\t\t\t\t\t<Modal.Close asChild>\n\t\t\t\t\t\t\t\t<Button variant=\"ghost\">Cancel</Button>\n\t\t\t\t\t\t\t</Modal.Close>\n\t\t\t\t\t\t\t<Button variant=\"primary\">Delete</Button>\n\t\t\t\t\t\t</Modal.Footer>\n\t\t\t\t\t</Modal.Content>\n\t\t\t\t</Modal.Root>\n\t\t\t</div>\n\t\t</Popover.Content>\n\t</Popover.Root>\n);"
+          ],
+          "description": "A Modal opened from a button inside the Popover. Both share\n`--z-index-top-layer`, so the modal opens last and paints over the popover\nwhile the overlay dims it. The popover stays mounted underneath, which keeps\nfocus returning to its trigger once the modal closes.",
+          "summary": "Modal opened from inside a Popover paints above it"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

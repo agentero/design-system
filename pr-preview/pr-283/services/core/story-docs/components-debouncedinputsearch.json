@@ -1,0 +1,235 @@
+{
+  "components": {
+    "components-debouncedinputsearch": {
+      "id": "components-debouncedinputsearch",
+      "name": "DebouncedInputSearch",
+      "path": "./src/input-search/debounced-input-search.stories.tsx",
+      "import": "import { Button, DebouncedInputSearch, PendingSearchProvider } from '@agentero/design-system';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-debouncedinputsearch--default": {
+          "id": "components-debouncedinputsearch--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n\tconst [query, setQuery] = useState(args.value);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch\n\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<output>Filtering by: {query}</output>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Default = (args) => {\n\tconst [query, setQuery] = useState(args.value);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\taria-label=\"Search agencies\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<output>Filtering by: {query}</output>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "A page filtering by a query it owns, shown below the field. Typing shows up\nin the field at once; `onChange` arrives once the user pauses, with the\nwhole text in `event.target.value`, and only then does the query below\nchange. Clearing the field goes through the same delay.",
+          "summary": "Controlled query reported once the user stops typing"
+        },
+        "components-debouncedinputsearch--external-value": {
+          "id": "components-debouncedinputsearch--external-value",
+          "name": "External Value",
+          "snippet": "const ExternalValue = (args) => {\n\tconst [query, setQuery] = useState('Acme');\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch\n\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('Travelers')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t\t<output>Filtering by: {query}</output>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const ExternalValue = (args) => {\n\tconst [query, setQuery] = useState('Acme');\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\taria-label=\"Search agencies\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('Travelers')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t\t<output>Filtering by: {query}</output>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "The field follows `value` when the page changes it from outside, here a\nsaved search applied with a button: nothing is being typed, so the new\nquery replaces the text.",
+          "summary": "Field following a value changed from outside while idle"
+        },
+        "components-debouncedinputsearch--discard-pending-search": {
+          "id": "components-debouncedinputsearch--discard-pending-search",
+          "name": "Discard Pending Search",
+          "snippet": "const DiscardPendingSearch = (args) => {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<PendingSearchProvider>\n\t\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t\t<DebouncedInputSearch\n\t\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\t\tvalue={query}\n\t\t\t\t\tonChange={event => {\n\t\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\t\targs.onChange(event);\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t\t<ApplyViewButton onApply={() => setQuery('Travelers')} />\n\t\t\t\t<output>Filtering by: {query}</output>\n\t\t\t</div>\n\t\t</PendingSearchProvider>\n\t);\n};",
+          "template": [
+            "const DiscardPendingSearch = (args) => {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<PendingSearchProvider>\n\t\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t\t<DebouncedInputSearch",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\t\taria-label=\"Search agencies\"",
+              "space": "\n\t\t\t\t\t"
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\t\tvalue={query}\n\t\t\t\t\tonChange={event => {\n\t\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\t\targs.onChange(event);\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t\t<ApplyViewButton onApply={() => setQuery('Travelers')} />\n\t\t\t\t<output>Filtering by: {query}</output>\n\t\t\t</div>\n\t\t</PendingSearchProvider>\n\t);\n};"
+          ],
+          "description": "A saved view replaces the whole filter, so the button that applies it calls\n`useDiscardPendingSearch` first. A query typed right before the click is\ndropped: `onChange` never fires for it and the field shows the view's search.\nThe button and the field share a `PendingSearchProvider`, which a\n`DataTable.ToolBar` already includes.",
+          "summary": "Saved view that discards the query still being typed"
+        },
+        "components-debouncedinputsearch--submit-on-enter": {
+          "id": "components-debouncedinputsearch--submit-on-enter",
+          "name": "Submit On Enter",
+          "snippet": "const SubmitOnEnter = (args) => {\n\tconst [query, setQuery] = useState(args.value);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch\n\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<output>Filtering by: {query}</output>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const SubmitOnEnter = (args) => {\n\tconst [query, setQuery] = useState(args.value);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\taria-label=\"Search agencies\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<output>Filtering by: {query}</output>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "Pressing Enter reports the text at once instead of waiting for the pause.",
+          "summary": "Enter reports the pending query without waiting"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-debouncedinputsearch": {
+      "components-debouncedinputsearch--typing-wins": {
+        "id": "components-debouncedinputsearch--typing-wins",
+        "name": "Typing Wins",
+        "snippet": "const TypingWins = (args) => {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch\n\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('Travelers')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t</div>\n\t);\n};",
+        "template": [
+          "const TypingWins = (args) => {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t\t\t\taria-label=\"Search agencies\"",
+            "space": "\n\t\t\t\t"
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "onChange",
+              "aria-label"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          "\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tsetQuery(event.target.value);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('Travelers')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t</div>\n\t);\n};"
+        ],
+        "description": "A `value` that changes from outside while the user is still typing does not\noverwrite the text. The page gets what was typed once the user pauses, and\nthe field keeps showing it.",
+        "summary": "Typing in progress wins over a value changed from outside"
+      },
+      "components-debouncedinputsearch--discard-with-queries-in-flight": {
+        "id": "components-debouncedinputsearch--discard-with-queries-in-flight",
+        "name": "Discard With Queries In Flight",
+        "snippet": "const DiscardWithQueriesInFlight = () => {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<PendingSearchProvider>\n\t\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t\t<DebouncedInputSearch\n\t\t\t\t  aria-label=\"Search agencies\"\n\t\t\t\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}\n\t\t\t\t  value={query}\n\t\t\t\t/>\n\t\t\t\t<ApplyViewButton onApply={() => {}} />\n\t\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('ab')}>\n\t\t\t\t\tSettle on the view\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</PendingSearchProvider>\n\t);\n};",
+        "template": [
+          "const DiscardWithQueriesInFlight = () => {\n\tconst [query, setQuery] = useState('');\n\n\treturn (\n\t\t<PendingSearchProvider>\n\t\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t\t<DebouncedInputSearch",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t\t\t\t  aria-label=\"Search agencies\"",
+            "space": "\n\t\t\t\t  "
+          },
+          {
+            "kind": "attr",
+            "arg": "onChange",
+            "text": "\n\t\t\t\t  onChange={fn((event: ChangeEvent<HTMLInputElement>) => event.target.value)}",
+            "space": "\n\t\t\t\t  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "aria-label",
+              "onChange"
+            ],
+            "separator": "\n\t\t\t\t  ",
+            "text": "",
+            "space": "\n\t\t\t\t  "
+          },
+          "\n\t\t\t\t  value={query}\n\t\t\t\t/>\n\t\t\t\t<ApplyViewButton onApply={() => {}} />\n\t\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('ab')}>\n\t\t\t\t\tSettle on the view\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</PendingSearchProvider>\n\t);\n};"
+        ],
+        "description": "Discarding while the page has not caught up with earlier queries. With\nnothing pending the field keeps the text it already sent; with a query\npending it goes back to `value`, and a view that searches for one of the\ntexts in flight still shows.",
+        "summary": "Discarding while earlier queries are in flight"
+      },
+      "components-debouncedinputsearch--late-echo": {
+        "id": "components-debouncedinputsearch--late-echo",
+        "name": "Late Echo",
+        "snippet": "const LateEcho = (args) => {\n\tconst [query, setQuery] = useState('');\n\t// The navigations started by `onChange`, oldest first, settled by hand.\n\tconst [navigations, setNavigations] = useState<string[]>([]);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch\n\t\t\t\taria-label=\"Search agencies\"\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tconst text = event.target.value;\n\t\t\t\t\tsetNavigations(pending => [...pending, text]);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button\n\t\t\t\tvariant=\"secondary\"\n\t\t\t\tsize=\"sm\"\n\t\t\t\tonClick={() => {\n\t\t\t\t\tconst [next, ...rest] = navigations;\n\t\t\t\t\tif (next === undefined) return;\n\t\t\t\t\tsetNavigations(rest);\n\t\t\t\t\tsetQuery(next);\n\t\t\t\t}}>\n\t\t\t\tSettle next navigation\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setNavigations([])}>\n\t\t\t\tDrop pending navigations\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('')}>\n\t\t\t\tReset filters\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('ab')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t</div>\n\t);\n};",
+        "template": [
+          "const LateEcho = (args) => {\n\tconst [query, setQuery] = useState('');\n\t// The navigations started by `onChange`, oldest first, settled by hand.\n\tconst [navigations, setNavigations] = useState<string[]>([]);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t<DebouncedInputSearch",
+          {
+            "kind": "attr",
+            "arg": "aria-label",
+            "text": "\n\t\t\t\taria-label=\"Search agencies\"",
+            "space": "\n\t\t\t\t"
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "onChange",
+              "aria-label"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          "\n\t\t\t\tvalue={query}\n\t\t\t\tonChange={event => {\n\t\t\t\t\tconst text = event.target.value;\n\t\t\t\t\tsetNavigations(pending => [...pending, text]);\n\t\t\t\t\targs.onChange(event);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t<Button\n\t\t\t\tvariant=\"secondary\"\n\t\t\t\tsize=\"sm\"\n\t\t\t\tonClick={() => {\n\t\t\t\t\tconst [next, ...rest] = navigations;\n\t\t\t\t\tif (next === undefined) return;\n\t\t\t\t\tsetNavigations(rest);\n\t\t\t\t\tsetQuery(next);\n\t\t\t\t}}>\n\t\t\t\tSettle next navigation\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setNavigations([])}>\n\t\t\t\tDrop pending navigations\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('')}>\n\t\t\t\tReset filters\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setQuery('ab')}>\n\t\t\t\tApply saved search\n\t\t\t</Button>\n\t\t</div>\n\t);\n};"
+        ],
+        "description": "A page that keeps the query in the URL answers each `onChange` with a\nnavigation, and an earlier one can settle after the user has sent newer text.\nIts `value` is the echo of an older query: the field keeps the newer text, and\nstill follows a value changed from outside once the echoes are in, or once a\nvalue from outside has replaced navigations that never settle.",
+        "summary": "A late echo of an earlier query never shows over newer text"
+      },
+      "components-debouncedinputsearch--discard-on-unmount": {
+        "id": "components-debouncedinputsearch--discard-on-unmount",
+        "name": "Discard On Unmount",
+        "snippet": "const DiscardOnUnmount = function Render(args) {\n\tconst [open, setOpen] = useState(true);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t{open && <DebouncedInputSearch {...args} />}\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setOpen(false)}>\n\t\t\t\tClose filters\n\t\t\t</Button>\n\t\t</div>\n\t);\n};",
+        "template": [
+          "const DiscardOnUnmount = function Render(args) {\n\tconst [open, setOpen] = useState(true);\n\n\treturn (\n\t\t<div style={{ display: 'grid', gap: '1rem' }}>\n\t\t\t{open && <DebouncedInputSearch {...args} />}\n\t\t\t<Button variant=\"secondary\" size=\"sm\" onClick={() => setOpen(false)}>\n\t\t\t\tClose filters\n\t\t\t</Button>\n\t\t</div>\n\t);\n};"
+        ],
+        "description": "When the field unmounts with a call pending, here because the panel holding\nit closes, the call is dropped: on a client-side navigation the page is\nleaving, and an `onChange` that writes the query to the URL would send it back.",
+        "summary": "Pending query dropped when the field unmounts"
+      }
+    }
+  }
+}
