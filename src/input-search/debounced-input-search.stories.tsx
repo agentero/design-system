@@ -258,8 +258,8 @@ export const LateEcho: Story = {
 		await userEvent.click(applySaved);
 		await expect(input).toHaveValue('ab');
 
-		await userEvent.clear(input);
-		await userEvent.type(input, 'ab{Enter}');
+		// Typed over the selection, so no empty text is ever sent: it would echo as the reset below.
+		await userEvent.type(input, 'ab{Enter}', { initialSelectionStart: 0, initialSelectionEnd: 2 });
 		await userEvent.type(input, 'c{Enter}');
 		await userEvent.click(canvas.getByRole('button', { name: 'Drop pending navigations' }));
 		await userEvent.click(canvas.getByRole('button', { name: 'Reset filters' }));
