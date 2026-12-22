@@ -24604,10 +24604,8 @@ needs heading semantics.</div>
     <div class="hint">Tag is a compact semantic label for statuses, categories, counts, and
 attributes. Pick `color` for meaning, `variant` for fill emphasis, and
 `size` for prominence. A plain Tag is a static badge; pass `asChild` to make
-it an interactive link or button, which adds the pointer cursor and hover fill.
-Use `variant=&quot;dashed&quot;` for a value the system assumed rather than one that
-was confirmed, so it reads apart from the solid Tags around it.</div>
-    <div class="kv"><span class="chip">summary: Compact semantic label; renders a static badge `&lt;span&gt;` or, with `asChild`, an interactive element</span><span class="chip">example: &lt;Tag color=&quot;positive&quot;&gt;Active&lt;/Tag&gt;</span><span class="chip">example: &lt;Tag variant=&quot;dashed&quot;&gt;Built 1998&lt;/Tag&gt;</span><span class="chip">example: &lt;Tag asChild color=&quot;informative&quot;&gt;
+it an interactive link or button, which adds the pointer cursor and hover fill.</div>
+    <div class="kv"><span class="chip">summary: Compact semantic label; renders a static badge `&lt;span&gt;` or, with `asChild`, an interactive element</span><span class="chip">example: &lt;Tag color=&quot;positive&quot;&gt;Active&lt;/Tag&gt;</span><span class="chip">example: &lt;Tag asChild color=&quot;informative&quot;&gt;
   &lt;a href=&quot;/carriers&quot;&gt;View carriers&lt;/a&gt;
 &lt;/Tag&gt;</span></div>
   </div>
@@ -24657,15 +24655,9 @@ size?: &quot;md&quot; | &quot;sm&quot; | &quot;xs&quot;
 truncate?: boolean
 
 /**
- * Fill treatment. Defaults to `&#39;tertiary&#39;`.
- * - `secondary` — tinted fill plus a matching border.
- * - `tertiary` — tinted fill, no border; the everyday label.
- * - `ghost` — colored text alone, no fill or border.
- * - `dashed` — dashed border in the color&#39;s border token, no fill. Marks a
- *   value the system assumed and nobody confirmed, next to the solid Tags
- *   holding confirmed ones (e.g. a detail inferred by default versus one
- *   read from property records).
- * - `invisible` — transparent until hovered; only useful with `asChild`.
+ * Fill treatment, `tertiary` by default. Use `dashed` for a value that was
+ * assumed rather than confirmed, and say so in text too (e.g. a visually
+ * hidden &quot;assumed&quot;): a border is not announced and is low contrast.
  */
 variant?: &quot;dashed&quot; | &quot;ghost&quot; | &quot;invisible&quot; | &quot;secondary&quot; | &quot;tertiary&quot;</code></pre>
           </div>
@@ -24875,10 +24867,7 @@ color.</div>
                 <span class="badge ok">story ok</span>
               </div>
               <div>`dashed` variant across all colors, as span and as button</div>
-              <div class="hint">`dashed` draws a dashed border in the color&#39;s own border token over a
-transparent background, keeping the color&#39;s text. The top row renders plain
-`&lt;span&gt;` Tags; the bottom row renders interactive Tags via `asChild`, which
-take the color&#39;s hover fill like any other variant.</div>
+              <div class="hint">`dashed` across every color, as a badge (top) and with `asChild` (bottom).</div>
               <pre><code>const Dashed = () =&gt; (
 	&lt;Stack gap=&quot;0.5rem&quot;&gt;
 		&lt;Row&gt;
@@ -24905,16 +24894,18 @@ take the color&#39;s hover fill like any other variant.</div>
                 <span class="badge ok">story ok</span>
               </div>
               <div>Assumed (dashed) vs confirmed (solid) values side by side</div>
-              <div class="hint">Use `dashed` for a value the system assumed and nobody confirmed, next to
-solid Tags holding confirmed ones — here, details read from property records
-beside two that were filled in by default. The stroke is the only cue, so
-keep the color the same on both.</div>
+              <div class="hint">Assumed values (`dashed`, with a visually hidden &quot;assumed&quot;) next to confirmed
+ones (`secondary`).</div>
               <pre><code>const AssumedVsConfirmed = () =&gt; (
 	&lt;Row&gt;
 		&lt;Tag variant=&quot;secondary&quot;&gt;Built 1998&lt;/Tag&gt;
 		&lt;Tag variant=&quot;secondary&quot;&gt;2,140 sq ft&lt;/Tag&gt;
-		&lt;Tag variant=&quot;dashed&quot;&gt;Composite shingle roof&lt;/Tag&gt;
-		&lt;Tag variant=&quot;dashed&quot;&gt;1 story&lt;/Tag&gt;
+		&lt;Tag variant=&quot;dashed&quot;&gt;
+			Composite shingle roof&lt;span className=&quot;sr-only&quot;&gt;, assumed&lt;/span&gt;
+		&lt;/Tag&gt;
+		&lt;Tag variant=&quot;dashed&quot;&gt;
+			1 story&lt;span className=&quot;sr-only&quot;&gt;, assumed&lt;/span&gt;
+		&lt;/Tag&gt;
 	&lt;/Row&gt;
 );</code></pre>
               
