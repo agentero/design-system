@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">67 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/67 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/542 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/542 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">67 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/67 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/544 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/544 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -25121,7 +25121,7 @@ needs heading semantics.</div>
       <div class="badges">
         <label for="c-62-components-tag-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-62-components-tag-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-62-components-tag-stories" class="badge ok as-toggle">15 stories</label>
         
         
       </div>
@@ -25181,7 +25181,12 @@ size?: &quot;md&quot; | &quot;sm&quot; | &quot;xs&quot;
 
 truncate?: boolean
 
-variant?: &quot;ghost&quot; | &quot;invisible&quot; | &quot;secondary&quot; | &quot;tertiary&quot;</code></pre>
+/**
+ * Fill treatment, `tertiary` by default. Use `dashed` for a value that was
+ * assumed rather than confirmed, and say so in text too (e.g. a visually
+ * hidden &quot;assumed&quot;): a border is not announced and is low contrast.
+ */
+variant?: &quot;dashed&quot; | &quot;ghost&quot; | &quot;invisible&quot; | &quot;secondary&quot; | &quot;tertiary&quot;</code></pre>
           </div>
         </div>
     
@@ -25379,6 +25384,55 @@ color.</div>
 				{color}
 			&lt;/Tag&gt;
 		))}
+	&lt;/Row&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dashed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>`dashed` variant across all colors, as span and as button</div>
+              <div class="hint">`dashed` across every color, as a badge (top) and with `asChild` (bottom).</div>
+              <pre><code>const Dashed = () =&gt; (
+	&lt;Stack gap=&quot;0.5rem&quot;&gt;
+		&lt;Row&gt;
+			{COLORS.map(color =&gt; (
+				&lt;Tag key={color} variant=&quot;dashed&quot; color={color}&gt;
+					{color}
+				&lt;/Tag&gt;
+			))}
+		&lt;/Row&gt;
+		&lt;Row&gt;
+			{COLORS.map(color =&gt; (
+				&lt;Tag key={color} variant=&quot;dashed&quot; color={color} asChild&gt;
+					&lt;button type=&quot;button&quot;&gt;{color}&lt;/button&gt;
+				&lt;/Tag&gt;
+			))}
+		&lt;/Row&gt;
+	&lt;/Stack&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Assumed Vs Confirmed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Assumed (dashed) vs confirmed (solid) values side by side</div>
+              <div class="hint">Assumed values (`dashed`, with a visually hidden &quot;assumed&quot;) next to confirmed
+ones (`secondary`).</div>
+              <pre><code>const AssumedVsConfirmed = () =&gt; (
+	&lt;Row&gt;
+		&lt;Tag variant=&quot;secondary&quot;&gt;Built 1998&lt;/Tag&gt;
+		&lt;Tag variant=&quot;secondary&quot;&gt;2,140 sq ft&lt;/Tag&gt;
+		&lt;Tag variant=&quot;dashed&quot;&gt;
+			Composite shingle roof&lt;span className=&quot;sr-only&quot;&gt;, assumed&lt;/span&gt;
+		&lt;/Tag&gt;
+		&lt;Tag variant=&quot;dashed&quot;&gt;
+			1 story&lt;span className=&quot;sr-only&quot;&gt;, assumed&lt;/span&gt;
+		&lt;/Tag&gt;
 	&lt;/Row&gt;
 );</code></pre>
               

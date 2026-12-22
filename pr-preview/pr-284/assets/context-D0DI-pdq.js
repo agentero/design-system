@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{h as t}from"./iframe-CEmz6_LD.js";import{a as n,n as r}from"./merge-props-BQiN_fbh.js";var i,a,o;function s(){return(s=e((()=>{i=t(),r(),a=i.createContext(null),o=e=>{let t=i.use(a);return n(t,e)}})))()}export{s as n,o as r,a as t};
