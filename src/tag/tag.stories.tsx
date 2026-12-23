@@ -19,6 +19,7 @@ const VARIANTS = [
 	'secondary',
 	'tertiary',
 	'ghost',
+	'dashed',
 	'invisible'
 ] as const satisfies readonly TagVariant[];
 
@@ -260,6 +261,66 @@ export const Ghost: Story = {
 					{color}
 				</Tag>
 			))}
+		</Row>
+	)
+};
+
+/**
+ * `dashed` across every color, as a badge (top) and with `asChild` (bottom).
+ *
+ * @summary `dashed` variant across all colors, as span and as button
+ */
+export const Dashed: Story = {
+	render: () => (
+		<Stack gap="0.5rem">
+			<Row>
+				{COLORS.map(color => (
+					<Tag key={color} variant="dashed" color={color}>
+						{color}
+					</Tag>
+				))}
+			</Row>
+			<Row>
+				{COLORS.map(color => (
+					<Tag key={color} variant="dashed" color={color} asChild>
+						<button type="button">{color}</button>
+					</Tag>
+				))}
+			</Row>
+		</Stack>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const badge = getComputedStyle(canvas.getAllByText('neutral')[0]!);
+		expect(badge.borderStyle).toBe('dashed');
+		expect(badge.borderTopWidth).toBe('1px');
+		expect(badge.borderColor).toBe(resolveColor('--color-border-tag-neutral'));
+		expect(badge.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+
+		const button = canvas.getByRole('button', { name: 'informative' });
+		expect(button.className).toContain('hover:bg-bg-tag-informative-hover');
+		await userEvent.hover(button);
+		await expect(getComputedStyle(button).borderStyle).toBe('dashed');
+	}
+};
+
+/**
+ * Assumed values (`dashed`, with a visually hidden "assumed") next to confirmed
+ * ones (`secondary`).
+ *
+ * @summary Assumed (dashed) vs confirmed (solid) values side by side
+ */
+export const AssumedVsConfirmed: Story = {
+	render: () => (
+		<Row>
+			<Tag variant="secondary">Built 1998</Tag>
+			<Tag variant="secondary">2,140 sq ft</Tag>
+			<Tag variant="dashed">
+				Composite shingle roof<span className="sr-only">, assumed</span>
+			</Tag>
+			<Tag variant="dashed">
+				1 story<span className="sr-only">, assumed</span>
+			</Tag>
 		</Row>
 	)
 };
