@@ -23304,7 +23304,7 @@ open?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Sheet } from '@agentero/design-system';</code></pre>
+                <pre><code>import { Button, Select, Sheet } from '@agentero/design-system';</code></pre>
               </div>
           
           
@@ -23496,7 +23496,13 @@ it cancels an edit in progress, and only the next `Escape` closes the sheet.</di
 				&lt;/Sheet.Header&gt;
 				&lt;Sheet.Body&gt;
 					{isEditing ? (
-						&lt;p&gt;Editing the status.&lt;/p&gt;
+						&lt;Select.Root defaultValue=&quot;appointed&quot;&gt;
+							&lt;Select.Trigger aria-label=&quot;Status&quot; /&gt;
+							&lt;Select.Content&gt;
+								&lt;Select.Item value=&quot;appointed&quot;&gt;Appointed&lt;/Select.Item&gt;
+								&lt;Select.Item value=&quot;declined&quot;&gt;Declined&lt;/Select.Item&gt;
+							&lt;/Select.Content&gt;
+						&lt;/Select.Root&gt;
 					) : (
 						&lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsEditing(true)}&gt;
 							Change status
