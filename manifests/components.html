@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">66 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/66 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/538 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/538 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">67 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/67 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/544 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/544 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -23212,6 +23212,533 @@ value: string</code></pre>
   </div>
 </article>
 <article
+  id="components-sheet"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Sheet.Root">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Sheet.Root</h2>
+      <div class="badges">
+        <label for="c-57-components-sheet-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-57-components-sheet-stories" class="badge ok as-toggle">6 stories</label>
+        
+        <label for="c-57-components-sheet-subcomponents" class="badge ok as-toggle">8 subcomponents</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/sheet/sheet.stories.tsx">components-sheet · ./src/sheet/sheet.stories.tsx</div>
+    <div>Side panel that slides in from the right edge of the screen</div>
+    <div class="hint">Sheet is a side panel built on Radix UI Dialog: `Root` owns the open state,
+`Content` is the panel floating 1rem from the right edge, and
+`Header`/`Title`/`Description`/`Body`/`Footer` structure it. Close it with
+`Escape`, the X button in the header, a click on the overlay, or a
+`Sheet.Close asChild` around your own button.
+
+`Root` also takes `modal={false}` for a panel the user works next to: no
+overlay, and the page behind it stays usable.</div>
+    <div class="kv"><span class="chip">summary: Side panel that slides in from the right edge of the screen</span><span class="chip">example: ```tsx
+import { Sheet } from &#39;@agentero/design-system/sheet&#39;;
+
+&lt;Sheet.Root open={!!selected} onOpenChange={isOpen =&gt; !isOpen &amp;&amp; close()}&gt;
+  &lt;Sheet.Content&gt;
+    &lt;Sheet.Header&gt;
+      &lt;Sheet.Title&gt;Appointment status&lt;/Sheet.Title&gt;
+      &lt;Sheet.Description&gt;Openly · California&lt;/Sheet.Description&gt;
+    &lt;/Sheet.Header&gt;
+    &lt;Sheet.Body&gt;…&lt;/Sheet.Body&gt;
+    &lt;Sheet.Footer&gt;
+      &lt;Sheet.Close asChild&gt;
+        &lt;Button variant=&quot;ghost&quot;&gt;Cancel&lt;/Button&gt;
+      &lt;/Sheet.Close&gt;
+      &lt;Button&gt;Save&lt;/Button&gt;
+    &lt;/Sheet.Footer&gt;
+  &lt;/Sheet.Content&gt;
+&lt;/Sheet.Root&gt;
+```</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-57-components-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  <input id="c-57-components-sheet-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-57-components-sheet-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/sheet/index.ts::Sheet</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children?: ReactNode
+
+defaultOpen?: boolean
+
+modal?: boolean = true
+
+onOpenChange?: (open: boolean) =&gt; void
+
+open?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Sheet } from '@agentero/design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Side panel opened from a trigger, with header, body and footer</div>
+              <div class="hint">Trigger-driven sheet with a title, a description, content and footer
+actions. Open it, then close it with the X button in the header.</div>
+              <pre><code>const Default = () =&gt; (
+	&lt;Sheet.Root&gt;
+		&lt;Sheet.Trigger asChild&gt;
+			&lt;Button variant=&quot;secondary&quot;&gt;View contracts&lt;/Button&gt;
+		&lt;/Sheet.Trigger&gt;
+		&lt;Sheet.Content&gt;
+			&lt;Sheet.Header&gt;
+				&lt;Sheet.Title&gt;Contracts&lt;/Sheet.Title&gt;
+				&lt;Sheet.Description&gt;Harbor Insurance Group&lt;/Sheet.Description&gt;
+			&lt;/Sheet.Header&gt;
+			&lt;Sheet.Body&gt;
+				&lt;p&gt;Three contracts are active for this agency. The oldest renews on March 1.&lt;/p&gt;
+			&lt;/Sheet.Body&gt;
+			&lt;Sheet.Footer&gt;
+				&lt;Sheet.Close asChild&gt;
+					&lt;Button variant=&quot;ghost&quot;&gt;Cancel&lt;/Button&gt;
+				&lt;/Sheet.Close&gt;
+				&lt;Button variant=&quot;primary&quot;&gt;Add contract&lt;/Button&gt;
+			&lt;/Sheet.Footer&gt;
+		&lt;/Sheet.Content&gt;
+	&lt;/Sheet.Root&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Title Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Sheet with only a title and a body</div>
+              <div class="hint">Without `Sheet.Description` the title sits alone in the header, and without
+`Sheet.Footer` the body runs to the bottom of the panel.</div>
+              <pre><code>const TitleOnly = () =&gt; (
+	&lt;Sheet.Root&gt;
+		&lt;Sheet.Trigger asChild&gt;
+			&lt;Button variant=&quot;secondary&quot;&gt;Open changelog&lt;/Button&gt;
+		&lt;/Sheet.Trigger&gt;
+		&lt;Sheet.Content&gt;
+			&lt;Sheet.Header&gt;
+				&lt;Sheet.Title&gt;Changelog&lt;/Sheet.Title&gt;
+			&lt;/Sheet.Header&gt;
+			&lt;Sheet.Body&gt;
+				&lt;p&gt;Bulk appointments now support every tier.&lt;/p&gt;
+			&lt;/Sheet.Body&gt;
+		&lt;/Sheet.Content&gt;
+	&lt;/Sheet.Root&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Sheet whose open state lives in the consumer</div>
+              <div class="hint">Controlled with `open`/`onOpenChange`, the usual pattern for a sheet showing
+the detail of a selected row: the selection opens it and closing it clears
+the selection.</div>
+              <pre><code>const Controlled = () =&gt; {
+	const [selected, setSelected] = useState&lt;string | null&gt;(null);
+
+	return (
+		&lt;&gt;
+			&lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setSelected(&#39;Openly&#39;)}&gt;
+				Open Openly
+			&lt;/Button&gt;
+			&lt;Sheet.Root open={!!selected} onOpenChange={isOpen =&gt; !isOpen &amp;&amp; setSelected(null)}&gt;
+				&lt;Sheet.Content&gt;
+					&lt;Sheet.Header&gt;
+						&lt;Sheet.Title&gt;{selected}&lt;/Sheet.Title&gt;
+						&lt;Sheet.Description&gt;Appointment status&lt;/Sheet.Description&gt;
+					&lt;/Sheet.Header&gt;
+					&lt;Sheet.Body&gt;
+						&lt;p&gt;Appointed in California since June.&lt;/p&gt;
+					&lt;/Sheet.Body&gt;
+				&lt;/Sheet.Content&gt;
+			&lt;/Sheet.Root&gt;
+		&lt;/&gt;
+	);
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Non Modal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Non-modal sheet the user works next to</div>
+              <div class="hint">With `modal={false}` there is no overlay and the page behind the sheet stays
+usable: a click on it reaches the page and leaves the sheet open. It closes
+from its X button, `Escape` or the consumer&#39;s state, and closing it leaves
+focus on the page where the user was working.</div>
+              <pre><code>const NonModal = () =&gt; {
+	const [count, setCount] = useState(0);
+
+	return (
+		&lt;div className=&quot;flex gap-2&quot;&gt;
+			&lt;Sheet.Root modal={false}&gt;
+				&lt;Sheet.Trigger asChild&gt;
+					&lt;Button variant=&quot;secondary&quot;&gt;Open detail&lt;/Button&gt;
+				&lt;/Sheet.Trigger&gt;
+				&lt;Sheet.Content&gt;
+					&lt;Sheet.Header&gt;
+						&lt;Sheet.Title&gt;Row detail&lt;/Sheet.Title&gt;
+					&lt;/Sheet.Header&gt;
+					&lt;Sheet.Body&gt;
+						&lt;p&gt;The list behind this panel stays usable.&lt;/p&gt;
+					&lt;/Sheet.Body&gt;
+				&lt;/Sheet.Content&gt;
+			&lt;/Sheet.Root&gt;
+			&lt;Button variant=&quot;ghost&quot; onClick={() =&gt; setCount(count + 1)}&gt;
+				Next row ({count})
+			&lt;/Button&gt;
+		&lt;/div&gt;
+	);
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Scrolling body with the header and footer kept in sight</div>
+              <div class="hint">Long content scrolls inside `Sheet.Body` while the header and the footer
+actions stay in place.</div>
+              <pre><code>const LongContent = () =&gt; (
+	&lt;Sheet.Root&gt;
+		&lt;Sheet.Trigger asChild&gt;
+			&lt;Button variant=&quot;secondary&quot;&gt;View history&lt;/Button&gt;
+		&lt;/Sheet.Trigger&gt;
+		&lt;Sheet.Content&gt;
+			&lt;Sheet.Header&gt;
+				&lt;Sheet.Title&gt;Status history&lt;/Sheet.Title&gt;
+				&lt;Sheet.Description&gt;Openly · California&lt;/Sheet.Description&gt;
+			&lt;/Sheet.Header&gt;
+			&lt;Sheet.Body className=&quot;flex flex-col gap-4&quot;&gt;
+				{Array.from({ length: 30 }, (_, index) =&gt; (
+					&lt;p key={index}&gt;
+						Status changed to {index % 2 ? &#39;In review&#39; : &#39;Submitted&#39;} on day {index + 1}.
+					&lt;/p&gt;
+				))}
+			&lt;/Sheet.Body&gt;
+			&lt;Sheet.Footer&gt;
+				&lt;Sheet.Close asChild&gt;
+					&lt;Button variant=&quot;primary&quot;&gt;Done&lt;/Button&gt;
+				&lt;/Sheet.Close&gt;
+			&lt;/Sheet.Footer&gt;
+		&lt;/Sheet.Content&gt;
+	&lt;/Sheet.Root&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Escape Cancels Edit</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>Escape cancels an edit before it closes the sheet</div>
+              <div class="hint">`onEscapeKeyDown` on `Sheet.Content` can keep `Escape` for the content: here
+it cancels an edit in progress, and only the next `Escape` closes the sheet.</div>
+              <pre><code>const EscapeCancelsEdit = () =&gt; {
+	const [isEditing, setIsEditing] = useState(false);
+
+	return (
+		&lt;Sheet.Root&gt;
+			&lt;Sheet.Trigger asChild&gt;
+				&lt;Button variant=&quot;secondary&quot;&gt;Edit status&lt;/Button&gt;
+			&lt;/Sheet.Trigger&gt;
+			&lt;Sheet.Content
+				onEscapeKeyDown={event =&gt; {
+					if (!isEditing) return;
+					event.preventDefault();
+					setIsEditing(false);
+				}}&gt;
+				&lt;Sheet.Header&gt;
+					&lt;Sheet.Title&gt;Appointment status&lt;/Sheet.Title&gt;
+				&lt;/Sheet.Header&gt;
+				&lt;Sheet.Body&gt;
+					{isEditing ? (
+						&lt;p&gt;Editing the status.&lt;/p&gt;
+					) : (
+						&lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsEditing(true)}&gt;
+							Change status
+						&lt;/Button&gt;
+					)}
+				&lt;/Sheet.Body&gt;
+			&lt;/Sheet.Content&gt;
+		&lt;/Sheet.Root&gt;
+	);
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Trigger</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Toggle button that opens the Sheet</div>
+      <div class="hint">Button that opens the Sheet. Pass `asChild` to delegate rendering to a
+custom element (e.g. a `Button`) while inheriting Radix&#39;s wiring.</div>
+      <div class="kv"><span class="chip">summary: Toggle button that opens the Sheet</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/sheet/index.ts::Sheet (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Content</span>
+        <span class="badge ok">
+          9 prop types
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Side panel surface pinned to the right edge</div>
+      <div class="hint">The panel, portalled to the right edge of the viewport. It slides in from the
+right and back out, and appears and leaves at once when the user prefers
+reduced motion. Labelled by `Sheet.Title` automatically; pass `aria-label` for the
+rare titleless sheet. Every Radix `Dialog.Content` prop is forwarded, such as
+`onCloseAutoFocus` to send focus elsewhere on close.
+
+A click on a toast never closes it, so the confirmation of an action taken in
+the sheet can be dismissed without losing the sheet. Inside a sheet with
+`modal={false}`, no click outside closes it, and closing it while the user
+works on the page leaves focus where it is instead of moving it to the
+`Trigger`.
+
+An Escape pressed in a `Combobox` or `Autocomplete` inside it goes to that
+field first, and only the Escape the field has no use for closes the sheet.
+`onEscapeKeyDown` runs for that last one only: call `preventDefault()` on it
+to keep the sheet open, as an edit in progress does to cancel the edit.</div>
+      <div class="kv"><span class="chip">summary: Side panel surface pinned to the right edge</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/sheet/index.ts::Sheet (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean
+
+/**
+ * When `true`, a `&#39;pointerdown&#39;` event outside of the layered element will
+ * wait for the interaction&#39;s click event before dispatching, allowing
+ * third-party code to stop propagation of later events and cancel dismissal.
+ */
+deferPointerDownOutside?: boolean
+
+/**
+ * Used to force mounting when more control is needed. Useful when
+ * controlling animation with React animation libraries.
+ */
+forceMount?: true
+
+/**
+ * Event handler called when auto-focusing on close.
+ * Can be prevented.
+ */
+onCloseAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the escape key is down.
+ * Can be prevented.
+ */
+onEscapeKeyDown?: (event: KeyboardEvent) =&gt; void
+
+/**
+ * Event handler called when the focus moves outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onFocusOutside?: (event: FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when an interaction happens outside the `DismissableLayer`.
+ * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+ * Can be prevented.
+ */
+onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) =&gt; void
+
+/**
+ * Event handler called when auto-focusing on open.
+ * Can be prevented.
+ */
+onOpenAutoFocus?: (event: Event) =&gt; void
+
+/**
+ * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+ * Can be prevented.
+ */
+onPointerDownOutside?: (event: PointerDownOutsideEvent) =&gt; void</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Header</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Sheet heading row with built-in close button</div>
+      <div class="hint">Top bar of the sheet: `Sheet.Title` with an optional `Sheet.Description`
+below it, the close (X) button on the right, and a divider under it. It stays
+in place while `Sheet.Body` scrolls.</div>
+      <div class="kv"><span class="chip">summary: Sheet heading row with built-in close button</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Title</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Sheet title and accessible name</div>
+      <div class="hint">Title of the sheet, truncated to one line. Radix wires it as the sheet&#39;s
+accessible name via `aria-labelledby`. Place it inside `Sheet.Header`.</div>
+      <div class="kv"><span class="chip">summary: Sheet title and accessible name</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Description</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Supporting text below the Sheet title</div>
+      <div class="hint">Supporting line under `Sheet.Title`, such as the record the sheet shows or a
+date, truncated to one line. Wired as the sheet&#39;s accessible description via
+`aria-describedby`. Place it inside `Sheet.Header`.</div>
+      <div class="kv"><span class="chip">summary: Supporting text below the Sheet title</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/sheet/index.ts::Sheet (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Body</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Scrollable sheet content area</div>
+      <div class="hint">Scrollable content area of the sheet, filling the room between the header
+and the footer. Focusable (`tabIndex 0`) so keyboard users can scroll it with
+the arrow keys, and a region named after `Sheet.Title` so that focus stop is
+announced. In a sheet without a `Sheet.Title` it stays unnamed.</div>
+      <div class="kv"><span class="chip">summary: Scrollable sheet content area</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Footer</span>
+        <span class="badge ">
+          no API description
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Right-aligned sheet action row that stays in sight</div>
+      <div class="hint">Right-aligned action row under `Sheet.Body`, outside its scroll, so the
+actions stay in sight however long the content is. It hides itself while it
+holds nothing, so content deep in the body can render its actions into it
+through a portal (pass a callback `ref` to get the element).</div>
+      <div class="kv"><span class="chip">summary: Right-aligned sheet action row that stays in sight</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Sheet.Close</span>
+        <span class="badge ok">
+          1 prop type
+        </span>
+      </div>
+      <div class="hint">./src/sheet/index.ts</div>
+      <div>Closes the Sheet when activated</div>
+      <div class="hint">Closes the sheet when activated. Pass `asChild` to wrap your own button.</div>
+      <div class="kv"><span class="chip">summary: Closes the Sheet when activated</span></div>
+      <pre><code>import { Sheet } from &#39;@agentero/design-system&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: src/sheet/index.ts::Sheet (react-component-meta)</code></pre>
+          <pre><code>asChild?: boolean</code></pre>
+    </div>
+  
+        </div>
+  </div>
+</article>
+<article
   id="components-skeleton"
   class="card 
   no-error
@@ -23228,7 +23755,7 @@ value: string</code></pre>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-57-components-skeleton-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-58-components-skeleton-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -23245,7 +23772,7 @@ shape it with Tailwind classes to mirror the content it stands in for.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-57-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -23348,9 +23875,9 @@ shape it with Tailwind classes to mirror the content it stands in for.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-58-components-switch-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-59-components-switch-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-58-components-switch-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-59-components-switch-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -23366,10 +23893,10 @@ a Checkbox for a single boolean that applies instantly, and pair it with a
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-58-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-58-components-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-components-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23588,11 +24115,11 @@ cannot change; `disabled` takes it out of the tab order instead.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table.Root</h2>
       <div class="badges">
-        <label for="c-59-components-table-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-60-components-table-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-59-components-table-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-60-components-table-stories" class="badge ok as-toggle">12 stories</label>
         
-        <label for="c-59-components-table-subcomponents" class="badge ok as-toggle">8 subcomponents</label>
+        <label for="c-60-components-table-subcomponents" class="badge ok as-toggle">8 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/table/table.stories.tsx">components-table · ./src/table/table.stories.tsx</div>
@@ -23621,10 +24148,10 @@ import { Table } from &#39;@agentero/design-system/table&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-59-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-59-components-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-59-components-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-components-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-60-components-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24195,11 +24722,11 @@ and stay visible while an overlay opened from one of them is open.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs.Root</h2>
       <div class="badges">
-        <label for="c-60-components-tabs-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-61-components-tabs-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-60-components-tabs-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-61-components-tabs-stories" class="badge ok as-toggle">9 stories</label>
         
-        <label for="c-60-components-tabs-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
+        <label for="c-61-components-tabs-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/tabs/tabs.stories.tsx">components-tabs · ./src/tabs/tabs.stories.tsx</div>
@@ -24228,10 +24755,10 @@ import { Tabs } from &#39;@agentero/design-system/tabs&#39;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-60-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-60-components-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-60-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-61-components-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-61-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24592,9 +25119,9 @@ needs heading semantics.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tag</h2>
       <div class="badges">
-        <label for="c-61-components-tag-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-62-components-tag-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-61-components-tag-stories" class="badge ok as-toggle">15 stories</label>
+        <label for="c-62-components-tag-stories" class="badge ok as-toggle">15 stories</label>
         
         
       </div>
@@ -24613,10 +25140,10 @@ it an interactive link or button, which adds the pointer cursor and hover fill.<
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-61-components-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-components-tag-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-61-components-tag-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-62-components-tag-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25137,9 +25664,9 @@ leading + trailing icons, and icon-only.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextArea</h2>
       <div class="badges">
-        <label for="c-62-components-textarea-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-63-components-textarea-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-62-components-textarea-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-63-components-textarea-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -25156,10 +25683,10 @@ states. It wires nothing on its own: `id`, `aria-invalid` and
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-62-components-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-components-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-62-components-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-63-components-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25379,9 +25906,9 @@ form&#39;s validation can reject it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toast</h2>
       <div class="badges">
-        <label for="c-63-components-toast-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-64-components-toast-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-63-components-toast-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-64-components-toast-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -25400,10 +25927,10 @@ common feedback patterns.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-63-components-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-64-components-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-63-components-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-64-components-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25843,9 +26370,9 @@ action (e.g., a sync icon for a sync-in-progress toast).</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-64-components-tooltip-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-65-components-tooltip-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-64-components-tooltip-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-65-components-tooltip-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -25864,10 +26391,10 @@ on hover or focus.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-64-components-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-65-components-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-64-components-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-65-components-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26115,9 +26642,9 @@ sideOffset?: number = 4</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ValidationList</h2>
       <div class="badges">
-        <label for="c-65-components-validationlist-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-66-components-validationlist-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-65-components-validationlist-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-66-components-validationlist-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -26138,10 +26665,10 @@ your form validation; it does not own the input or block submission.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-65-components-validationlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-66-components-validationlist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-65-components-validationlist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-66-components-validationlist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
