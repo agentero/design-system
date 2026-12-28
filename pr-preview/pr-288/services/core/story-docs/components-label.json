@@ -1,0 +1,174 @@
+{
+  "components": {
+    "components-label": {
+      "id": "components-label",
+      "name": "Label",
+      "path": "./src/label/label.stories.tsx",
+      "import": "import { Field, Label } from '@agentero/design-system';",
+      "stories": {
+        "components-label--default": {
+          "id": "components-label--default",
+          "name": "Default",
+          "snippet": "const Default = () => <>\n\t<Label htmlFor=\"email\">Email</Label>\n\t<input id=\"email\" placeholder=\"you@example.com\" className={inputRecipe()} />\n</>;",
+          "template": [
+            "const Default = () => <>\n\t<Label",
+            {
+              "kind": "attr",
+              "arg": "htmlFor",
+              "text": " htmlFor=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "htmlFor",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Email"
+            },
+            "</Label>\n\t<input id=\"email\" placeholder=\"you@example.com\" className={inputRecipe()} />\n</>;"
+          ],
+          "description": "A plain caption, associated with its control through `htmlFor`.",
+          "summary": "Default label associated with a control"
+        },
+        "components-label--optional": {
+          "id": "components-label--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => <>\n\t<Label optional htmlFor=\"phone\">Phone number</Label>\n\t<input id=\"phone\" type=\"tel\" className={inputRecipe()} />\n</>;",
+          "template": [
+            "const Optional = () => <>\n\t<Label",
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": " optional",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "htmlFor",
+              "text": " htmlFor=\"phone\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "optional",
+                "htmlFor",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Phone number"
+            },
+            "</Label>\n\t<input id=\"phone\" type=\"tel\" className={inputRecipe()} />\n</>;"
+          ],
+          "description": "Appends a muted \" (optional)\" suffix for fields that can be left blank. The\nsuffix is real text, so it is part of the control's accessible name.",
+          "summary": "Optional field with a muted suffix"
+        },
+        "components-label--required": {
+          "id": "components-label--required",
+          "name": "Required",
+          "snippet": "const Required = () => <Label required>Full name</Label>;",
+          "template": [
+            "const Required = () => <Label",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "required",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Full name"
+            },
+            "</Label>;"
+          ],
+          "description": "Appends an asterisk. It is `aria-hidden`, so the control still needs its own\n`required` attribute for assistive technology.",
+          "summary": "Required field with a decorative asterisk"
+        },
+        "components-label--required-wins-over-optional": {
+          "id": "components-label--required-wins-over-optional",
+          "name": "Required Wins Over Optional",
+          "snippet": "const RequiredWinsOverOptional = () => (\n  <Label optional required>\n    Agency name\n  </Label>\n);",
+          "template": [
+            "const RequiredWinsOverOptional = () => (\n  <Label",
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": " optional",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "optional",
+                "required",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Agency name",
+              "space": "\n    "
+            },
+            "\n  </Label>\n);"
+          ],
+          "description": "Contradictory props do not throw — `required` wins and the optional suffix is\ndropped, so a mistake never takes the page down.",
+          "summary": "required takes precedence over optional"
+        },
+        "components-label--inside-field": {
+          "id": "components-label--inside-field",
+          "name": "Inside Field",
+          "snippet": "const InsideField = () => (\n\t<div className=\"flex flex-col gap-6\">\n\t\t<Field.Root>\n\t\t\t<Label>Email</Label>\n\t\t\t<FieldInput />\n\t\t</Field.Root>\n\n\t\t<Field.Root>\n\t\t\t<Label htmlFor=\"explicit-control\">Phone</Label>\n\t\t\t<input id=\"explicit-control\" className={inputRecipe()} />\n\t\t</Field.Root>\n\t</div>\n);",
+          "template": [
+            "const InsideField = () => (\n\t<div className=\"flex flex-col gap-6\">\n\t\t<Field.Root>\n\t\t\t<Label>Email</Label>\n\t\t\t<FieldInput />\n\t\t</Field.Root>\n\n\t\t<Field.Root>\n\t\t\t<Label htmlFor=\"explicit-control\">Phone</Label>\n\t\t\t<input id=\"explicit-control\" className={inputRecipe()} />\n\t\t</Field.Root>\n\t</div>\n);"
+          ],
+          "description": "Inside a `Field.Root` the label reads `LabelContext` and points at the\nfield's control with no `htmlFor`. An explicit `htmlFor` still wins.",
+          "summary": "Inside a Field the label associates itself; explicit htmlFor wins"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
