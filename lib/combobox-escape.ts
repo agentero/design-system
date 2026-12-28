@@ -16,7 +16,10 @@ export const deferEscapeToCombobox = (event: KeyboardEvent) => {
 	event.preventDefault();
 	const onBubble = (bubbled: KeyboardEvent) => {
 		if (bubbled !== event) return;
-		doc.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+		// Cancelable, so a consumer's `preventDefault()` in `onEscapeKeyDown` keeps the layer open.
+		doc.body.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+		);
 	};
 	win.addEventListener('keydown', onBubble, { once: true });
 	// A stopped Escape never reaches the listener; drop it once this dispatch is over.
