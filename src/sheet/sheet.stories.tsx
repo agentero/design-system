@@ -5,6 +5,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Sheet } from '.';
 import { Button } from '../button';
+import { Select } from '../select';
 
 /**
  * Sheet is a side panel built on Radix UI Dialog: `Root` owns the open state,
@@ -282,7 +283,13 @@ export const EscapeCancelsEdit: Story = {
 					</Sheet.Header>
 					<Sheet.Body>
 						{isEditing ? (
-							<p>Editing the status.</p>
+							<Select.Root defaultValue="appointed">
+								<Select.Trigger aria-label="Status" />
+								<Select.Content>
+									<Select.Item value="appointed">Appointed</Select.Item>
+									<Select.Item value="declined">Declined</Select.Item>
+								</Select.Content>
+							</Select.Root>
 						) : (
 							<Button variant="secondary" onClick={() => setIsEditing(true)}>
 								Change status
@@ -302,11 +309,15 @@ export const EscapeCancelsEdit: Story = {
 		await waitFor(() => expect(sheet).toBeVisible());
 
 		await userEvent.click(body.getByRole('button', { name: 'Change status' }));
-		await expect(body.getByText('Editing the status.')).toBeVisible();
+		const status = body.getByRole('combobox', { name: 'Status' });
+		// A focused combobox takes the Escape first, and the sheet has to be able to cancel the one it hands back.
+		status.focus();
+		await expect(status).toHaveFocus();
 
 		await userEvent.keyboard('{Escape}');
 		await expect(body.getByRole('button', { name: 'Change status' })).toBeVisible();
-		await expect(sheet).toBeVisible();
+		// Its state rather than its visibility: a closing sheet stays visible until its animation ends.
+		await expect(sheet).toHaveAttribute('data-state', 'open');
 
 		await userEvent.keyboard('{Escape}');
 		await waitFor(() => expect(body.queryByRole('dialog')).not.toBeInTheDocument());
