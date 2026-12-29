@@ -1,0 +1,735 @@
+{
+  "components": {
+    "components-filedrop": {
+      "id": "components-filedrop",
+      "name": "FileDrop",
+      "path": "./src/file-drop/file-drop.stories.tsx",
+      "import": "import { Button, DropdownMenu, FileDrop, Label } from '@agentero/design-system';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-filedrop--default": {
+          "id": "components-filedrop--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ControlledFileDrop\n  accept=\"application/pdf\"\n  onFileChange={fn()}\n  onFileReject={fn()}\n/>;",
+          "template": [
+            "const Default = () => <ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n  accept=\"application/pdf\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n  onFileChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n  onFileReject={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "The empty zone, labelled by the `Label` through the hidden input, with the\nformats `accept` allows. Clicking anywhere on it opens the picker.",
+          "summary": "Empty drop zone that opens the picker"
+        },
+        "components-filedrop--picked-file": {
+          "id": "components-filedrop--picked-file",
+          "name": "Picked File",
+          "snippet": "const PickedFile = () => <ControlledFileDrop\n  accept=\"application/pdf\"\n  onFileChange={fn()}\n  onFileReject={fn()}\n  required\n  value={{ file: pdf('w9.pdf', 'Form W-9') }}\n/>;",
+          "template": [
+            "const PickedFile = () => <ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n  accept=\"application/pdf\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n  onFileChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n  onFileReject={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n  required",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ file: pdf('w9.pdf', 'Form W-9') }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "required",
+                "value"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Once the state holds the file, the box shows it: PDFs, plain text and\nimages in a frame as tall as the zone was, under a \"Replace file\" button\nthat opens the picker again. Focus moves to the button, since the input\nleaves the tab order; `required` stops holding, since the file never\nreaches the input; and a file dropped on the preview is swallowed instead of\nopening in place of the page.",
+          "summary": "Picked file previewed, with Replace file",
+          "warning": "Incomplete snippet: `pdf` could not be resolved statically."
+        },
+        "components-filedrop--removable": {
+          "id": "components-filedrop--removable",
+          "name": "Removable",
+          "snippet": "const Removable = () => <ControlledFileDrop\n  accept=\"application/pdf\"\n  onFileChange={fn()}\n  onFileReject={fn()}\n  value={{ url: storedW9Url }}\n  onFileRemove={fn()}\n/>;",
+          "template": [
+            "const Removable = () => <ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n  accept=\"application/pdf\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n  onFileChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n  onFileReject={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ url: storedW9Url }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileRemove",
+              "text": "\n  onFileRemove={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "value",
+                "onFileRemove"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "A file stored earlier comes in as `value.url` and previews from that\naddress, so an edit form opens on the current document. `onFileRemove` adds\na \"Remove\" button beside \"Replace file\"; clearing the value there brings the\ndrop zone back, with focus on it.",
+          "summary": "Stored file with a Remove button",
+          "warning": "Incomplete snippet: `storedW9Url` could not be resolved statically."
+        },
+        "components-filedrop--preview-loading": {
+          "id": "components-filedrop--preview-loading",
+          "name": "Preview Loading",
+          "snippet": "const PreviewLoading = () => <ControlledFileDrop\n  accept=\"application/pdf\"\n  onFileChange={fn()}\n  onFileReject={fn()}\n  value={{ name: 'w9-northside-insurance.pdf' }}\n  previewLoading\n/>;",
+          "template": [
+            "const PreviewLoading = () => <ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n  accept=\"application/pdf\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n  onFileChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n  onFileReject={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ name: 'w9-northside-insurance.pdf' }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewLoading",
+              "text": "\n  previewLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "value",
+                "previewLoading"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "`previewLoading` holds a placeholder while the stored file's `url` is on its\nway (a signed URL fetched on demand, say), instead of \"No preview\navailable\". Until then the value carries only the file's `name`.",
+          "summary": "Placeholder while the stored file's URL loads"
+        },
+        "components-filedrop--alternative-source": {
+          "id": "components-filedrop--alternative-source",
+          "name": "Alternative Source",
+          "snippet": "const AlternativeSource = (args) => {\n\tconst [value, setValue] = useState<FileDropValue | null>(null);\n\n\treturn (\n\t\t<FileDrop\n\t\t\taccept=\"application/pdf\" onFileReject={fn()} showAcceptedFormats={false}\n\t\t\tvalue={value}\n\t\t\tonFileChange={file => {\n\t\t\t\tsetValue({ file });\n\t\t\t\targs.onFileChange?.(file);\n\t\t\t}}\n\t\t\tonFileRemove={() => setValue(null)}>\n\t\t\t<DropdownMenu.Root>\n\t\t\t\t<DropdownMenu.Trigger asChild>\n\t\t\t\t\t<Button type=\"button\" variant=\"secondary\" size=\"md\">\n\t\t\t\t\t\tChoose from agency\n\t\t\t\t\t\t<ChevronDownIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t</DropdownMenu.Trigger>\n\t\t\t\t<DropdownMenu.Portal>\n\t\t\t\t\t<DropdownMenu.Content>\n\t\t\t\t\t\t<DropdownMenu.Item\n\t\t\t\t\t\t\tonSelect={() => setValue({ url: storedW9Url, name: 'w9-northside-insurance.pdf' })}>\n\t\t\t\t\t\t\tW-9 · Northside Insurance\n\t\t\t\t\t\t</DropdownMenu.Item>\n\t\t\t\t\t\t<DropdownMenu.Item\n\t\t\t\t\t\t\tonSelect={() => setValue({ url: storedW9Url, name: 'w9-lakeside-agency.pdf' })}>\n\t\t\t\t\t\t\tW-9 · Lakeside Agency\n\t\t\t\t\t\t</DropdownMenu.Item>\n\t\t\t\t\t</DropdownMenu.Content>\n\t\t\t\t</DropdownMenu.Portal>\n\t\t\t</DropdownMenu.Root>\n\t\t</FileDrop>\n\t);\n};",
+          "template": [
+            "const AlternativeSource = (args) => {\n\tconst [value, setValue] = useState<FileDropValue | null>(null);\n\n\treturn (\n\t\t<FileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n\t\t\taccept=\"application/pdf\"",
+              "space": "\n\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": " onFileReject={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showAcceptedFormats",
+              "text": " showAcceptedFormats={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onFileChange",
+                "onFileRemove",
+                "accept",
+                "onFileReject",
+                "showAcceptedFormats",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\tvalue={value}\n\t\t\tonFileChange={file => {\n\t\t\t\tsetValue({ file });\n\t\t\t\targs.onFileChange?.(file);\n\t\t\t}}\n\t\t\tonFileRemove={() => setValue(null)}>\n\t\t\t<DropdownMenu.Root>\n\t\t\t\t<DropdownMenu.Trigger asChild>\n\t\t\t\t\t<Button type=\"button\" variant=\"secondary\" size=\"md\">\n\t\t\t\t\t\tChoose from agency\n\t\t\t\t\t\t<ChevronDownIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t</DropdownMenu.Trigger>\n\t\t\t\t<DropdownMenu.Portal>\n\t\t\t\t\t<DropdownMenu.Content>\n\t\t\t\t\t\t<DropdownMenu.Item\n\t\t\t\t\t\t\tonSelect={() => setValue({ url: storedW9Url, name: 'w9-northside-insurance.pdf' })}>\n\t\t\t\t\t\t\tW-9 · Northside Insurance\n\t\t\t\t\t\t</DropdownMenu.Item>\n\t\t\t\t\t\t<DropdownMenu.Item\n\t\t\t\t\t\t\tonSelect={() => setValue({ url: storedW9Url, name: 'w9-lakeside-agency.pdf' })}>\n\t\t\t\t\t\t\tW-9 · Lakeside Agency\n\t\t\t\t\t\t</DropdownMenu.Item>\n\t\t\t\t\t</DropdownMenu.Content>\n\t\t\t\t</DropdownMenu.Portal>\n\t\t\t</DropdownMenu.Root>\n\t\t</FileDrop>\n\t);\n};"
+          ],
+          "description": "`children` offer another way to supply the file, rendered in the empty zone\nunder an \"or\": here a menu of the files the agency already stored, as\nproducerflow's \"Choose from agency\" does. Their clicks are their own: they\nnever open the picker, and picking a file sets the value like a drop would,\nwhile browsing and dropping keep working. `showAcceptedFormats={false}`\ndrops the formats line.",
+          "summary": "Another way to supply the file inside the zone"
+        },
+        "components-filedrop--without-preview": {
+          "id": "components-filedrop--without-preview",
+          "name": "Without Preview",
+          "snippet": "const WithoutPreview = () => <ControlledFileDrop\n  accept=\".csv\"\n  onFileChange={fn()}\n  onFileReject={fn()}\n  value={{ file: csv() }}\n/>;",
+          "template": [
+            "const WithoutPreview = () => <ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n  accept=\".csv\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n  onFileChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n  onFileReject={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ file: csv() }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "value"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "A file the frame cannot show (a spreadsheet, an empty file, an image over\n10 MB, or HTML and SVG, whose scripts would run in the app) keeps the box\nwith its name over a placeholder instead.",
+          "summary": "File without a preview shows its name and a placeholder",
+          "warning": "Incomplete snippet: `csv` could not be resolved statically."
+        },
+        "components-filedrop--invalid": {
+          "id": "components-filedrop--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = (args) => {\n\tconst [error, setError] = useState('Upload the signed W-9.');\n\n\treturn (\n\t\t<>\n\t\t\t<ControlledFileDrop\n\t\t\t\taccept=\"application/pdf\"\n\t\t\t\taria-invalid={!!error}\n\t\t\t\taria-describedby=\"w9-error\"\n\t\t\t\tonFileChange={file => {\n\t\t\t\t\tsetError('');\n\t\t\t\t\targs.onFileChange?.(file);\n\t\t\t\t}}\n\t\t\t\tonFileReject={file => {\n\t\t\t\t\tsetError(`${file.name} is not a PDF.`);\n\t\t\t\t\targs.onFileReject?.(file);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t{error && (\n\t\t\t\t<p id=\"w9-error\" role=\"alert\" className=\"text-sm text-text-input-destructive\">\n\t\t\t\t\t{error}\n\t\t\t\t</p>\n\t\t\t)}\n\t\t</>\n\t);\n};",
+          "template": [
+            "const Invalid = (args) => {\n\tconst [error, setError] = useState('Upload the signed W-9.');\n\n\treturn (\n\t\t<>\n\t\t\t<ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n\t\t\t\taccept=\"application/pdf\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-invalid",
+                "aria-describedby",
+                "onFileChange",
+                "onFileReject",
+                "accept"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\taria-invalid={!!error}\n\t\t\t\taria-describedby=\"w9-error\"\n\t\t\t\tonFileChange={file => {\n\t\t\t\t\tsetError('');\n\t\t\t\t\targs.onFileChange?.(file);\n\t\t\t\t}}\n\t\t\t\tonFileReject={file => {\n\t\t\t\t\tsetError(`${file.name} is not a PDF.`);\n\t\t\t\t\targs.onFileReject?.(file);\n\t\t\t\t}}\n\t\t\t/>\n\t\t\t{error && (\n\t\t\t\t<p id=\"w9-error\" role=\"alert\" className=\"text-sm text-text-input-destructive\">\n\t\t\t\t\t{error}\n\t\t\t\t</p>\n\t\t\t)}\n\t\t</>\n\t);\n};"
+          ],
+          "description": "`aria-invalid` paints the zone in the destructive tone; point\n`aria-describedby` at the message so it is read with the control. Here the\nerror comes from `onFileReject`.",
+          "summary": "Invalid zone with its error message"
+        },
+        "components-filedrop--disabled": {
+          "id": "components-filedrop--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <FileDrop\n    accept=\"application/pdf\"\n    onFileChange={fn()}\n    onFileReject={fn()}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <FileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n    accept=\"application/pdf\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n    onFileChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n    onFileReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`disabled` greys the zone out and disables the input: clicks open nothing\nand drops are ignored.",
+          "summary": "Disabled zone that takes no file"
+        },
+        "components-filedrop--read-only": {
+          "id": "components-filedrop--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n  <FileDrop\n    accept=\"application/pdf\"\n    onFileChange={fn()}\n    onFileReject={fn()}\n    readOnly\n    value={{ url: storedW9Url }}\n  />\n);",
+          "template": [
+            "const ReadOnly = () => (\n  <FileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n    accept=\"application/pdf\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n    onFileChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n    onFileReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={{ url: storedW9Url }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "readOnly",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`readOnly` shows the file with no \"Replace file\" button, and neither the\nlabel nor a drop changes it: a document to look at, not to edit.",
+          "summary": "Read-only preview without Replace file",
+          "warning": "Incomplete snippet: `storedW9Url` could not be resolved statically."
+        },
+        "components-filedrop--custom-height": {
+          "id": "components-filedrop--custom-height",
+          "name": "Custom Height",
+          "snippet": "const CustomHeight = () => <ControlledFileDrop\n  accept=\"application/pdf\"\n  onFileChange={fn()}\n  onFileReject={fn()}\n  className=\"[--file-drop-min-height:18.75rem]\"\n/>;",
+          "template": [
+            "const CustomHeight = () => <ControlledFileDrop",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": "\n  accept=\"application/pdf\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileChange",
+              "text": "\n  onFileChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFileReject",
+              "text": "\n  onFileReject={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n  className=\"[--file-drop-min-height:18.75rem]\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onFileChange",
+                "onFileReject",
+                "className"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "`className` lands on the box, so setting `--file-drop-min-height` there\nresizes the zone and the preview alike, here to 300px for a longer document.",
+          "summary": "Taller zone through className"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-filedrop": {
+      "components-filedrop--inside-label": {
+        "id": "components-filedrop--inside-label",
+        "name": "Inside Label",
+        "snippet": "const InsideLabel = () => <Label className=\"flex-col flex-nowrap gap-2\">\n\tW-9\n\t<FileDrop accept=\"application/pdf\" onFileChange={fn()} onFileReject={fn()} />\n</Label>;",
+        "template": [
+          "const InsideLabel = () => <Label className=\"flex-col flex-nowrap gap-2\">\n\tW-9\n\t<FileDrop",
+          {
+            "kind": "attr",
+            "arg": "accept",
+            "text": " accept=\"application/pdf\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileChange",
+            "text": " onFileChange={fn()}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileReject",
+            "text": " onFileReject={fn()}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "accept",
+              "onFileChange",
+              "onFileReject"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</Label>;"
+        ],
+        "description": "Wrapped in a `<label>` instead of named by one, a click on the zone still\nopens the picker once: the zone cancels the label's own click on the input.",
+        "summary": "Inside a label, a click opens the picker once"
+      },
+      "components-filedrop--name-only": {
+        "id": "components-filedrop--name-only",
+        "name": "Name Only",
+        "snippet": "const NameOnly = () => (\n  <FileDrop\n    accept=\"application/pdf\"\n    onFileChange={fn()}\n    onFileReject={fn()}\n    value={{ name: 'w9-northside-insurance.pdf' }}\n  />\n);",
+        "template": [
+          "const NameOnly = () => (\n  <FileDrop",
+          {
+            "kind": "attr",
+            "arg": "accept",
+            "text": "\n    accept=\"application/pdf\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileChange",
+            "text": "\n    onFileChange={fn()}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileReject",
+            "text": "\n    onFileReject={fn()}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "value",
+            "text": "\n    value={{ name: 'w9-northside-insurance.pdf' }}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "accept",
+              "onFileChange",
+              "onFileReject",
+              "value"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "A file known only by its `name`, copied from another record with neither\nthe `File` nor a URL to show, prints the name over the placeholder.",
+        "summary": "File known only by its name"
+      },
+      "components-filedrop--drag-and-drop": {
+        "id": "components-filedrop--drag-and-drop",
+        "name": "Drag And Drop",
+        "snippet": "const DragAndDrop = () => (\n  <FileDrop accept=\"application/pdf\" onFileChange={fn()} onFileReject={fn()} />\n);",
+        "template": [
+          "const DragAndDrop = () => (\n  <FileDrop",
+          {
+            "kind": "attr",
+            "arg": "accept",
+            "text": " accept=\"application/pdf\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileChange",
+            "text": " onFileChange={fn()}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileReject",
+            "text": " onFileReject={fn()}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "accept",
+              "onFileChange",
+              "onFileReject"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n);"
+        ],
+        "description": "Dragging over the zone tints it by whether `accept` allows the file, and\nleaving clears the tint; a dragged link or text gets none. Mid-drag the\nbrowser gives only the MIME type, so an extension-only `accept` tints red\nuntil the drop. The drop itself is checked against `accept` like a pick: a\nmatch goes to `onFileChange`, anything else to `onFileReject`, since the\npicker filters by `accept` and a drop does not.",
+        "summary": "Drag tint and dropped files checked against accept"
+      },
+      "components-filedrop--disabled-alternative-source": {
+        "id": "components-filedrop--disabled-alternative-source",
+        "name": "Disabled Alternative Source",
+        "snippet": "const DisabledAlternativeSource = () => (\n  <FileDrop\n    accept=\"application/pdf\"\n    onFileChange={fn()}\n    onFileReject={fn()}\n    disabled\n  >\n    <Button type=\"button\" variant=\"secondary\" size=\"md\">\n    \tChoose from agency\n    </Button>\n  </FileDrop>\n);",
+        "template": [
+          "const DisabledAlternativeSource = () => (\n  <FileDrop",
+          {
+            "kind": "attr",
+            "arg": "accept",
+            "text": "\n    accept=\"application/pdf\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileChange",
+            "text": "\n    onFileChange={fn()}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileReject",
+            "text": "\n    onFileReject={fn()}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "disabled",
+            "text": "\n    disabled",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "accept",
+              "onFileChange",
+              "onFileReject",
+              "disabled",
+              "children"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  >",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    <Button type=\"button\" variant=\"secondary\" size=\"md\">\n    \tChoose from agency\n    </Button>",
+            "space": "\n    "
+          },
+          "\n  </FileDrop>\n);"
+        ],
+        "description": "Disabled, the alternative source goes inert with the zone: its controls take\nno focus, click or key, even when the consumer forgets to disable them.",
+        "summary": "Disabled zone makes its alternative source inert"
+      },
+      "components-filedrop--read-only-empty": {
+        "id": "components-filedrop--read-only-empty",
+        "name": "Read Only Empty",
+        "snippet": "const ReadOnlyEmpty = () => (\n  <FileDrop\n    accept=\"application/pdf\"\n    onFileChange={fn()}\n    onFileReject={fn()}\n    readOnly\n  />\n);",
+        "template": [
+          "const ReadOnlyEmpty = () => (\n  <FileDrop",
+          {
+            "kind": "attr",
+            "arg": "accept",
+            "text": "\n    accept=\"application/pdf\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileChange",
+            "text": "\n    onFileChange={fn()}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onFileReject",
+            "text": "\n    onFileReject={fn()}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "readOnly",
+            "text": "\n    readOnly",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "accept",
+              "onFileChange",
+              "onFileReject",
+              "readOnly"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "Read-only with no file renders nothing: there is no document to look at and\nnone can be added.",
+        "summary": "Read-only without a file renders nothing"
+      }
+    }
+  }
+}

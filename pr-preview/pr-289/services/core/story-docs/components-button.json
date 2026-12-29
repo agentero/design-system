@@ -1,0 +1,167 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "./src/button/button.stories.tsx",
+      "import": "import { Button } from '@agentero/design-system';\nimport { PlusIcon, XIcon } from 'lucide-react';",
+      "stories": {
+        "components-button--default": {
+          "id": "components-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button variant=\"primary\" size=\"sm\">Button</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Button"
+            },
+            "</Button>;"
+          ],
+          "description": "Args-controlled playground. Toggle `variant`, `size`, `status`, `loading`,\n`disabled`, and `rounded` from the Controls panel to explore every visual\ncombination of the Button.",
+          "summary": "Default args playground for Button"
+        },
+        "components-button--variants": {
+          "id": "components-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<Row>\n\t\t{VARIANTS.map(variant => (\n\t\t\t<Button key={variant} variant={variant}>\n\t\t\t\t{TEXT}\n\t\t\t</Button>\n\t\t))}\n\t</Row>\n);",
+          "template": [
+            "const Variants = () => (\n\t<Row>\n\t\t{VARIANTS.map(variant => (\n\t\t\t<Button key={variant} variant={variant}>\n\t\t\t\t{TEXT}\n\t\t\t</Button>\n\t\t))}\n\t</Row>\n);"
+          ],
+          "description": "All five variants at the default `sm` size. Variants express visual\nhierarchy: `primary` for the main CTA, `secondary` / `tertiary` for\nsupporting actions, `ghost` for low-emphasis inline actions, and `link`\nfor text-only actions.",
+          "summary": "All Button variants at default size"
+        },
+        "components-button--sizes": {
+          "id": "components-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<Row>\n\t\t{SIZES.map(size => (\n\t\t\t<Button key={size} size={size}>\n\t\t\t\t{TEXT}\n\t\t\t</Button>\n\t\t))}\n\t</Row>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<Row>\n\t\t{SIZES.map(size => (\n\t\t\t<Button key={size} size={size}>\n\t\t\t\t{TEXT}\n\t\t\t</Button>\n\t\t))}\n\t</Row>\n);"
+          ],
+          "description": "All four sizes at the default `primary` variant. Sizes scale from `xs`\n(24px) for dense toolbars up to `lg` (48px) for hero CTAs.",
+          "summary": "All Button sizes at default variant"
+        },
+        "components-button--disabled": {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n\t<Row>\n\t\t{VARIANTS.map(variant => (\n\t\t\t<Button asChild key={variant} variant={variant} disabled>\n\t\t\t\t{/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- a disabled link has no href */}\n\t\t\t\t<a>{TEXT}</a>\n\t\t\t</Button>\n\t\t))}\n\t</Row>\n);",
+          "template": [
+            "const Disabled = () => (\n\t<Row>\n\t\t{VARIANTS.map(variant => (\n\t\t\t<Button asChild key={variant} variant={variant} disabled>\n\t\t\t\t{/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- a disabled link has no href */}\n\t\t\t\t<a>{TEXT}</a>\n\t\t\t</Button>\n\t\t))}\n\t</Row>\n);"
+          ],
+          "description": "Disabled state across all variants. Rendered via `asChild` with `<a>`\nchildren to show the disabled treatment applied via className — native\nanchors ignore the `disabled` attribute, so Button emits `aria-disabled`\nand `data-disabled` on the child instead.",
+          "summary": "Disabled treatment for every variant"
+        },
+        "components-button--with-icons": {
+          "id": "components-button--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => (\n\t<Stack>\n\t\t{VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<Button key={size} variant={variant} size={size}>\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);",
+          "template": [
+            "const WithIcons = () => (\n\t<Stack>\n\t\t{VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<Button key={size} variant={variant} size={size}>\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);"
+          ],
+          "description": "Variant × size grid with leading and trailing icons.",
+          "summary": "Variant × size grid with leading + trailing icons"
+        },
+        "components-button--only-icon": {
+          "id": "components-button--only-icon",
+          "name": "Only Icon",
+          "snippet": "const OnlyIcon = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<Button key={size} variant={variant} size={size} aria-label=\"Close\">\n\t\t\t\t\t\t<XIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);",
+          "template": [
+            "const OnlyIcon = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<Button key={size} variant={variant} size={size} aria-label=\"Close\">\n\t\t\t\t\t\t<XIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);"
+          ],
+          "description": "Icon-only buttons across the variant × size grid. Excludes `variant=\"link\"`\n— combining `link` with icon-only children logs a dev-only warning because\nthe link treatment has no padding to accommodate an icon alone.",
+          "summary": "Icon-only Button across variant × size (excluding `link`)"
+        },
+        "components-button--loading": {
+          "id": "components-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<div key={size} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>\n\t\t\t\t\t\t<Button variant={variant} size={size} loading aria-label=\"Loading\">\n\t\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button variant={variant} size={size} loading>\n\t\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);",
+          "template": [
+            "const Loading = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<div key={size} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>\n\t\t\t\t\t\t<Button variant={variant} size={size} loading aria-label=\"Loading\">\n\t\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button variant={variant} size={size} loading>\n\t\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);"
+          ],
+          "description": "Loading state across the variant × size grid. Each row shows two buttons\nper size: one icon-only, one with text. Loading forces `disabled` and\noverlays a spinner that inherits the variant's text color. Excludes\n`variant=\"link\"` — combining `link` with `loading` logs a dev-only warning.",
+          "summary": "Loading state across variant × size (excluding `link`)"
+        },
+        "components-button--status": {
+          "id": "components-button--status",
+          "name": "Status",
+          "snippet": "const Status = () => (\n\t<Stack>\n\t\t<Row>\n\t\t\t{VARIANTS.map(variant => (\n\t\t\t\t<Button key={variant} variant={variant} status=\"danger\">\n\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t{TEXT}\n\t\t\t\t\t<PlusIcon />\n\t\t\t\t</Button>\n\t\t\t))}\n\t\t</Row>\n\t\t<Row>\n\t\t\t{VARIANTS.map(variant => (\n\t\t\t\t<Button asChild key={variant} variant={variant} status=\"danger\" disabled>\n\t\t\t\t\t{/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- a disabled link has no href */}\n\t\t\t\t\t<a>\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</a>\n\t\t\t\t</Button>\n\t\t\t))}\n\t\t</Row>\n\t</Stack>\n);",
+          "template": [
+            "const Status = () => (\n\t<Stack>\n\t\t<Row>\n\t\t\t{VARIANTS.map(variant => (\n\t\t\t\t<Button key={variant} variant={variant} status=\"danger\">\n\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t{TEXT}\n\t\t\t\t\t<PlusIcon />\n\t\t\t\t</Button>\n\t\t\t))}\n\t\t</Row>\n\t\t<Row>\n\t\t\t{VARIANTS.map(variant => (\n\t\t\t\t<Button asChild key={variant} variant={variant} status=\"danger\" disabled>\n\t\t\t\t\t{/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- a disabled link has no href */}\n\t\t\t\t\t<a>\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</a>\n\t\t\t\t</Button>\n\t\t\t))}\n\t\t</Row>\n\t</Stack>\n);"
+          ],
+          "description": "Destructive treatment via `status=\"danger\"`. The top row shows every\nvariant enabled; the bottom row shows every variant disabled. Use\n`status=\"danger\"` for delete, remove, or disconnect actions regardless of\nvariant.",
+          "summary": "`status=\"danger\"` across every variant, enabled + disabled"
+        },
+        "components-button--rounded": {
+          "id": "components-button--rounded",
+          "name": "Rounded",
+          "snippet": "const Rounded = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<Button key={size} variant={variant} size={size} rounded>\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);",
+          "template": [
+            "const Rounded = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t{SIZES.map(size => (\n\t\t\t\t\t<Button key={size} variant={variant} size={size} rounded>\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t\t{TEXT}\n\t\t\t\t\t\t<PlusIcon />\n\t\t\t\t\t</Button>\n\t\t\t\t))}\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);"
+          ],
+          "description": "Fully pill-shaped buttons across the variant × size grid. Excludes\n`variant=\"link\"` since the link treatment has no background to round.",
+          "summary": "`rounded` pill shape across variant × size (excluding `link`)"
+        },
+        "components-button--as-child": {
+          "id": "components-button--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => (\n\t<Row>\n\t\t<Button asChild variant=\"primary\">\n\t\t\t<a href=\"/dashboard\">Go to dashboard</a>\n\t\t</Button>\n\t\t<Button asChild variant=\"secondary\">\n\t\t\t<a href=\"https://agentero.com\" target=\"_blank\" rel=\"noreferrer\">\n\t\t\t\tVisit Agentero\n\t\t\t</a>\n\t\t</Button>\n\t</Row>\n);",
+          "template": [
+            "const AsChild = () => (\n\t<Row>\n\t\t<Button asChild variant=\"primary\">\n\t\t\t<a href=\"/dashboard\">Go to dashboard</a>\n\t\t</Button>\n\t\t<Button asChild variant=\"secondary\">\n\t\t\t<a href=\"https://agentero.com\" target=\"_blank\" rel=\"noreferrer\">\n\t\t\t\tVisit Agentero\n\t\t\t</a>\n\t\t</Button>\n\t</Row>\n);"
+          ],
+          "description": "`asChild` renders Button's styles on the nested child element rather than\non a `<button>` — the child receives Button's `className`, `ref`, and\nmerged props via Radix's `Slot` primitive. Use it to turn any anchor or\nframework `Link` into a Button without coupling the design system to a\nrouter. In app code, swap the plain `<a>` below for your framework's Link\n(`next/link`, `react-router`, `@tanstack/react-router`, etc.).",
+          "summary": "`asChild` composes Button's styles onto any element"
+        },
+        "components-button--open-trigger": {
+          "id": "components-button--open-trigger",
+          "name": "Open Trigger",
+          "snippet": "const OpenTrigger = () => (\n\t<Stack>\n\t\t<Row>\n\t\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t\t<Button key={variant} variant={variant} aria-haspopup=\"menu\" aria-expanded=\"true\">\n\t\t\t\t\t{`${variant} menu open`}\n\t\t\t\t</Button>\n\t\t\t))}\n\t\t</Row>\n\t\t<Row>\n\t\t\t<Button variant=\"secondary\" aria-expanded=\"true\">\n\t\t\t\tSection expanded\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" status=\"danger\" aria-haspopup=\"menu\" aria-expanded=\"true\">\n\t\t\t\tDanger menu open\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" loading aria-haspopup=\"menu\" aria-expanded=\"true\">\n\t\t\t\tLoading menu open\n\t\t\t</Button>\n\t\t</Row>\n\t</Stack>\n);",
+          "template": [
+            "const OpenTrigger = () => (\n\t<Stack>\n\t\t<Row>\n\t\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t\t<Button key={variant} variant={variant} aria-haspopup=\"menu\" aria-expanded=\"true\">\n\t\t\t\t\t{`${variant} menu open`}\n\t\t\t\t</Button>\n\t\t\t))}\n\t\t</Row>\n\t\t<Row>\n\t\t\t<Button variant=\"secondary\" aria-expanded=\"true\">\n\t\t\t\tSection expanded\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" status=\"danger\" aria-haspopup=\"menu\" aria-expanded=\"true\">\n\t\t\t\tDanger menu open\n\t\t\t</Button>\n\t\t\t<Button variant=\"secondary\" loading aria-haspopup=\"menu\" aria-expanded=\"true\">\n\t\t\t\tLoading menu open\n\t\t\t</Button>\n\t\t</Row>\n\t</Stack>\n);"
+          ],
+          "description": "A Button that opens a menu, popover, select or combobox list keeps its hover\nlook while that overlay is open, so the pointer can leave it for the list\nwithout the trigger looking idle. The open state is read from\n`aria-expanded=\"true\"` together with `aria-haspopup` (or `role=\"combobox\"`),\nwhich Radix and Base UI triggers set for you. A disclosure toggle, such as a\ncollapsible section header, sets only `aria-expanded` and keeps its regular look,\nand a disabled or loading trigger keeps its disabled look.",
+          "summary": "Overlay triggers keep the hover look while their overlay is open"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-button": {
+      "components-button--legacy-filled-icon": {
+        "id": "components-button--legacy-filled-icon",
+        "name": "Legacy Filled Icon",
+        "snippet": "const LegacyFilledIcon = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<PlusIcon />\n\t\t\t\t\tlucide\n\t\t\t\t</Button>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<LegacyBarePathIcon />\n\t\t\t\t\tbare path\n\t\t\t\t</Button>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<LegacyHardcodedFillIcon />\n\t\t\t\t\thardcoded fill\n\t\t\t\t</Button>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<LegacyMaskedIcon />\n\t\t\t\t\tmasked\n\t\t\t\t</Button>\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);",
+        "template": [
+          "const LegacyFilledIcon = () => (\n\t<Stack>\n\t\t{NON_LINK_VARIANTS.map(variant => (\n\t\t\t<Row key={variant}>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<PlusIcon />\n\t\t\t\t\tlucide\n\t\t\t\t</Button>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<LegacyBarePathIcon />\n\t\t\t\t\tbare path\n\t\t\t\t</Button>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<LegacyHardcodedFillIcon />\n\t\t\t\t\thardcoded fill\n\t\t\t\t</Button>\n\t\t\t\t<Button variant={variant}>\n\t\t\t\t\t<LegacyMaskedIcon />\n\t\t\t\t\tmasked\n\t\t\t\t</Button>\n\t\t\t</Row>\n\t\t))}\n\t</Stack>\n);"
+        ],
+        "description": "Test only, hidden from the sidebar, the docs and the agents' manifest\n(`!dev`, `!autodocs`, `!manifest`). The\nlegacy shapes must land on the button's color like a lucide icon in every\nvariant; this is what catches the two compatibility rules regressing.",
+        "summary": "Legacy filled icons land on the same token as lucide ones"
+      }
+    }
+  }
+}
