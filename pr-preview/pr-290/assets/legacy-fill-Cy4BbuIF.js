@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e,r,i;function a(){return(a=n((()=>{t=`[&_:where(svg:not([fill=none]))]:fill-current`,e=`[&_:where(svg_path[fill]:not([fill=none]))]:fill-current`,r=`${t} ${e}`,i=`[&:where(:not([fill=none]))]:fill-current [&_:where(path[fill]:not([fill=none]))]:fill-current`})))()}export{i,r as n,t as r,a as t};

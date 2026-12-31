@@ -1,0 +1,66 @@
+{
+  "components": {
+    "components-form": {
+      "id": "components-form",
+      "name": "Form.Root",
+      "path": "./src/form/form.stories.tsx",
+      "import": "import { Button, Field, Form, FormRadioGroup, FormText, RadioGroup } from '@agentero/design-system';\nimport { FormProvider } from 'react-hook-form';",
+      "stories": {
+        "components-form--default": {
+          "id": "components-form--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n\tconst methods = useForm<AgencyValues>({ defaultValues: { agencyName: '', email: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Agency profile\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"agencyName\"\n\t\t\t\t\tlabel=\"Agency name\"\n\t\t\t\t\trequired\n\t\t\t\t\trules={{ required: 'Enter the agency name.' }}\n\t\t\t\t/>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"email\"\n\t\t\t\t\tlabel=\"Email\"\n\t\t\t\t\trequired\n\t\t\t\t\trules={{ required: 'Enter the agency email.' }}\n\t\t\t\t\tinputProps={{ type: 'email', autoComplete: 'email' }}\n\t\t\t\t/>\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Default = () => {\n\tconst methods = useForm<AgencyValues>({ defaultValues: { agencyName: '', email: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Agency profile\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"agencyName\"\n\t\t\t\t\tlabel=\"Agency name\"\n\t\t\t\t\trequired\n\t\t\t\t\trules={{ required: 'Enter the agency name.' }}\n\t\t\t\t/>\n\t\t\t\t<FormText\n\t\t\t\t\tname=\"email\"\n\t\t\t\t\tlabel=\"Email\"\n\t\t\t\t\trequired\n\t\t\t\t\trules={{ required: 'Enter the agency email.' }}\n\t\t\t\t\tinputProps={{ type: 'email', autoComplete: 'email' }}\n\t\t\t\t/>\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "A form with two required fields and a submit button. Submitting empty shows\nboth errors, marks both inputs invalid and focuses the first one — proof that\nreact-hook-form's `ref` reached the inputs. Once filled in, `onSubmit`\nreceives the typed values.",
+          "summary": "Form.Root with FormText fields validating on submit"
+        },
+        "components-form--no-validate": {
+          "id": "components-form--no-validate",
+          "name": "No Validate",
+          "snippet": "const NoValidate = () => {\n\tconst methods = useForm<NicknameValues>({ defaultValues: { nickname: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Display name\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText name=\"nickname\" label=\"Display name\" required />\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const NoValidate = () => {\n\tconst methods = useForm<NicknameValues>({ defaultValues: { nickname: '' } });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"Display name\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<FormText name=\"nickname\" label=\"Display name\" required />\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`required` on a field reaches the native attribute, so assistive technology\nannounces it, but the form renders `noValidate`: without `rules`, submitting\nthe field empty is not blocked by the browser and `onSubmit` still runs.\nValidation is react-hook-form's alone.",
+          "summary": "Native required never triggers the browser's validation bubble"
+        },
+        "components-form--dependent": {
+          "id": "components-form--dependent",
+          "name": "Dependent",
+          "snippet": "const Dependent = () => {\n\tconst methods = useForm<EOReviewValues>({\n\t\tdefaultValues: { fullPolicyRequired: '', policyType: '' }\n\t});\n\tconst fullPolicyRequired = useWatch({ control: methods.control, name: 'fullPolicyRequired' });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"E&O review\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormRadioGroup\n\t\t\t\t\tname=\"fullPolicyRequired\"\n\t\t\t\t\tlabel=\"Do we require full declaration pages for this E&O policy?\"\n\t\t\t\t\tradioGroupProps={{ orientation: 'horizontal' }}>\n\t\t\t\t\t<RadioGroup.Item value=\"true\">Yes</RadioGroup.Item>\n\t\t\t\t\t<RadioGroup.Item value=\"false\">No</RadioGroup.Item>\n\t\t\t\t</FormRadioGroup>\n\n\t\t\t\t{fullPolicyRequired === 'true' && (\n\t\t\t\t\t<Form.Dependent name=\"fullPolicyRequired\">\n\t\t\t\t\t\t<FormRadioGroup\n\t\t\t\t\t\t\tname=\"policyType\"\n\t\t\t\t\t\t\tlabel=\"Are the full declaration pages uploaded?\"\n\t\t\t\t\t\t\trequired\n\t\t\t\t\t\t\trules={{ required: 'Pick what was uploaded.' }}>\n\t\t\t\t\t\t\t<RadioGroup.Item value=\"full\">Yes, every declaration page</RadioGroup.Item>\n\t\t\t\t\t\t\t<RadioGroup.Item value=\"summary\">No, only the summary page</RadioGroup.Item>\n\t\t\t\t\t\t</FormRadioGroup>\n\t\t\t\t\t</Form.Dependent>\n\t\t\t\t)}\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};",
+          "template": [
+            "const Dependent = () => {\n\tconst methods = useForm<EOReviewValues>({\n\t\tdefaultValues: { fullPolicyRequired: '', policyType: '' }\n\t});\n\tconst fullPolicyRequired = useWatch({ control: methods.control, name: 'fullPolicyRequired' });\n\n\treturn (\n\t\t<Form.Root\n\t\t\tmethods={methods}\n\t\t\tonSubmit={onSubmit}\n\t\t\taria-label=\"E&O review\"\n\t\t\tclassName=\"flex flex-col items-start gap-7\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormRadioGroup\n\t\t\t\t\tname=\"fullPolicyRequired\"\n\t\t\t\t\tlabel=\"Do we require full declaration pages for this E&O policy?\"\n\t\t\t\t\tradioGroupProps={{ orientation: 'horizontal' }}>\n\t\t\t\t\t<RadioGroup.Item value=\"true\">Yes</RadioGroup.Item>\n\t\t\t\t\t<RadioGroup.Item value=\"false\">No</RadioGroup.Item>\n\t\t\t\t</FormRadioGroup>\n\n\t\t\t\t{fullPolicyRequired === 'true' && (\n\t\t\t\t\t<Form.Dependent name=\"fullPolicyRequired\">\n\t\t\t\t\t\t<FormRadioGroup\n\t\t\t\t\t\t\tname=\"policyType\"\n\t\t\t\t\t\t\tlabel=\"Are the full declaration pages uploaded?\"\n\t\t\t\t\t\t\trequired\n\t\t\t\t\t\t\trules={{ required: 'Pick what was uploaded.' }}>\n\t\t\t\t\t\t\t<RadioGroup.Item value=\"full\">Yes, every declaration page</RadioGroup.Item>\n\t\t\t\t\t\t\t<RadioGroup.Item value=\"summary\">No, only the summary page</RadioGroup.Item>\n\t\t\t\t\t\t</FormRadioGroup>\n\t\t\t\t\t</Form.Dependent>\n\t\t\t\t)}\n\t\t\t</Field.Group>\n\t\t\t<Button type=\"submit\">Save</Button>\n\t\t</Form.Root>\n\t);\n};"
+          ],
+          "description": "`Form.Dependent` holds the fields an answer reveals, right after the field\nthat asks. Given that field's `name`, it takes its label as the group's\nname, so a screen reader announces the question on entering it; no id is\npassed by hand. The app shows it while the answer calls for it, here with\n`useWatch`.",
+          "summary": "Form fields revealed by another field's answer"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-form": {
+      "components-form--dependent-name-with-space": {
+        "id": "components-form--dependent-name-with-space",
+        "name": "Dependent Name With Space",
+        "snippet": "const DependentNameWithSpace = () => {\n\tconst methods = useForm<CarrierStatusValues>({\n\t\tdefaultValues: { 'State Farm': { status: '', notes: '' } }\n\t});\n\n\treturn (\n\t\t<Form.Root methods={methods} onSubmit={onSubmit} aria-label=\"Carrier status\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"State Farm.status\" label=\"State Farm status\" />\n\t\t\t\t<Form.Dependent name=\"State Farm.status\">\n\t\t\t\t\t<FormText name=\"State Farm.notes\" label=\"Notes\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</Form.Root>\n\t);\n};",
+        "template": [
+          "const DependentNameWithSpace = () => {\n\tconst methods = useForm<CarrierStatusValues>({\n\t\tdefaultValues: { 'State Farm': { status: '', notes: '' } }\n\t});\n\n\treturn (\n\t\t<Form.Root methods={methods} onSubmit={onSubmit} aria-label=\"Carrier status\">\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"State Farm.status\" label=\"State Farm status\" />\n\t\t\t\t<Form.Dependent name=\"State Farm.status\">\n\t\t\t\t\t<FormText name=\"State Farm.notes\" label=\"Notes\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</Form.Root>\n\t);\n};"
+        ],
+        "description": "A `name` with whitespace still names the group: the label id swaps the\nwhitespace for `_`, so `aria-labelledby` keeps a single id.",
+        "summary": "Form.Dependent finds a label whose name has a space"
+      },
+      "components-form--dependent-outside-root": {
+        "id": "components-form--dependent-outside-root",
+        "name": "Dependent Outside Root",
+        "snippet": "const DependentOutsideRoot = () => {\n\tconst methods = useForm<ClaimsValues>({ defaultValues: { hasClaims: '', claimCount: '' } });\n\n\treturn (\n\t\t<FormProvider {...methods}>\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"hasClaims\" label=\"Any claims?\" />\n\t\t\t\t<Form.Dependent name=\"hasClaims\">\n\t\t\t\t\t<FormText name=\"claimCount\" label=\"How many?\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</FormProvider>\n\t);\n};",
+        "template": [
+          "const DependentOutsideRoot = () => {\n\tconst methods = useForm<ClaimsValues>({ defaultValues: { hasClaims: '', claimCount: '' } });\n\n\treturn (\n\t\t<FormProvider {...methods}>\n\t\t\t<Field.Group>\n\t\t\t\t<FormText name=\"hasClaims\" label=\"Any claims?\" />\n\t\t\t\t<Form.Dependent name=\"hasClaims\">\n\t\t\t\t\t<FormText name=\"claimCount\" label=\"How many?\" />\n\t\t\t\t</Form.Dependent>\n\t\t\t</Field.Group>\n\t\t</FormProvider>\n\t);\n};"
+        ],
+        "description": "Outside a `Form.Root`, with only react-hook-form's `FormProvider`, there is\nno form id to find the label by: `Form.Dependent` keeps its indent and\nrenders no group.",
+        "summary": "Form.Dependent outside a Form.Root renders unnamed"
+      }
+    }
+  }
+}

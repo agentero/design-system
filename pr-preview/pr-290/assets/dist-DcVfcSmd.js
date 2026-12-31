@@ -1,0 +1,1 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t}from"./iframe-okudRMUp.js";var r;function i(){return(i=n((()=>{r=!!(typeof window<`u`&&window.document&&window.document.createElement)})))()}var e,o;function s(){return(s=n((()=>{e=a(t(),1),i(),o=r?e.useLayoutEffect:()=>{}})))()}export{i,o as n,r,s as t};
